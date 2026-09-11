@@ -68,7 +68,7 @@ export function scanMusicJsFont(source) {
       entry.unicode = literal === null
         ? null
         : literal[1].replace(
-          /\\u([0-9a-fA-F]{4})/g, (all, hex) => String.fromCharCode(parseInt(hex, 16))
+          /\\u([0-9a-fA-F]{4})/g, (_all, hex) => String.fromCharCode(parseInt(hex, 16))
         )
       entry.unicodeLine = index
       entry.unicodeIndent = unicode[1].length
