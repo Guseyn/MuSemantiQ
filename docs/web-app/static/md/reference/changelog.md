@@ -19,6 +19,7 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 - Serializer fixes: spans that leave their measure, slurs with points of their own, glissandos, similes of beats, voltas, settings made `for each line`, a key changed in the middle of a line, accidentals in chords, ghost notes, notes on another stave, rests, pedals, parentheses, tempo symbols and comments.
 - The serializer is split into one function per file, under `src/language/serializer/`.
 - Serializer fix: a new key at the start of a line, while a key `for each line` is in force, no longer comes back as an extra empty measure. A `with measure rest` next to a time or key signature is written where the parser takes it.
+- Sheet music recognition, the pictures it reads: PNG and JPEG decoded in plain JavaScript, the same in Node.js and the browser, turned upright by their EXIF orientation; PDF pages drawn with pdf.js; a crooked or sideways page straightened, and uneven light evened out.
 - Sheet music recognition, first part: a reading of a page (what recognition found on it) is turned into MSQ, with a comment at the top listing the places to check. Not yet in the API; tested by a fourth suite, `npm run test:omr:all`, which is now part of `npm run test:all`.
 
 ### 2026-09-24

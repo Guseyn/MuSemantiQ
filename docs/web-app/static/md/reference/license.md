@@ -47,6 +47,8 @@ Based on MuSemantiQ — https://github.com/Guseyn/MuSemantiQ
 | `web-components/lib/@magenta/music` | parts of magenta-js | Apache-2.0 |
 | `web-components/lib/html-midi-player` | html-midi-player | BSD-2-Clause |
 | `web-components/lib/custom-elements-polyfill.js` | the custom elements polyfill by Andrea Giammarchi | ISC |
+| `src/omr/lib/jpeg-js` | the JPEG decoder of jpeg-js, which came from pdf.js | BSD-3-Clause, the decoder Apache-2.0 |
+| `src/omr/model`, downloaded, not in the repository | the copista recognition models | Apache-2.0 |
 | `src/drawer/font/music` | Bravura, Leland, Petaluma, MuseJazz | SIL Open Font License 1.1 |
 | `src/drawer/font/text` | Noto Serif, Noto Sans | SIL Open Font License 1.1 |
 | `src/drawer/font/chord-letters` | Gentium Plus, Gothic A1 | SIL Open Font License 1.1 |

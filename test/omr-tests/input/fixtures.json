@@ -1,0 +1,194 @@
+[
+  {
+    "name": "png-gray-1bit.png",
+    "description": "gray, 1-bit",
+    "expected": "png-gray-1bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-1bit-interlaced.png",
+    "description": "gray, 1-bit, interlaced",
+    "expected": "png-gray-1bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-2bit.png",
+    "description": "gray, 2-bit",
+    "expected": "png-gray-2bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-2bit-interlaced.png",
+    "description": "gray, 2-bit, interlaced",
+    "expected": "png-gray-2bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-4bit.png",
+    "description": "gray, 4-bit",
+    "expected": "png-gray-4bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-4bit-interlaced.png",
+    "description": "gray, 4-bit, interlaced",
+    "expected": "png-gray-4bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-8bit.png",
+    "description": "gray, 8-bit",
+    "expected": "png-gray-8bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-8bit-interlaced.png",
+    "description": "gray, 8-bit, interlaced",
+    "expected": "png-gray-8bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-16bit.png",
+    "description": "gray, 16-bit (read by its high byte)",
+    "expected": "png-gray-16bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-8bit-transparent-colour.png",
+    "description": "gray, 8-bit, the gray of the bars 90 transparent (tRNS)",
+    "expected": "png-gray-8bit-transparent-colour.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-rgb-8bit.png",
+    "description": "RGB, 8-bit",
+    "expected": "png-rgb-8bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-rgb-16bit-interlaced.png",
+    "description": "RGB, 16-bit, interlaced",
+    "expected": "png-rgb-16bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-rgb-8bit-transparent-colour.png",
+    "description": "RGB, 8-bit, one colour transparent (tRNS)",
+    "expected": "png-rgb-8bit-transparent-colour.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-alpha-8bit.png",
+    "description": "gray and alpha, 8-bit (alpha rising left to right, on white)",
+    "expected": "png-gray-alpha-8bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-gray-alpha-16bit.png",
+    "description": "gray and alpha, 16-bit",
+    "expected": "png-gray-alpha-16bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-rgba-8bit-interlaced.png",
+    "description": "RGBA, 8-bit, interlaced",
+    "expected": "png-rgba-8bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-rgba-16bit.png",
+    "description": "RGBA, 16-bit",
+    "expected": "png-rgba-16bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-palette-1bit.png",
+    "description": "palette, 1-bit, the second colour half transparent",
+    "expected": "png-palette-1bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-palette-2bit.png",
+    "description": "palette, 2-bit, the second colour half transparent",
+    "expected": "png-palette-2bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-palette-4bit-interlaced.png",
+    "description": "palette, 4-bit, the second colour half transparent, interlaced",
+    "expected": "png-palette-4bit-interlaced.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "png-palette-8bit.png",
+    "description": "palette, 8-bit, the second colour half transparent",
+    "expected": "png-palette-8bit.pgm",
+    "maxMeanDifference": 0
+  },
+  {
+    "name": "jpeg-gray-baseline.jpg",
+    "description": "gray, baseline",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-colour-baseline.jpg",
+    "description": "colour, baseline, 4:2:0",
+    "expected": "picture-colour.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-colour-progressive.jpg",
+    "description": "colour, progressive, 4:4:4",
+    "expected": "picture-colour.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-2.jpg",
+    "description": "gray, stored turned, EXIF orientation 2",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-3.jpg",
+    "description": "gray, stored turned, EXIF orientation 3",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-4.jpg",
+    "description": "gray, stored turned, EXIF orientation 4",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-5.jpg",
+    "description": "gray, stored turned, EXIF orientation 5",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-6.jpg",
+    "description": "gray, stored turned, EXIF orientation 6",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-7.jpg",
+    "description": "gray, stored turned, EXIF orientation 7",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "jpeg-exif-orientation-8.jpg",
+    "description": "gray, stored turned, EXIF orientation 8",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 2
+  },
+  {
+    "name": "png-exif-orientation-6.png",
+    "description": "gray, stored turned, EXIF orientation 6 in an eXIf chunk",
+    "expected": "picture.pgm",
+    "maxMeanDifference": 0
+  }
+]

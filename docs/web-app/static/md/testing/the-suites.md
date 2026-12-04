@@ -38,7 +38,8 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    - the text must equal `msq/expected/<name>.msq`;
    - the text must parse with no errors;
    - the page it parses to, written and parsed once more, must come back the same.
-3. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check.
+3. **Pictures.** Every PNG and JPEG in `test/omr-tests/input/` is decoded and compared with the image it must give: exactly for a PNG, within a small average difference for a JPEG, which is lossy. They cover every kind of PNG (each colour type and bit depth, interlaced, transparent) and JPEG (baseline, progressive, gray, colour) and every EXIF orientation a phone can write. `input/fixtures.json` says what each one tests; `tools/omr/make-input-fixtures.mjs` makes them.
+4. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, and straightening and evening out the light of a page drawn at an angle.
 
 Tests that start from an image need the models. They are skipped with a notice until `npm run omr:fetch-models` has been run.
 
@@ -113,6 +114,7 @@ test/
     upstream/               pages as MusicOCR decoded them (.tap.json), with its MusicXML
     readings/expected/      the readings: made from upstream/, or written by hand (hand-…)
     msq/expected/           the MSQ each reading must turn into
+    input/                  pictures, with expected/<name>.pgm, what each must decode to
     unit-cases.js           the small cases
 ```
 
