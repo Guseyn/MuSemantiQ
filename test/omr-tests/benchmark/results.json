@@ -1,0 +1,1082 @@
+{
+  "measuredWith": {
+    "detector": "2m",
+    "preprocess": {
+      "orientation": false,
+      "illumination": false
+    },
+    "models": {
+      "repository": "pauldubois98/musicocr-models",
+      "revision": "049d45cf85545b169392bc4376b7cf0570408f44",
+      "detector": "2m"
+    },
+    "node": "v24.19.0",
+    "cpu": "Apple M2",
+    "threads": 1,
+    "peakMemoryMegabytes": 1090
+  },
+  "sets": {
+    "rondo": {
+      "total": {
+        "pages": 3,
+        "printedNotes": 722,
+        "noteErrorRate": 0.07599517490952955,
+        "pitchErrorRate": 0.05678670360110803,
+        "valid": 3,
+        "parsedWithoutErrors": 3,
+        "repairs": 28,
+        "secondsPerPage": 7.488333333333333
+      },
+      "pages": [
+        {
+          "name": "Rondo-MuzioClementi-0",
+          "printedNotes": 237,
+          "printedTokens": 272,
+          "readNotes": 236,
+          "pitchErrors": 13,
+          "noteErrors": 21,
+          "pitchErrorRate": 0.05485232067510549,
+          "noteErrorRate": 0.07720588235294118,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 10,
+          "milliseconds": 7814,
+          "timings": {
+            "decode": 37,
+            "preprocess": 0,
+            "recognize": 7737,
+            "msq": 39
+          }
+        },
+        {
+          "name": "Rondo-MuzioClementi-1",
+          "printedNotes": 240,
+          "printedTokens": 276,
+          "readNotes": 248,
+          "pitchErrors": 24,
+          "noteErrors": 36,
+          "pitchErrorRate": 0.1,
+          "noteErrorRate": 0.13043478260869565,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 13,
+          "milliseconds": 7414,
+          "timings": {
+            "decode": 28,
+            "preprocess": 0,
+            "recognize": 7358,
+            "msq": 27
+          }
+        },
+        {
+          "name": "Rondo-MuzioClementi-2",
+          "printedNotes": 245,
+          "printedTokens": 281,
+          "readNotes": 245,
+          "pitchErrors": 4,
+          "noteErrors": 6,
+          "pitchErrorRate": 0.0163265306122449,
+          "noteErrorRate": 0.021352313167259787,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 5,
+          "milliseconds": 7237,
+          "timings": {
+            "decode": 23,
+            "preprocess": 0,
+            "recognize": 7188,
+            "msq": 25
+          }
+        }
+      ]
+    },
+    "generated": {
+      "total": {
+        "pages": 24,
+        "printedNotes": 364,
+        "noteErrorRate": 0.11137440758293839,
+        "pitchErrorRate": 0.08791208791208792,
+        "valid": 24,
+        "parsedWithoutErrors": 24,
+        "repairs": 14,
+        "secondsPerPage": 2.1511666666666667
+      },
+      "pages": [
+        {
+          "name": "score-two-part-invention",
+          "printedNotes": 26,
+          "printedTokens": 29,
+          "readNotes": 26,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 5740,
+          "timings": {
+            "decode": 76,
+            "preprocess": 0,
+            "recognize": 5659,
+            "msq": 5
+          }
+        },
+        {
+          "name": "score-broken-spans",
+          "printedNotes": 25,
+          "printedTokens": 28,
+          "readNotes": 25,
+          "pitchErrors": 8,
+          "noteErrors": 8,
+          "pitchErrorRate": 0.32,
+          "noteErrorRate": 0.2857142857142857,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1313,
+          "timings": {
+            "decode": 25,
+            "preprocess": 0,
+            "recognize": 1285,
+            "msq": 3
+          }
+        },
+        {
+          "name": "chords-basics",
+          "printedNotes": 21,
+          "printedTokens": 22,
+          "readNotes": 21,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1445,
+          "timings": {
+            "decode": 22,
+            "preprocess": 0,
+            "recognize": 1421,
+            "msq": 2
+          }
+        },
+        {
+          "name": "chords-accidentals-stacking",
+          "printedNotes": 19,
+          "printedTokens": 21,
+          "readNotes": 19,
+          "pitchErrors": 6,
+          "noteErrors": 6,
+          "pitchErrorRate": 0.3157894736842105,
+          "noteErrorRate": 0.2857142857142857,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1465,
+          "timings": {
+            "decode": 25,
+            "preprocess": 0,
+            "recognize": 1437,
+            "msq": 2
+          }
+        },
+        {
+          "name": "chords-with-ties",
+          "printedNotes": 12,
+          "printedTokens": 15,
+          "readNotes": 12,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2289,
+          "timings": {
+            "decode": 40,
+            "preprocess": 0,
+            "recognize": 2246,
+            "msq": 3
+          }
+        },
+        {
+          "name": "connection-slurs",
+          "printedNotes": 24,
+          "printedTokens": 27,
+          "readNotes": 24,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2235,
+          "timings": {
+            "decode": 31,
+            "preprocess": 0,
+            "recognize": 2200,
+            "msq": 3
+          }
+        },
+        {
+          "name": "connection-ties",
+          "printedNotes": 5,
+          "printedTokens": 7,
+          "readNotes": 6,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.2,
+          "noteErrorRate": 0.14285714285714285,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1438,
+          "timings": {
+            "decode": 17,
+            "preprocess": 0,
+            "recognize": 1420,
+            "msq": 1
+          }
+        },
+        {
+          "name": "pitch-accidentals",
+          "printedNotes": 9,
+          "printedTokens": 12,
+          "readNotes": 9,
+          "pitchErrors": 3,
+          "noteErrors": 4,
+          "pitchErrorRate": 0.3333333333333333,
+          "noteErrorRate": 0.3333333333333333,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1434,
+          "timings": {
+            "decode": 18,
+            "preprocess": 0,
+            "recognize": 1413,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-clefs",
+          "printedNotes": 21,
+          "printedTokens": 21,
+          "readNotes": 18,
+          "pitchErrors": 9,
+          "noteErrors": 9,
+          "pitchErrorRate": 0.42857142857142855,
+          "noteErrorRate": 0.42857142857142855,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 7055,
+          "timings": {
+            "decode": 88,
+            "preprocess": 0,
+            "recognize": 6963,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-key-signatures-flats",
+          "printedNotes": 21,
+          "printedTokens": 27,
+          "readNotes": 21,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2231,
+          "timings": {
+            "decode": 28,
+            "preprocess": 0,
+            "recognize": 2199,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-key-signatures-sharps",
+          "printedNotes": 21,
+          "printedTokens": 27,
+          "readNotes": 21,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2232,
+          "timings": {
+            "decode": 32,
+            "preprocess": 0,
+            "recognize": 2197,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-mid-measure-clef",
+          "printedNotes": 8,
+          "printedTokens": 9,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1421,
+          "timings": {
+            "decode": 18,
+            "preprocess": 0,
+            "recognize": 1401,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-beams",
+          "printedNotes": 16,
+          "printedTokens": 17,
+          "readNotes": 16,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1472,
+          "timings": {
+            "decode": 19,
+            "preprocess": 0,
+            "recognize": 1449,
+            "msq": 3
+          }
+        },
+        {
+          "name": "rhythm-dots",
+          "printedNotes": 9,
+          "printedTokens": 11,
+          "readNotes": 9,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1427,
+          "timings": {
+            "decode": 20,
+            "preprocess": 0,
+            "recognize": 1405,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-durations",
+          "printedNotes": 11,
+          "printedTokens": 15,
+          "readNotes": 11,
+          "pitchErrors": 0,
+          "noteErrors": 4,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0.26666666666666666,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 2224,
+          "timings": {
+            "decode": 28,
+            "preprocess": 0,
+            "recognize": 2193,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-rests",
+          "printedNotes": 0,
+          "printedTokens": 0,
+          "readNotes": 0,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 2204,
+          "timings": {
+            "decode": 27,
+            "preprocess": 0,
+            "recognize": 2174,
+            "msq": 3
+          }
+        },
+        {
+          "name": "rhythm-tuplets",
+          "printedNotes": 12,
+          "printedTokens": 13,
+          "readNotes": 11,
+          "pitchErrors": 1,
+          "noteErrors": 5,
+          "pitchErrorRate": 0.08333333333333333,
+          "noteErrorRate": 0.38461538461538464,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 1462,
+          "timings": {
+            "decode": 20,
+            "preprocess": 0,
+            "recognize": 1439,
+            "msq": 3
+          }
+        },
+        {
+          "name": "rhythm-time-signatures",
+          "printedNotes": 15,
+          "printedTokens": 18,
+          "readNotes": 14,
+          "pitchErrors": 1,
+          "noteErrors": 4,
+          "pitchErrorRate": 0.06666666666666667,
+          "noteErrorRate": 0.2222222222222222,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1449,
+          "timings": {
+            "decode": 17,
+            "preprocess": 0,
+            "recognize": 1430,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-grace-units",
+          "printedNotes": 2,
+          "printedTokens": 2,
+          "readNotes": 3,
+          "pitchErrors": 1,
+          "noteErrors": 3,
+          "pitchErrorRate": 0.5,
+          "noteErrorRate": 1.5,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1434,
+          "timings": {
+            "decode": 19,
+            "preprocess": 0,
+            "recognize": 1413,
+            "msq": 1
+          }
+        },
+        {
+          "name": "structure-voices",
+          "printedNotes": 14,
+          "printedTokens": 15,
+          "readNotes": 14,
+          "pitchErrors": 2,
+          "noteErrors": 3,
+          "pitchErrorRate": 0.14285714285714285,
+          "noteErrorRate": 0.2,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1443,
+          "timings": {
+            "decode": 19,
+            "preprocess": 0,
+            "recognize": 1421,
+            "msq": 3
+          }
+        },
+        {
+          "name": "structure-repeat-signs",
+          "printedNotes": 12,
+          "printedTokens": 14,
+          "readNotes": 12,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1433,
+          "timings": {
+            "decode": 19,
+            "preprocess": 0,
+            "recognize": 1410,
+            "msq": 3
+          }
+        },
+        {
+          "name": "structure-voltas",
+          "printedNotes": 24,
+          "printedTokens": 29,
+          "readNotes": 24,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2277,
+          "timings": {
+            "decode": 29,
+            "preprocess": 0,
+            "recognize": 2245,
+            "msq": 3
+          }
+        },
+        {
+          "name": "expression-dynamics",
+          "printedNotes": 15,
+          "printedTokens": 18,
+          "readNotes": 15,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2260,
+          "timings": {
+            "decode": 32,
+            "preprocess": 0,
+            "recognize": 2224,
+            "msq": 3
+          }
+        },
+        {
+          "name": "articulation-marks",
+          "printedNotes": 22,
+          "printedTokens": 25,
+          "readNotes": 22,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 2245,
+          "timings": {
+            "decode": 29,
+            "preprocess": 0,
+            "recognize": 2212,
+            "msq": 4
+          }
+        }
+      ]
+    },
+    "generated-scan": {
+      "total": {
+        "pages": 24,
+        "printedNotes": 364,
+        "noteErrorRate": 0.27488151658767773,
+        "pitchErrorRate": 0.22802197802197802,
+        "valid": 24,
+        "parsedWithoutErrors": 24,
+        "repairs": 17,
+        "secondsPerPage": 2.1192083333333334
+      },
+      "pages": [
+        {
+          "name": "score-two-part-invention",
+          "printedNotes": 26,
+          "printedTokens": 29,
+          "readNotes": 22,
+          "pitchErrors": 4,
+          "noteErrors": 5,
+          "pitchErrorRate": 0.15384615384615385,
+          "noteErrorRate": 0.1724137931034483,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 3,
+          "milliseconds": 5893,
+          "timings": {
+            "decode": 161,
+            "preprocess": 0,
+            "recognize": 5726,
+            "msq": 4
+          }
+        },
+        {
+          "name": "score-broken-spans",
+          "printedNotes": 25,
+          "printedTokens": 28,
+          "readNotes": 25,
+          "pitchErrors": 8,
+          "noteErrors": 8,
+          "pitchErrorRate": 0.32,
+          "noteErrorRate": 0.2857142857142857,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1398,
+          "timings": {
+            "decode": 52,
+            "preprocess": 0,
+            "recognize": 1342,
+            "msq": 3
+          }
+        },
+        {
+          "name": "chords-basics",
+          "printedNotes": 21,
+          "printedTokens": 22,
+          "readNotes": 21,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1200,
+          "timings": {
+            "decode": 49,
+            "preprocess": 0,
+            "recognize": 1148,
+            "msq": 2
+          }
+        },
+        {
+          "name": "chords-accidentals-stacking",
+          "printedNotes": 19,
+          "printedTokens": 21,
+          "readNotes": 15,
+          "pitchErrors": 10,
+          "noteErrors": 18,
+          "pitchErrorRate": 0.5263157894736842,
+          "noteErrorRate": 0.8571428571428571,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1486,
+          "timings": {
+            "decode": 52,
+            "preprocess": 0,
+            "recognize": 1432,
+            "msq": 2
+          }
+        },
+        {
+          "name": "chords-with-ties",
+          "printedNotes": 12,
+          "printedTokens": 15,
+          "readNotes": 13,
+          "pitchErrors": 1,
+          "noteErrors": 7,
+          "pitchErrorRate": 0.08333333333333333,
+          "noteErrorRate": 0.4666666666666667,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2385,
+          "timings": {
+            "decode": 71,
+            "preprocess": 0,
+            "recognize": 2310,
+            "msq": 3
+          }
+        },
+        {
+          "name": "connection-slurs",
+          "printedNotes": 24,
+          "printedTokens": 27,
+          "readNotes": 9,
+          "pitchErrors": 16,
+          "noteErrors": 21,
+          "pitchErrorRate": 0.6666666666666666,
+          "noteErrorRate": 0.7777777777777778,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1846,
+          "timings": {
+            "decode": 73,
+            "preprocess": 0,
+            "recognize": 1770,
+            "msq": 3
+          }
+        },
+        {
+          "name": "connection-ties",
+          "printedNotes": 5,
+          "printedTokens": 7,
+          "readNotes": 6,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.2,
+          "noteErrorRate": 0.14285714285714285,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1488,
+          "timings": {
+            "decode": 56,
+            "preprocess": 0,
+            "recognize": 1430,
+            "msq": 2
+          }
+        },
+        {
+          "name": "pitch-accidentals",
+          "printedNotes": 9,
+          "printedTokens": 12,
+          "readNotes": 7,
+          "pitchErrors": 5,
+          "noteErrors": 6,
+          "pitchErrorRate": 0.5555555555555556,
+          "noteErrorRate": 0.5,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1555,
+          "timings": {
+            "decode": 53,
+            "preprocess": 0,
+            "recognize": 1500,
+            "msq": 2
+          }
+        },
+        {
+          "name": "pitch-clefs",
+          "printedNotes": 21,
+          "printedTokens": 21,
+          "readNotes": 9,
+          "pitchErrors": 12,
+          "noteErrors": 13,
+          "pitchErrorRate": 0.5714285714285714,
+          "noteErrorRate": 0.6190476190476191,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 7216,
+          "timings": {
+            "decode": 211,
+            "preprocess": 0,
+            "recognize": 7002,
+            "msq": 2
+          }
+        },
+        {
+          "name": "pitch-key-signatures-flats",
+          "printedNotes": 21,
+          "printedTokens": 27,
+          "readNotes": 14,
+          "pitchErrors": 9,
+          "noteErrors": 11,
+          "pitchErrorRate": 0.42857142857142855,
+          "noteErrorRate": 0.4074074074074074,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2362,
+          "timings": {
+            "decode": 74,
+            "preprocess": 0,
+            "recognize": 2284,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-key-signatures-sharps",
+          "printedNotes": 21,
+          "printedTokens": 27,
+          "readNotes": 21,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2377,
+          "timings": {
+            "decode": 75,
+            "preprocess": 0,
+            "recognize": 2298,
+            "msq": 3
+          }
+        },
+        {
+          "name": "pitch-mid-measure-clef",
+          "printedNotes": 8,
+          "printedTokens": 9,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1189,
+          "timings": {
+            "decode": 55,
+            "preprocess": 0,
+            "recognize": 1132,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-beams",
+          "printedNotes": 16,
+          "printedTokens": 17,
+          "readNotes": 16,
+          "pitchErrors": 0,
+          "noteErrors": 6,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0.35294117647058826,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1211,
+          "timings": {
+            "decode": 52,
+            "preprocess": 0,
+            "recognize": 1154,
+            "msq": 4
+          }
+        },
+        {
+          "name": "rhythm-dots",
+          "printedNotes": 9,
+          "printedTokens": 11,
+          "readNotes": 9,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1477,
+          "timings": {
+            "decode": 50,
+            "preprocess": 0,
+            "recognize": 1424,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-durations",
+          "printedNotes": 11,
+          "printedTokens": 15,
+          "readNotes": 4,
+          "pitchErrors": 7,
+          "noteErrors": 8,
+          "pitchErrorRate": 0.6363636363636364,
+          "noteErrorRate": 0.5333333333333333,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 2285,
+          "timings": {
+            "decode": 75,
+            "preprocess": 0,
+            "recognize": 2207,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-rests",
+          "printedNotes": 0,
+          "printedTokens": 0,
+          "readNotes": 0,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2394,
+          "timings": {
+            "decode": 74,
+            "preprocess": 0,
+            "recognize": 2315,
+            "msq": 4
+          }
+        },
+        {
+          "name": "rhythm-tuplets",
+          "printedNotes": 12,
+          "printedTokens": 13,
+          "readNotes": 11,
+          "pitchErrors": 1,
+          "noteErrors": 2,
+          "pitchErrorRate": 0.08333333333333333,
+          "noteErrorRate": 0.15384615384615385,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 1206,
+          "timings": {
+            "decode": 50,
+            "preprocess": 0,
+            "recognize": 1154,
+            "msq": 2
+          }
+        },
+        {
+          "name": "rhythm-time-signatures",
+          "printedNotes": 15,
+          "printedTokens": 18,
+          "readNotes": 15,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1450,
+          "timings": {
+            "decode": 48,
+            "preprocess": 0,
+            "recognize": 1398,
+            "msq": 3
+          }
+        },
+        {
+          "name": "rhythm-grace-units",
+          "printedNotes": 2,
+          "printedTokens": 2,
+          "readNotes": 0,
+          "pitchErrors": 2,
+          "noteErrors": 2,
+          "pitchErrorRate": 1,
+          "noteErrorRate": 1,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1185,
+          "timings": {
+            "decode": 50,
+            "preprocess": 0,
+            "recognize": 1132,
+            "msq": 2
+          }
+        },
+        {
+          "name": "structure-voices",
+          "printedNotes": 14,
+          "printedTokens": 15,
+          "readNotes": 12,
+          "pitchErrors": 2,
+          "noteErrors": 2,
+          "pitchErrorRate": 0.14285714285714285,
+          "noteErrorRate": 0.13333333333333333,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1200,
+          "timings": {
+            "decode": 49,
+            "preprocess": 0,
+            "recognize": 1146,
+            "msq": 3
+          }
+        },
+        {
+          "name": "structure-repeat-signs",
+          "printedNotes": 12,
+          "printedTokens": 14,
+          "readNotes": 11,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.08333333333333333,
+          "noteErrorRate": 0.07142857142857142,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 1485,
+          "timings": {
+            "decode": 49,
+            "preprocess": 0,
+            "recognize": 1432,
+            "msq": 3
+          }
+        },
+        {
+          "name": "structure-voltas",
+          "printedNotes": 24,
+          "printedTokens": 29,
+          "readNotes": 23,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.041666666666666664,
+          "noteErrorRate": 0.034482758620689655,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 2376,
+          "timings": {
+            "decode": 70,
+            "preprocess": 0,
+            "recognize": 2301,
+            "msq": 4
+          }
+        },
+        {
+          "name": "expression-dynamics",
+          "printedNotes": 15,
+          "printedTokens": 18,
+          "readNotes": 14,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.06666666666666667,
+          "noteErrorRate": 0.05555555555555555,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 1,
+          "milliseconds": 2328,
+          "timings": {
+            "decode": 72,
+            "preprocess": 0,
+            "recognize": 2252,
+            "msq": 3
+          }
+        },
+        {
+          "name": "articulation-marks",
+          "printedNotes": 22,
+          "printedTokens": 25,
+          "readNotes": 23,
+          "pitchErrors": 2,
+          "noteErrors": 3,
+          "pitchErrorRate": 0.09090909090909091,
+          "noteErrorRate": 0.12,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 1869,
+          "timings": {
+            "decode": 69,
+            "preprocess": 0,
+            "recognize": 1795,
+            "msq": 4
+          }
+        }
+      ]
+    }
+  }
+}

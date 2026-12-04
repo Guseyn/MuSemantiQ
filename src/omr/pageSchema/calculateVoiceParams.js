@@ -17,6 +17,7 @@
  * everything changed on the way in `context.repairs`.
  */
 
+import keepOctavesWritable from '#msq/omr/pageSchema/keepOctavesWritable.js'
 import createUnit from '#msq/omr/pageSchema/createUnit.js'
 import createRestUnit from '#msq/omr/pageSchema/createRestUnit.js'
 import calculateStemDirection from '#msq/omr/pageSchema/calculateStemDirection.js'
@@ -76,6 +77,9 @@ export default function calculateVoiceParams (voice, { clef, voiceIndex, voiceCo
     }
     units.push(unit)
     context.unitOfEvent.set(event.id, { unit, voiceUnits: units, where: { ...where, unit: units.length } })
+    if (keepOctavesWritable(unit) > 0) {
+      context.repairs.push({ ...where, unit: units.length, kind: 'octaveRange', text: 'a note below octave 1 or above octave 9 is written in the nearest octave MSQ has' })
+    }
     if (event.type === '512th') {
       context.repairs.push({ ...where, unit: units.length, kind: 'shortestValue', text: 'a 512th is written as a 256th' })
     }

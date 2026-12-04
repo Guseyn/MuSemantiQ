@@ -36,6 +36,11 @@ import translateImageToMsq from '#msq/omr/translateImageToMsq.js'
 import translateImagesToMsqPages from '#msq/omr/translateImagesToMsqPages.js'
 import onnxRuntimeFiles from '#msq/omr/detector/onnxRuntimeFiles.js'
 import { parseOmrArgs } from '../../cli-app/omr.js'
+import { generateIntermediateStructuresForSinglePage } from '#msq/language/api.js'
+import keepOctavesWritable from '#msq/omr/pageSchema/keepOctavesWritable.js'
+import editDistance from './benchmark/editDistance.js'
+import compareNotes from './benchmark/compareNotes.js'
+import notesOfPageSchema from './benchmark/notesOfPageSchema.js'
 
 const note = (step, octave) => ({ step, octave })
 const tupletEvent = (type, upstreamTuplet, upstreamTupletMark = '') => ({ kind: 'note', type, dots: 0, upstreamTuplet, upstreamTupletMark, tuplet: null })
@@ -285,6 +290,50 @@ const UNIT_CASES = [
     assert.throws(() => parseOmrArgs([]), /at least one picture/)
     assert.throws(() => parseOmrArgs([ 'a.png', '--model', '5m' ]), /2m or 28m/)
     assert.throws(() => parseOmrArgs([ 'a.png', '--svg' ]), /unknown option/)
+  } ],
+  [ 'octaves-msq-cannot-write-are-moved-into-range', () => {
+    const unit = {
+      notes: [ { noteName: 'b', octaveNumber: '-1', id: 0 }, { noteName: 'd', octaveNumber: '4', id: 1 }, { noteName: 'c', octaveNumber: '10', id: 2 } ],
+      keysParams: [ { noteName: 'b', octaveNumber: '-1', keyType: 'flatKey', id: 0 } ]
+    }
+    assert.strictEqual(keepOctavesWritable(unit), 2)
+    assert.deepStrictEqual(unit.notes.map((note) => note.octaveNumber), [ '1', '4', '9' ])
+    assert.strictEqual(unit.keysParams[0].octaveNumber, '1')
+    assert.strictEqual(keepOctavesWritable(unit), 0)
+  } ],
+  [ 'benchmark-edit-distance', () => {
+    assert.strictEqual(editDistance([], []), 0)
+    assert.strictEqual(editDistance([ 1, 2, 3 ], []), 3)
+    assert.strictEqual(editDistance([ 'k', 'i', 't', 't', 'e', 'n' ], [ 's', 'i', 't', 't', 'i', 'n', 'g' ]), 3)
+  } ],
+  [ 'benchmark-notes-as-written-by-measure', () => {
+    const notesOf = (pageText) => {
+      const { pageSchema, midiSettings, errors } = generateIntermediateStructuresForSinglePage({ pageText })
+      assert.deepStrictEqual(errors, [])
+      return notesOfPageSchema(pageSchema, midiSettings).map(({ pitch, measure, onset }) => `${measure}:${pitch}@${onset}`)
+    }
+    // the key, an accidental carried through the measure, a rest, staccato and a grace unit
+    assert.deepStrictEqual(
+      notesOf('measure\ntreble clef\nkey signature is g major\ntime signature is 3:4\n1/4 f4, with staccato\n1/4 c5, with sharp key\n1/16 d5, is grace\n1/4 c5\n\nmeasure\n1/4 rest\n1/2 f4'),
+      [ '0:66@0', '0:73@1', '0:73@2', '1:66@1' ]
+    )
+    // a voice read short by an eighth: the next measure still starts on time
+    assert.deepStrictEqual(
+      notesOf('measure\ntreble clef\ntime signature is 2:4\n1/4 c5\n1/8 d5\n\nmeasure\n1/2 e5'),
+      [ '0:72@0', '0:74@1', '1:76@0' ]
+    )
+  } ],
+  [ 'benchmark-note-error-rates', () => {
+    const printed = [ { pitch: 60, measure: 0, onset: 0 }, { pitch: 62, measure: 0, onset: 1 }, { pitch: 64, measure: 1, onset: 0 } ]
+    assert.deepStrictEqual(compareNotes(printed, printed), {
+      printedNotes: 3, printedTokens: 4, readNotes: 3, pitchErrors: 0, noteErrors: 0, pitchErrorRate: 0, noteErrorRate: 0
+    })
+    // the right pitch at the wrong time is a note error, not a pitch error
+    const late = compareNotes(printed, [ printed[0], { pitch: 62, measure: 0, onset: 1.5 }, printed[2] ])
+    assert.deepStrictEqual([ late.pitchErrors, late.noteErrors ], [ 0, 1 ])
+    // a measure missed costs its notes and its bar line only
+    const missed = compareNotes(printed, [ { pitch: 64, measure: 0, onset: 0 } ])
+    assert.deepStrictEqual([ missed.pitchErrors, missed.noteErrors, missed.noteErrorRate ], [ 2, 3, 3 / 4 ])
   } ]
 ]
 

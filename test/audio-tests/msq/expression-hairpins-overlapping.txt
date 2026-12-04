@@ -1,0 +1,12 @@
+comment: "
+  Two diminuendos that overlap in one voice: the second starts before the
+  first ends. The first one's end comes when the second is open, so it is
+  left out, and the second goes on to its own end.
+"
+
+measure
+treble clef
+1/8 c5 d5 e5 f5 g5 a5
+
+diminuendo in measure 1 from unit 2 to unit 5
+diminuendo in measure 1 from unit 3 to unit 6
