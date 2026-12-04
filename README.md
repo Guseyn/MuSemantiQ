@@ -66,9 +66,12 @@ src/
     vision/                a page straightened, turned upright and evenly lit
     detector/              the copista symbol detector around its ONNX networks
     frontEnd/              detections → staves, systems and bars (readPageLayout.js)
-    common/, vocabulary/   helpers and class tables the two share
-                           (these four are ported from MusicOCR by tools/omr/port-musicocr.mjs;
+    evidence/              the evidence model over every symbol of a page
+    reader/                meter, rhythm, accidentals, voices, spans (decodePageTree.js)
+    common/, vocabulary/   helpers and class tables they share
+                           (these six are ported from MusicOCR by tools/omr/port-musicocr.mjs;
                            see src/omr/NOTICE)
+    readPageFromImage.js   a page's image → its reading, all of the above in turn
     node/                  Node only: the models and runtime opened from disk
     reading/               the contract between recognition and the page schema
     pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)

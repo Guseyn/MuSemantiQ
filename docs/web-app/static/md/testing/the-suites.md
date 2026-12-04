@@ -45,6 +45,8 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    - **detector**: from the page, the same symbols. This one needs the models, and is skipped with a notice until `npm run omr:fetch-models` has been run.
 
    Both sides run the models with the same runtime, ONNX Runtime Web on one thread. Two runtimes agree only to about a millionth, which is enough to swap two symbols the detector is equally sure of.
+6. **Decoder.** From those symbols and what the evidence model made of each (`upstream/<page>.tokens.json`, recorded with the rest), the decoder has to give the page MusicOCR decoded, `upstream/<page>.tap.json`, byte for byte. It needs no models.
+7. **Image to MSQ.** Each page in `pages/` is read from start to end, image to MSQ. The decoded page has to equal `upstream/<page>.tap.json`, and the MSQ `msq/expected/<page>.msq`. This one needs the models, and takes about 8 seconds a page.
 
 ## What Each Test Makes
 
@@ -115,6 +117,7 @@ test/
     sources/                MSQ written only for the serializer, copied into the inputs
   omr-tests/
     upstream/               the same pages as MusicOCR decoded them (.tap.json), with its MusicXML
+                            and the evidence model's reading of every symbol (.tokens.json)
     readings/expected/      the readings: made from upstream/, or written by hand (hand-…)
     msq/expected/           the MSQ each reading must turn into
     input/                  pictures, with expected/<name>.pgm, what each must decode to

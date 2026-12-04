@@ -3,8 +3,9 @@ MuSemantiQ: sheet music recognition (src/omr)
 This product includes software developed by KobiMusic (https://kobi.music):
 copisteria, https://github.com/kobimusic/copisteria
 
-The files under src/omr/common, src/omr/vocabulary, src/omr/detector and
-src/omr/frontEnd whose header says "Ported by tools/omr/port-musicocr.mjs" come
+The files under src/omr/common, src/omr/vocabulary, src/omr/detector,
+src/omr/frontEnd, src/omr/evidence and src/omr/reader whose header says
+"Ported by tools/omr/port-musicocr.mjs" come
 from MusicOCR (https://github.com/pauldubois98/OpticalMusicRecognition, commit
 75d48c9e6c3e5be8014cb8bdd991581eec5820b1, Copyright 2026 the MusicOCR authors,
 MIT licence), src/pipeline/copisteria/, which is a JavaScript port of
@@ -17,6 +18,11 @@ into a file of its own with a default export, a few were renamed so that names
 in one folder do not clash (each such file names its upstream name), and the
 code was formatted to this project's style. What the code does was not changed;
 the OMR tests check the port against MusicOCR's own output.
+
+src/omr/reader/decodePageTree.js is adapted by hand from writeTree in the same
+file of MusicOCR (write.js): it stops where writeTree starts writing MusicXML,
+and leaves out the MusicXML header. src/omr/reader/describeDecodedPage.js is
+MuSemantiQ's own.
 
 The recognition models (kobimusic/copista-2m, kobimusic/copista-28m,
 Apache-2.0, Copyright 2026 KobiMusic) and ONNX Runtime Web (MIT, Copyright (c)

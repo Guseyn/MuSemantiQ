@@ -29,6 +29,15 @@
  *          give the same detections. It needs the models and the runtime, which
  *          `npm run omr:fetch-models` downloads; without them it is skipped
  *          with a notice, so a fresh clone passes.
+ *   6. decoder: from the same detections and the evidence model's reading of
+ *      every symbol, recorded upstream (`upstream/<page>.tokens.json`), the
+ *      port of the decoder (`decodePageTree`, `describeDecodedPage`) has to
+ *      give `upstream/<page>.tap.json`, byte for byte. It needs no models.
+ *   7. image: each of those pages read from start to end by
+ *      `readPageFromImage`. The decoded page has to equal
+ *      `upstream/<page>.tap.json` (MusicOCR's, on the same runtime), byte for
+ *      byte, and the MSQ made from its reading `msq/expected/<page>.msq`. Needs
+ *      the models too.
  *
  * Whatever a run produces is written to the matching `actual` folder, so a
  * failure can be diffed and, once it is the intended output, adopted by copying
@@ -52,6 +61,9 @@ import decodeImageToGrayscale from '#msq/omr/input/decodeImageToGrayscale.js'
 import build from '#msq/omr/frontEnd/build.js'
 import detectPage from '#msq/omr/detector/detectPage.js'
 import dropFingerings from '#msq/omr/detector/dropFingerings.js'
+import readPageFromImage from '#msq/omr/readPageFromImage.js'
+import decodePageTree from '#msq/omr/reader/decodePageTree.js'
+import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
 import UNIT_CASES from '../test/omr-tests/unit-cases.js'
 import describePageLayout from '../test/omr-tests/describePageLayout.js'
 import compareJsonNumbersLoosely from '../test/omr-tests/compareJsonNumbersLoosely.js'
@@ -174,7 +186,7 @@ function assertSameDescription (produced, expected, what) {
   const expectedText = JSON.stringify(expected)
   if (text !== expectedText) {
     const { differences, nearNumbers } = compareJsonNumbersLoosely(produced, expected)
-    assert.fail(`${what} differs from layouts/expected: ${nearNumbers} numbers slightly, ` +
+    assert.fail(`${what} differs from the expected one: ${nearNumbers} numbers slightly, ` +
       (differences.length > 0 ? `and first at ${differences[0].where}` : 'and nothing else'))
   }
 }
@@ -196,12 +208,35 @@ for (const name of pages) {
     await fs.writeFile(`${ROOT}/layouts/actual/${name}.json`, `${JSON.stringify(produced)}\n`)
     assertSameDescription(produced.layout, expected.layout, 'the layout')
   })
+  await check(name, 'decoder', async () => {
+    const { revised, tokens } = JSON.parse(await fs.readFile(`${ROOT}/upstream/${name}.tokens.json`, 'utf-8'))
+    const expectedTap = await fs.readFile(`${ROOT}/upstream/${name}.tap.json`, 'utf-8')
+    const rd = {
+      layout: build(structuredClone(detections), image.width, image.height, { gray: image, cuts: revised, linksModel }),
+      tok: new Map(tokens),
+      ...(revised ? { revised } : {})
+    }
+    const decoded = describeDecodedPage(rd, decodePageTree(rd), JSON.parse(expectedTap).source)
+    if (JSON.stringify(decoded) !== expectedTap) {
+      assertSameDescription(decoded, JSON.parse(expectedTap), 'the decoded page')
+    }
+  })
   if (openedModels) {
     await check(name, 'detector', async () => {
       const { models, meta } = openedModels
       const detected = await detectPage(image.data, image.width, image.height, models, meta)
       const produced = { imgsz: detected.imgsz, ink: detected.ink, detections: dropFingerings(detected.dets), linksModel: meta.links }
       assertSameDescription(produced, { imgsz, ink, detections, linksModel }, 'what the detector found')
+    })
+    await check(name, 'image to msq', async () => {
+      const { models, meta } = openedModels
+      const { decoded, reading } = await readPageFromImage(image, { models, meta, source: { image: `${name}.png` } })
+      const expectedTap = await fs.readFile(`${ROOT}/upstream/${name}.tap.json`, 'utf-8')
+      if (JSON.stringify(decoded) !== expectedTap) {
+        assertSameDescription(decoded, JSON.parse(expectedTap), 'the decoded page')
+      }
+      const { msqText } = translateReadingToMsq(reading)
+      assert.strictEqual(msqText, await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'), 'the MSQ differs from msq/expected')
     })
   }
 }

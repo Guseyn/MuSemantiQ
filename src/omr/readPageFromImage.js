@@ -1,0 +1,51 @@
+'use strict'
+
+/**
+ * A page of printed music, read: from a grayscale image to the decoded page,
+ * as JSON (`describeDecodedPage`), and from that to a reading
+ * (`createReading`), the contract the mapper turns into MSQ.
+ *
+ *   1. `detectPage`: the symbols, at the scale that puts the staff space at
+ *      10.6 px; `dropFingerings` takes out fingering digits.
+ *   2. `readRevised`: the front end (staves, systems, bars), then the evidence
+ *      model over every symbol; again with the bar lines it shows were missed.
+ *   3. `decodePageTree`: meter, rhythm, accidentals, voices, ties, slurs and
+ *      the rest, up to where MusicOCR would write MusicXML.
+ *
+ * `image` is `{ width, height, data }`, as `src/omr/input` decodes it;
+ * `models` and `meta` come from `openOmrModels`; `source` is what to record
+ * about the picture (its `image` name, for one). `onProgress({ stage, ratio })`
+ * is called as it goes.
+ *
+ * Returns `{ decoded, reading }`: the decoded page as JSON, and the reading.
+ */
+
+import createReading from '#msq/omr/reading/createReading.js'
+import decodePageTree from '#msq/omr/reader/decodePageTree.js'
+import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
+import detectPage from '#msq/omr/detector/detectPage.js'
+import dropFingerings from '#msq/omr/detector/dropFingerings.js'
+import readRevised from '#msq/omr/evidence/readRevised.js'
+import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
+
+export default async function readPageFromImage (image, { models, meta, source = {}, onProgress } = {}) {
+  const detected = await detectPage(image.data, image.width, image.height, models, meta, { onProgress })
+  const detections = dropFingerings(detected.dets)
+  onProgress?.({ stage: 'reading the page', ratio: 0.7 })
+  const rd = await readRevised(detections, image.width, image.height, models, meta, { gray: image })
+  onProgress?.({ stage: 'decoding the music', ratio: 0.9 })
+  const decoded = describeDecodedPage(rd, decodePageTree(rd), {
+    image: null,
+    ...source,
+    width: image.width,
+    height: image.height,
+    imgsz: detected.imgsz,
+    detector: meta.size,
+    fingeringFilter: true
+  })
+  const reading = createReading(decoded, {
+    source: decoded.source,
+    models: { repository: OMR_MODEL_SOURCES.repository, revision: OMR_MODEL_SOURCES.revision, detector: meta.size }
+  })
+  return { decoded, reading }
+}
