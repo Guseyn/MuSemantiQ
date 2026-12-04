@@ -450,6 +450,56 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M2 done.**
+  - `createReading` (`src/omr/reading/`) takes the tap-point dump (the plain JSON form of `built`)
+    to a reading v1. It was pulled forward from M5, so the upstream pages give real golden
+    readings; M5 hands the live `built` to it in the same JSON form. On the way it:
+    - groups chord members into one event;
+    - finds tuplet runs that have no brackets, treating equal ratios (`3/2`, `6/4`) as one run;
+    - puts written pitches back under octave signs (upstream applies the sign to them);
+    - places dynamics and clefs on events, hairpins across bar lines by x on one staff.
+
+    All three pages give exactly the pitches of upstream's MusicXML.
+  - `buildPageSchemaFromReading` (`src/omr/pageSchema/`, one function per file) and
+    `src/omr/translateReadingToMsq.js`.
+    - Layout: one MSQ line per system. Clefs are restated at line starts; the key is
+      `for each line`. A cancel to C is written with its naturals mid-line and as plain
+      `c major` at a line start.
+    - Stems: the reader's, else by voice or the middle line. Beams come from level-1 beams.
+    - Braces and brackets come from groups and from parts with several staves.
+    - Spans: ties (`tied after`/`tied before` across lines), slurs, hairpins, octave signs (a
+      one-unit sign becomes a unit mark), pedals, voltas, segno/coda, measure rests and similes.
+    - Repairs, as in §2.4:
+      - gaps become rests;
+      - a short voice is padded only when rests fit exactly;
+      - an overfull voice is kept and reported;
+      - a missing stave is filled with rests;
+      - spans that can't be placed are dropped;
+      - nearby clefs stand in for ones MSQ lacks.
+    - Every repair and every unit under `confidenceCommentThreshold` (0.6) goes into one comment
+      at the top of the page, one line each ("line 2, measure 3, stave 1, voice 1, unit 5: the
+      pitch (0.42)"). Placing each comment beside its unit would need the serializer's line
+      numbers before it runs, so that waits for a real need.
+  - Tests: `npm run test:omr:all` (`scripts/omr-tests.js`, `--only=`), part of `test:all`.
+    - 3 upstream readings and 5 `hand-*` readings (piano spans, structure, repairs, ensemble,
+      voices/ties/tuplets).
+    - Each one is checked for validity, golden MSQ, no parse errors and a parse-back fixed point.
+    - Plus 13 unit cases. All need no models.
+  - Serializer fixes found by the mapper; both covered by the new source
+    `key-change-at-line-start`, 414 tests:
+    - a new key at a line start, with a key `for each line` in force, used to come back as an
+      extra measure. Now the key goes first after `new line` and the other commands use their
+      standalone forms;
+    - `with measure rest` after a time or key signature didn't parse. Rests now come right after
+      the bar lines.
+  - Not in v1 of the mapper:
+    - instrument titles (no OCR);
+    - `beamed with only primary line`;
+    - which side a tie goes;
+    - comments next to their units (see above).
+
+    Playback pitches are taken on trust: only printed accidentals are written, and MSQ applies the
+    key and the measure's earlier accidentals. To be checked against the MIDI in M7.
 - **M1.5 done.** 413 serializer tests (227 original, 176 copied visual tests, `visual-all-in-one`,
   `big-multi-line-score`, 8 `schema-only-*`); serializer split into one function per file.
 - **M1 done.**

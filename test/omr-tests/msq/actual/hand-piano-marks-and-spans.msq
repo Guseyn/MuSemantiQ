@@ -1,0 +1,36 @@
+measure
+time signature is 4:4
+brace from stave 1 to stave 2 for each line
+stave
+treble clef
+1/8 d5, is crushed grace, with stem up
+1/4 c5, with staccato, with dynamic "p" down, with stem up
+1/4 e5, with accent, with stem up
+1/4 g5, with tenuto, with breath comma before, with stem up
+1/4 c6, with spiccato, with stem up
+stave
+bass clef
+1/2 chord, is arpeggiated, with pedal, with stem up
+c3, e3, g3
+
+1/4 c4, with treble clef before, with stem up
+1/4 e4, with release, with stem up
+
+measure
+stave
+1/8 g5, with dynamic "f" up, beamed with next, with stem up
+1/8 f5, not beamed, with stem up
+1/2 e5, with trill, with stem up
+1/4 rest
+stave
+1 chord, is two octaves down, with stem up
+c4, g4
+
+
+slur in measure 1 from unit 2 to unit 5
+
+octave up in measure 2 from unit 1 to unit 3
+
+crescendo down in measure 1 from unit 2 to unit 4
+
+diminuendo down in measure 2 from unit 1 to unit 3

@@ -1,0 +1,68 @@
+measure
+time signature is 4:4
+key signature is e flat major for each line
+brace from stave 1 to stave 2 for each line
+stave
+treble clef
+1/4 c5 d5 e5 f5
+stave
+bass clef
+1 c3
+
+new line
+key signature is d major for each line
+time signature is 3:4
+stave
+treble clef
+1/4 d5 e5 f5
+stave
+bass clef
+1/2 d3 dotted
+
+measure
+key signature is d major to c major
+stave
+1/4 c5 d5 e5
+stave
+1/2 c3 dotted
+
+new line
+stave
+treble clef
+1/4 c5 d5 e5
+stave
+bass clef
+1/2 c3 dotted
+
+new line
+key signature is a flat major for each line
+stave
+treble clef
+1/4 a4 b4 c5
+stave
+bass clef
+1/2 a2 dotted
+
+measure
+time signature is 2:4
+key signature is e major
+measure rest
+
+new line
+key signature is b flat major for each line
+repeat sign at the start
+closing double bold barline
+repeat sign at the end
+fermata at the end
+measure rest
+
+new line
+key signature is f major for each line
+opening double bold barline
+no opening barline
+closing dotted barline
+simile of previous measure 2 times
+
+new line
+key signature is d major for each line
+multi measure rest 3 times

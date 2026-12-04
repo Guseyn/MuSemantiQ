@@ -1,4 +1,4 @@
-# The Three Suites
+# The Four Suites
 
 <nav is="docs-contents"></nav>
 
@@ -9,6 +9,7 @@ MuSemantiQ is tested with golden files. Every test is a piece of MSQ. A run make
 - **Visual** (`scripts/visual-tests.js`): the SVG and everything the parser makes, once per music font.
 - **Audio** (`scripts/audio-tests.js`): the same, plus the MIDI and the MIDI settings.
 - **Serializer** (`scripts/serializer-tests.js`): a round trip. A parsed page is written back as MSQ, the text is compared with the expected MSQ, and then it's parsed again and must give the same page back, with no errors.
+- **OMR** (`scripts/omr-tests.js`): sheet music recognition, from what it reads on a page to MSQ. It needs no models, so it runs on a fresh clone.
 
 ## Where the Serializer Tests Come From
 
@@ -26,6 +27,20 @@ node scripts/copy-visual-tests-into-serializer-tests.js
 ```
 
 **Side note:** its expected MSQ is whatever the serializer writes at the time, so read the diff before you commit it.
+
+## What the OMR Tests Check
+
+Recognition turns a picture into a *reading*: every note, rest and mark it found, with how sure it is of each. A mapper turns the reading into MSQ. The OMR suite tests both halves without running the models:
+
+1. **Readings.** `test/omr-tests/upstream/` holds three pages as MusicOCR decoded them, dumped just before it writes MusicXML. Each is turned into a reading, which must equal `readings/expected/<page>.json`.
+2. **MSQ.** Every reading in `readings/expected/` is turned into MSQ: those three pages, and the `hand-…` readings written for what the pages don't have, like octave signs, voltas, a missing stave or a bar that doesn't add up. For each one:
+   - the page schema must pass `isPageSchemaValid`;
+   - the text must equal `msq/expected/<name>.msq`;
+   - the text must parse with no errors;
+   - the page it parses to, written and parsed once more, must come back the same.
+3. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check.
+
+Tests that start from an image need the models. They are skipped with a notice until `npm run omr:fetch-models` has been run.
 
 ## What Each Test Makes
 
@@ -54,15 +69,16 @@ One suite:
 npm run test:visual:all
 npm run test:audio:all
 npm run test:serializer:all
+npm run test:omr:all
 ```
 
-All three, one after another:
+All four, one after another:
 
 ```bash
 npm run test:all
 ```
 
-Only the tests whose name contains a word (all three runners accept it):
+Only the tests whose name contains a word (all four runners accept it):
 
 ```bash
 npm run test:visual:all -- --only=chord
@@ -93,6 +109,11 @@ test/
     page-schema/expected/   the inputs, with custom-styles/, midi-settings/ and comments/
     msq/expected/           the MSQ they must serialize to
     sources/                MSQ written only for the serializer, copied into the inputs
+  omr-tests/
+    upstream/               pages as MusicOCR decoded them (.tap.json), with its MusicXML
+    readings/expected/      the readings: made from upstream/, or written by hand (hand-…)
+    msq/expected/           the MSQ each reading must turn into
+    unit-cases.js           the small cases
 ```
 
 - The visual runner runs one suite per folder in `test/visual-tests/`, so a new font is a new folder.

@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-The test viewer shows what the last test run produced next to the committed baseline, and lets you adopt the new output when it is what you meant. Every failing test run prints a link to it. How the tests work you can read in [The Three Suites](/docs/testing/the-suites).
+The test viewer shows what the last test run produced next to the committed baseline, and lets you adopt the new output when it is what you meant. Every failing test run prints a link to it. How the tests work you can read in [The Four Suites](/docs/testing/the-suites).
 
 Open https://127.0.0.1:8889/html/test-viewer.html:
 
@@ -28,4 +28,4 @@ You can also write tests here:
 - Adopting in **Bravura** doesn't change **Leland**. Each font has its own baselines.
 - Before you adopt, check that only the tests you expected have changed, and only in the artifacts you expected. A drawing change that also changed `page-schema` or `errors` has reached the parser.
 
-Read next: [The Three Suites](/docs/testing/the-suites)
+Read next: [The Four Suites](/docs/testing/the-suites)

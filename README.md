@@ -149,8 +149,8 @@ test viewer in dev-tools.
 
 ```bash
 # tests
-npm run test:all                            # visual, audio and serializer tests
-npm run test:visual:all                     # also test:audio:all, test:serializer:all
+npm run test:all                            # visual, audio, serializer and omr tests
+npm run test:visual:all                     # also test:audio:all, test:serializer:all, test:omr:all
 node scripts/visual-tests.js --only=chord   # only the tests with "chord" in the name
 npm run coverage                            # the tests with coverage
 npm run coverage:check                      # fails below the coverage thresholds

@@ -1,0 +1,30 @@
+measure
+time signature is 4:4
+key signature is d major for each line
+stave
+treble clef
+1/4 f4, with sharp key, with stem up
+1/4 a4, with stem up
+1/8 b4, beamed with next, with stem up
+1/8 c5, with sharp key, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/4 e5, is tied after, with stem up
+voice
+1/2 d4, with stem down
+1/2 c4, with natural key, with stem down
+
+new line
+
+measure
+ends with double bold barline
+stave
+treble clef
+1/2 e5, dotted, is tied before, with stem up
+1/4 chord, with fermata, with stem up
+d5, f5 sharp, a5
+
+voice
+1/2 rest
+1/2 a4, with stem down
+
+tuplet 3 in line 1, in measure 1 from unit 3 to unit 5
