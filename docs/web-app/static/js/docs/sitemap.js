@@ -167,6 +167,15 @@ export const sitemap = [
     ]
   },
   {
+    slug: 'omr',
+    title: 'Sheet Music Recognition',
+    pages: [
+      { slug: 'setup', title: 'Setup' },
+      { slug: 'api', title: 'API' },
+      { slug: 'worker', title: 'In a Worker' }
+    ]
+  },
+  {
     slug: 'components',
     title: 'Web Components',
     pages: [

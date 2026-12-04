@@ -1,0 +1,138 @@
+/**
+ * `msq omr`: pictures of printed music, read as MSQ, one file a page.
+ *
+ *   msq omr page-1.png page-2.jpg --out build --name sonata
+ *
+ * A thin wrapper over translateFilesToMsqPageFiles (src/omr/node): the same
+ * files, the same names, with the models from src/omr/model (npm run
+ * omr:fetch-models) unless --models says where they are.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import { setupOmrModels } from '#msq/api.js'
+import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageFiles.js'
+import { UsageError, InputOutputError } from './lib/errors.js'
+import { accent, bold, heading, muted, success, warning } from './lib/colors.js'
+import { write } from './report.js'
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..')
+const FLAGS_WITH_VALUES = new Set([ '--out', '-o', '--name', '--model', '--models' ])
+const BOOLEAN_FLAGS = new Set([ '--photo', '--all-pages', '--diagnostics', '--quiet', '-q', '--no-color', '--help', '-h' ])
+
+export function omrHelpText () {
+  const option = (flags, description) => `  ${accent(flags.padEnd(26))}${description}`
+  return [
+    '',
+    heading('msq omr') + muted(' — read pictures of printed music as MSQ'),
+    '',
+    bold('USAGE'),
+    '  msq omr <picture…> [options]       ' + muted('PNG or JPEG, one page each, in page order'),
+    '',
+    bold('OPTIONS'),
+    option('-o, --out <folder>', 'where to write (default: current folder)'),
+    option('--name <basename>', 'files are <basename>-page-01.msq… (default: the first picture\'s name)'),
+    option('--all-pages', 'also <basename>.msq, every page in one text'),
+    option('--diagnostics', 'also <basename>-page-01.omr.json…: what was read, how sure, what was repaired'),
+    option('--photo', 'straighten the page and even out the light first (for photos)'),
+    option('--model <2m|28m>', 'the detector (default: 2m)'),
+    option('--models <folder>', 'where the models are (default: src/omr/model)'),
+    option('-q, --quiet', 'only report problems'),
+    option('--no-color', 'no ANSI colour (also honours NO_COLOR)'),
+    '',
+    muted('  The models come from: npm run omr:fetch-models'),
+    muted('  A PDF is not read here: draw its pages as images first.'),
+    ''
+  ].join('\n')
+}
+
+export function parseOmrArgs (argv) {
+  const values = {}
+  const pictures = []
+  for (let index = 0; index < argv.length; index++) {
+    const arg = argv[index]
+    if (!arg.startsWith('-')) {
+      pictures.push(arg)
+      continue
+    }
+    const equals = arg.indexOf('=')
+    const flag = equals === -1 ? arg : arg.slice(0, equals)
+    if (FLAGS_WITH_VALUES.has(flag)) {
+      const value = equals === -1 ? argv[++index] : arg.slice(equals + 1)
+      if (value === undefined || value === '') {
+        throw new UsageError(`${flag} needs a value`)
+      }
+      values[flag] = value
+    } else if (BOOLEAN_FLAGS.has(flag) && equals === -1) {
+      values[flag] = true
+    } else {
+      throw new UsageError(`unknown option "${arg}" for msq omr — run msq omr --help`)
+    }
+  }
+  if (values['--help'] || values['-h']) {
+    return { mode: 'help' }
+  }
+  if (pictures.length === 0) {
+    throw new UsageError('msq omr needs at least one picture: msq omr page-1.png page-2.png')
+  }
+  const model = values['--model'] ?? '2m'
+  if (![ '2m', '28m' ].includes(model)) {
+    throw new UsageError(`--model is 2m or 28m, not "${model}"`)
+  }
+  return {
+    mode: 'omr',
+    pictures,
+    out: values['--out'] ?? values['-o'] ?? '.',
+    name: values['--name'] ?? path.parse(pictures[0]).name,
+    model,
+    modelDir: values['--models'] ?? path.join(REPO_ROOT, 'src/omr/model'),
+    photo: Boolean(values['--photo']),
+    allPages: Boolean(values['--all-pages']),
+    diagnostics: Boolean(values['--diagnostics']),
+    quiet: Boolean(values['--quiet'] || values['-q'])
+  }
+}
+
+export async function runOmr (argv) {
+  const options = parseOmrArgs(argv)
+  if (options.mode === 'help') {
+    process.stdout.write(omrHelpText() + '\n')
+    return
+  }
+  for (const picture of options.pictures) {
+    if (!fs.existsSync(picture)) {
+      throw new InputOutputError(`${picture}: no such file`)
+    }
+  }
+  if (!fs.existsSync(path.join(options.modelDir, 'onnx', 'manifest.json'))) {
+    throw new InputOutputError(`no models in ${options.modelDir}: run npm run omr:fetch-models`)
+  }
+  const omrModels = await setupOmrModels({ modelDir: options.modelDir, size: options.model })
+  let shownPage = 0
+  const { pageFiles, allPagesPath } = await translateFilesToMsqPageFiles({
+    inputPaths: options.pictures,
+    outputDir: options.out,
+    baseName: options.name,
+    options: {
+      omrModels,
+      preprocess: { orientation: options.photo, illumination: options.photo },
+      writeAllPages: options.allPages,
+      writeDiagnostics: options.diagnostics,
+      onProgress: ({ page, pages }) => {
+        if (!options.quiet && page !== shownPage) {
+          shownPage = page
+          write([ muted(`  reading page ${page} of ${pages}…`) ])
+        }
+      }
+    }
+  })
+  if (!options.quiet) {
+    write([
+      '',
+      success(`Wrote ${pageFiles.length} ${pageFiles.length === 1 ? 'page' : 'pages'}:`),
+      ...pageFiles.map(({ msqPath, diagnosticsPath }) => `  ${msqPath}${diagnosticsPath ? muted(`  (${path.basename(diagnosticsPath)})`) : ''}`),
+      ...(allPagesPath ? [ `  ${allPagesPath} ${muted('(all pages)')}` ] : []),
+      '',
+      warning('Read the comment at the top of each page: it lists the places to check.')
+    ])
+  }
+}

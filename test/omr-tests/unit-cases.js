@@ -32,6 +32,10 @@ import downsampleGrayscale from '#msq/omr/vision/downsampleGrayscale.js'
 import collectInkPoints from '#msq/omr/vision/collectInkPoints.js'
 import findLineAngle from '#msq/omr/vision/findLineAngle.js'
 import drawStaffPage from './drawStaffPage.js'
+import translateImageToMsq from '#msq/omr/translateImageToMsq.js'
+import translateImagesToMsqPages from '#msq/omr/translateImagesToMsqPages.js'
+import onnxRuntimeFiles from '#msq/omr/detector/onnxRuntimeFiles.js'
+import { parseOmrArgs } from '../../cli-app/omr.js'
 
 const note = (step, octave) => ({ step, octave })
 const tupletEvent = (type, upstreamTuplet, upstreamTupletMark = '') => ({ kind: 'note', type, dots: 0, upstreamTuplet, upstreamTupletMark, tuplet: null })
@@ -55,9 +59,9 @@ function fakePdfjs (numPages) {
   return {
     destroyed,
     getDocument: () => ({
+      destroy: async () => { destroyed.value = true },
       promise: Promise.resolve({
         numPages,
-        destroy: async () => { destroyed.value = true },
         getPage: async (number) => ({
           getViewport: ({ scale }) => ({ width: 144 * scale, height: 216 * scale }),
           render: ({ canvasContext }) => {
@@ -252,6 +256,35 @@ const UNIT_CASES = [
       'line 1, measure 2, stave 1, voice 1, unit 3: the pitch (0.40)'
     ])
     assert.deepStrictEqual(collectLowConfidenceComments(reading, unitOfEvent, repairs, 0), [ 'line 1, measure 1, stave 1, voice 1: repaired' ])
+  } ],
+  [ 'recognition-needs-models-and-pdfjs-for-pdf', async () => {
+    const png = new Uint8Array([ 137, 80, 78, 71, 13, 10, 26, 10 ])
+    await rejects(() => translateImageToMsq(png, {}), /setupOmrModels/)
+    const pdf = new TextEncoder().encode('%PDF-1.4\n')
+    await rejects(() => translateImagesToMsqPages([ pdf ], { omrModels: { models: {}, meta: {} } }), /pdf\.js/)
+    const aborted = new AbortController()
+    aborted.abort(new Error('stopped'))
+    await rejects(() => translateImageToMsq(png, { omrModels: { models: {}, meta: {} }, signal: aborted.signal }), /stopped/)
+  } ],
+  [ 'runtime-files-under-their-saved-names', () => {
+    assert.deepStrictEqual(onnxRuntimeFiles('/omr-model/onnxruntime-web'), {
+      module: '/omr-model/onnxruntime-web/ort.wasm.min.js',
+      wasmPaths: {
+        mjs: '/omr-model/onnxruntime-web/ort-wasm-simd-threaded.js',
+        wasm: '/omr-model/onnxruntime-web/ort-wasm-simd-threaded.wasm'
+      }
+    })
+  } ],
+  [ 'msq-omr-command-line', () => {
+    const options = parseOmrArgs([ 'scans/page-1.png', 'scans/page-2.jpg', '--out=build', '--photo', '--all-pages' ])
+    assert.deepStrictEqual(
+      [ options.pictures, options.out, options.name, options.model, options.photo, options.allPages, options.diagnostics ],
+      [ [ 'scans/page-1.png', 'scans/page-2.jpg' ], 'build', 'page-1', '2m', true, true, false ]
+    )
+    assert.strictEqual(parseOmrArgs([ '--help' ]).mode, 'help')
+    assert.throws(() => parseOmrArgs([]), /at least one picture/)
+    assert.throws(() => parseOmrArgs([ 'a.png', '--model', '5m' ]), /2m or 28m/)
+    assert.throws(() => parseOmrArgs([ 'a.png', '--svg' ]), /unknown option/)
   } ]
 ]
 

@@ -22,6 +22,7 @@ export function helpText() {
     bold('USAGE'),
     '  msq                                  ' + muted('ask a few questions, then generate'),
     '  msq --input <file|folder> [options]  ' + muted('generate without asking'),
+    '  msq omr <picture…> [options]         ' + muted('read pictures of printed music as MSQ (msq omr --help)'),
     '',
     bold('INPUT') + muted('  (one is required in non-interactive mode)'),
     option('-i, --input <path>', 'a file, or a folder holding one file per page'),

@@ -14,19 +14,23 @@ If you want to engrave or perform from your own code in Node.js, read [Low-Level
 
 If you want the same API in the browser without blocking your page, read [Worker](/docs/worker/overview). It is the engine in a module worker, and you talk to it with messages.
 
-## 4. Use the native web components
+## 4. Read printed music
+
+If you have a score on paper, read [Sheet Music Recognition](/docs/omr/setup). It reads a picture or a PDF of printed music and writes it as MSQ, with the places to check listed at the top, so you correct it instead of typing it.
+
+## 5. Use the native web components
 
 If you want scores in your own pages, read [Web Components](/docs/components/overview). A `<template is="msq-svg">` with MSQ inside it becomes a score, `msq-midi` becomes a player, `msq-svg-midi` becomes both, and `msq-editor` becomes an editor.
 
-## 5. Use the showdown extensions in markdown
+## 6. Use the showdown extensions in markdown
 
 If you write markdown, read [Showdown Extensions](/docs/showdown/overview). A fenced block named after a component becomes that component, so you can put music into markdown the same way you put code.
 
-## 6. Use it in combination with EHTML
+## 7. Use it in combination with EHTML
 
 If you want pages made of markdown files with no build at all, read [With EHTML](/docs/ehtml/overview). Its `e-markdown` element fetches a markdown file and renders it with the showdown extensions, which is how these docs are made.
 
-## 7. Worked examples
+## 8. Worked examples
 
 There are a few places with complete, working examples:
 
@@ -34,7 +38,7 @@ There are a few places with complete, working examples:
 - `cli-app` is the command line, described in [CLI](/docs/examples/cli).
 - The test corpora in `test/visual-tests` and `test/audio-tests` hold almost two hundred MSQ files each, together with the SVG and MIDI they must produce. The [test viewer](/docs/dev-tools/test-viewer) in the dev tools shows them side by side.
 
-## 8. Questions and issues
+## 9. Questions and issues
 
 If something does not work, or you have a question or a suggestion, open an issue on [GitHub](https://github.com/Guseyn/MuSemantiQ/issues). Issues, suggestions and discussions are welcome.
 

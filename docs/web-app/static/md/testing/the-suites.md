@@ -39,7 +39,7 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    - the text must parse with no errors;
    - the page it parses to, written and parsed once more, must come back the same.
 3. **Pictures.** Every PNG and JPEG in `test/omr-tests/input/` is decoded and compared with the image it must give: exactly for a PNG, within a small average difference for a JPEG, which is lossy. They cover every kind of PNG (each colour type and bit depth, interlaced, transparent) and JPEG (baseline, progressive, gray, colour) and every EXIF orientation a phone can write. `input/fixtures.json` says what each one tests; `tools/omr/make-input-fixtures.mjs` makes them.
-4. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, and straightening and evening out the light of a page drawn at an angle.
+4. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, straightening and evening out the light of a page drawn at an angle, and the flags of `msq omr`.
 5. **Layouts.** The detector and the front end are ported from MusicOCR, so they are checked against it. `layouts/expected/<page>.json` is what MusicOCR's own code found on the three pages in `pages/`: every symbol the detector saw, and the staves, systems and bars the front end made of them. The port must find exactly the same:
    - **front end**: from those symbols and the page, the same staves, systems and bars. This one runs everywhere.
    - **detector**: from the page, the same symbols. This one needs the models, and is skipped with a notice until `npm run omr:fetch-models` has been run.
@@ -47,6 +47,7 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    Both sides run the models with the same runtime, ONNX Runtime Web on one thread. Two runtimes agree only to about a millionth, which is enough to swap two symbols the detector is equally sure of.
 6. **Decoder.** From those symbols and what the evidence model made of each (`upstream/<page>.tokens.json`, recorded with the rest), the decoder has to give the page MusicOCR decoded, `upstream/<page>.tap.json`, byte for byte. It needs no models.
 7. **Image to MSQ.** Each page in `pages/` is read from start to end, image to MSQ. The decoded page has to equal `upstream/<page>.tap.json`, and the MSQ `msq/expected/<page>.msq`. This one needs the models, and takes about 8 seconds a page.
+8. **Files.** Two of the pages go through `translateFilesToMsqPageFiles`, as `msq omr` runs it: the page files must be named in order and equal the expected MSQ, and the file of all pages must parse back without errors. This one needs the models too.
 
 ## What Each Test Makes
 

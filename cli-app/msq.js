@@ -14,6 +14,7 @@ import { sourceFromPath, sourceFromText, DEFAULT_PAGE_DELIMITER } from './input.
 import { loadFontConfig } from './fonts.js'
 import { pasteBlock } from './lib/paste.js'
 import { formatErrors, formatPlan, formatWrittenFiles, write } from './report.js'
+import { runOmr } from './omr.js'
 import {
   isAbort, exitCodeFor, EXIT_PARSE_ERRORS, NotInteractiveError
 } from './lib/errors.js'
@@ -56,6 +57,12 @@ function checkNodeVersion() {
 async function main() {
   ignoreBrokenPipe()
   if (!checkNodeVersion()) {
+    return
+  }
+
+  /* `msq omr …` reads pictures of music; everything else makes scores. */
+  if (process.argv[2] === 'omr') {
+    await runOmr(process.argv.slice(3))
     return
   }
 

@@ -125,4 +125,27 @@ The files are always written from everything the parser could read, and the mist
 | `3` | A file could not be read or written, or the fonts failed to load |
 | `130` | Cancelled with **Ctrl + C** |
 
+## 7. Reading Pictures of Music
+
+`msq omr` reads pictures of printed music, PNG or JPEG, one page each, and writes a MSQ file per page. It needs the models first, from `npm run omr:fetch-models` (see [Setup](/docs/omr/setup)):
+
+```bash
+npm run cli-app -- omr scans/1.png scans/2.png scans/3.png --out build --name sonata --all-pages
+```
+
+And as a result you get `build/sonata-page-01.msq` to `build/sonata-page-03.msq`, and `build/sonata.msq` with all three pages. Each page starts with a comment that lists the places to check.
+
+| Flag | What it does |
+| --- | --- |
+| `-o`, `--out <folder>` | where to write; the current folder by default |
+| `--name <basename>` | the files are `<basename>-page-01.msq`…; the first picture's name by default |
+| `--all-pages` | also `<basename>.msq`, every page in one text |
+| `--diagnostics` | also `<basename>-page-01.omr.json`…, what was read on each page and how sure it was |
+| `--photo` | straighten the page and even out the light first, for photos |
+| `--model <2m\|28m>` | the detector; **2m** by default |
+| `--models <folder>` | where the models are; `src/omr/model` by default |
+| `-q`, `--quiet` | only report problems |
+
+A PDF is not read here, because Node.js has no canvas to draw its pages on: save its pages as images first. `msq omr --help` lists the flags too.
+
 Read next: [SMuFL to music-js font](/docs/tools/smufl-font-generator)

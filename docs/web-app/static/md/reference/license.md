@@ -51,6 +51,7 @@ Based on MuSemantiQ — https://github.com/Guseyn/MuSemantiQ
 | `src/omr/common`, `src/omr/vocabulary`, `src/omr/detector`, `src/omr/frontEnd`, `src/omr/evidence`, `src/omr/reader` | the files ported from MusicOCR, which ported them from copisteria (see `src/omr/NOTICE`) | MIT, from Apache-2.0 code |
 | `src/omr/model`, downloaded, not in the repository | the copista recognition models | Apache-2.0 |
 | `src/omr/model/onnxruntime-web`, downloaded, not in the repository | ONNX Runtime Web, which runs the models | MIT |
+| `src/omr/model/pdfjs`, downloaded, not in the repository | pdf.js, which draws the pages of a PDF in the browser | Apache-2.0 |
 | `src/drawer/font/music` | Bravura, Leland, Petaluma, MuseJazz | SIL Open Font License 1.1 |
 | `src/drawer/font/text` | Noto Serif, Noto Sans | SIL Open Font License 1.1 |
 | `src/drawer/font/chord-letters` | Gentium Plus, Gothic A1 | SIL Open Font License 1.1 |

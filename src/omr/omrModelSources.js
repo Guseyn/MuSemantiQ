@@ -27,7 +27,15 @@
  * and a SHA-256 and size a file): onnxruntime-web (MIT), which runs the
  * networks, in the browser and in Node alike, into
  * `src/omr/model/onnxruntime-web/`. Only the plain WebAssembly build: the
- * module, its loader and its `.wasm` (14 MB).
+ * module, its loader and its `.wasm` (14 MB). The two modules are saved as
+ * `.js`, not `.mjs`: servers that don't know `.mjs` (the apps' own, for one)
+ * would serve them as bytes, which a browser refuses to import. So the runtime
+ * is told where its loader and `.wasm` are file by file (`onnxRuntimeFiles`).
+ *
+ * `pdfjs` is pdf.js (Apache-2.0), which draws the pages of a PDF, fetched the
+ * same way into `src/omr/model/pdfjs/`, its two modules renamed to `.js` for
+ * the same reason. Only the browser uses it: drawing needs a canvas, which
+ * Node.js does not have.
  */
 const OMR_MODEL_SOURCES = {
   repository: 'pauldubois98/musicocr-models',
@@ -60,10 +68,21 @@ const OMR_MODEL_SOURCES = {
     license: 'MIT',
     folder: 'onnxruntime-web',
     files: [
-      { name: 'ort.wasm.min.mjs', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs', size: 53725, sha256: 'c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234' },
-      { name: 'ort-wasm-simd-threaded.mjs', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs', size: 24738, sha256: '30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3' },
+      { name: 'ort.wasm.min.js', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs', size: 53725, sha256: 'c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234' },
+      { name: 'ort-wasm-simd-threaded.js', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs', size: 24738, sha256: '30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3' },
       { name: 'ort-wasm-simd-threaded.wasm', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm', size: 14848852, sha256: '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d' },
       { name: 'LICENSE', url: 'https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.31.1/LICENSE', size: 1073, sha256: '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c' }
+    ]
+  },
+  pdfjs: {
+    name: 'pdfjs-dist',
+    version: '6.5.438',
+    license: 'Apache-2.0',
+    folder: 'pdfjs',
+    files: [
+      { name: 'pdf.min.js', url: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs', size: 474284, sha256: '3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440' },
+      { name: 'pdf.worker.min.js', url: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs', size: 1271915, sha256: '1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa' },
+      { name: 'LICENSE', url: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/LICENSE', size: 10174, sha256: '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594' }
     ]
   }
 }

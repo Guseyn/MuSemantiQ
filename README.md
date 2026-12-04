@@ -32,7 +32,10 @@ rendered as:
   - **Font viewer**: shows every glyph of a music font.
   - **Font generator**: makes JavaScript font tables from a SMuFL font.
   - **Magenta sound font generator**: makes a sound font for the player.
-- **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal.
+- **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal, and with
+  `msq omr`, MSQ files from pictures of printed music.
+- **Sheet music recognition** (`src/omr/`): pictures and PDFs of printed music as MSQ,
+  through the API, the worker or the CLI. The models come from `npm run omr:fetch-models`.
 
 ## Where things are
 
@@ -61,7 +64,8 @@ src/
   midi/                    the page schema as MIDI; vendored @tonejs/midi and midi-file in lib/
   omr/                     sheet music recognition, image → MSQ (in progress, see omr-plan.md)
     omrModelSources.js     the models it uses, pinned by revision and SHA-256
-    model/                 the models themselves, not tracked: npm run omr:fetch-models
+    model/                 the models, ONNX Runtime Web and pdf.js, not tracked:
+                           npm run omr:fetch-models; the apps serve it at /omr-model/
     input/                 PNG, JPEG (with EXIF orientation) and PDF pages → grayscale
     vision/                a page straightened, turned upright and evenly lit
     detector/              the copista symbol detector around its ONNX networks
@@ -72,7 +76,9 @@ src/
                            (these six are ported from MusicOCR by tools/omr/port-musicocr.mjs;
                            see src/omr/NOTICE)
     readPageFromImage.js   a page's image → its reading, all of the above in turn
-    node/                  Node only: the models and runtime opened from disk
+    api.js                 setupOmrModels, translateImageToMsq, translateImagesToMsqPages
+                           (re-exported, loaded on first call, from src/api.js)
+    node/                  Node only: the models opened from disk, picture files → .msq files
     reading/               the contract between recognition and the page schema
     pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
     lib/                   vendored jpeg-js decoder
@@ -182,9 +188,10 @@ npm run watch:src                           # keeps copying src/ while you work
 npm run watch:web-components                # keeps copying web-components/ while you work
 npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for your own app
 
-# sheet music recognition (in progress)
-npm run omr:fetch-models                    # the models and ONNX Runtime Web, into src/omr/model/ (2m detector, ~30 MB)
+# sheet music recognition
+npm run omr:fetch-models                    # the models, ONNX Runtime Web and pdf.js, into src/omr/model/ (2m detector, ~32 MB)
 npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
+npm run cli-app -- omr page-1.png page-2.png --out build   # pictures → build/page-1-page-01.msq, …
 
 # docs
 npm run docs:pipeline                       # redraws the "How it works" pictures on the landing page

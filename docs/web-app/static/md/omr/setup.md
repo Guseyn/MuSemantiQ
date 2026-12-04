@@ -1,0 +1,89 @@
+# Sheet Music Recognition: Setup
+
+<nav is="docs-contents"></nav>
+
+Sheet music recognition (OMR) reads a picture of **printed** music and writes it as MSQ, so a score you already have on paper doesn't have to be typed again. It reads the music: notes, rests, chords, clefs, keys and meters, bar lines, repeats and voltas, ties, slurs, tuplets, articulations, dynamics and hairpins. It doesn't read text (titles, lyrics, tempo words) at the moment, and it doesn't read handwriting, because the models it uses were trained on printed music only.
+
+## 1. What It Needs
+
+Recognition runs neural networks, so it needs two things that are not in the repository:
+
+1. **The models**: the copista symbol detector and the evidence model, by KobiMusic, as ONNX files.
+2. **ONNX Runtime Web**, which runs them, in the browser and in Node.js alike.
+
+In the browser, it also uses **pdf.js** to draw the pages of a PDF.
+
+All of them are downloaded by one command:
+
+```bash
+npm run omr:fetch-models
+```
+
+It puts them in `src/omr/model/`:
+
+| Folder | What | Size |
+| --- | --- | --- |
+| `onnx/` | the **2m** detector and the evidence model, with `copista-meta.json`, their LICENSE and NOTICE, and `manifest.json` | ~16 MB |
+| `onnxruntime-web/` | ONNX Runtime Web **1.31.1**, its WebAssembly build | ~14 MB |
+| `pdfjs/` | pdf.js **6.5.438** | ~2 MB |
+
+You can run it again at any time. A file that is already there is not downloaded again, and a download that was cut short continues where it stopped.
+
+**Side note:** every file is pinned in `src/omr/omrModelSources.js` by its SHA-256 and size, and a file that doesn't match is never used. So the same commit always reads a page the same way.
+
+## 2. The Larger Detector
+
+By default you get the **2m** detector. There is a larger one, **28m** (~123 MB), which reads small and crowded notation better:
+
+```bash
+npm run omr:fetch-models -- --detector 28m
+npm run omr:fetch-models -- --detector both
+```
+
+Then you pick it with `size: '28m'` when you load the models (see below).
+
+## 3. Loading the Models
+
+You load the models once, with `setupOmrModels`, the same way you load fonts with `setupFonts`:
+
+```js
+import { setupOmrModels } from '#msq/api.js'
+
+const omrModels = await setupOmrModels()
+```
+
+In Node.js it reads them from `src/omr/model/`, relative to the folder you run from. You can say where they are:
+
+```js
+const omrModels = await setupOmrModels({ modelDir: '/path/to/src/omr/model', size: '28m' })
+```
+
+In the browser it can't read files, so you have to serve `src/omr/model/` and give its URL:
+
+```js
+const omrModels = await setupOmrModels({ modelUrl: '/omr-model/' })
+```
+
+The three apps of this repository already serve it at `/omr-model/`: `npm run setup:symlinks` links it into each of them.
+
+All the settings:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| `modelDir` | Node.js: the folder with `onnx/` and `onnxruntime-web/` in it | `src/omr/model` |
+| `modelUrl` | browser: the URL of that folder; required there | — |
+| `size` | the detector, **2m** or **28m** | **2m** |
+| `numThreads` | how many threads ONNX Runtime uses | **1** in Node.js; in the browser, its own default |
+| `pdfjs` | `false` not to load pdf.js in the browser | `true` |
+
+You have to remember the following rules:
+
+1. If you serve the models yourself, serve `.js` files as JavaScript and `.wasm` files as `application/wasm`, because the browser refuses to run them otherwise. That's also why the runtime's `.mjs` files are saved as `.js`: some servers don't know `.mjs`.
+2. ONNX Runtime uses more than one thread in the browser only when the page is cross-origin isolated. One thread works everywhere, it's just slower.
+3. Node.js has no canvas to draw PDF pages on, so it doesn't read PDFs at the moment. Give it the pages as images.
+
+## 4. Licenses
+
+The models and recognition code are Apache-2.0, Copyright 2026 KobiMusic. The JavaScript port they come through, MusicOCR, is MIT. ONNX Runtime Web is MIT and pdf.js is Apache-2.0. Each downloaded folder has its LICENSE, and `src/omr/NOTICE` says what came from where. More about that you can read [here](/docs/reference/license).
+
+Read next: [API](/docs/omr/api)

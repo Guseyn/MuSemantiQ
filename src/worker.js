@@ -1,4 +1,7 @@
 self['__UNILANG_FONT_SOURCES_STORAGE__'] = {}
+// Recognition models by reference (omr.setup), and the running jobs that can be cancelled (omr.cancel).
+self['__MSQ_OMR_MODELS_STORAGE__'] = {}
+const omrJobs = new Map()
 
 import {
   setupFonts,
@@ -10,7 +13,10 @@ import {
   generateMidiForSinglePage,
   generateIntermediateStructuresForMultiplePages,
   generateStylesForMultiplePages,
-  generateMidiForMultiplePages
+  generateMidiForMultiplePages,
+  setupOmrModels,
+  translateImageToMsq,
+  translateImagesToMsqPages
 } from '#msq/api.js'
 
 import { convertUint8ToBase64 } from '#msq/utils.js'
@@ -556,6 +562,102 @@ const eventHandlers = {
     })
   }
 }
+
+/*
+  Sheet music recognition. A job (omr.translate, omr.translate.pages) answers
+  with { id, status: 'progress', stage, ratio } as it goes, then once with
+  { id, status: 'ok', … }, { id, status: 'cancelled' } or { id, error }.
+  Recognition takes seconds a page, so run it in a worker of its own, not the
+  one that draws.
+*/
+function omrModelsFor (event) {
+  const { id, omrModelsReference } = event.data
+  const omrModels = self['__MSQ_OMR_MODELS_STORAGE__'][omrModelsReference]
+  if (!omrModels) {
+    self.postMessage({ id, error: `OMR models cannot be found by reference (${omrModelsReference}): send omr.setup first` })
+    return null
+  }
+  return omrModels
+}
+
+async function runOmrJob (event, translate) {
+  const { id } = event.data
+  if (!id) {
+    self.postMessage({ id, error: 'No id provided' })
+    return
+  }
+  const omrModels = omrModelsFor(event)
+  if (!omrModels) {
+    return
+  }
+  const controller = new AbortController()
+  omrJobs.set(id, controller)
+  const options = event.data.options || {}
+  try {
+    const result = await translate({
+      preprocess: options.preprocess,
+      confidenceCommentThreshold: options.confidenceCommentThreshold,
+      omrModels,
+      signal: controller.signal,
+      onProgress: (progress) => self.postMessage({ id, status: 'progress', ...progress })
+    })
+    self.postMessage({ id, status: 'ok', ...result })
+  } catch (error) {
+    if (controller.signal.aborted) {
+      self.postMessage({ id, status: 'cancelled' })
+    } else {
+      self.postMessage({ id, error: error instanceof Error ? error.message : String(error) })
+    }
+  } finally {
+    omrJobs.delete(id)
+  }
+}
+
+/* What a page's result sends back: its text and diagnostics, and its reading when asked for. */
+function omrPageResult ({ msqText, diagnostics, reading }, withReading) {
+  return withReading ? { msqText, diagnostics, reading } : { msqText, diagnostics }
+}
+
+Object.assign(eventHandlers, {
+  'omr.setup': async (event) => {
+    const { id, modelConfig, omrModelsReference } = event.data
+    if (!id || !omrModelsReference) {
+      self.postMessage({ id, error: 'omr.setup needs an id and an omrModelsReference' })
+      return
+    }
+    try {
+      if (!self['__MSQ_OMR_MODELS_STORAGE__'][omrModelsReference]) {
+        self['__MSQ_OMR_MODELS_STORAGE__'][omrModelsReference] = await setupOmrModels(modelConfig || {})
+      }
+      self.postMessage({ id, status: 'ok' })
+    } catch (error) {
+      self.postMessage({ id, error: error instanceof Error ? error.message : String(error) })
+    }
+  },
+  'omr.translate': (event) => runOmrJob(event, async (options) => {
+    const { picture, options: { name = null, withReading = false } = {} } = event.data
+    if (!picture) {
+      throw new Error('No picture provided')
+    }
+    return omrPageResult(await translateImageToMsq(picture, { ...options, name }), withReading)
+  }),
+  'omr.translate.pages': (event) => runOmrJob(event, async (options) => {
+    const { pictures, options: { names = [], dpi, withReading = false } = {} } = event.data
+    if (!Array.isArray(pictures) || pictures.length === 0) {
+      throw new Error('No pictures provided')
+    }
+    const { msqText, pages } = await translateImagesToMsqPages(pictures, { ...options, names, ...(dpi ? { dpi } : {}) })
+    return { msqText, pages: pages.map((page) => omrPageResult(page, withReading)) }
+  }),
+  'omr.cancel': (event) => {
+    const { id, jobId } = event.data
+    const controller = omrJobs.get(jobId)
+    if (controller) {
+      controller.abort(new Error('Cancelled'))
+    }
+    self.postMessage({ id, status: 'ok', cancelled: Boolean(controller) })
+  }
+})
 
 self.onmessage = async (event) => {
   const name = event.data.name

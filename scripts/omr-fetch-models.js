@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Download the recognition models into src/omr/model/onnx/, and the runtime
- * that runs them into src/omr/model/onnxruntime-web/.
+ * Download the recognition models into src/omr/model/onnx/, the runtime that
+ * runs them into src/omr/model/onnxruntime-web/, and pdf.js, which draws PDF
+ * pages in the browser, into src/omr/model/pdfjs/.
  *
  *   npm run omr:fetch-models                      the 2m detector, the default
  *   npm run omr:fetch-models -- --detector 28m    the 28m detector
@@ -70,12 +71,14 @@ for (const file of wanted) {
   await fetchFile(file, OUT_DIR, huggingFaceUrl(file))
 }
 
-const { runtime } = OMR_MODEL_SOURCES
-process.stdout.write(`Runtime: ${runtime.name} ${runtime.version} (${runtime.license})\n`)
-const runtimeDir = path.join(MODEL_DIR, runtime.folder)
-await fsp.mkdir(runtimeDir, { recursive: true })
-for (const file of runtime.files) {
-  await fetchFile(file, runtimeDir, file.url)
+const { runtime, pdfjs } = OMR_MODEL_SOURCES
+for (const library of [ runtime, pdfjs ]) {
+  process.stdout.write(`${library.name} ${library.version} (${library.license})\n`)
+  const libraryDir = path.join(MODEL_DIR, library.folder)
+  await fsp.mkdir(libraryDir, { recursive: true })
+  for (const file of library.files) {
+    await fetchFile(file, libraryDir, file.url)
+  }
 }
 
 const present = []
@@ -92,6 +95,7 @@ const manifest = {
   upstream: OMR_MODEL_SOURCES.upstream,
   detectors: present,
   runtime: { name: runtime.name, version: runtime.version, license: runtime.license },
+  pdfjs: { name: pdfjs.name, version: pdfjs.version, license: pdfjs.license },
   files: [
     ...OMR_MODEL_SOURCES.files.shared,
     ...present.flatMap((size) => OMR_MODEL_SOURCES.files[size])

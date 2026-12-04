@@ -39,8 +39,8 @@ const outDir = join(msq, 'test/omr-tests/layouts/expected')
 mkdirSync(outDir, { recursive: true })
 const modelDir = join(msq, 'src/omr/model/onnx')
 const runtimeDir = join(msq, 'src/omr/model/onnxruntime-web/')
-const ort = await import(join(runtimeDir, 'ort.wasm.min.mjs'))
-ort.env.wasm.wasmPaths = runtimeDir
+const ort = await import(join(runtimeDir, 'ort.wasm.min.js'))
+ort.env.wasm.wasmPaths = { mjs: join(runtimeDir, 'ort-wasm-simd-threaded.js'), wasm: join(runtimeDir, 'ort-wasm-simd-threaded.wasm') }
 ort.env.wasm.numThreads = 1
 const metaFile = JSON.parse(readFileSync(join(modelDir, META_FILE), 'utf8'))
 const meta = { ...metaFile, detector: metaFile.detectors['2m'], size: '2m' }

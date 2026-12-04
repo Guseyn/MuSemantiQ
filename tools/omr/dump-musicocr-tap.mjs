@@ -58,8 +58,8 @@ import { PNG } from 'pngjs'
 const [ modelsDir, outDir, ...images ] = process.argv.slice(2)
 mkdirSync(outDir, { recursive: true })
 const runtimeDir = join(modelsDir, '../onnxruntime-web/')
-const ort = await import(join(runtimeDir, 'ort.wasm.min.mjs'))
-ort.env.wasm.wasmPaths = runtimeDir
+const ort = await import(join(runtimeDir, 'ort.wasm.min.js'))
+ort.env.wasm.wasmPaths = { mjs: join(runtimeDir, 'ort-wasm-simd-threaded.js'), wasm: join(runtimeDir, 'ort-wasm-simd-threaded.wasm') }
 ort.env.wasm.numThreads = 1
 const metaFile = JSON.parse(readFileSync(join(modelsDir, META_FILE), 'utf8'))
 const meta = { ...metaFile, detector: metaFile.detectors['2m'], size: '2m' }

@@ -15,7 +15,12 @@
  * `image` is `{ width, height, data }`, as `src/omr/input` decodes it;
  * `models` and `meta` come from `openOmrModels`; `source` is what to record
  * about the picture (its `image` name, for one). `onProgress({ stage, ratio })`
- * is called as it goes.
+ * is called as it goes, and `checkpoint()`, when given, is awaited between the
+ * steps: it may throw to stop.
+ *
+ * The networks run without giving the event loop a turn, so a worker sees no
+ * message while they do; a checkpoint that waits for a timer lets it see one
+ * (a request to cancel, for one) between the steps.
  *
  * Returns `{ decoded, reading }`: the decoded page as JSON, and the reading.
  */
@@ -28,11 +33,14 @@ import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import readRevised from '#msq/omr/evidence/readRevised.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 
-export default async function readPageFromImage (image, { models, meta, source = {}, onProgress } = {}) {
+export default async function readPageFromImage (image, { models, meta, source = {}, onProgress, checkpoint } = {}) {
+  await checkpoint?.()
   const detected = await detectPage(image.data, image.width, image.height, models, meta, { onProgress })
   const detections = dropFingerings(detected.dets)
+  await checkpoint?.()
   onProgress?.({ stage: 'reading the page', ratio: 0.7 })
   const rd = await readRevised(detections, image.width, image.height, models, meta, { gray: image })
+  await checkpoint?.()
   onProgress?.({ stage: 'decoding the music', ratio: 0.9 })
   const decoded = describeDecodedPage(rd, decodePageTree(rd), {
     image: null,

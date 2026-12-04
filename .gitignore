@@ -159,6 +159,10 @@ src/midi/magenta-sound-font/*
 # track (the 28m detector is over 100 MB) and reproducible from the pin.
 src/omr/model/*
 !src/omr/model/.gitinfo
+# …and each app's link to it (npm run setup:symlinks).
+browser-app/web-app/static/omr-model
+dev-tools/web-app/static/omr-model
+docs/web-app/static/omr-model
 
 # What a generator wrote while it ran, kept so a failed render can be read back.
 .generator-logs/
