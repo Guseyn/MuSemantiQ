@@ -20,7 +20,16 @@ export default async function renderPdfPagesToGrayscale (bytes, { pdfjs, dpi = 3
     throw new Error('Reading a PDF needs pdf.js: pass its module as options.pdfjs')
   }
   const makeCanvas = createCanvas || defaultCanvas()
-  const pdf = await pdfjs.getDocument({ data: bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes }).promise
+  const loadingTask = pdfjs.getDocument({ data: bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes })
+  try {
+    return await drawPages(await loadingTask.promise, { dpi, pages, makeCanvas, onPage })
+  } finally {
+    // The document's own destroy() is gone from newer pdf.js; the loading task's is in all of them.
+    await loadingTask.destroy()
+  }
+}
+
+async function drawPages (pdf, { dpi, pages, makeCanvas, onPage }) {
   const numbers = pages || Array.from({ length: pdf.numPages }, (_, index) => index + 1)
   const images = []
   for (const number of numbers) {
@@ -35,7 +44,7 @@ export default async function renderPdfPagesToGrayscale (bytes, { pdfjs, dpi = 3
     const context = canvas.getContext('2d', { willReadFrequently: true })
     context.fillStyle = '#ffffff'
     context.fillRect(0, 0, width, height)
-    await page.render({ canvasContext: context, viewport }).promise
+    await page.render({ canvas, canvasContext: context, viewport }).promise
     const image = rgbaToGrayscale(context.getImageData(0, 0, width, height).data, width, height, 4)
     images.push(image)
     if (onPage) {
@@ -43,7 +52,6 @@ export default async function renderPdfPagesToGrayscale (bytes, { pdfjs, dpi = 3
     }
     page.cleanup()
   }
-  await pdf.destroy()
   return images
 }
 

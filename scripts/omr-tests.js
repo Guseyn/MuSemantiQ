@@ -38,6 +38,10 @@
  *      `upstream/<page>.tap.json` (MusicOCR's, on the same runtime), byte for
  *      byte, and the MSQ made from its reading `msq/expected/<page>.msq`. Needs
  *      the models too.
+ *   8. files: two of the pages through `translateFilesToMsqPageFiles`, as
+ *      `msq omr` runs it: the page files are named in order and equal the
+ *      expected MSQ, and the all-pages file parses back into the same pages,
+ *      without errors. Needs the models.
  *
  * Whatever a run produces is written to the matching `actual` folder, so a
  * failure can be diffed and, once it is the intended output, adopted by copying
@@ -50,6 +54,7 @@
 import fs from 'fs/promises'
 import { existsSync } from 'fs'
 import path from 'path'
+import os from 'os'
 import assert from 'assert'
 
 import { generateIntermediateStructuresForSinglePage } from '#msq/language/api.js'
@@ -64,6 +69,9 @@ import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import readPageFromImage from '#msq/omr/readPageFromImage.js'
 import decodePageTree from '#msq/omr/reader/decodePageTree.js'
 import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
+import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageFiles.js'
+import { generateIntermediateStructuresForMultiplePages } from '#msq/language/api.js'
+import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
 import UNIT_CASES from '../test/omr-tests/unit-cases.js'
 import describePageLayout from '../test/omr-tests/describePageLayout.js'
 import compareJsonNumbersLoosely from '../test/omr-tests/compareJsonNumbersLoosely.js'
@@ -239,6 +247,34 @@ for (const name of pages) {
       assert.strictEqual(msqText, await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'), 'the MSQ differs from msq/expected')
     })
   }
+}
+if (openedModels && matches('files')) {
+  await check('pages-to-files', 'files', async () => {
+    const outputDir = await fs.mkdtemp(path.join(os.tmpdir(), 'msq-omr-'))
+    try {
+      const names = [ 'Rondo-MuzioClementi-0', 'Rondo-MuzioClementi-2' ]
+      const { pageFiles, allPagesPath } = await translateFilesToMsqPageFiles({
+        inputPaths: names.map((name) => `${ROOT}/pages/${name}.png`),
+        outputDir,
+        baseName: 'rondo',
+        options: { omrModels: openedModels, writeAllPages: true, writeDiagnostics: true }
+      })
+      assert.deepStrictEqual(
+        pageFiles.map(({ msqPath, diagnosticsPath }) => [ path.basename(msqPath), path.basename(diagnosticsPath) ]),
+        [ [ 'rondo-page-01.msq', 'rondo-page-01.omr.json' ], [ 'rondo-page-02.msq', 'rondo-page-02.omr.json' ] ]
+      )
+      for (const [ index, name ] of names.entries()) {
+        assert.strictEqual(await fs.readFile(pageFiles[index].msqPath, 'utf-8'), await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'))
+      }
+      const pagesText = (await fs.readFile(allPagesPath, 'utf-8')).split(PAGE_DELIMITER)
+      assert.strictEqual(pagesText.length, 2)
+      const parsed = generateIntermediateStructuresForMultiplePages({ multiplePagesText: pagesText })
+      assert.deepStrictEqual(parsed.errorsForEachPage, [ [], [] ])
+      assert.strictEqual(parsed.commentsForEachPage[1][0].startLineNumber, 2, 'the comment of page 2 starts after the empty line')
+    } finally {
+      await fs.rm(outputDir, { recursive: true, force: true })
+    }
+  })
 }
 if (!modelsAreThere) {
   process.stdout.write(yellow(`Detector tests skipped: no models or runtime in ${MODEL_DIR}; run npm run omr:fetch-models\n`))

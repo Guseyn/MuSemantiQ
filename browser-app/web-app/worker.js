@@ -10,7 +10,7 @@ server(
   app({
     indexFile: './browser-app/web-app/static/html/index.html',
     static: [
-      src(/^\/((html\/static-templates\/)|css|js|images|docs|font|magenta-sound-font|md|midi)/, {
+      src(/^\/((html\/static-templates\/)|css|js|images|docs|font|magenta-sound-font|omr-model|md|midi)/, {
         baseFolder,
         useGzip: true,
         useCors: true,

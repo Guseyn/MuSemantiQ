@@ -106,10 +106,20 @@ function rewrittenImports(code, fromFile) {
   return rewritten
 }
 
+/*
+  src/omr/model holds the recognition models and the libraries that run them
+  (npm run omr:fetch-models). They are not modules of MSQ: a page serves that
+  folder as it is and gives its URL to setupOmrModels, so it is not copied.
+*/
+const OMR_MODEL_DIR = path.join(srcDir, 'omr', 'model')
+
 function copyDirectory(dir, outBaseDir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const srcPath = path.join(dir, entry.name)
     const outPath = path.join(outBaseDir, entry.name)
+    if (srcPath === OMR_MODEL_DIR) {
+      continue
+    }
     if (entry.isDirectory()) {
       fs.mkdirSync(outPath, { recursive: true })
       copyDirectory(srcPath, outPath)

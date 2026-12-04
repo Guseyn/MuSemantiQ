@@ -1,0 +1,115 @@
+'use strict'
+
+/**
+ * A picture of a page of printed music as MSQ text.
+ *
+ * `picture` is a PNG or JPEG file's bytes (`Uint8Array`, `ArrayBuffer`), in a
+ * browser also a `Blob`, `File` or `ImageBitmap` (and so any format the
+ * browser opens), or a grayscale image already decoded
+ * (`{ width, height, data }`). A PDF has pages: use
+ * `translateImagesToMsqPages`.
+ *
+ * Options:
+ *
+ *   - `omrModels` (required): what `setupOmrModels` gives;
+ *   - `preprocess`: `{ orientation, illumination }`, both false by default.
+ *     For photos, turn both on: `orientation` straightens a crooked page and
+ *     turns a sideways one, `illumination` evens out the light. A clean scan
+ *     reads best as it is;
+ *   - `name`: what to call the picture in the reading (its file name);
+ *   - `confidenceCommentThreshold`: units read with less confidence than this
+ *     are listed in the comment at the top of the MSQ (0.6; 0 lists none);
+ *   - `onProgress({ stage, ratio })`: called as it goes, `ratio` from 0 to 1;
+ *   - `signal`: an `AbortSignal`. A running network cannot be stopped, so it
+ *     stops at the next step, throwing the signal's reason. With a signal, it
+ *     gives the event loop a turn between the steps, so that a worker can take
+ *     the message that aborts it.
+ *
+ * Returns `{ msqText, reading, pageSchema, comments, diagnostics }`:
+ * `diagnostics` holds whether the page schema is valid, the repairs made, the
+ * models and picture the reading came from, what preprocessing did, and how
+ * long each step took, in milliseconds.
+ */
+
+import correctPageOrientation from '#msq/omr/vision/correctPageOrientation.js'
+import decodeImageToGrayscale from '#msq/omr/input/decodeImageToGrayscale.js'
+import flattenIllumination from '#msq/omr/vision/flattenIllumination.js'
+import readPageFromImage from '#msq/omr/readPageFromImage.js'
+import translateReadingToMsq from '#msq/omr/translateReadingToMsq.js'
+
+export default async function translateImageToMsq (picture, options = {}) {
+  const { omrModels, preprocess = {}, name = null, confidenceCommentThreshold, onProgress, signal } = options
+  if (!omrModels || !omrModels.models) {
+    throw new Error('translateImageToMsq needs options.omrModels: call setupOmrModels first')
+  }
+  const timings = {}
+  let last = Date.now()
+  const step = (stage, ratio) => {
+    signal?.throwIfAborted()
+    onProgress?.({ stage, ratio })
+  }
+  const took = (what) => {
+    const now = Date.now()
+    timings[what] = now - last
+    last = now
+  }
+
+  step('decoding the picture', 0)
+  let image = isGrayscaleImage(picture) ? picture : await decodeImageToGrayscale(picture)
+  took('decode')
+  const preprocessing = { orientation: null, illumination: false }
+  if (preprocess.orientation) {
+    step('straightening the page', 0.02)
+    const corrected = correctPageOrientation(image)
+    image = corrected.image
+    preprocessing.orientation = { quarterTurns: corrected.quarterTurns, skew: corrected.skew }
+  }
+  if (preprocess.illumination) {
+    step('evening out the light', 0.04)
+    image = flattenIllumination(image)
+    preprocessing.illumination = true
+  }
+  took('preprocess')
+
+  const { reading } = await readPageFromImage(image, {
+    models: omrModels.models,
+    meta: omrModels.meta,
+    source: { image: name },
+    onProgress: ({ stage, ratio }) => step(stage, 0.05 + 0.9 * ratio),
+    checkpoint: signal
+      ? async () => {
+        await yieldToEventLoop()
+        signal.throwIfAborted()
+      }
+      : null
+  })
+  took('recognize')
+  step('writing MSQ', 0.96)
+  const { msqText, pageSchema, comments, diagnostics } = translateReadingToMsq(reading, {
+    ...(confidenceCommentThreshold === undefined ? {} : { confidenceCommentThreshold })
+  })
+  took('msq')
+  onProgress?.({ stage: 'done', ratio: 1 })
+  return { msqText, reading, pageSchema, comments, diagnostics: { ...diagnostics, preprocessing, timings } }
+}
+
+/*
+  One turn of the event loop, so that messages waiting for this worker are
+  taken. A message to itself, not a timer: browsers slow timers down in pages
+  that are not in view, to a second or more.
+*/
+function yieldToEventLoop () {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel()
+    channel.port1.onmessage = () => {
+      channel.port1.close()
+      resolve()
+    }
+    channel.port2.postMessage(null)
+  })
+}
+
+function isGrayscaleImage (picture) {
+  return Boolean(picture) && Number.isInteger(picture.width) && Number.isInteger(picture.height) &&
+    picture.data instanceof Uint8Array && picture.data.length === picture.width * picture.height
+}

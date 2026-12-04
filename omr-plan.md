@@ -450,6 +450,66 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M6 done.**
+  - **API** (`src/omr/api.js`):
+    - `setupOmrModels(modelConfig)`: `modelDir` in Node (default `src/omr/model`), `modelUrl`
+      in a browser, plus `size`, `numThreads` and `pdfjs`. It returns
+      `{ models, meta, size, pdfjs }`.
+    - `translateImageToMsq(picture, { omrModels, preprocess, name, confidenceCommentThreshold,
+      onProgress, signal })` → `{ msqText, reading, pageSchema, comments, diagnostics }`. The
+      diagnostics also carry `preprocessing` and `timings`.
+    - `translateImagesToMsqPages(pictures, …)` → `{ msqText, pages }`. PDFs are expanded with
+      pdf.js, and pages are joined with `serializeMultiplePages`.
+    - Node only: `src/omr/node/translateFilesToMsqPageFiles.js`, as §6 specifies (zero-padded
+      names, `writeDiagnostics`, `writeAllPages`).
+    - `src/api.js` re-exports the three as **lazy wrappers**: recognition is about 400 modules
+      that drawing never needs, so a worker that only draws doesn't load them.
+  - **Worker**: `omr.setup` (models by reference, like fonts), `omr.translate`,
+    `omr.translate.pages`, `omr.cancel` (by `jobId`). A job sends `status: 'progress'` messages
+    and ends with `ok`, `cancelled` or `error`; `withReading` returns the readings.
+  - **CLI**: `msq omr <picture…> [--out] [--name] [--all-pages] [--diagnostics] [--photo]
+    [--model] [--models]`, a wrapper over the Node function. It works from any working
+    directory.
+  - **Serving**: `setup-symlinks.js` links `src/omr/model` into each app as `static/omr-model`,
+    and the three apps' static routes serve `omr-model`. The copy scripts skip `src/omr/model`.
+    pdf.js 6.5.438 is fetched and pinned like the runtime, into `src/omr/model/pdfjs`.
+  - **Checked in Chrome** (headless, driven over DevTools from a scratch page in browser-app,
+    removed afterwards):
+    - setup takes 1.7 s;
+    - a PNG page takes 7.4 s, and its MSQ is byte for byte `msq/expected`;
+    - cancel works;
+    - a 2-page PDF (made from two test pages, drawn at 72 dpi) takes 15 s, and both pages are
+      byte for byte `msq/expected`.
+
+    Found and fixed on the way:
+    - **onnxruntime's `.mjs` files were served as bytes**, because the apps' server doesn't
+      know `.mjs`. They're now saved under `.js` names, and the runtime is given the file URLs
+      (`onnxRuntimeFiles`).
+    - **The worker didn't see `omr.cancel` until the job ended.** The networks resolve only
+      through microtasks. `readPageFromImage` now awaits a `checkpoint` between steps, which
+      yields one event-loop turn when there is a signal.
+    - **A `setTimeout` yield made a PDF take 174 s.** Chrome throttles timers in pages that
+      aren't in view. The yield is now a `MessageChannel` message.
+    - **pdf.js 6 has no `PDFDocumentProxy.destroy`.** PDFs are now closed through the loading
+      task's `destroy`.
+    - **Page 2's comment landed on the delimiter line.** The serializer opens each later page
+      with an empty line, which comments count; later pages' comments now move down one line.
+    - Headless Chrome with a fresh profile and a self-signed certificate drops random module
+      loads (`ERR_CERT_VERIFIER_CHANGED`). That's only the harness, which now warms up first.
+  - **Change from §6.2**: "unison-app calls the worker" isn't in this repository; the Chrome
+    check above stands in for it.
+  - **§4 multi-page state** isn't threaded. Printed pages restate clefs and keys at each system,
+    so each page is read on its own, and ties or slurs over a page turn are cut. This is
+    documented in the API docs.
+  - Tests (105 checks):
+    - unit cases: no models, a PDF without pdf.js, abort, the runtime file names, `msq omr`
+      flags;
+    - files, with models: 2 pages → named files equal to `msq/expected`; the all-pages file
+      parses with no errors, and page 2's comment starts at line 2.
+  - Docs: the new **Sheet Music Recognition** section (`omr/setup`, `omr/api`, `omr/worker`,
+    sidebar icon), placed after Worker. Also updated: links from the API and Worker pages,
+    where-to-go-next, the CLI page (`msq omr`), license, changelog, README, the suites page.
+
 - **M5 done: first image → MSQ, end to end.**
   - Ported with the same tool:
     - `features` and `read` (the evidence model over windows of systems, and `readRevised`) into
