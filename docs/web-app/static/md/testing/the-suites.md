@@ -49,6 +49,30 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
 7. **Image to MSQ.** Each page in `pages/` is read from start to end, image to MSQ. The decoded page has to equal `upstream/<page>.tap.json`, and the MSQ `msq/expected/<page>.msq`. This one needs the models, and takes about 8 seconds a page.
 8. **Files.** Two of the pages go through `translateFilesToMsqPageFiles`, as `msq omr` runs it: the page files must be named in order and equal the expected MSQ, and the file of all pages must parse back without errors. This one needs the models too.
 
+## How Well Recognition Reads
+
+The OMR suite checks that recognition reads the same as MusicOCR, not how well it reads. That is measured by the benchmark, which is not part of `npm run test:all`: it needs the models, and it takes about 6 minutes.
+
+```bash
+npm run omr:benchmark
+npm run omr:benchmark -- --set=rondo
+npm run omr:benchmark -- --only=pitch --size=28m
+```
+
+It reads every page of three sets, in `test/omr-tests/benchmark/`:
+
+| Set | Pages | What is printed on them comes from |
+| --- | --- | --- |
+| `rondo` | three phone photos of a printed Clementi Rondo, with pencil marks on it | a MIDI of the piece, by measure (`rondo/manifest.json`) |
+| `generated` | 24 visual tests, drawn by MSQ itself | their MSQ |
+| `generated-scan` | the same pages, turned by 1°, blurred, grainy and saved as JPEG | their MSQ |
+
+Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
+
+The results go to `benchmark/results.json`, with the machine and the models they were measured with.
+
+**Side note:** the generated pages are made by `tools/omr/render-benchmark-pages.mjs`, which draws them in headless Chrome, because Node has no canvas. You run it again only when the list of pages changes.
+
 ## What Each Test Makes
 
 Each test makes one file per kind of output, named after the test:
@@ -124,6 +148,7 @@ test/
     input/                  pictures, with expected/<name>.pgm, what each must decode to
     pages/                  the three pages read from start to end
     layouts/expected/       what MusicOCR found on them, the port must find the same
+    benchmark/              the pages the benchmark reads, what is printed on them, and its results
     unit-cases.js           the small cases
 ```
 

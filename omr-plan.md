@@ -450,6 +450,76 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M7 done.**
+  - **Benchmark**: `npm run omr:benchmark` (`scripts/omr-benchmark.js`, with `--set`, `--only`,
+    `--size` and `--photo`) reads every page, parses its MSQ back and compares the notes it sounds
+    with the notes printed. Results go to `test/omr-tests/benchmark/results.json`
+    (`results-photo.json` with `--photo`), with the machine and model pins.
+  - **Metric** (`test/omr-tests/benchmark/`): `notesOfPageSchema` gives the notes as written, by
+    measure. It uses the engine's own MIDI, with repeats, graces, articulations and fermatas taken
+    out, and each short voice made up with a rest, because the engine starts a measure where the
+    shortest voice ends. Rests (velocity 1/127) are not counted. The **note error rate** is the
+    edit distance over `pitch@onset-in-measure` tokens with bar lines, divided by the printed
+    tokens. The **pitch error rate** is the same over pitches alone. Durations are not compared:
+    staccato and sequenced MIDIs shorten them; the rhythm is in the onsets.
+  - **Ground truth**:
+    - `rondo`: MusicOCR's reference MIDI (WIMA, public domain) and manifest, by measure, for the
+      three test pages. They are **phone photos** of a printed copy, with pencil marks.
+    - `generated`: 24 visual tests drawn by MSQ (Bravura) and rasterized in headless Chrome by
+      `tools/omr/render-benchmark-pages.mjs`.
+    - `generated-scan`: the same pages turned 1°, blurred 0.6 px, grainy, JPEG 0.8.
+  - **Change from §7**: no IMSLP set with hand-checked MSQ. Checking 10–20 pages by hand is
+    work for a person; the Rondo photos with their MIDI stand in as the real-world set.
+  - **Results** (2m detector, one thread, Apple Silicon laptop):
+
+    | Set | Pages | Notes | Note error | Pitch error | Valid / parses | s / page |
+    |---|---|---|---|---|---|---|
+    | rondo (photos) | 3 | 722 | **7.6 %** | 5.7 % | 3/3 | 7.5 |
+    | generated | 24 | 364 | **11.1 %** | 8.8 % | 24/24 | 2.2 |
+    | generated-scan | 24 | 364 | **27.5 %** | 22.8 % | 24/24 | 2.1 |
+    | rondo, `--photo` | 3 | 722 | 10.6 % | 7.3 % | 3/3 | 7.8 |
+    | generated, `--photo` | 24 | 364 | 11.4 % | 9.6 % | 24/24 | 2.2 |
+    | generated-scan, `--photo` | 24 | 364 | **12.1 %** | 10.2 % | 24/24 | 2.4 |
+
+  - **Against §0**:
+    - Real pages ≤ 15 %: **met**, 7.6 % on the photos.
+    - Rendered pages ≤ 5 %: **not met**, 11.1 %. The generated pages are feature tests, dense with
+      rare notation; the gaps are listed below.
+    - 100 % valid and parsing: **met**, after the fix below.
+    - §3's 5 s / page: **not met** on a full page (7.5 s); small pages take about 2 s. Peak memory
+      of the Node process over a whole run is about 1.1 GB.
+  - **Gaps, triaged** (clean generated pages, read MSQ against the source, measure by measure):
+    1. **A tilted scan**: 1° costs 16 points (27.5 % against 11.1 %), and `preprocess.orientation`
+       wins them back (12.1 %). On the Rondo photos it helps one page and hurts another (13.0 →
+       23.6 %), so it stays opt-in (`--photo`). Recommendation for M9: straighten by default only
+       when the measured skew is above about 0.5°.
+    2. **The 8va sign in Bravura is not detected** (score-broken-spans): nothing reaches the
+       decoder, so the notes under it are an octave low. That's the detector.
+    3. **Rare C clefs** (soprano, mezzo-soprano, baritone) are misread, and on a page of 7 staves
+       one stave was lost (pitch-clefs, 43 %).
+    4. **Double sharps and flats** are read as single ones; quarter tones aren't read
+       (`classCoverage.md` already says "later") (pitch-accidentals, 33 %).
+    5. **Accidentals stacked in dense chords** (chords-accidentals-stacking, 29 %).
+    6. **64th and 128th notes** are read too long (rhythm-durations, 27 %).
+    7. **Grace notes on a sparse page are read as ordinary notes** (rhythm-grace-units).
+    8. Single misses: a triplet note (rhythm-tuplets), and a second voice's timing
+       (structure-voices).
+  - **Bugs found and fixed**:
+    - **An octave MSQ can't write**: with `--photo`, Rondo page 1 was read with a note in octave −1.
+      The MSQ didn't parse and the schema was invalid. `keepOctavesWritable` now moves such notes
+      to octave 1 or 9, with an `octaveRange` repair and a comment.
+    - **The MIDI engine crashed on Rondo page 2's MSQ**: two diminuendos overlapping in one voice.
+      Hand-written MSQ does the same. `addTimeFrameToIndicateDynamic` now ends an open hairpin
+      where another starts. Before, its notes got no velocity and didn't sound. That was also
+      baked into the audio test connection-span-endpoints-numeric-measures, where a simile reopens
+      a crescendo. Its expected MIDI lost two notes and is corrected; the new audio test is
+      expression-hairpins-overlapping.
+  - **Not done here: the correction-time measurement** (minutes of correction per page). It needs
+    a person to correct pages with a clock running, so it's left for the user, on the five pages
+    of their choice.
+  - Tests: unit cases for the edit distance, notes as written (key, carried accidental, grace,
+    rest, a short voice), the error rates and the octave repair: 109 OMR checks.
+
 - **M6 done.**
   - **API** (`src/omr/api.js`):
     - `setupOmrModels(modelConfig)`: `modelDir` in Node (default `src/omr/model`), `modelUrl`

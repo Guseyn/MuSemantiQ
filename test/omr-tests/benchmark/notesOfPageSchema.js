@@ -1,0 +1,146 @@
+'use strict'
+
+/**
+ * The notes a page schema sounds, as written: `{ pitch, measure, onset }` for
+ * each, `pitch` a MIDI note number, `measure` counted from 0 on the page and
+ * `onset` in quarter notes from the start of that measure, sorted by measure,
+ * onset and pitch.
+ *
+ * The engine's own MIDI does the work (keys, accidentals carried through a
+ * measure, clefs, octave signs, ties, tuplets), from a copy of the page with
+ * what makes a performance differ from the notation taken out:
+ *
+ * - repeats, voltas, segno and coda, so every measure sounds once, in the
+ *   order it is printed, as in a reference MIDI;
+ * - grace units, which take their time from the units around them (a
+ *   `clefBefore` or `keySignatureBefore` on one moves to the next unit);
+ * - articulations and fermatas, which change when the next unit starts.
+ *
+ * The engine starts a measure where the shortest voice of the one before it
+ * ended, so a voice read a little short would move every later note of the
+ * page. In the copy, a voice shorter than the longest one in its measure ends
+ * with a rest that makes up the difference, and each measure starts where its
+ * longest voice ends. Measures with similes keep their voices as they are.
+ *
+ * Rests sound as notes of almost no velocity in the engine's MIDI; they are
+ * not counted. Durations are not returned: the engine shortens staccato notes,
+ * and a sequenced MIDI shortens almost every note, so a duration would not say
+ * what was printed. The rhythm is in the onsets.
+ */
+
+import generateMidi from '#msq/midi/generateMidi.js'
+import calculateActualDurationOfUnit from '#msq/midi/calculateActualDurationOfUnit.js'
+import fillTupletValuesAuraForEachVoiceInEachStave from '#msq/midi/fillTupletValuesAuraForEachVoiceInEachStave.js'
+import releaseTupletValuesAuraForEachVoiceInEachStave from '#msq/midi/releaseTupletValuesAuraForEachVoiceInEachStave.js'
+import { Midi } from '#msq/midi/lib/@tonejs/Midi.js'
+
+const PERFORMANCE_FIELDS_OF_MEASURE = [
+  'repeatDotsMarkAtTheStart',
+  'repeatDotsMarkAtTheEnd',
+  'voltaMark',
+  'sign',
+  'coda',
+  'endsWithFermata',
+  'tempoMark'
+]
+
+// Rests are written with a velocity of 1/127 or so; the softest dynamic is 20.
+const SOUNDING_VELOCITY = 0.05
+const SMALLEST_DIFFERENCE = 1 / 1024
+
+function withoutGraceUnits (voice) {
+  const units = []
+  let carried = {}
+  for (const unit of voice) {
+    if (unit.isGrace) {
+      for (const field of [ 'clefBefore', 'keySignatureBefore' ]) {
+        if (unit[field]) {
+          carried[field] = unit[field]
+        }
+      }
+      continue
+    }
+    const plain = { ...carried, ...unit }
+    delete plain.articulationParams
+    units.push(plain)
+    carried = {}
+  }
+  return units
+}
+
+// The length of a voice in whole notes, or null when it can't be told (a simile).
+function lengthOfVoice (voice) {
+  const tuplets = {}
+  let length = 0
+  for (const unit of voice) {
+    if (unit.isSimile || unit.isRepetition || typeof unit.unitDuration !== 'number') {
+      return null
+    }
+    fillTupletValuesAuraForEachVoiceInEachStave(tuplets, unit, 'voice')
+    length += calculateActualDurationOfUnit(tuplets, unit, 'voice')
+    releaseTupletValuesAuraForEachVoiceInEachStave(tuplets, unit, 'voice')
+  }
+  return length
+}
+
+function wholeNotesOfTimeSignature (timeSignatureParams) {
+  const numerator = Number(timeSignatureParams?.numerator)
+  const denominator = Number(timeSignatureParams?.denominator)
+  return numerator > 0 && denominator > 0 ? numerator / denominator : 1
+}
+
+export default function notesOfPageSchema (pageSchema, midiSettings = {}) {
+  // A page where nothing was read has no measures, and no notes
+  if (!pageSchema.measuresParams || pageSchema.measuresParams.length === 0) {
+    return []
+  }
+  const page = structuredClone(pageSchema)
+  const measureStarts = []
+  let start = 0
+  let meter = 1
+  page.measuresParams.forEach((measure, measureIndex) => {
+    measure.pageIndex = measure.pageIndex ?? 0
+    measure.measureIndexOnPage = measure.measureIndexOnPage ?? measureIndex
+    for (const field of PERFORMANCE_FIELDS_OF_MEASURE) {
+      delete measure[field]
+    }
+    if (measure.timeSignatureParams) {
+      meter = wholeNotesOfTimeSignature(measure.timeSignatureParams)
+    }
+    const voices = (measure.stavesParams || []).flatMap((stave) => {
+      stave.voicesParams = (stave.voicesParams || []).map(withoutGraceUnits)
+      return stave.voicesParams
+    })
+    const lengths = voices.map(lengthOfVoice)
+    const known = lengths.filter((length) => length !== null && length > 0)
+    const longest = known.length > 0 ? Math.max(...known) : meter
+    if (!lengths.includes(null)) {
+      voices.forEach((voice, index) => {
+        if (voice.length > 0 && longest - lengths[index] > SMALLEST_DIFFERENCE) {
+          voice.push({ notes: [ { id: 0, positionNumber: 2 } ], isRest: true, unitDuration: longest - lengths[index] })
+        }
+      })
+    }
+    measureStarts.push(start)
+    start += longest * 4
+  })
+
+  const midi = new Midi(generateMidi(page, [ midiSettings ]).data)
+  const quarter = midi.header.ppq
+  const measureOf = (onset) => {
+    let measure = 0
+    while (measure + 1 < measureStarts.length && measureStarts[measure + 1] <= onset + SMALLEST_DIFFERENCE) {
+      measure++
+    }
+    return measure
+  }
+  return midi.tracks
+    .flatMap((track) => track.notes)
+    .filter((note) => note.velocity >= SOUNDING_VELOCITY)
+    .map((note) => {
+      const onset = note.ticks / quarter
+      const measure = measureOf(onset)
+      return { pitch: note.midi, measure, onset: onset - measureStarts[measure] }
+    })
+    .sort((a, b) => a.measure - b.measure || a.onset - b.onset || a.pitch - b.pitch)
+}
