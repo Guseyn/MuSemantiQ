@@ -218,7 +218,7 @@ export const sitemap = [
     slug: 'testing',
     title: 'Testing',
     pages: [
-      { slug: 'the-suites', title: 'The three suites' },
+      { slug: 'the-suites', title: 'The four suites' },
       { slug: 'baselines', title: 'Baselines' },
       { slug: 'coverage', title: 'Coverage' }
     ]

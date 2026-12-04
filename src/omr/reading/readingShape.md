@@ -94,7 +94,7 @@ left out of a system to save room).
   barLines: { start: null, end: 'double' },
   endings: [ '1' ],             // volta labels over this measure: '1'…'9', or 'x'
   measureRest: false,           // a whole-measure rest
-  multiRest: null,              // a rest of several measures (count, if known)
+  multiRest: null,              // a rest of several measures: { count }, count null if unread
   repeatsPrevious: false,       // a measure-repeat sign
   directions: [ Direction ],
   voices: [ { voice: 1, events: [ Event ] } ]
@@ -136,7 +136,7 @@ left out of a system to save room).
 ```
 
 - **`type`**: `long`, `breve`, `whole`, `half`, `quarter`, `eighth`, `16th`,
-  `32nd`, `64th`, `128th`, `256th`.
+  `32nd`, `64th`, `128th`, `256th`, `512th`.
 - **`gap`**: time in a voice with nothing printed in it, which the rhythm
   decoder found from the onsets of what comes after. It has a `duration` and
   no `type`.
@@ -145,7 +145,13 @@ left out of a system to save room).
 - **`tuplet`**: `actual` notes in the time of `normal`, so a triplet is
   `{ actual: 3, normal: 2 }`. `bracket` is `start` on the first event of a run,
   `stop` on its last, and `null` between them.
-- **`grace`**: `acciaccatura` is the one with a slash through its stem.
+- **`grace`**: `acciaccatura` is the one with a slash through its stem
+  (upstream `unacc`); `appoggiatura` has none (upstream `acc`).
+- **`tuplet`** runs without printed brackets are grouped by `createReading`:
+  a run closes when its written values add up to `actual` times its shortest
+  one (three eighths, or a quarter and an eighth, for `3/2`). A ratio the
+  reader could not name (`other`) is no tuplet, and lowers the event's
+  `duration` confidence to 0.
 - **`beams`**: one entry per beam level the event takes part in. `value` is
   `begin`, `continue`, `end`, `forward hook` or `backward hook`.
 - **`marks`**: `staccato`, `staccatissimo`, `accent`, `strongAccent`,
@@ -166,6 +172,10 @@ left out of a system to save room).
 }
 ```
 
+- **`step` and `octave` are as written** on the staff: an octave sign over
+  the note is not applied to them (the `octave` span says what it does to the
+  sound). Upstream applies it, so `createReading` takes it off again for the
+  notes under the sign.
 - **`alter`** is what the note sounds, after the key signature and earlier
   accidentals in the measure. **`accidental`** is only what is printed:
   `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`, `naturalSharp`,

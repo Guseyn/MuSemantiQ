@@ -7,6 +7,10 @@
  * They come first among a measure's commands, and not for looks: the parser
  * will not take `ends with …` after a connection, an instrument title or even a
  * time signature has been named.
+ *
+ * With `standalone`, they are written in the forms that can go anywhere in a
+ * measure (`closing double barline`, `repeat sign at the end`, …), for a
+ * measure whose first command has to be something else (see `serialize.js`).
  */
 
 const BAR_LINE_WORDS = {
@@ -21,26 +25,26 @@ const OPENING_BAR_LINE_WORDS = {
   startBoldDoubleBarLine: 'double bold barline'
 }
 
-export default function serializeBarLines (measure) {
+export default function serializeBarLines (measure, { standalone = false } = {}) {
   const lines = []
   if (measure.openingBarLineName) {
-    lines.push(`starts with ${OPENING_BAR_LINE_WORDS[measure.openingBarLineName] || measure.openingBarLineName}`)
+    lines.push(`${standalone ? 'opening' : 'starts with'} ${OPENING_BAR_LINE_WORDS[measure.openingBarLineName] || measure.openingBarLineName}`)
   }
   if (measure.withoutStartBarLine) {
-    lines.push('without start barline')
+    lines.push(standalone ? 'no opening barline' : 'without start barline')
   }
   // A plain bar line is what a measure ends with when nothing is said.
   if (measure.closingBarLineName && measure.closingBarLineName !== 'barLine') {
-    lines.push(`ends with ${BAR_LINE_WORDS[measure.closingBarLineName] || measure.closingBarLineName}`)
+    lines.push(`${standalone ? 'closing' : 'ends with'} ${BAR_LINE_WORDS[measure.closingBarLineName] || measure.closingBarLineName}`)
   }
   if (measure.repeatDotsMarkAtTheStart) {
-    lines.push('with repeat sign at the start')
+    lines.push(standalone ? 'repeat sign at the start' : 'with repeat sign at the start')
   }
   if (measure.repeatDotsMarkAtTheEnd) {
-    lines.push('with repeat sign at the end')
+    lines.push(standalone ? 'repeat sign at the end' : 'with repeat sign at the end')
   }
   if (measure.endsWithFermata) {
-    lines.push('ends with fermata')
+    lines.push(standalone ? 'fermata at the end' : 'ends with fermata')
   }
   return lines
 }

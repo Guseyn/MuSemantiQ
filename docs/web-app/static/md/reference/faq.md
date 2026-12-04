@@ -29,7 +29,7 @@ No. It draws everything it understood and gives you an error, with its line, for
 
 ### Is the Output Always the Same for the Same Text?
 
-Yes. The same text with the same fonts gives the same SVG and MIDI, byte for byte. The tests rely on that. See [The three suites](/docs/testing/the-suites).
+Yes. The same text with the same fonts gives the same SVG and MIDI, byte for byte. The tests rely on that. See [The four suites](/docs/testing/the-suites).
 
 ### Which Music Fonts Can I Use?
 

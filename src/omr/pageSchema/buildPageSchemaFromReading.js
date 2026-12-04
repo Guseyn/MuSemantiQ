@@ -1,0 +1,188 @@
+'use strict'
+
+/**
+ * A page schema from a reading (see `reading/readingShape.md`): what the
+ * serializer turns into MSQ text.
+ *
+ * The page keeps the source's layout: one MSQ line per system, so the text
+ * lines up with the paper when it is corrected. Measures are written in order;
+ * a measure's staves in the reading's order (part by part).
+ *
+ * At the start of every line each stave states its clef again, and a key
+ * signature is declared `for each line`, as MSQ starts a line without one
+ * otherwise. A key that goes back to none inside a line is written with the
+ * naturals that cancel the old one (`e flat major to c major`), and only for
+ * that line; at a line start it is plain `c major`, for each line. The brackets and braces are declared once, for each line, too.
+ * Every note is written with its octave and only its printed accidental.
+ *
+ * It never throws on a reading: what does not fit is repaired where it is and
+ * recorded. Returns `{ pageSchema, comments, repairs }`; `comments` are the
+ * lines `collectLowConfidenceComments` makes, for the uncertain units under
+ * `confidenceCommentThreshold` and the repairs.
+ */
+
+import CLEF_NAMES from '#msq/omr/pageSchema/clefNames.js'
+import keySignatureNameOfFifths from '#msq/omr/pageSchema/keySignatureNameOfFifths.js'
+import calculateVoiceParams from '#msq/omr/pageSchema/calculateVoiceParams.js'
+import calculateInstrumentLines from '#msq/omr/pageSchema/calculateInstrumentLines.js'
+import createRestUnit from '#msq/omr/pageSchema/createRestUnit.js'
+import splitIntoRestValues from '#msq/omr/pageSchema/splitIntoRestValues.js'
+import applySpans from '#msq/omr/pageSchema/applySpans.js'
+import applyDirections from '#msq/omr/pageSchema/applyDirections.js'
+import applyVoltas from '#msq/omr/pageSchema/applyVoltas.js'
+import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
+import parseFraction from '#msq/omr/fraction/parseFraction.js'
+
+const CLOSING_BAR_LINE_NAMES = { double: 'doubleBarLine', final: 'boldDoubleBarLine', dashed: 'dottedBarLine', dotted: 'dottedBarLine' }
+
+export default function buildPageSchemaFromReading (reading, { confidenceCommentThreshold = 0.6 } = {}) {
+  const context = {
+    unitOfEvent: new Map(),
+    eventOfNote: new Map(),
+    counters: { tuplet: 0, slur: 0, hairpin: 0, octave: 0, pedal: 0, volta: 0, forEachLine: 0 },
+    repairs: []
+  }
+  const staveCount = reading.parts.reduce((sum, part) => sum + part.staveCount, 0)
+  const lineOfMeasure = []
+  const measureOnLine = []
+  reading.systems.forEach((system, systemIndex) => {
+    for (let index = 0; index < system.measureCount; index++) {
+      lineOfMeasure[system.firstMeasure + index] = systemIndex + 1
+      measureOnLine[system.firstMeasure + index] = index + 1
+    }
+  })
+
+  const carriedClefs = []
+  let carriedKey = 0
+  let carriedTime = null
+  const measuresParams = reading.measures.map((measure, measureIndex) => {
+    const line = lineOfMeasure[measureIndex] || 1
+    const startsLine = measureIndex === 0 || lineOfMeasure[measureIndex - 1] !== line
+    const isLastOnLine = measureIndex < reading.measures.length - 1 && lineOfMeasure[measureIndex + 1] !== line
+    const present = measure.staves.filter(Boolean)
+    const first = present[0] || null
+    const params = { closingBarLineName: 'barLine', pageLineNumber: line }
+    if (isLastOnLine) {
+      params.isLastMeasureOnPageLine = true
+    }
+    const where = { line, measure: measureOnLine[measureIndex] || measureIndex + 1 }
+
+    if (measureIndex === 0) {
+      const connectionsParams = calculateInstrumentLines(reading)
+        .map((connection) => ({ ...connection, forEachLineId: context.counters.forEachLine++ }))
+      if (connectionsParams.length > 0) {
+        params.connectionsParams = connectionsParams
+      }
+      reading.groups
+        .filter((group) => group.symbol !== 'brace' && group.symbol !== 'bracket')
+        .forEach(() => context.repairs.push({ ...where, kind: 'groupLine', text: 'a line joining staves was left out: MSQ joins staves with braces and brackets' }))
+    }
+
+    if (first) {
+      if (first.key !== carriedKey) {
+        // Naturals cancelling the old key are printed only inside a line: a line starts with its own key.
+        const keySignatureName = keySignatureNameOfFifths(first.key, startsLine ? 0 : carriedKey)
+        if (keySignatureName) {
+          params.keySignatureName = keySignatureName
+          if (first.key !== 0 || startsLine) {
+            params.keySignatureNameForEachLineId = context.counters.forEachLine++
+          }
+        }
+        carriedKey = first.key
+      }
+      if (first.time !== 'other' && (first.time !== carriedTime || (first.timeShown && measureIndex === 0))) {
+        const [ numerator, denominator ] = first.time.split('/')
+        params.timeSignatureParams = { numerator, denominator }
+        carriedTime = first.time
+      }
+      const ends = present.map((stave) => stave.barLines.end).filter(Boolean)
+      if (ends.includes('repeatEnd')) {
+        params.repeatDotsMarkAtTheEnd = true
+      }
+      const closing = ends.map((end) => CLOSING_BAR_LINE_NAMES[end]).find(Boolean)
+      if (closing) {
+        params.closingBarLineName = closing
+      }
+      if (present.some((stave) => stave.barLines.start === 'repeatStart')) {
+        params.repeatDotsMarkAtTheStart = true
+      }
+    }
+
+    const isWholeRest = present.length > 0 && present.every((stave) => stave.measureRest || stave.multiRest)
+    const repeats = present.length > 0 && present.every((stave) => stave.repeatsPrevious)
+    if (isWholeRest) {
+      params.isMeasureRest = true
+      if (present.some((stave) => stave.multiRest)) {
+        const count = present.map((stave) => stave.multiRest && stave.multiRest.count).find(Boolean)
+        if (count) {
+          params.multiMeasureRestCount = `${count}`
+        } else {
+          context.repairs.push({ ...where, kind: 'multiRestCount', text: 'a rest of several measures: how many was not read, so it is written as one' })
+        }
+      }
+    } else if (repeats) {
+      params.similePreviousMeasureCount = '1'
+    }
+
+    const measureLength = measure.length ? parseFraction(measure.length) : null
+    params.stavesParams = []
+    for (let staveIndex = 0; staveIndex < staveCount; staveIndex++) {
+      const stave = measure.staves[staveIndex]
+      const staveParams = {}
+      const readClef = stave ? stave.clef : carriedClefs[staveIndex]
+      const clef = CLEF_NAMES[readClef] ? readClef : 'G2'
+      if (startsLine || clef !== carriedClefs[staveIndex]) {
+        staveParams.clef = CLEF_NAMES[clef].name
+        if (CLEF_NAMES[clef].near && clef !== carriedClefs[staveIndex]) {
+          context.repairs.push({ ...where, stave: staveIndex + 1, kind: 'clef', text: `the ${clef} clef is written as ${CLEF_NAMES[clef].name}; the notes keep their pitch` })
+        }
+      }
+      const staveWhere = { ...where, stave: staveIndex + 1 }
+      if (isWholeRest || repeats) {
+        staveParams.voicesParams = [ [] ]
+      } else if (!stave || stave.measureRest || stave.multiRest || stave.voices.every((voice) => voice.events.every((event) => event.copied))) {
+        const values = (measureLength && splitIntoRestValues(measureLength)) || [ { unitDuration: 1 } ]
+        staveParams.voicesParams = [ values.map((value) => createRestUnit(value, values.length === 1 ? { isFullMeasure: true } : {})) ]
+        if (!stave) {
+          context.repairs.push({ ...staveWhere, kind: 'missingStave', text: 'this stave was not read; it is filled with rests' })
+        }
+      } else {
+        const voices = stave.voices.filter((voice) => voice.events.some((event) => event.kind !== 'gap' && !event.copied))
+        staveParams.voicesParams = voices.map((voice, voiceIndex) => {
+          voice.events.forEach((event) => event.notes.forEach((note) => context.eventOfNote.set(note.id, event.id)))
+          return calculateVoiceParams(voice, {
+            clef,
+            voiceIndex,
+            voiceCount: voices.length,
+            measureLength,
+            where: { ...staveWhere, voice: voiceIndex + 1 }
+          }, context)
+        })
+        if (staveParams.voicesParams.length === 0) {
+          staveParams.voicesParams = [ [] ]
+        }
+      }
+      params.stavesParams.push(staveParams)
+      carriedClefs[staveIndex] = stave ? (stave.clefAtEnd || lastClef(stave) || clef) : clef
+    }
+    return params
+  })
+
+  reading.measures.forEach((measure, measureIndex) => {
+    measure.staves.forEach((stave) => {
+      if (stave) {
+        applyDirections(stave, measuresParams[measureIndex], context)
+      }
+    })
+  })
+  applySpans(reading, context)
+  applyVoltas(reading, measuresParams, context.counters)
+
+  const comments = collectLowConfidenceComments(reading, context.unitOfEvent, context.repairs, confidenceCommentThreshold)
+  return { pageSchema: { measuresParams }, comments, repairs: context.repairs }
+}
+
+function lastClef (stave) {
+  const clefs = stave.directions.filter((direction) => direction.kind === 'clef')
+  return clefs.length > 0 ? clefs[clefs.length - 1].clef : null
+}
