@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Download the recognition models into src/omr/model/onnx/.
+ * Download the recognition models into src/omr/model/onnx/, and the runtime
+ * that runs them into src/omr/model/onnxruntime-web/.
  *
  *   npm run omr:fetch-models                      the 2m detector, the default
  *   npm run omr:fetch-models -- --detector 28m    the 28m detector
@@ -36,7 +37,8 @@ import { pipeline } from 'node:stream/promises'
 
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 
-const OUT_DIR = 'src/omr/model/onnx'
+const MODEL_DIR = 'src/omr/model'
+const OUT_DIR = path.join(MODEL_DIR, 'onnx')
 const DETECTORS = { '2m': [ '2m' ], '28m': [ '28m' ], both: [ '2m', '28m' ] }
 
 const detectorArgument = argumentValue('--detector') || '2m'
@@ -54,6 +56,8 @@ const wanted = [
 ]
 
 await fsp.mkdir(OUT_DIR, { recursive: true })
+const huggingFaceUrl = (file) =>
+  `https://huggingface.co/${OMR_MODEL_SOURCES.repository}/resolve/${OMR_MODEL_SOURCES.revision}/${file.name}`
 
 const total = wanted.reduce((sum, file) => sum + file.size, 0)
 process.stdout.write(
@@ -63,12 +67,20 @@ process.stdout.write(
 )
 
 for (const file of wanted) {
-  await fetchFile(file)
+  await fetchFile(file, OUT_DIR, huggingFaceUrl(file))
+}
+
+const { runtime } = OMR_MODEL_SOURCES
+process.stdout.write(`Runtime: ${runtime.name} ${runtime.version} (${runtime.license})\n`)
+const runtimeDir = path.join(MODEL_DIR, runtime.folder)
+await fsp.mkdir(runtimeDir, { recursive: true })
+for (const file of runtime.files) {
+  await fetchFile(file, runtimeDir, file.url)
 }
 
 const present = []
 for (const size of Object.keys(OMR_MODEL_SOURCES.files).filter((one) => one !== 'shared')) {
-  const complete = await Promise.all(OMR_MODEL_SOURCES.files[size].map(isInPlace))
+  const complete = await Promise.all(OMR_MODEL_SOURCES.files[size].map((file) => isInPlace(file)))
   if (complete.every(Boolean)) {
     present.push(size)
   }
@@ -79,6 +91,7 @@ const manifest = {
   license: OMR_MODEL_SOURCES.license,
   upstream: OMR_MODEL_SOURCES.upstream,
   detectors: present,
+  runtime: { name: runtime.name, version: runtime.version, license: runtime.license },
   files: [
     ...OMR_MODEL_SOURCES.files.shared,
     ...present.flatMap((size) => OMR_MODEL_SOURCES.files[size])
@@ -92,14 +105,13 @@ process.stdout.write(`Done. Detectors on disk: ${present.join(', ')}. Manifest: 
  * One file: kept when it already matches its pin, otherwise downloaded (or
  * resumed) into `<name>.part`, checked, and only then put in place.
  */
-async function fetchFile (file) {
-  const target = path.join(OUT_DIR, file.name)
-  if (await isInPlace(file)) {
+async function fetchFile (file, dir, url) {
+  const target = path.join(dir, file.name)
+  if (await isInPlace(file, dir)) {
     process.stdout.write(`  ${file.name}: already there (${megabytes(file.size)})\n`)
     return
   }
   const partial = `${target}.part`
-  const url = `https://huggingface.co/${OMR_MODEL_SOURCES.repository}/resolve/${OMR_MODEL_SOURCES.revision}/${file.name}`
 
   let from = fs.existsSync(partial) ? fs.statSync(partial).size : 0
   if (from >= file.size) {
@@ -126,7 +138,7 @@ async function fetchFile (file) {
     throw new Error(
       `${file.name} does not match its pin: got ${size} bytes, sha256 ${sha256}; ` +
       `expected ${file.size} bytes, sha256 ${file.sha256}. Run the script again; ` +
-      'if it keeps failing, the pin in src/omr/omrModelSources.js and the repository disagree.'
+      'if it keeps failing, the pin in src/omr/omrModelSources.js and the source disagree.'
     )
   }
   await fsp.rename(partial, target)
@@ -136,8 +148,8 @@ async function fetchFile (file) {
  * Whether a file is on disk and matches its pin. The size is checked first, so
  * a missing or partial file costs no hashing.
  */
-async function isInPlace (file) {
-  const target = path.join(OUT_DIR, file.name)
+async function isInPlace (file, dir = OUT_DIR) {
+  const target = path.join(dir, file.name)
   if (!fs.existsSync(target) || fs.statSync(target).size !== file.size) {
     return false
   }

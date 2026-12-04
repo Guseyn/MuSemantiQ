@@ -40,8 +40,11 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    - the page it parses to, written and parsed once more, must come back the same.
 3. **Pictures.** Every PNG and JPEG in `test/omr-tests/input/` is decoded and compared with the image it must give: exactly for a PNG, within a small average difference for a JPEG, which is lossy. They cover every kind of PNG (each colour type and bit depth, interlaced, transparent) and JPEG (baseline, progressive, gray, colour) and every EXIF orientation a phone can write. `input/fixtures.json` says what each one tests; `tools/omr/make-input-fixtures.mjs` makes them.
 4. **Small cases** in `test/omr-tests/unit-cases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, and straightening and evening out the light of a page drawn at an angle.
+5. **Layouts.** The detector and the front end are ported from MusicOCR, so they are checked against it. `layouts/expected/<page>.json` is what MusicOCR's own code found on the three pages in `pages/`: every symbol the detector saw, and the staves, systems and bars the front end made of them. The port must find exactly the same:
+   - **front end**: from those symbols and the page, the same staves, systems and bars. This one runs everywhere.
+   - **detector**: from the page, the same symbols. This one needs the models, and is skipped with a notice until `npm run omr:fetch-models` has been run.
 
-Tests that start from an image need the models. They are skipped with a notice until `npm run omr:fetch-models` has been run.
+   Both sides run the models with the same runtime, ONNX Runtime Web on one thread. Two runtimes agree only to about a millionth, which is enough to swap two symbols the detector is equally sure of.
 
 ## What Each Test Makes
 
@@ -111,10 +114,12 @@ test/
     msq/expected/           the MSQ they must serialize to
     sources/                MSQ written only for the serializer, copied into the inputs
   omr-tests/
-    upstream/               pages as MusicOCR decoded them (.tap.json), with its MusicXML
+    upstream/               the same pages as MusicOCR decoded them (.tap.json), with its MusicXML
     readings/expected/      the readings: made from upstream/, or written by hand (hand-…)
     msq/expected/           the MSQ each reading must turn into
     input/                  pictures, with expected/<name>.pgm, what each must decode to
+    pages/                  the three pages read from start to end
+    layouts/expected/       what MusicOCR found on them, the port must find the same
     unit-cases.js           the small cases
 ```
 

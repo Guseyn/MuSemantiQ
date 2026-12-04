@@ -19,10 +19,16 @@
  *      image: exactly for a PNG, within an average difference for a JPEG, which
  *      is lossy. The fixtures are made by `tools/omr/make-input-fixtures.mjs`.
  *   4. units: the small cases in `test/omr-tests/unit-cases.js`.
- *
- * End-to-end tests, from an image, need the models; they come with the
- * recognizer, and are skipped with a notice when `src/omr/model/onnx/
- * manifest.json` is not there, so a fresh clone passes.
+ *   5. layouts: `layouts/expected/<page>.json` is what MusicOCR's own detector
+ *      and front end found on the pages in `pages/`
+ *      (`tools/omr/dump-musicocr-layout.mjs`, described by
+ *      `describePageLayout`). The port has to find the same, byte for byte:
+ *        - front end: from the detections in that file and the page, `build`
+ *          has to make the same layout. It needs no models.
+ *        - detector: from the page, `detectPage` and `dropFingerings` have to
+ *          give the same detections. It needs the models and the runtime, which
+ *          `npm run omr:fetch-models` downloads; without them it is skipped
+ *          with a notice, so a fresh clone passes.
  *
  * Whatever a run produces is written to the matching `actual` folder, so a
  * failure can be diffed and, once it is the intended output, adopted by copying
@@ -43,10 +49,16 @@ import createReading from '#msq/omr/reading/createReading.js'
 import translateReadingToMsq from '#msq/omr/translateReadingToMsq.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import decodeImageToGrayscale from '#msq/omr/input/decodeImageToGrayscale.js'
+import build from '#msq/omr/frontEnd/build.js'
+import detectPage from '#msq/omr/detector/detectPage.js'
+import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import UNIT_CASES from '../test/omr-tests/unit-cases.js'
+import describePageLayout from '../test/omr-tests/describePageLayout.js'
+import compareJsonNumbersLoosely from '../test/omr-tests/compareJsonNumbersLoosely.js'
 
 const ROOT = 'test/omr-tests'
-const MANIFEST = 'src/omr/model/onnx/manifest.json'
+const MODEL_DIR = 'src/omr/model'
+const MANIFEST = `${MODEL_DIR}/onnx/manifest.json`
 
 const canonicalJson = (value) => JSON.stringify(value, (key, nested) =>
   nested && typeof nested === 'object' && !Array.isArray(nested)
@@ -153,8 +165,48 @@ for (const [ name, run ] of UNIT_CASES.filter(([ name ]) => matches(name))) {
   await check(name, 'unit', run)
 }
 
-if (!existsSync(MANIFEST)) {
-  process.stdout.write(yellow(`End-to-end tests skipped: no models (${MANIFEST}); run npm run omr:fetch-models\n`))
+/*
+  The parts of a page's description a check compares, as text, and why they
+  differ when they do: runtime noise (numbers a little off) or the port.
+*/
+function assertSameDescription (produced, expected, what) {
+  const text = JSON.stringify(produced)
+  const expectedText = JSON.stringify(expected)
+  if (text !== expectedText) {
+    const { differences, nearNumbers } = compareJsonNumbersLoosely(produced, expected)
+    assert.fail(`${what} differs from layouts/expected: ${nearNumbers} numbers slightly, ` +
+      (differences.length > 0 ? `and first at ${differences[0].where}` : 'and nothing else'))
+  }
+}
+
+const modelsAreThere = existsSync(MANIFEST) &&
+  existsSync(`${MODEL_DIR}/${OMR_MODEL_SOURCES.runtime.folder}/${OMR_MODEL_SOURCES.runtime.files[0].name}`)
+const pages = await namesIn(`${ROOT}/pages`, '.png')
+const openedModels = modelsAreThere && pages.length > 0
+  ? await (await import('#msq/omr/node/openOmrModelsFromDisk.js')).default({ modelDir: MODEL_DIR })
+  : null
+await fs.mkdir(`${ROOT}/layouts/actual`, { recursive: true })
+for (const name of pages) {
+  const image = await decodeImageToGrayscale(new Uint8Array(await fs.readFile(`${ROOT}/pages/${name}.png`)))
+  const expected = JSON.parse(await fs.readFile(`${ROOT}/layouts/expected/${name}.json`, 'utf-8'))
+  const { detections, imgsz, ink, linksModel } = expected
+  await check(name, 'front end', async () => {
+    const layout = build(structuredClone(detections), image.width, image.height, { gray: image, linksModel })
+    const produced = describePageLayout({ detections, imgsz, ink, linksModel, layout })
+    await fs.writeFile(`${ROOT}/layouts/actual/${name}.json`, `${JSON.stringify(produced)}\n`)
+    assertSameDescription(produced.layout, expected.layout, 'the layout')
+  })
+  if (openedModels) {
+    await check(name, 'detector', async () => {
+      const { models, meta } = openedModels
+      const detected = await detectPage(image.data, image.width, image.height, models, meta)
+      const produced = { imgsz: detected.imgsz, ink: detected.ink, detections: dropFingerings(detected.dets), linksModel: meta.links }
+      assertSameDescription(produced, { imgsz, ink, detections, linksModel }, 'what the detector found')
+    })
+  }
+}
+if (!modelsAreThere) {
+  process.stdout.write(yellow(`Detector tests skipped: no models or runtime in ${MODEL_DIR}; run npm run omr:fetch-models\n`))
 }
 
 console.timeEnd('Total time spent for omr tests')

@@ -450,6 +450,53 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M4 done.**
+  - **Ported, not rewritten.** `tools/omr/port-musicocr.mjs` takes MusicOCR's `py`, `vocab`,
+    `taxonomy`, `image`, `runtime`, `detect`, `fingerings`, `ink`, `links`, `staves` and `front`
+    modules apart with espree and eslint-scope.
+    - It writes one file per top-level declaration (157 of them) into `src/omr/common`,
+      `vocabulary`, `detector` and `frontEnd`, with constants in `constants/`.
+    - It rewrites the imports as `#msq/omr/…` and keeps upstream's comments as the headers.
+    - It renames the 9 names that would clash within a folder; each file names its upstream name.
+    - It formats the result with eslint.
+    - Behaviour is unchanged, and it can be run again when the upstream pin moves. It refuses to
+      overwrite a file it didn't write.
+    - `src/omr/NOTICE` and `LICENSE-copisteria-Apache-2.0.txt` carry the attribution.
+  - `links` (which staves a bar line joins) moved here from M5, because the front end uses it.
+  - New:
+    - `openOmrModels({ ort, readModelFile, size })`: the networks with any ONNX Runtime; bytes in,
+      so the same code works in Node and the browser;
+    - `readPageLayout(image, { models, meta })`: detect, drop fingerings, then `build`;
+    - Node only, in `src/omr/node/`: `importOnnxRuntimeFromDisk`, `openOmrModelsFromDisk`.
+  - **Change from §2/§5: onnxruntime-web is fetched, not vendored.**
+    - The `.wasm` is 14 MB, so `omr:fetch-models` downloads it with the models into
+      `src/omr/model/onnxruntime-web/`: three files, plus LICENSE, version 1.31.1, each pinned by
+      SHA-256 in `omrModelSources.js`.
+    - The manifest records it.
+    - Serving it to the browser is M6, together with the models.
+  - **Same runtime on both sides.**
+    - Run on the same runtime, the port and upstream agree byte for byte (checked with
+      onnxruntime-node too).
+    - Across runtimes they don't: onnxruntime-web and onnxruntime-node differ by about 1e-6. That
+      swapped two detections of equal rounded confidence on page 0.
+    - So the reference (`tools/omr/dump-musicocr-layout.mjs`) runs MusicOCR's own modules on the
+      fetched onnxruntime-web, on one thread, like the tests. Two runs give the same bytes.
+  - Tests (95 checks):
+    - **front end, for each of the three Rondo pages:** the reference detections plus the page
+      give, through `build`, the same symbols, staves, systems and bars. It needs no models, so
+      it runs on a fresh clone.
+    - **detector, for each page:** the page gives the same detections. It needs the models.
+    - The three pages are now committed in `test/omr-tests/pages/` (1.2 MB), so the front end is
+      checked everywhere and coverage holds without models: 90.3 % of lines without models,
+      91.4 % with them.
+    - Changing one front-end constant fails the check.
+  - Speed: about 2.4 s for a 600×800 page, on one thread in Node, for two detector passes plus
+    the front end. A full A4/300 dpi page is read at the same model size, so it should cost about
+    the same; M7 measures it.
+  - Staff groups (braces and brackets) are detections here. The writer turns them into `groups`
+    in M5, and the mapper already handles those (M2).
+  - Not done: the 28m detector isn't checked (it's the same code with other weights).
+
 - **M3 done.**
   - `src/omr/input/`: every decoder returns the same shape, `{ width, height, data }`, 1 byte a
     pixel, with transparency blended on white.
