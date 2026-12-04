@@ -64,6 +64,12 @@ src/
     model/                 the models themselves, not tracked: npm run omr:fetch-models
     input/                 PNG, JPEG (with EXIF orientation) and PDF pages → grayscale
     vision/                a page straightened, turned upright and evenly lit
+    detector/              the copista symbol detector around its ONNX networks
+    frontEnd/              detections → staves, systems and bars (readPageLayout.js)
+    common/, vocabulary/   helpers and class tables the two share
+                           (these four are ported from MusicOCR by tools/omr/port-musicocr.mjs;
+                           see src/omr/NOTICE)
+    node/                  Node only: the models and runtime opened from disk
     reading/               the contract between recognition and the page schema
     pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
     lib/                   vendored jpeg-js decoder
@@ -174,7 +180,7 @@ npm run watch:web-components                # keeps copying web-components/ whil
 npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for your own app
 
 # sheet music recognition (in progress)
-npm run omr:fetch-models                    # the models, into src/omr/model/ (2m detector, ~16 MB)
+npm run omr:fetch-models                    # the models and ONNX Runtime Web, into src/omr/model/ (2m detector, ~30 MB)
 npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
 
 # docs

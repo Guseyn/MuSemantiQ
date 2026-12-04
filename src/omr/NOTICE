@@ -1,0 +1,45 @@
+MuSemantiQ: sheet music recognition (src/omr)
+
+This product includes software developed by KobiMusic (https://kobi.music):
+copisteria, https://github.com/kobimusic/copisteria
+
+The files under src/omr/common, src/omr/vocabulary, src/omr/detector and
+src/omr/frontEnd whose header says "Ported by tools/omr/port-musicocr.mjs" come
+from MusicOCR (https://github.com/pauldubois98/OpticalMusicRecognition, commit
+75d48c9e6c3e5be8014cb8bdd991581eec5820b1, Copyright 2026 the MusicOCR authors,
+MIT licence), src/pipeline/copisteria/, which is a JavaScript port of
+copisteria's reader (commit c685f280914d91a694494588d9f6a376d7917eba,
+Copyright 2026 KobiMusic, Apache License 2.0, see
+LICENSE-copisteria-Apache-2.0.txt beside this file).
+
+They were changed from MusicOCR's files: each top-level declaration was moved
+into a file of its own with a default export, a few were renamed so that names
+in one folder do not clash (each such file names its upstream name), and the
+code was formatted to this project's style. What the code does was not changed;
+the OMR tests check the port against MusicOCR's own output.
+
+The recognition models (kobimusic/copista-2m, kobimusic/copista-28m,
+Apache-2.0, Copyright 2026 KobiMusic) and ONNX Runtime Web (MIT, Copyright (c)
+Microsoft Corporation) are not part of the repository: npm run omr:fetch-models
+downloads them, with their own LICENSE and NOTICE files.
+
+MusicOCR's licence (MIT):
+
+Copyright 2026 the MusicOCR authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

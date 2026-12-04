@@ -18,7 +18,9 @@ The score is public domain (IMSLP, WIMA). One part, two staves, six systems
 per page; the reader finds 36, 38 and 37 measures, which are bars 1–36, 37–74
 and 75–111 of the reference.
 
-The images themselves are not copied here: only what was read from them.
+The images are in `../pages/`, as they are in MusicOCR at the commit below
+(SHA-256 `bfd0a807…`, `c0387de0…`, `43368f12…`). The detector and front end are
+checked on them (`../layouts/`, made by `tools/omr/dump-musicocr-layout.mjs`).
 
 ## How they were made
 

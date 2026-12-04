@@ -22,7 +22,12 @@
  * `files.shared` is needed by both detector sizes; `files['2m']` and
  * `files['28m']` are each size's detector, as a convolutional trunk and a
  * verifier over its top peaks. DocAligner, in the same repository, is left out:
- * photo dewarping is not in the first version.
+ * photo dewarping is not in the first version. *
+ * `runtime` is fetched with them, pinned the same way (a version in the URL,
+ * and a SHA-256 and size a file): onnxruntime-web (MIT), which runs the
+ * networks, in the browser and in Node alike, into
+ * `src/omr/model/onnxruntime-web/`. Only the plain WebAssembly build: the
+ * module, its loader and its `.wasm` (14 MB).
  */
 const OMR_MODEL_SOURCES = {
   repository: 'pauldubois98/musicocr-models',
@@ -47,6 +52,18 @@ const OMR_MODEL_SOURCES = {
     '28m': [
       { name: 'copista-28m-trunk.onnx', size: 106113024, sha256: '28a60e3d85b15679ebc2cbd854db289a5525887ad2e843ed52f1cd624f238f92' },
       { name: 'copista-28m-verifier.onnx', size: 8679468, sha256: 'e980b83b972d20f6ec7118b5232ea2b362a62a9d8782b447ecedbd7fb37aa23d' }
+    ]
+  },
+  runtime: {
+    name: 'onnxruntime-web',
+    version: '1.31.1',
+    license: 'MIT',
+    folder: 'onnxruntime-web',
+    files: [
+      { name: 'ort.wasm.min.mjs', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs', size: 53725, sha256: 'c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234' },
+      { name: 'ort-wasm-simd-threaded.mjs', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs', size: 24738, sha256: '30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3' },
+      { name: 'ort-wasm-simd-threaded.wasm', url: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm', size: 14848852, sha256: '4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d' },
+      { name: 'LICENSE', url: 'https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.31.1/LICENSE', size: 1073, sha256: '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c' }
     ]
   }
 }
