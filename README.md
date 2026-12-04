@@ -62,7 +62,11 @@ src/
   omr/                     sheet music recognition, image → MSQ (in progress, see omr-plan.md)
     omrModelSources.js     the models it uses, pinned by revision and SHA-256
     model/                 the models themselves, not tracked: npm run omr:fetch-models
+    input/                 PNG, JPEG (with EXIF orientation) and PDF pages → grayscale
+    vision/                a page straightened, turned upright and evenly lit
     reading/               the contract between recognition and the page schema
+    pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
+    lib/                   vendored jpeg-js decoder
 web-components/            the msq-* elements and the editor
 showdown-extensions/       msq-… fenced blocks in markdown
 tools/                     the font and sound font generators

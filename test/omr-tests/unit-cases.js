@@ -21,10 +21,69 @@ import calculateStemDirection from '#msq/omr/pageSchema/calculateStemDirection.j
 import calculateInstrumentLines from '#msq/omr/pageSchema/calculateInstrumentLines.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import describeQuarters from '#msq/omr/pageSchema/describeQuarters.js'
+import decodeImageToGrayscale from '#msq/omr/input/decodeImageToGrayscale.js'
+import decodePngToGrayscale from '#msq/omr/input/decodePngToGrayscale.js'
+import readExifOrientation from '#msq/omr/input/readExifOrientation.js'
+import orientGrayscale from '#msq/omr/input/orientGrayscale.js'
+import renderPdfPagesToGrayscale from '#msq/omr/input/renderPdfPagesToGrayscale.js'
+import correctPageOrientation from '#msq/omr/vision/correctPageOrientation.js'
+import flattenIllumination from '#msq/omr/vision/flattenIllumination.js'
+import downsampleGrayscale from '#msq/omr/vision/downsampleGrayscale.js'
+import collectInkPoints from '#msq/omr/vision/collectInkPoints.js'
+import findLineAngle from '#msq/omr/vision/findLineAngle.js'
+import drawStaffPage from './drawStaffPage.js'
 
 const note = (step, octave) => ({ step, octave })
 const tupletEvent = (type, upstreamTuplet, upstreamTupletMark = '') => ({ kind: 'note', type, dots: 0, upstreamTuplet, upstreamTupletMark, tuplet: null })
 const ratios = (events) => events.map((event) => event.tuplet ? `${event.tuplet.actual}/${event.tuplet.normal}:${event.tuplet.bracket}` : 'none')
+
+const lineAngleOf = (image) => {
+  const { image: small } = downsampleGrayscale(image, 1000)
+  return findLineAngle(collectInkPoints(small), small.width + small.height, 5).degrees
+}
+const rejects = async (run, pattern) => {
+  await assert.rejects(run, (error) => pattern.test(error.message))
+}
+
+/*
+  A stand-in for pdf.js and a canvas: every page is 2 × 3 inches, and drawing
+  page n fills it with the gray 10n, so that which page was drawn, and how big,
+  can be checked without a real PDF or a browser.
+*/
+function fakePdfjs (numPages) {
+  const destroyed = { value: false }
+  return {
+    destroyed,
+    getDocument: () => ({
+      promise: Promise.resolve({
+        numPages,
+        destroy: async () => { destroyed.value = true },
+        getPage: async (number) => ({
+          getViewport: ({ scale }) => ({ width: 144 * scale, height: 216 * scale }),
+          render: ({ canvasContext }) => {
+            canvasContext.gray = number * 10
+            return { promise: Promise.resolve() }
+          },
+          cleanup: () => {}
+        })
+      })
+    })
+  }
+}
+const fakeCanvas = (width, height) => ({
+  getContext: () => ({
+    gray: 255,
+    fillRect () {},
+    getImageData () {
+      const data = new Uint8ClampedArray(width * height * 4)
+      for (let index = 0; index < data.length; index += 4) {
+        data[index] = data[index + 1] = data[index + 2] = this.gray
+        data[index + 3] = 255
+      }
+      return { data }
+    }
+  })
+})
 
 const UNIT_CASES = [
   [ 'fraction-sums-are-exact', () => {
@@ -92,6 +151,93 @@ const UNIT_CASES = [
       { name: 'bracket', staveStartNumber: 0, staveEndNumber: 1 },
       { name: 'brace', staveStartNumber: 2, staveEndNumber: 3 }
     ])
+  } ],
+  [ 'png-damaged-or-cut-short', async () => {
+    const bytes = new Uint8Array(await import('fs').then((fs) => fs.promises.readFile('test/omr-tests/input/png-gray-8bit.png')))
+    await rejects(() => decodePngToGrayscale(bytes.subarray(0, 60)), /cut short/)
+    const damaged = bytes.slice()
+    damaged[40] ^= 0xff
+    await rejects(() => decodePngToGrayscale(damaged), /damaged/)
+    await rejects(() => decodePngToGrayscale(new Uint8Array([ 1, 2, 3, 4, 5, 6, 7, 8, 9 ])), /not a PNG/)
+  } ],
+  [ 'pictures-that-are-not-png-or-jpeg', async () => {
+    await rejects(() => decodeImageToGrayscale(new TextEncoder().encode('%PDF-1.7 …')), /renderPdfPagesToGrayscale/)
+    await rejects(() => decodeImageToGrayscale(new TextEncoder().encode('GIF89a……')), /GIF pictures are read only in a browser/)
+    await rejects(() => decodeImageToGrayscale(new Uint8Array(16)), /not a picture this can read/)
+    await rejects(() => decodeImageToGrayscale('page.png'), /given as its bytes/)
+  } ],
+  [ 'exif-orientation-little-endian', () => {
+    const tiff = new Uint8Array([ 0x49, 0x49, 42, 0, 8, 0, 0, 0, 1, 0, 0x12, 0x01, 3, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0 ])
+    assert.strictEqual(readExifOrientation(tiff), 8)
+    assert.strictEqual(readExifOrientation(null), 1)
+    assert.strictEqual(readExifOrientation(new Uint8Array([ 1, 2, 3, 4, 5, 6, 7, 8 ])), 1)
+  } ],
+  [ 'orientations-undo-each-other', () => {
+    const image = { width: 3, height: 2, data: new Uint8Array([ 1, 2, 3, 4, 5, 6 ]) }
+    assert.deepStrictEqual([ ...orientGrayscale(image, 6).data ], [ 4, 1, 5, 2, 6, 3 ])
+    assert.deepStrictEqual(orientGrayscale(orientGrayscale(image, 6), 8), image)
+    assert.deepStrictEqual(orientGrayscale(orientGrayscale(image, 3), 3), image)
+    assert.strictEqual(orientGrayscale(image, 1), image)
+  } ],
+  [ 'pdf-pages-drawn-at-their-dpi', async () => {
+    const pdfjs = fakePdfjs(3)
+    const done = []
+    const images = await renderPdfPagesToGrayscale(new Uint8Array(4), {
+      pdfjs, dpi: 100, pages: [ 3, 1 ], createCanvas: fakeCanvas, onPage: (number) => done.push(number)
+    })
+    assert.deepStrictEqual(images.map(({ width, height, data }) => [ width, height, data[0] ]), [ [ 200, 300, 30 ], [ 200, 300, 10 ] ])
+    assert.deepStrictEqual(done, [ 3, 1 ])
+    assert.ok(pdfjs.destroyed.value)
+    await rejects(() => renderPdfPagesToGrayscale(new Uint8Array(4), { pdfjs, pages: [ 4 ], createCanvas: fakeCanvas }), /no page 4/)
+    await rejects(() => renderPdfPagesToGrayscale(new Uint8Array(4)), /needs pdf\.js/)
+    await rejects(() => renderPdfPagesToGrayscale(new Uint8Array(4), { pdfjs }), /needs a canvas/)
+  } ],
+  [ 'deskew-finds-the-angle-of-the-staff-lines', () => {
+    for (const degrees of [ 2, -3.3, 0.6 ]) {
+      const { image, quarterTurns, skew } = correctPageOrientation(drawStaffPage({ degrees }))
+      assert.strictEqual(quarterTurns, 0)
+      assert.ok(Math.abs(skew - degrees) <= 0.1, `found ${skew}° for ${degrees}°`)
+      assert.ok(Math.abs(lineAngleOf(image)) <= 0.1, `still ${lineAngleOf(image)}° after straightening ${degrees}°`)
+    }
+  } ],
+  [ 'level-and-blank-pages-are-left-alone', () => {
+    const level = drawStaffPage()
+    assert.strictEqual(correctPageOrientation(level).image, level)
+    const blank = { width: 50, height: 40, data: new Uint8Array(2000).fill(255) }
+    assert.deepStrictEqual(correctPageOrientation(blank), { image: blank, quarterTurns: 0, skew: 0 })
+  } ],
+  [ 'sideways-page-is-turned', () => {
+    for (const degrees of [ 0, 1.5 ]) {
+      const page = drawStaffPage({ degrees })
+      const sideways = orientGrayscale(page, 8)
+      const { image, quarterTurns, skew } = correctPageOrientation(sideways)
+      assert.strictEqual(quarterTurns, 1)
+      assert.strictEqual(image.width > image.height, page.width > page.height)
+      assert.ok(Math.abs(lineAngleOf(image)) <= 0.1, `still ${lineAngleOf(image)}° after turning a page at ${degrees}° (skew ${skew})`)
+    }
+  } ],
+  [ 'uneven-light-is-flattened', () => {
+    // Darker to the right, and darker still towards the top left corner, as a phone's shadow falls.
+    const light = (x, y) => 1 - 0.5 * x / 600 - 0.3 * Math.max(0, 1 - Math.hypot(x, y) / 300)
+    const page = drawStaffPage({ light })
+    const clean = drawStaffPage()
+    const flat = flattenIllumination(page)
+    let paper = 0
+    let paperCount = 0
+    let darkestPaper = 255
+    let lightestInk = 0
+    for (let index = 0; index < clean.data.length; index++) {
+      if (clean.data[index] === 255) {
+        paper += flat.data[index]
+        paperCount++
+        darkestPaper = Math.min(darkestPaper, flat.data[index])
+      } else {
+        lightestInk = Math.max(lightestInk, flat.data[index])
+      }
+    }
+    assert.ok(paper / paperCount > 250, `paper is ${(paper / paperCount).toFixed(1)} on average`)
+    assert.ok(darkestPaper > 200, `the darkest paper is ${darkestPaper}`)
+    assert.ok(lightestInk < 60, `the lightest ink is ${lightestInk}`)
   } ],
   [ 'confidence-comments-under-the-threshold', () => {
     const events = [

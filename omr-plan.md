@@ -450,6 +450,61 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M3 done.**
+  - `src/omr/input/`: every decoder returns the same shape, `{ width, height, data }`, 1 byte a
+    pixel, with transparency blended on white.
+    - `decodePngToGrayscale`:
+      - covers every colour type and bit depth, Adam7 interlacing, tRNS and alpha;
+      - checks the CRC of every chunk;
+      - gives clear errors for damaged or cut-short files.
+      - Change from §2: it inflates with `DecompressionStream`, not `node:zlib`, so the same
+        module runs in Node and in a browser with no `node:` import.
+    - `decodeJpegToGrayscale` uses vendored jpeg-js 0.4.4 (`src/omr/lib/jpeg-js`, BSD-3; the
+      only change is its export). It reads baseline and progressive files and refuses images
+      over 100 MP.
+    - EXIF orientation is read from the JPEG `APP1` segment and from the PNG `eXIf` chunk, all
+      8 orientations (`readExifOrientation`, `orientGrayscale`).
+    - `decodeImageToGrayscale` picks the decoder from the file's first bytes. In a browser,
+      other formats (WebP, GIF…) go through `createImageBitmap` and a canvas
+      (`decodeImageWithCanvas`); in Node they're an error that names the format.
+    - `renderPdfPagesToGrayscale(bytes, { pdfjs, dpi = 300, pages, createCanvas, onPage })`
+      takes pdf.js as a parameter. **Vendoring pdf.js moves to M6** (35 MB unpacked, needs
+      serving with its worker); M6 also wires the `pdfjs` argument. Tested here against a
+      stand-in pdf.js and canvas; a real PDF is checked once the browser path exists (M6).
+  - `src/omr/vision/`:
+    - `correctPageOrientation`:
+      - **Deskew:** ink points of a copy at most 1000 px on a side are projected at angles up
+        to ±5°, coarse then fine (0.02°). The angle with the sharpest projection is the staff
+        lines' angle. The page is rotated with bilinear sampling onto a canvas that holds all
+        of it.
+      - **Quarter turns:** a page turned 90° lines up 1.5× better with x and y swapped.
+      - **Not done: telling 180° (and 270° from 90°).** Staff lines can't show it. Left to the
+        detector's confidence once it runs (M4/M5).
+    - `flattenIllumination`:
+      - the paper is estimated from block maxima (a fortieth of the page), spread to the
+        neighbouring blocks and smoothed;
+      - each pixel is divided by that estimate, then the median of the paper is scaled to
+        white.
+    - Speed at A4/300 dpi (2480×3508):
+      - decode: PNG 70 ms, JPEG 180 ms;
+      - orientation: 0.22 s;
+      - illumination: 0.22 s.
+  - Tests (`npm run test:omr:all`, 89 checks):
+    - **Picture fixtures.** `test/omr-tests/input/` holds 32 of them, made by
+      `tools/omr/make-input-fixtures.mjs`:
+      - 21 PNGs from its own encoder, which uses all five row filters and splits the IDAT;
+      - 10 JPEGs from `cjpeg` (baseline, progressive, gray, colour, EXIF orientations 2–8);
+      - 1 PNG with EXIF orientation 6 in an `eXIf` chunk.
+
+      Expected PNG images are computed from the values written, not decoded; ffmpeg decodes
+      the gray ones to the same bytes. JPEGs must be within 2 gray levels on average of their
+      source; an ignored orientation misses by 66 or more.
+    - **Unit cases:**
+      - deskew on pages drawn directly at 2°, −3.3° and 0.6° (found within 0.1°);
+      - sideways pages, level and at 1.5°;
+      - uneven light;
+      - damaged PNGs and wrong formats;
+      - PDF page sizes and page choice.
 - **M2 done.**
   - `createReading` (`src/omr/reading/`) takes the tap-point dump (the plain JSON form of `built`)
     to a reading v1. It was pulled forward from M5, so the upstream pages give real golden
