@@ -16,13 +16,17 @@
  *   git clone https://github.com/pauldubois98/OpticalMusicRecognition musicocr
  *   cd musicocr && git checkout 75d48c9e6c3e5be8014cb8bdd991581eec5820b1
  *   git apply <MuSemantiQ>/tools/omr/musicocr-tap.patch
- *   npm install onnxruntime-node@1.31.1 pngjs@7
+ *   npm install pngjs@7
  *   cp <MuSemantiQ>/tools/omr/dump-musicocr-tap.mjs scripts/
  *   node scripts/dump-musicocr-tap.mjs <MuSemantiQ>/src/omr/model/onnx <MuSemantiQ>/test/omr-tests/upstream \
  *     test_images/Rondo-MuzioClementi-0.png test_images/Rondo-MuzioClementi-1.png test_images/Rondo-MuzioClementi-2.png
  *
  * The models are ours, from `npm run omr:fetch-models` (the 2m detector); they
- * are the files MusicOCR's own model script makes. For every image it writes
+ * are the files MusicOCR's own model script makes. They run on the
+ * onnxruntime-web fetched beside them (in `<modelsDir>/../onnxruntime-web`), on
+ * one thread, as MuSemantiQ runs them: two runtimes agree only to about 1e-6,
+ * which can swap two detections of equal rounded confidence, and with the same
+ * runtime `readPageFromImage` gives these files byte for byte. For every image it writes
  * `<name>.tap.json` (the tree) and `<name>.musicxml` (what MusicOCR writes from
  * it, to compare pitches and rhythms against). Both are deterministic: two runs
  * give the same bytes.
@@ -32,6 +36,12 @@
  * and each event read from the page carries the evidence model's confidence for
  * it. The onset distributions (`dist`) are left out: they are large and the
  * reading does not use them.
+ *
+ * It also writes `<name>.tokens.json`: the evidence model's reading of every
+ * symbol (`rd.tok`, as `[ symbol, reading ]` pairs) and the bar lines the
+ * revision added (`rd.revised`, or null). With the detections in
+ * test/omr-tests/layouts/expected, they are all the decoder needs, so it is
+ * checked without the models.
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -40,11 +50,28 @@ import { detectPage } from '../src/pipeline/copisteria/detect.js'
 import { dropFingerings } from '../src/pipeline/copisteria/fingerings.js'
 import { readRevised } from '../src/pipeline/copisteria/read.js'
 import { write, writeTree } from '../src/pipeline/copisteria/write.js'
-import { loadGrayPng, loadModels } from './copisteria-node.mjs'
+import { readFileSync } from 'node:fs'
+import { createModels, META_FILE, modelFiles } from '../src/pipeline/copisteria/runtime.js'
+import { rgbaToGray } from '../src/pipeline/copisteria/image.js'
+import { PNG } from 'pngjs'
 
 const [ modelsDir, outDir, ...images ] = process.argv.slice(2)
 mkdirSync(outDir, { recursive: true })
-const { models, meta } = await loadModels('2m', modelsDir)
+const runtimeDir = join(modelsDir, '../onnxruntime-web/')
+const ort = await import(join(runtimeDir, 'ort.wasm.min.mjs'))
+ort.env.wasm.wasmPaths = runtimeDir
+ort.env.wasm.numThreads = 1
+const metaFile = JSON.parse(readFileSync(join(modelsDir, META_FILE), 'utf8'))
+const meta = { ...metaFile, detector: metaFile.detectors['2m'], size: '2m' }
+const sessions = {}
+for (const [ role, name ] of Object.entries(modelFiles('2m'))) {
+  sessions[role] = await ort.InferenceSession.create(new Uint8Array(readFileSync(join(modelsDir, name))))
+}
+const models = createModels(ort, sessions, meta)
+const loadGrayPng = (file) => {
+  const png = PNG.sync.read(readFileSync(file))
+  return { gray: rgbaToGray(png.data, png.width, png.height), width: png.width, height: png.height }
+}
 
 const fraction = (value) => value && typeof value === 'object' && 'n' in value && 'd' in value
   ? `${value.n}/${value.d}`
@@ -156,5 +183,12 @@ for (const image of images) {
   const name = basename(image, '.png')
   writeFileSync(join(outDir, `${name}.tap.json`), JSON.stringify(dump))
   writeFileSync(join(outDir, `${name}.musicxml`), musicXml)
+  const plainOnly = (key, value) => {
+    if (ArrayBuffer.isView(value) || value instanceof Map || value instanceof Set) {
+      throw new Error(`${name}: a token reading holds a ${value.constructor.name} at "${key}"; JSON would lose it`)
+    }
+    return value
+  }
+  writeFileSync(join(outDir, `${name}.tokens.json`), `${JSON.stringify({ revised: rd.revised ?? null, tokens: [ ...rd.tok ] }, plainOnly)}\n`)
   console.log(`${name}: ${milliseconds} ms, ${dump.measures.map((one) => one.length)} measures, ${dump.spans.length} spans`)
 }

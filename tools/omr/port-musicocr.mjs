@@ -9,9 +9,13 @@
  *
  *   node tools/omr/port-musicocr.mjs <upstream src/pipeline/copisteria> [module…]
  *
- * With no modules named, it ports all of PLAN. A file it wrote before is
- * written again; a file it did not write is never touched, so what was done to
- * the port by hand afterwards is not lost silently: the tool stops instead.
+ * With no modules named, it ports all of PLAN. A module with a `cut` is
+ * ported only as far as one of its functions needs, up to a given statement
+ * (see write in PLAN).
+ *
+ * A file it wrote before is written again; a file it did not write is never
+ * touched, so what was done to the port by hand afterwards is not lost
+ * silently: the tool stops instead.
  *
  * Every file says where it came from, as the Apache-2.0 license of copisteria
  * asks of changed files; src/omr/NOTICE has the rest.
@@ -47,7 +51,19 @@ const PLAN = [
   { module: 'ink', folder: 'frontEnd' },
   { module: 'links', folder: 'frontEnd', rename: { decode: 'decodeLinks', prob: 'linkProbability' } },
   { module: 'staves', folder: 'frontEnd', rename: { makeStaff: 'makeStaffFromLines' } },
-  { module: 'front', folder: 'frontEnd', rename: { makeStaff: 'makeStaffFromBoxes' } }
+  { module: 'front', folder: 'frontEnd', rename: { makeStaff: 'makeStaffFromBoxes' } },
+  { module: 'features', folder: 'evidence' },
+  { module: 'read', folder: 'evidence' },
+  { module: 'durations', folder: 'reader' },
+  { module: 'revise', folder: 'reader' },
+  /*
+    write.js decodes the page and then writes it as MusicXML, both in
+    writeTree. Only the decoding is wanted: writeTree up to the statement `at`,
+    the point MuSemantiQ's reading is taken at (src/omr/reading/readingShape.md).
+    That part is src/omr/reader/decodePageTree.js, adapted by hand; from write.js,
+    only what it needs is ported, and nothing of xml.js.
+  */
+  { module: 'write', folder: 'reader', cut: { unit: 'writeTree', at: 'for (const n of barEnds) {' }, ignoreImports: [ 'xml' ] }
 ]
 
 const [ upstreamDir, ...only ] = process.argv.slice(2)
@@ -107,26 +123,69 @@ const unitOf = (module, name) => {
   return found
 }
 
+/*
+  Every reference inside [start, end) of a module to a name of the module: one
+  of its declarations, or an import (but not from an ignored module).
+*/
+function referencesIn (module, start, end) {
+  const moduleScope = module.scopeManager.globalScope.childScopes.find((scope) => scope.type === 'module')
+  const ignored = module.plan.ignoreImports || []
+  const references = []
+  const visit = (scope) => {
+    for (const reference of scope.references) {
+      const [ from, to ] = reference.identifier.range
+      const name = reference.identifier.name
+      if (from >= start && to <= end && reference.resolved && reference.resolved.scope === moduleScope &&
+        !(module.imports.has(name) && ignored.includes(module.imports.get(name).module))) {
+        references.push(reference)
+      }
+    }
+    scope.childScopes.forEach(visit)
+  }
+  visit(moduleScope)
+  return references
+}
+
+/*
+  For a module with a cut, the declarations the kept part of the cut one needs,
+  directly or through others of the module. The rest is not ported.
+*/
+function declarationsNeeded (module) {
+  const { unit: cutName, at } = module.plan.cut
+  const cutUnit = module.units.find((unit) => unit.name === cutName)
+  const [ start ] = cutUnit.declaration.range
+  const cutAt = module.source.indexOf(at, start)
+  if (cutAt === -1) {
+    throw new Error(`${module.plan.module}: "${at}" is not in ${cutName}`)
+  }
+  const needed = new Set()
+  const queue = [ [ start, cutAt ] ]
+  while (queue.length > 0) {
+    const [ from, to ] = queue.pop()
+    for (const reference of referencesIn(module, from, to)) {
+      const name = reference.identifier.name
+      const unit = module.units.find((one) => one.name === name)
+      if (!module.imports.has(name) && unit && unit !== cutUnit && !needed.has(unit)) {
+        needed.add(unit)
+        queue.push(unit.declaration.range)
+      }
+    }
+  }
+  return needed
+}
+
 const written = []
 for (const [ moduleName, module ] of modules) {
   if (only.length > 0 && !only.includes(moduleName)) {
     continue
   }
-  const moduleScope = module.scopeManager.globalScope.childScopes.find((scope) => scope.type === 'module')
+  const kept = module.plan.cut ? declarationsNeeded(module) : null
   for (const unit of module.units) {
-    const [ start, end ] = unit.declaration.range
-    // Every reference inside this declaration to a name of the module: another declaration, or an import.
-    const references = []
-    const visit = (scope) => {
-      for (const reference of scope.references) {
-        const [ from, to ] = reference.identifier.range
-        if (from >= start && to <= end && reference.resolved && reference.resolved.scope === moduleScope) {
-          references.push(reference)
-        }
-      }
-      scope.childScopes.forEach(visit)
+    if (kept && !kept.has(unit)) {
+      continue
     }
-    visit(moduleScope)
+    const [ start, end ] = unit.declaration.range
+    const references = referencesIn(module, start, end)
     const needed = new Map()
     const renames = []
     for (const reference of references) {

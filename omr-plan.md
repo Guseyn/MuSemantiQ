@@ -450,6 +450,47 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M5 done: first image → MSQ, end to end.**
+  - Ported with the same tool:
+    - `features` and `read` (the evidence model over windows of systems, and `readRevised`) into
+      `src/omr/evidence`;
+    - `durations`, `revise` (missed bar lines) and the decoding half of `write` into
+      `src/omr/reader`.
+    - That makes 95 more files.
+  - **The decoder stops at the tap.**
+    - Upstream's `writeTree` decodes the page and writes MusicXML in one function.
+    - `src/omr/reader/decodePageTree.js` is that function up to the statement where the tap was
+      (`tools/omr/musicocr-tap.patch`), adapted by hand. It drops only the MusicXML header lines,
+      the `title` option and `usedIds`, and returns `{ built, drawn, plans, groups, barEnds }`.
+    - The tool's new `cut` ports from `write.js` only what that part needs, so no MusicXML code
+      and no `xml.js` come in.
+  - New:
+    - `describeDecodedPage(rd, tree, source)`: the tap dumper's conversion to plain JSON, moved
+      into `src`;
+    - `readPageFromImage(image, { models, meta, source, onProgress })` → `{ decoded, reading }`.
+      It runs detect, drops fingerings, then `readRevised`, `decodePageTree`, `createReading`.
+      `translateReadingToMsq` (M2) makes the MSQ.
+  - **The reference was remade on onnxruntime-web, one thread** (`dump-musicocr-tap.mjs`), as in
+    M4.
+    - On onnxruntime-node, page 0 had the two swapped detections, and page 1 one confidence that
+      was 1/10000 off. In the readings, that changed one symbol index and one duration
+      confidence, 0.4194 → 0.4193. The MSQ didn't change.
+    - With the same runtime, the port gives the decoded pages byte for byte.
+  - Tests (101 checks):
+    - **decoder, for each page, no models:** the reference detections, plus the evidence model's
+      reading of every symbol recorded upstream (`upstream/<page>.tokens.json`, about 220 KB a
+      page, with `rd.revised`), go through `build`, `decodePageTree` and `describeDecodedPage`.
+      The result must equal `<page>.tap.json`. Changing one rhythm constant fails it.
+    - **image to msq, for each page, needs models:** image → decoded page, which must equal the
+      tap, → reading → MSQ, which must equal `msq/expected`.
+    - Coverage without models: 90.0 % of lines. `evidence` (32 %) and `detector` (31 %) only run
+      with the models.
+  - Speed: **about 7.5 s for a 600×800 page** in Node on one thread: the detector twice, then the
+    evidence model, also twice for the bar revision. That's over the §3 budget of 5 s. M7
+    measures it properly: threads, the browser, and what runs twice.
+  - Photo preprocessing (M3's orientation and illumination) isn't in `readPageFromImage`. Clean
+    scans read best untouched. The API (M6) applies it as an option.
+
 - **M4 done.**
   - **Ported, not rewritten.** `tools/omr/port-musicocr.mjs` takes MusicOCR's `py`, `vocab`,
     `taxonomy`, `image`, `runtime`, `detect`, `fingerings`, `ink`, `links`, `staves` and `front`

@@ -2,13 +2,15 @@
 
 What MusicOCR's port of copisteria decodes from three printed pages, dumped at
 the point where its writer would start MusicXML — the point the reading is
-defined at (`src/omr/reading/readingShape.md`). They are what `createReading`
-is checked against, and they need no models and no network to use.
+defined at (`src/omr/reading/readingShape.md`). They are what `createReading`,
+the ported decoder and the whole recognizer are checked against; all but the
+last need no models and no network.
 
 | File | What it is |
 | --- | --- |
 | `<page>.tap.json` | the decoded tree (`built`), its spans, parts and systems, with the evidence model's confidence on every event |
 | `<page>.musicxml` | what MusicOCR writes from that same tree, to compare pitches and rhythms against |
+| `<page>.tokens.json` | the evidence model's reading of every symbol, and the bar lines the revision added: with the detections in `../layouts/expected`, what the decoder starts from |
 
 ## The pages
 
@@ -30,7 +32,7 @@ checked on them (`../layouts/`, made by `tools/omr/dump-musicocr-layout.mjs`).
   `pauldubois98/musicocr-models` at `049d45cf85545b169392bc4376b7cf0570408f44`
   (`npm run omr:fetch-models`).
 - MusicOCR's fingering filter on, as the recognizer will have it.
-- onnxruntime-node 1.31.1, on CPU. About 1.7 s a page.
+- onnxruntime-web 1.31.1 (the WebAssembly build), on one thread, as MuSemantiQ runs it.
 
 Two runs give the same bytes. To make them again, follow the header of
 `tools/omr/dump-musicocr-tap.mjs`; do that only when one of the pins above
