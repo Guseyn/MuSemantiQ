@@ -59,11 +59,15 @@ src/
     font/                  the music fonts as JavaScript tables
     lib/                   vendored opentype.js and svgpath
   midi/                    the page schema as MIDI; vendored @tonejs/midi and midi-file in lib/
+  omr/                     sheet music recognition, image → MSQ (in progress, see omr-plan.md)
+    omrModelSources.js     the models it uses, pinned by revision and SHA-256
+    model/                 the models themselves, not tracked: npm run omr:fetch-models
+    reading/               the contract between recognition and the page schema
 web-components/            the msq-* elements and the editor
 showdown-extensions/       msq-… fenced blocks in markdown
 tools/                     the font and sound font generators
 scripts/                   tests, copying, setup and docs scripts (run them with npm)
-test/                      visual-tests/, audio-tests/, serializer-tests/
+test/                      visual-tests/, audio-tests/, serializer-tests/, omr-tests/
 browser-app/               the example app in the browser
 cli-app/                   the example app in the terminal
 dev-tools/                 the app for working on MSQ itself
@@ -164,6 +168,10 @@ npm run web-components:update               # copies web-components/ into every 
 npm run watch:src                           # keeps copying src/ while you work
 npm run watch:web-components                # keeps copying web-components/ while you work
 npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for your own app
+
+# sheet music recognition (in progress)
+npm run omr:fetch-models                    # the models, into src/omr/model/ (2m detector, ~16 MB)
+npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
 
 # docs
 npm run docs:pipeline                       # redraws the "How it works" pictures on the landing page

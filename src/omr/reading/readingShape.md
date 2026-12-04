@@ -1,0 +1,257 @@
+# The reading: what recognition hands to the mapper
+
+The contract between the two halves of `src/omr/`. Everything before it — image
+decoding, the detector, the front end, the evidence model, the rhythm decoder —
+ends in one **reading** per page. Everything after it — `pageSchema/`, the
+serializer — starts from one. Neither side needs to know how the other works.
+
+A reading is plain JSON: no classes, no `Map`, no fractions as objects. It is
+what `diagnostics.reading` returns, what `<page>.omr.json` holds, and what the
+mapper's golden fixtures in `test/omr-tests/readings/` are written in.
+
+**Version 1.** `readingVersion` is `1`. Any change that a reading of version 1
+would not survive — a field renamed, removed, or given another meaning — makes
+it `2`, and the mapper says which versions it reads.
+
+## Where it comes from
+
+The recognizer is an adaptation of MusicOCR's JavaScript port of copisteria
+(see `src/omr/omrModelSources.js` for the pinned commits). Its writer,
+`writeTree` in `write.js`, does all of the decoding — the meter, a per-voice
+rhythm Viterbi, accidentals, ties, slurs, beams — into an in-memory tree
+called `built`, and only then turns that tree into MusicXML.
+
+The reading is taken **from `built`, at the point where MusicXML would start**
+(after `attach()` and the measure-length `chop()`). Everything the reader
+decided is in it; nothing MusicXML-specific (divisions, `<forward>`, part ids)
+is. `createReading` (M5) is the function that does this, and the upstream
+dumps in `test/omr-tests/upstream/` are `built` at that same point, so it can
+be checked against them.
+
+## The shape
+
+```js
+{
+  readingVersion: 1,
+  source: {
+    image: 'page-03.png',       // a name for diagnostics, or null
+    width: 2480, height: 3508,  // of the image as given, in pixels
+    staffSpace: 22.4             // median distance between staff lines, in pixels
+  },
+  models: {                      // from src/omr/model/onnx/manifest.json
+    repository: 'pauldubois98/musicocr-models',
+    revision: '049d45cf…',
+    detector: '2m'
+  },
+
+  parts: [ { staveCount: 2 } ],               // instruments, top to bottom
+  groups: [ { firstPart: 0, lastPart: 1, symbol: 'brace' } ],
+  systems: [ { firstMeasure: 0, measureCount: 6 } ],
+
+  measures: [ Measure ],                      // in page order
+  spans: [ Span ]                             // what runs between events
+}
+```
+
+### Parts, groups and systems
+
+- **`parts`**: one per instrument line, top to bottom, with how many staves it
+  has (a piano is one part of two staves). The reader groups staves into parts
+  by their braces and by how systems line up; a part is the same instrument on
+  every system of the page.
+- **`groups`**: the brackets and braces drawn across parts at the left of a
+  system. `symbol` is `brace`, `bracket` or `line`.
+- **`systems`**: the lines of music on the page, in order, each as a run of
+  measures. The mapper keeps these as MSQ page lines (`new line`), so the MSQ
+  lines up with the paper.
+
+### Measure
+
+A measure is one column of the page: the same bar on every staff of a system.
+
+```js
+{
+  system: 0,                    // index into systems
+  length: '3/2',                // in quarter notes, as decided by the reader
+  staves: [ Stave | null ]      // every stave of every part, in part order:
+                                // part 0's staves, then part 1's, …
+}
+```
+
+A stave is `null` when that part has no staff in this system (an instrument
+left out of a system to save room).
+
+### Stave (one stave of one measure)
+
+```js
+{
+  part: 0, staveInPart: 1,
+  clef: 'F4',                   // in force at the start of the measure
+  clefAtEnd: null,              // a clef changed inside the measure, if any
+  key: 1,                       // fifths: -7…7, +1 is one sharp
+  time: '3/8',                  // 'n/d', or 'other' when the reader could not tell
+  timeShown: true,              // the time signature is printed in this measure
+  barLines: { start: null, end: 'double' },
+  endings: [ '1' ],             // volta labels over this measure: '1'…'9', or 'x'
+  measureRest: false,           // a whole-measure rest
+  multiRest: null,              // a rest of several measures (count, if known)
+  repeatsPrevious: false,       // a measure-repeat sign
+  directions: [ Direction ],
+  voices: [ { voice: 1, events: [ Event ] } ]
+}
+```
+
+- **Clefs**: `G2` (treble), `F4` (bass), `C3` (alto), `C4` (tenor), `C1`
+  (soprano), `C2` (mezzo-soprano), `C5` and `F3` (baritone), `F5`, `G1`, the
+  octave clefs `G2_8b`, `G2_8a`, `G2_15b`, `G2_15a`, `F4_8b`, `F4_8a`,
+  `F4_15b`, `F4_15a`, and `perc`.
+- **Bar lines**: `start` is `null` or `repeatStart`. `end` is `null` (a plain
+  one), `double`, `final`, `repeatEnd`, `dashed` or `dotted`.
+- **Voices** are numbered as the reader numbered them (1…8), and listed in
+  that order. Voice numbers are per stave: voice 1 of the upper stave and
+  voice 1 of the lower one are different voices.
+
+### Event (one unit of a voice)
+
+```js
+{
+  id: 17,                       // unique on the page
+  kind: 'note',                 // 'note' | 'rest' | 'measureRest' | 'gap'
+  type: 'eighth',               // see below; null for 'measureRest' and 'gap'
+  dots: 0,
+  duration: '1/2',              // in quarter notes, after dots and tuplet
+  onset: '1/2',                 // from the start of the measure, in quarter notes
+  tuplet: { actual: 3, normal: 2, bracket: 'start' },   // or null
+  grace: null,                  // null | 'acciaccatura' | 'appoggiatura'
+  stem: 'down',                 // 'up' | 'down' | null when the reader did not say
+  beams: [ { level: 1, value: 'begin' } ],
+  notes: [ Note ],              // a chord has several; a rest has none
+  marks: [ 'staccato' ],
+  arpeggiate: false,
+  copied: false,                // repeated by a measure-repeat sign, not printed
+  x: 188.35,                    // horizontal position on the page, in pixels
+  symbol: 34,                   // the detection it was read from; null if none
+  confidence: Confidence        // null for copied events and gaps
+}
+```
+
+- **`type`**: `long`, `breve`, `whole`, `half`, `quarter`, `eighth`, `16th`,
+  `32nd`, `64th`, `128th`, `256th`.
+- **`gap`**: time in a voice with nothing printed in it, which the rhythm
+  decoder found from the onsets of what comes after. It has a `duration` and
+  no `type`.
+- **`measureRest`** takes the whole measure. Its `duration` is the measure's
+  `length`.
+- **`tuplet`**: `actual` notes in the time of `normal`, so a triplet is
+  `{ actual: 3, normal: 2 }`. `bracket` is `start` on the first event of a run,
+  `stop` on its last, and `null` between them.
+- **`grace`**: `acciaccatura` is the one with a slash through its stem.
+- **`beams`**: one entry per beam level the event takes part in. `value` is
+  `begin`, `continue`, `end`, `forward hook` or `backward hook`.
+- **`marks`**: `staccato`, `staccatissimo`, `accent`, `strongAccent`,
+  `tenuto`, `softAccent`, `fermata`, `upBow`, `downBow`, `harmonic`,
+  `openString`, `stopped`, `snapPizzicato`, `trill`, `mordent`, `breath`,
+  `caesura`.
+
+### Note (one pitch of a unit)
+
+```js
+{
+  id: 31,                       // unique on the page, apart from event ids
+  step: 'F', octave: 3,         // scientific pitch: C4 is middle C
+  alter: 1,                     // the pitch as sounding, in semitones: -2…2
+  accidental: null,             // the sign printed beside it, if one is
+  unpitched: false,             // a percussion note
+  confidence: { presence: 0.9997, pitch: 0.9996 }
+}
+```
+
+- **`alter`** is what the note sounds, after the key signature and earlier
+  accidentals in the measure. **`accidental`** is only what is printed:
+  `sharp`, `flat`, `natural`, `doubleSharp`, `doubleFlat`, `naturalSharp`,
+  `naturalFlat`, or `null`. MSQ needs both: it writes the printed sign and
+  works out the rest itself.
+
+### Direction (something placed by a measure, not by a note)
+
+```js
+{ kind: 'dynamic', value: 'p', below: true, atEvent: 17 }
+{ kind: 'clef', clef: 'F4', beforeEvent: 22 }
+{ kind: 'segno', atEvent: 17 }
+{ kind: 'coda', atEvent: 17 }
+```
+
+`value` of a dynamic is one of `p pp ppp pppp ppppp mp mf f ff fff ffff fffff
+fp fz sf sfz sffz sfp sfpp rf rfz pf`. The reader places these by their x
+position; `createReading` attaches each to the event nearest to it in the
+same stave, so the mapper never deals in pixels.
+
+### Span (something that runs from one event to another)
+
+```js
+{ kind: 'tie', from: 31, to: 40 }                     // note ids
+{ kind: 'slur', from: 17, to: 22 }                    // event ids
+{ kind: 'hairpin', type: 'crescendo', below: true, from: 17, to: 22 }
+{ kind: 'octave', size: 8, direction: 'up', from: 17, to: 22 }
+{ kind: 'pedal', from: 17, to: 22 }
+```
+
+- **`tie`** joins two notes of the same pitch, the second the next one of that
+  pitch in its voice — possibly in the next measure, or on the next system.
+- **`octave`**: `direction` `up` is played an octave higher than written
+  (an `8va` above the staff), `down` lower.
+- The two ends of a span can be on different systems of the page. A span
+  from one page to the next cannot be in a reading: a reading is one page.
+  `translateImagesToMsqPages` carries open ties and slurs over a page break.
+
+### Confidence
+
+```js
+{
+  presence: 0.9998,   // the symbol is really there
+  symbol: 0.9999,     // what kind of symbol it is (its class)
+  duration: 1,        // its dots and tuplet
+  voice: 1,           // which voice it belongs to
+  onset: 0.97         // where in the measure it starts; null if not decoded
+}
+```
+
+Each is a probability (0…1) from the evidence model: the final reading's,
+after the context of the neighbouring systems was taken into account. A
+note's own `presence` and `pitch` are on the note. The mapper turns any value
+under `options.confidenceCommentThreshold` into a comment in the MSQ, naming
+which part of the reading it was unsure of.
+
+## From `built` to a reading
+
+What `createReading` (M5) does to each part of the upstream tree:
+
+| Reading | Upstream (`write.js` at the tap point) |
+| --- | --- |
+| `parts`, `groups` | `planParts(rd)`, `partGroups(rd, plans)` |
+| `systems` | `rd.layout.systems`, measures counted per system |
+| `measures[i].length` | `columnLengths(built)` |
+| `staves[j]` | `built[part][i].staves[k]`, flattened |
+| `clef`, `key`, `time` | `staff.state` (`barState`) |
+| `clefAtEnd`, `barLines`, `endings`, `measureRest`, `multiRest`, `repeatsPrevious`, `timeShown` | `staff.marks` (`endClef`, `left`, `right`, `endings`, `multirest`, `repeatBar`, `meter`) |
+| `voices` | `staff.voices` (a `Map` of voice → events) |
+| an `event` | an `event()` record, upstream chord members (`chord: true`) folded into the event before them as more `notes` |
+| `duration`, `onset` | `dur`, `onset` (`Fraction`s, written `'n/d'`) |
+| `tuplet` | `tup` and `tupletMark` |
+| `notes[k].accidental` | `accidental` (MusicXML names, renamed) |
+| `marks` | `marks` (detector classes, renamed) |
+| `directions` | `staff.dirs` (`dyn`, `clef`) and `pre` (`segno`, `coda`) |
+| `spans` | `drawn` (`tie`, `slur`), `dirs` `wedge` start and stop, `pre`/`post` `octave` and `pedal` |
+| `confidence` | `rd.tok.get(symbol)`: `real.p`, `cls.p`, `pos.p`, `dots.p`·`tup.p`, `voice.p`, `onset_p` |
+
+## What is not in version 1
+
+The detector finds more than the reader decodes. These are left out of the
+reading for now, because the upstream writer does not place them, and are
+listed in `classCoverage.md`:
+
+- glissandos, single-note and two-note tremolos;
+- quarter-tone and arrow accidentals;
+- tablature, and percussion beyond unpitched notes;
+- any text: tempo, words, lyrics, titles, instrument names, and the count of
+  a multi-measure rest. These come with OCR (`textBlocks`), later.

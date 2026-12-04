@@ -154,6 +154,12 @@ src/midi/sound-banks/*
 src/midi/magenta-sound-font/*
 !src/midi/magenta-sound-font/.gitinfo
 
+# The recognition models (src/omr): ONNX exports downloaded by
+# `npm run omr:fetch-models`, pinned in src/omr/omrModelSources.js. Too large to
+# track (the 28m detector is over 100 MB) and reproducible from the pin.
+src/omr/model/*
+!src/omr/model/.gitinfo
+
 # What a generator wrote while it ran, kept so a failed render can be read back.
 .generator-logs/
 browser-app/web-app/static/magenta-sound-font/
