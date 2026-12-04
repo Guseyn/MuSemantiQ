@@ -1,0 +1,42 @@
+comment: "
+An endpoint can name the measure and stave it belongs to, which is how a
+span reaches across a system.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed, with stem up
+stave
+1/4 c3, with stem up
+1/4 e3, with stem up
+
+measure
+stave
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+stave
+1/4 g3, with stem up
+1/4 c, with stem up
+
+slur
+starts at unit 1 in measure 2 on stave 1
+goes through unit 3 in measure 2 on stave 1
+finishes at unit 4 in measure 3 on stave 1
+
+glissando
+starts at unit 2 in measure 2 on stave 2
+finishes at unit 1 in measure 3 on stave 2
+
+crescendo up
+starts with "p" at unit 1 in measure 2
+finishes with "f" at unit 4 in measure 3

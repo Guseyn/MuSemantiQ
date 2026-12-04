@@ -1,0 +1,14 @@
+comment: "
+Grace notes, beamed together and slurred into the note they decorate.
+A crushed grace carries the slash through its stem.
+"
+measure
+stave
+treble clef
+1/8 g, is grace, beamed with next, with stem up
+1/8 a, is grace, beamed with next, with stem up
+1/4 b, not beamed, with stem up
+1/8 c5, is crushed grace, with stem up
+1/4 d5, with stem up
+
+slur in measure 1 from unit 1 to unit 3

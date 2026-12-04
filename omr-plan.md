@@ -1,0 +1,467 @@
+# Plan: Sheet music (image/photo/PDF) → MSQ — revised
+
+> This revision is the original plan with the review fixes built in.
+> Changes from the original are marked **[new]** or **[changed]**.
+
+## 0. Goal
+
+A new `src/omr/` module tree. It takes an image, photo or PDF of **printed** sheet music and returns
+MSQ text, so that existing scores can be digitized quickly instead of being retyped by hand.
+
+- **In scope:** musical content — pitches, rhythm, structure, spans and marks.
+- **Out of scope:** visual styling.
+- **Out of scope:** handwriting. copista is built for printed music only.
+
+**[new] Success is measured, not assumed:**
+- The end-to-end metric is OMR-NED, a note-level edit distance between the produced MSQ and the
+  ground truth. It is reported per fixture set (§7).
+- Targets for v1:
+  - Rendered pages: ≤ 5 % note error.
+  - Real scans: ≤ 15 % note error (copista-2m publishes 14.5 %).
+  - Every output parses, and `isPageSchemaValid` returns true for 100 % of inputs.
+- The product metric is "minutes of manual correction per page". It is measured by hand on 5
+  pages at M6 and again at M9.
+
+```
+image/photo/PDF ──► grayscale bitmap ──► [1] recognition ──► reading JSON
+                                                                 │
+MSQ text ◄── serialize() ◄── pageSchema ◄── [2] mapper ◄─────────┘   [3]
+```
+
+Hard constraints (unchanged):
+- Plain ES modules: **no build, no bundlers, no transpilers**; import maps only.
+- Code style identical to the rest of `src/`:
+  - One function per file, with the file named after the function and a default export.
+  - `'use strict'`, and `#msq/…` bare-specifier imports with `.js`.
+  - Prose/JSDoc headers.
+  - neostandard formatting: spaces inside brackets, no semicolons.
+
+## 1. Base project
+
+**copista / copisteria (KobiMusic)** is the base. Its code and weights are both Apache-2.0.
+
+**What it is:**
+- A symbol detector with 270 classes.
+- Geometry code that finds staves, systems and bars.
+- A 2M-param "evidence model" that corrects readings in the context of the whole page.
+- A deterministic reader that decodes the meter, runs a per-voice rhythm Viterbi and propagates
+  accidentals.
+
+**Weights (all on Hugging Face):**
+- `kobimusic/copista-2m`: about 8 MB.
+- `kobimusic/copista-28m`: about 115 MB.
+- `evidence-2m.pt`.
+- An ONNX mirror at `pauldubois98/musicocr-models`. **[new]** Its license must be confirmed
+  separately before it is used (see §5).
+
+**Reference port:** `pauldubois98/OpticalMusicRecognition` (MIT, JS).
+- **[changed]** Because it is MIT, we **adapt** its modules with attribution in `NOTICE`, instead
+  of doing a clean-room rewrite. Each adapted module is restyled to MSQ conventions: no Vite, one
+  function per file.
+- Its claimed parity with Python is verified on our fixtures before we use it as a reference to
+  test against (M2).
+
+### 1.1 [new] Search for alternatives with a JS port (Dec 2026)
+
+**Result: copista is still the best base.** No project runs OMR inference in hand-written JS. Every
+browser OMR runs ONNX models through onnxruntime-web, so a pure-JS forward pass (runtime A) would be
+new work in every case.
+
+| Candidate | JS port? | Weights / license | Output | Verdict |
+|---|---|---|---|---|
+| **MusicOCR** (`pauldubois98/OpticalMusicRecognition`), a copisteria port | Yes: the full pipeline in JS (front end, evidence, writer); networks via onnxruntime-web in a Worker | copista, Apache-2.0; app MIT; Verovio LGPL (not needed by us) | MusicXML; intermediate shape undocumented | **Use.** Claims byte-for-byte parity with the Python original. On phone photos it reports 97.9 pitch F1 and 94.7 pitch+rhythm F1 (copista-2m) |
+| Sheet to Sound (pianomode.com), an oemer port | Yes, closed site, no repo | oemer MIT; ~127 MB; weights license unstated | MusicXML/MIDI | No. oemer scores 36.7 pitch F1 and 1.3 pitch+rhythm F1 in MusicOCR's own comparison |
+| homr-web (used by `romanzdk/zahraj-mi`) | Yes, onnxruntime-web | **AGPL-3.0**; 100–160 MB | MusicXML | No: the license |
+| NoteLens (`mendicelliangelo/NoteLens`) | Pure JS, classical (no ML) | license unstated; 0 stars, 4 commits | MusicXML/MIDI | No: unproven; polyphony unclear |
+| Luckolite Score-OMR | No (Java decoder + Python) | Apache-2.0 | JSON/MusicXML | Fallback only |
+
+**What this changes in the plan:**
+- M4–M5 become "adapt MusicOCR's JS modules", not "port copisteria from Python". This is the
+  largest time saving in the plan.
+- **Tap point:** take the reading **just before MusicOCR's MusicXML writer** (after the meter,
+  rhythm Viterbi and accidental decoding). Its intermediate data is not documented, so M1 must
+  read the code and write that shape down as `readingShape.md`. The fallback is to parse its
+  MusicXML output, which loses geometry and confidence and is worse for §2.5.
+- Drop Verovio (LGPL) and Vite. Keep only onnxruntime-web (MIT) for runtime B.
+- Its app-specific "fingering filter" (it drops tuplet numbers that were misread as fingerings)
+  improved pitch+rhythm F1 from 84.0 to 94.7. Keep it.
+- Pure-JS inference (runtime A, M8) is still the only part nobody has built. Treat it as
+  optional; the gate in §2.1 still applies.
+
+Rejected alternatives: Polyphonic-TrOMR, gregology, Luckolite (fallback), homr/homr-web/Audiveris
+(AGPL), oemer and its ports (weak accuracy), NoteLens (unproven), and VLMs.
+
+## 2. Architecture of `src/omr/`
+
+Import-map entries **[changed — all four places]**:
+- `package.json` `imports`: `"#msq/omr/*": "./src/omr/*"`.
+- `browser.importmap`: `"#msq/omr/": "/js/msq/omr/"`.
+- `worker.importmap`: already covered by `"#msq"`. Check that `copy-msq-into-apps.js` and
+  `create-msq-worker.js` pick up `src/omr/**/*.js`.
+- `eslint.config.js`: ignore `src/omr/lib/**` and `src/omr/model/**`.
+
+```
+src/omr/
+  api.js
+  translateImageToMsq.js          // bitmap → { msqText, reading, pageSchema, diagnostics }
+  translateImagesToMsqPages.js    // multi-page; threads state across pages
+  setupOmrModels.js               // [new] loads models from a modelConfig (paths in Node, URLs in browser)
+  node/
+    translateFilesToMsqPageFiles.js // [new] Node only: one .msq file per page (+ optional all-pages file)
+  input/
+    decodeImageToGrayscale.js     // dispatch browser (canvas) / Node
+    decodePngToGrayscale.js       // node:zlib; palette/16-bit/alpha/interlace or clear error [new]
+    decodeJpegToGrayscale.js      // vendored jpeg-js; applies EXIF orientation [new]
+    renderPdfPagesToGrayscale.js  // vendored pdf.js (browser)
+  vision/
+    correctPageOrientation.js     // [new] deskew + 90°/180° rotation
+    flattenIllumination.js        // [new] adaptive background normalization for photos
+    estimateStaffSpace.js
+    resizeSoStaffSpaceIs.js       // Lanczos → staff-space 10.6 px
+  detector/
+    runDetector.js                // shared interface
+    onnx/                         // runtime B — built FIRST
+    purejs/                       // runtime A — later track (M8)
+  frontEnd/                       // box merging, staves, systems, bars, staff groups (braces/brackets) [changed]
+  evidence/
+    runEvidenceModel.js
+    applyEvidenceToReadings.js
+  reader/
+    decodeMeter.js
+    decodeRhythm.js
+    applyAccidentals.js
+    decodeTiesTupletsOnsets.js
+  reading/
+    createReading.js              // documented, versioned shape ("readingVersion": 1) [new]
+    readingShape.md               // [new] the contract between recognition and mapper
+  pageSchema/
+    buildPageSchemaFromReading.js
+    calculateNoteParamsFromStaffPosition.js
+    calculateVoiceParams.js
+    calculateStemDirections.js    // [new]
+    calculateBeamGroups.js        // [new]
+    calculateInstrumentLines.js   // [new] staff groups → instrument lines
+    repairInconsistentMeasures.js // [new] see §2.4
+    collectLowConfidenceComments.js // [new] see §2.5
+  model/                          // NOT in git — npm run omr:fetch-models
+    loadModelArtifact.js
+  lib/                            // vendored: jpeg-js, pdf.js, onnxruntime-web (+ .wasm)
+```
+
+### 2.1 Step 1 — recognition
+- Preprocessing, geometry and decoding are plain JS.
+- **[changed] Two runtimes, built in sequence:**
+  1. **B. ONNX first.** onnxruntime-web is vendored and loads the original `.onnx` files. This is
+     the fastest route to a working pipeline.
+  2. **A. Pure-JS forward pass** comes afterwards, on a separate track. It removes the
+     onnxruntime dependency once it reaches the same results.
+- `scripts/omr-compare-inference.js` compares the two runtimes when A lands.
+- **Gate before writing A:** list the op set the detector actually uses (from the ONNX graph). Then
+  estimate pure-JS latency for one A4 page at 300 dpi. If it is over the budget in §3, A becomes 2m-only.
+
+### 2.2 Step 2 — reading JSON → pageSchema
+Same mappings as before:
+- Staff position, clef and accidentals → pitch.
+- Onsets and durations → `unitDuration` / `numberOfDots`.
+- Bars → `measuresParams`.
+- Per-bar clef, key and meter, including `clefBefore` and `keySignatureBefore`.
+- Spans → shared `key` stamps.
+- Symbols → articulation, tremolo, arpeggio, parentheses and grace notes.
+
+**[new] Fields MSQ needs that the reading may not supply.** Each has a rule:
+
+| MSQ need | Rule |
+|---|---|
+| Stem direction | from the detector's stem attribute; otherwise derived from staff position and voice |
+| Beam groups | from detected beams; otherwise the default beaming for the meter |
+| Line/system breaks | **keep the source layout** (one MSQ line per detected system), so the output lines up with the paper when you correct it |
+| Instruments / staves per instrument | braces and brackets → `calculateInstrumentLines`; unnamed instruments get numbered titles |
+| Pick-up (anacrusis) bar | a short first bar is kept as an incomplete measure and is not padded |
+
+**[new] Coverage is checked, not promised.** In M1, `copista-meta.json`'s 270 classes are listed
+against the pageSchema constructs in a table, `reading/classCoverage.md`. Only constructs the
+classes produce get mapped.
+
+**[changed] Symbol-based elements versus text-based elements:**
+- **Symbol-based**, so always available: notes, chords, rests, grace notes, accidentals, clefs,
+  key and time signatures, barlines, repeats, voltas, coda and segno, ties, slurs, tuplets,
+  articulations, symbol dynamics (`p`, `f`, hairpins), and whatever else the coverage table confirms.
+- **Text-based**, so available only when `textBlocks` (OCR boxes) are passed in: tempo words,
+  text dynamics, lyrics, titles and instrument names.
+
+### 2.3 Step 3 — serialize
+Call `serialize(pageSchema, customStyles, {}, comments)` from
+`src/language/serializer/serialize.js`, with default styles. Every output goes through
+`isPageSchemaValid` and is parsed back in tests.
+
+### 2.4 [new] Never fail, repair locally
+The mapper **never throws** on a reading. It always produces a valid schema:
+- A bar whose duration does not match the meter is padded with rests, or its last unit is trimmed.
+- An unmatched tie or slur end is dropped.
+- A voice whose onsets clash is split into a new voice.
+
+Every repair is recorded in `diagnostics.repairs` and also produces an MSQ comment.
+
+### 2.5 [new] Confidence shows up in the MSQ
+Low-confidence units get a comment through the existing `comments` argument of `serialize`, for
+example `// omr? pitch uncertain (0.42)`. The confidence comes from the detector and evidence
+log-probabilities. Corrections can then be done in any editor, not only a future UI. The
+threshold is set in `options.confidenceCommentThreshold` (default 0.6; `0` turns it off). The
+full per-element confidence is also returned in `diagnostics`.
+
+## 3. Input handling
+- **PNG/JPEG:** the browser uses `createImageBitmap` and a canvas. Node uses the `node:zlib` PNG
+  decoder and vendored jpeg-js. **[new]** EXIF orientation is applied. PNG variants that aren't
+  supported get a clear error.
+- **PDF:** pdf.js in the browser. Node accepts page images that are already rendered (open point 1).
+- **[changed] Photos:**
+  - `correctPageOrientation` (deskew and rotation) and `flattenIllumination` run before scale
+    normalization.
+  - Perspective/curvature dewarp is still out of scope (later: DocAligner).
+  - Photos are a **best-effort** input: they are measured but not gated in v1.
+- **Text:** the `textBlocks` input keeps copisteria's `texts.json` shape. Music reading works without it.
+- **[new] Performance budgets** (A4 page, 300 dpi, mid-range laptop):
+
+  | Runtime | Model | Target |
+  |---|---|---|
+  | ONNX / wasm | 2m | ≤ 5 s / page |
+  | ONNX / wasm | 28m | ≤ 20 s / page |
+  | Pure JS | 2m | ≤ 15 s / page |
+
+  Memory must stay at or under 1 GB in the browser. Large pages are run in tiles. The browser
+  defaults to the 2m model.
+
+## 4. Multi-page
+`translateImagesToMsqPages` carries the following from page to page:
+- Clef, key and meter.
+- **[new]** The instrument/staff mapping, so the same instrument keeps the same line and title.
+- **[new]** Open ties and slurs that cross the page break.
+
+Pages are joined with `====next page====`.
+
+## 5. Weights — downloaded by script, never committed
+`scripts/omr-fetch-models.js` (Node ≥ 22, `fetch` only):
+- Downloads into `src/omr/model/`, which is **gitignored**.
+  - `onnx/` holds the exports and `copista-meta.json`.
+  - `purejs/` is converted locally by `tools/omr/convert-onnx-weights.js` (from M8 on).
+- Accepts `--detector 2m|28m|both`. Downloads are idempotent and resumable, print their sizes,
+  and include the Apache-2.0 `NOTICE` file.
+- **[changed]** Each file is pinned by **both a Hugging Face revision (commit hash) and a SHA-256**.
+  `manifest.json` records the model name, version and revision. `diagnostics.models` reports them
+  back, so results can be reproduced.
+- **[new]** If the license of the third-party ONNX mirror can't be confirmed: export ONNX
+  ourselves, as a one-off in the optional Python parity path. Commit only the checksums and
+  host the file on our own HF repo.
+- npm scripts: `omr:fetch-models` and `omr:setup`. The README and dev-docs list it as a required
+  setup step.
+- `.gitignore` gets `src/omr/model/*` and `!src/omr/model/.gitinfo`, following the sound-bank
+  pattern.
+- **[new]** `scripts/setup-symlinks.js` links `src/omr/model` into
+  `browser-app/web-app/static/omr-model` and the dev-tools/docs equivalents, the same way fonts
+  are linked. `.gitignore` gets those paths too.
+
+## 6. API surface & integration
+1. **Native API**, in `src/omr/api.js`, re-exported from `src/api.js`:
+   - `setupOmrModels (modelConfig)` **[new]**. Node uses local paths by default. The browser
+     requires URLs, just like `setupFonts(fontConfig)`.
+   - `translateImageToMsq (bitmapOrFile, options)` returns
+     `{ msqText, reading, pageSchema, diagnostics }`.
+   - `translateImagesToMsqPages (bitmapsOrFile, options)`.
+   - `decodeImageToGrayscale`, `readBitmapFromImage`.
+   - **[new]** `options.onProgress(stage, fraction)` and `options.signal` (`AbortSignal`).
+   - **[new] Node only: write one file per page.**
+     - Call shape: `translateFilesToMsqPageFiles ({ inputPaths, outputDir, baseName, options })`
+       → `{ pageFiles: [ { pageNumber, msqPath, diagnosticsPath? } ], allPagesPath? }`.
+     - Input: a list of images, or the page images of one PDF, in page order.
+     - It writes `<outputDir>/<baseName>-page-<NN>.msq` for every page, zero-padded so the files
+       sort correctly. Running it again overwrites only those files.
+     - Optional: `options.writeDiagnostics` writes `<baseName>-page-<NN>.omr.json` next to each
+       page (reading, confidence, repairs). `options.writeAllPages` also writes
+       `<baseName>.msq`, joined with `====next page====` through `serializeMultiplePages` (§7.1).
+     - State still flows from page to page as in §4, because it calls `translateImagesToMsqPages`
+       internally and only adds the writing step.
+     - It lives in `src/omr/node/translateFilesToMsqPageFiles.js` and uses `node:fs/promises`.
+       It is exported from `src/omr/api.js` under a Node-only name and is **not imported by
+       `src/worker.js`**, so the browser copy never loads `node:` modules. unison-app (Electron
+       or desktop side), the CLI (§6.3) and batch scripts all use this one function.
+2. **[changed] Worker**, in `src/worker.js`, using the `{ id, status }` protocol:
+   - `omr.setup` gets `{ modelConfig }`. It mirrors `fonts.setup`, and the models load once.
+   - `omr.translate` and `omr.translate.pages`. Bitmaps arrive as **transferable** `ArrayBuffer`s.
+   - New statuses: `status: 'progress'` (`{ stage, fraction }`) and an `omr.cancel` event.
+   - The docs advise running OMR in a **separate worker instance** from rendering, so a
+     multi-second inference doesn't block `svg.generate`.
+   - `.wasm` and model files are not copied by `copy-msq-into-apps.js`. They are served from
+     the symlinked `omr-model/` and from `js/msq/omr/lib/*.wasm`. The copy script's allowlist
+     is extended to include `.wasm`.
+3. **[new — moved into this milestone] CLI** (a thin wrapper over `translateFilesToMsqPageFiles`):
+   - `cli-app`: `msq omr <image|pdf-pages…> [-o out.msq] [--model 2m|28m]`.
+   - It's cheap once `api.js` exists, and it's the main way to try the pipeline by hand.
+   - The web component comes later.
+
+## 7. Testing & benchmarks
+- Fixtures live in `test/omr-tests/`, run by `scripts/omr-tests.js` with `--only=` (same style
+  as `serializer-tests.js`).
+  - **Unit** (no weights needed): pitch tables per clef; duration → `unitDuration`/dots;
+    accidental carry; bar grouping; voice splitting; stems; beams; instrument lines;
+    **repairs (§2.4)**; **confidence comments (§2.5)**.
+  - **Mapper golden** (no weights needed) **[new]**: committed `reading.json` fixtures, taken from
+    upstream or the MIT port, → expected `.msq`. Checks `isPageSchemaValid` and that the MSQ
+    parses back equal.
+  - **End-to-end** (weights needed): these are **skipped with a notice when
+    `src/omr/model/manifest.json` is absent**, so a fresh clone or CI still passes. **[new]**
+- **[new] Generated ground truth.** The engine already renders MSQ → SVG.
+  `scripts/omr-generate-fixtures.js` rasterizes the existing `test/visual-tests` and serializer
+  fixtures in dev-tools (in the browser, because Node has no canvas). That gives exact
+  (image, MSQ) pairs. Optional variants add noise, blur, ±3° rotation and JPEG artifacts to
+  simulate scans.
+- **[new] Real-scan set.** 10–20 public-domain IMSLP pages with hand-checked MSQ, plus 3 phone
+  photos (reported, not gated).
+- **[new]** `scripts/omr-benchmark.js` reports OMR-NED per set, timings per stage, peak memory and
+  repair counts. This is the data behind the §0 targets and the runtime decision.
+- `scripts/omr-compare-inference.js` checks that A and B agree (max abs diff ≤ 1e-4) (from M8).
+- **[changed] Repo plumbing:**
+  - npm `test:omr:all`, added to `test:all`.
+  - `.nycrc.json` excludes `src/omr/lib/**`, `src/omr/model/**`, and the runtime adapters that
+    only run with weights.
+  - `coverage:check` thresholds still pass on a clone with no weights.
+
+## 7.1 [new] Serializer hardening (do this first, before the mapper)
+
+OMR is the first producer of page schemas **that the parser didn't write**, so the serializer becomes
+the weakest link. Today `scripts/serializer-tests.js` covers 227 small single-page fixtures, each
+built from a parser-produced schema. The 180 visual-test scores per font in `test/visual-tests/*/msq/`
+are never run through the serializer.
+
+1. **Copy the visual tests into the serializer tests. No new runner and no new command:** everything
+   runs with the existing `npm run test:serializer:all`, and `--only=` works as before.
+   - A serializer test is 4 input JSONs (`page-schema`, `custom-styles`, `midi-settings`,
+     `comments`) plus `msq/expected/<name>.txt`. "Copying" a visual test means parsing its `.msq`
+     **once** and writing those 5 files under the same name with a `visual-` prefix, e.g.
+     `visual-score-two-part-invention`.
+   - The copy is done by a one-off helper, `scripts/copy-visual-tests-into-serializer-tests.js`.
+     It is re-run only when visual tests are added. The fixtures it writes are committed, so the
+     test run itself never reads `test/visual-tests/`.
+   - The bravura and leland folders hold the same MSQ, so it copies from one font only.
+   - `msq/expected` is the serializer's first output, **reviewed by eye once**. From then on the
+     runner's existing two checks do the work: the text matches exactly, and parsing it back gives
+     the same 4 inputs.
+   - Any visual test that fails becomes a serializer bug to fix, or is listed as a known gap.
+2. **Multi-page tests.** The runner compares only page `[0]` today (`parsed[field][0]`). The
+   change is small: store each input JSON as an **array of pages**, serialize every page, join
+   them with `====next page====`, and compare all pages. Visual tests that already contain
+   `====next page====` are copied whole.
+3. **One very big test in the same suite.** `visual-all-in-one` is all copied visual tests joined
+   with `====next page====` into a single serializer test, written by the same copy helper. It
+   catches state leaking between pages and long chains of `new line`, and it gives a timing
+   baseline.
+4. **A hand-written big score** (`test/serializer-tests/msq/expected/big-multi-line-score.txt`)
+   that targets what OMR will produce and the corpus covers thinly:
+   - 20+ `new line` breaks.
+   - A two-stave brace, with a key or clef change right at a line start.
+   - Ties and slurs **crossing a `new line` and a page break**.
+   - Voltas and a repeat across lines, and tuplets.
+   - Cross-stave notes, grace notes, and a pick-up bar.
+   - Per-line `for each line` settings, plus comments between units (as §2.5 will emit).
+5. **Inputs the parser never produces.** For example: missing stem direction, missing
+   `isLastMeasureOnPageLine`, empty voices, an incomplete last bar, unordered span keys.
+   - Write fixtures in `test/serializer-tests/page-schema/expected/schema-only-*.json` with no
+     original MSQ.
+   - Decide per case whether the serializer **fills a default** or `validatePageSchema` rejects
+     it. Write the decision down in `serialize.js`'s header, because the mapper (§2.2) depends on it.
+6. **Multi-page and public API gaps found in the code:**
+   - `serialize` has **no multi-page counterpart**.
+   - `====next page====` is defined only in `scripts/visual-tests.js`.
+   - `serialize` isn't exported from `src/api.js`.
+
+   Add `src/language/serializer/serializeMultiplePages.js`, plus a shared `PAGE_DELIMITER`
+   constant in `src/language/`, used by both test runners and by `translateImagesToMsqPages`.
+   Export `serializePage` / `serializeMultiplePages` from `src/api.js`. The multi-page runner
+   (item 2) calls `serializeMultiplePages` directly.
+
+## 7.2 [new] Documentation: docs and dev-docs
+
+Follow the existing structure: markdown pages in `docs/web-app/static/md/<section>/<page>.md`,
+listed in `docs/web-app/static/js/docs/sitemap.js` (order matters there), and one HTML page per
+`src/` area in `dev-docs/`. Follow the house style in `docs/STYLE.md`.
+
+**Docs**: a new `omr` section in `sitemap.js`, titled "Sheet Music Recognition", placed after the API
+and worker sections. It needs a sidebar icon at `/images/sidebar/omr.svg`. Pages:
+- `omr/overview.md`
+  - What it does and what it doesn't: printed music only, no styling, best-effort photos.
+  - Supported inputs.
+  - A mermaid pipeline diagram in the same style as `api/overview.md`.
+  - What "confidence comments" in the output mean, and how to fix them by hand.
+- `omr/setup.md`
+  - `npm run omr:fetch-models`, the 2m vs 28m models and their sizes.
+  - `setupOmrModels(modelConfig)`: file paths in Node, URLs in the browser, mirroring the font
+    config docs.
+  - Licenses and NOTICE.
+- `omr/api.md`
+  - `translateImageToMsq`, `translateImagesToMsqPages`, and the Node-only
+    `translateFilesToMsqPageFiles` (output file naming, `writeDiagnostics`, `writeAllPages`).
+  - Options, the return shapes, and `diagnostics`.
+- `omr/worker.md`
+  - The `omr.setup`, `omr.translate`, `omr.translate.pages` and `omr.cancel` events, with progress
+    messages and transferable bitmaps.
+  - Why to use a separate worker instance.
+  - A link from `worker/overview.md`.
+- `omr/accuracy.md`
+  - Benchmark tables from M7, known weak spots (unmarked triplets, small notation, photos), and
+    how to report a bad page.
+- Also update:
+  - `api/overview.md`: a short OMR paragraph plus a link.
+  - `getting-started/where-to-go-next.md`.
+  - `examples/cli.md`: the `msq omr` command.
+  - `testing/the-suites.md`: the OMR tests and the copied visual tests in the serializer suite.
+  - `reference/changelog.md`.
+
+**Dev-docs**: a new `dev-docs/omr.html`, "src/omr: the picture becomes a page". It copies the layout,
+CSS variables and theme toggle from `dev-docs/midi.html`. Sections:
+- The module tree and the job of each folder.
+- The **reading JSON shape** (from `readingShape.md`) and the class-coverage table.
+- How the mapper fills each pageSchema field, including the stem, beam, line and instrument rules.
+- The repair rules and how confidence becomes comments.
+- The two runtimes and their shared interface.
+- How weights are fetched, pinned and served (symlinks, `.wasm`).
+- How to add a fixture and run the parity, benchmark and comparison scripts.
+
+Also extend `dev-docs/language.html` with a short serializer section: `serializeMultiplePages`,
+the shared page delimiter, and the schema-only rules from §7.1 item 5.
+
+Docs are part of each milestone's "done when", not only M9. Each milestone updates the pages it
+touches.
+
+## 8. Milestones [changed — vertical slice first]
+
+| # | Milestone | Contents | Done when |
+|---|-----------|----------|-----------|
+| M1 | Scaffold + contract | dirs, all import-map/eslint/nyc/.gitignore entries, `omr:fetch-models` (ONNX only, pinned revision+SHA), `readingShape.md`, `classCoverage.md`, reference `reading.json` fixtures from upstream | `npm run omr:fetch-models` works; coverage table reviewed |
+| M1.5 | **Serializer hardening** (§7.1) | copy visual tests into `test/serializer-tests` (+ `visual-all-in-one`), multi-page runner, big hand-written score, schema-only fixtures, `serializeMultiplePages` + shared `PAGE_DELIMITER`, API export | `npm run test:serializer:all` green with all copied visual tests |
+| M2 | **Mapper first** | `buildPageSchemaFromReading` + stems/beams/instrument lines/repairs/confidence comments; `translateReadingToMsq` | mapper golden tests green from committed readings, 100 % valid + parse-back |
+| M3 | Input layer | PNG/JPEG (EXIF) decode, PDF (browser), orientation + illumination | decode tests green |
+| M4 | Detector + front end (adapt MusicOCR) | restyle its preprocessing, ONNX detector + verifier, fingering filter, staves/systems/bars; add staff groups | front end output equals MusicOCR's on fixtures |
+| M5 | Evidence + reader (adapt MusicOCR) | evidence model, meter, rhythm Viterbi, accidentals → `createReading` at the pre-MusicXML tap point | our `reading.json` equals the reference; **first image → MSQ end to end** |
+| M6 | API, worker, CLI | `setupOmrModels`, `api.js`, Node `translateFilesToMsqPageFiles` (one `.msq` per page), worker events (setup/translate/progress/cancel), symlinks, `.wasm` copy, `msq omr` CLI, docs `omr/setup`, `omr/api` and `omr/worker` pages | unison-app calls the worker; a 3-page input produces 3 page files + optional all-pages file; docs pages live in the sidebar |
+| M7 | Ground truth + benchmark | generated fixtures, IMSLP set, `omr-benchmark.js`; first correction-time measurement | §0 targets measured; gaps triaged |
+| M8 | Pure-JS runtime (A) | op-set gate, weight converter, forward passes, `omr-compare-inference.js` | agreement ≤ 1e-4; latency vs budget known |
+| M9 | Decide + docs | pick the runtime that stays, `dev-docs/omr.html` finished, `dev-docs/language.html` serializer section, docs `omr/overview` + `omr/accuracy`, README, NOTICE/licenses | runtime decision recorded with data |
+
+## 9. Open points (recommendations in brackets)
+1. **PDF in Node:** [browser only; Node takes pages that are already rendered; optional canvas
+   backend later.]
+2. **Built-in OCR:** [later; v1 uses the `textBlocks` input.]
+3. **Which runtime stays:** [decided at M9 using M7/M8 data.]
+4. **[new] Layout:** [keep the source system breaks by default; `options.reflow: true` lets MSQ
+   lay out.]
+5. **[new] Photo dewarp:** [not in v1; revisit if the phone-photo OMR-NED is above 2× the scan
+   result.]
+6. **[new] Mirror license:** [if the license of `pauldubois98/musicocr-models` is unconfirmed,
+   self-export and host it in our own HF repo.]
+
+## Sources for §1.1
+- [MusicOCR / pauldubois98/OpticalMusicRecognition](https://github.com/pauldubois98/OpticalMusicRecognition)
+- [kobimusic/copista-2m](https://huggingface.co/kobimusic/copista-2m) · [kobimusic/copisteria](https://huggingface.co/kobimusic/copisteria)
+- [Sheet to Sound (oemer port)](https://pianomode.com/omr-scanner/) · [oemer](https://github.com/BreezeWhite/oemer)
+- [zahraj-mi (homr-web)](https://github.com/romanzdk/zahraj-mi)
+- [NoteLens](https://github.com/mendicelliangelo/NoteLens)
+- [Luckolite Score-OMR](https://github.com/Luckolite/Score-OMR)

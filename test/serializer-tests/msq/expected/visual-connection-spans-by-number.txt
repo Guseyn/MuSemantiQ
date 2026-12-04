@@ -1,0 +1,35 @@
+comment: "
+Every span command can name its line, measure, stave, voice and units by
+number as well as by ordinal.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed, with stem up
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+stave
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+
+tuplet 3 in measure 2 from unit 1 to unit 3
+
+slur in measure 2 from unit 1 to unit 6
+
+octave up in measure 2, in voice 2 from unit 1 to unit 3
+
+crescendo up in measure 2, on stave 2 from unit 1 to unit 3

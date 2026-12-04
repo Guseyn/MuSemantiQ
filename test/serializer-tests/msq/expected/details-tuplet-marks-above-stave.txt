@@ -2,4 +2,5 @@ measure
 stave
 1/8 a, with stem up
 1/8 a, with stem up
-tuplet 3 above stave from unit 1 to unit 2
+
+tuplet 3 above stave in measure 1 from unit 1 to unit 2

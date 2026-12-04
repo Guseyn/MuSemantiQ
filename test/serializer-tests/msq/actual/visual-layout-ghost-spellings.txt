@@ -1,0 +1,19 @@
+comment: "
+A note stays a ghost until something says otherwise, so the setting can be
+turned back off.
+"
+measure
+stave
+treble clef
+1/4 a is ghost, with stem up
+1/4 b is ghost, with stem up
+1/4 c5 is not ghost, with stem up
+1/4 d5, with stem up
+
+measure
+stave
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with stem up
+c, e, g

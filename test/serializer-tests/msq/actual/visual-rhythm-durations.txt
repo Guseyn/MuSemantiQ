@@ -1,0 +1,32 @@
+comment: "
+Every note value the language can write, from the quadruple whole down to
+the two-hundred-fifty-sixth, halving at each step.
+"
+measure
+stave
+treble clef
+4 a, with stem up
+
+measure
+stave
+2 a, with stem up
+
+measure
+stave
+1 a, with stem up
+
+measure
+stave
+1/2 a, with stem up
+
+new line
+
+measure
+stave
+1/4 a, with stem up
+1/8 a, with stem up
+1/16 a, with stem up
+1/32 a, with stem up
+1/64 a, with stem up
+1/128 a, with stem up
+1/256 a, with stem up

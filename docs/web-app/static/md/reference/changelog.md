@@ -12,6 +12,13 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ## 2. The changes
 
+### 2026-12-05
+
+- `serializeSinglePage`, `serializeMultiplePages` and `PAGE_DELIMITER` in the API: a parsed page, or a whole document, written back as MSQ.
+- The serializer suite also runs every visual test, all of them as one document, a long hand-written score, and page schemas written by hand: 413 tests instead of 227.
+- Serializer fixes: spans that leave their measure, slurs with points of their own, glissandos, similes of beats, voltas, settings made `for each line`, a key changed in the middle of a line, accidentals in chords, ghost notes, notes on another stave, rests, pedals, parentheses, tempo symbols and comments.
+- The serializer is split into one function per file, under `src/language/serializer/`.
+
 ### 2026-09-24
 
 - The documentation site and the landing page, as a third app beside the browser example and the dev tools: `npm run docs` at **https://127.0.0.1:8890**.

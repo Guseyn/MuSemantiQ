@@ -1,0 +1,54 @@
+comment: "
+A measure simile written against a system of several staves, counted and
+uncounted, one bar and two.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 c5, with stem up
+1/4 e5, with stem up
+1/4 g5, with stem up
+1/4 e5, with stem up
+stave
+1/4 c3, with stem up
+1/4 g3, with stem up
+1/4 c, with stem up
+1/4 g3, with stem up
+
+measure
+with simile of previous measure 1 times
+stave
+stave
+
+measure
+with simile of previous measure 1 times
+
+measure
+stave
+1/4 d5, with stem up
+1/4 f5, with stem up
+1/4 a5, with stem up
+1/4 f5, with stem up
+stave
+1/4 d3, with stem up
+1/4 a3, with stem up
+1/4 d, with stem up
+1/4 a3, with stem up
+
+measure
+with simile of two previous measures 1 times
+stave
+stave
+
+measure
+with simile of two previous measures 1 times
+
+measure
+stave
+stave

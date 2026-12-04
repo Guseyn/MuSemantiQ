@@ -1,0 +1,72 @@
+comment: "
+A short two-voice keyboard piece. Both hands, a brace, a key signature and
+a time signature restated on every line, slurs that cross the barline and
+a tie into the final chord.
+"
+title is "Invention"
+left subtitle is "after J. S. Bach"
+
+measure
+time signature is 3:4 for each line
+key signature is f major for each line
+brace from stave 1 to stave 2 for each line
+instrument title is "Piano" for stave 1
+stave
+treble clef
+stave
+bass clef
+
+measure
+tempo is "Andante"
+stave
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, with flat key, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+stave
+1/4 f3, with pedal, before, with stem up
+1/4 a3, with stem up
+1/4 c, with stem up
+
+measure
+stave
+1/8 e5, beamed with next, with stem up
+1/8 f5, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 b, with flat key, not beamed, with stem up
+stave
+1/4 f3, with stem up
+1/4 a3, with stem up
+1/4 c, with release, with stem up
+
+new line
+
+measure
+stave
+1/4 a, with dynamic "mp", with stem up
+1/2 g, is tied with next up, with stem up
+stave
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+
+measure
+stave
+1/2 g, with stem up
+1/4 f, with fermata up, with stem up
+stave
+1/2 c3, with stem up
+1/4 f3, with fermata up, with stem up
+
+measure
+ends with double bold barline
+stave
+1 rest
+stave
+1 rest
+
+slur in line 1, in measure 2 from unit 1 to unit 6

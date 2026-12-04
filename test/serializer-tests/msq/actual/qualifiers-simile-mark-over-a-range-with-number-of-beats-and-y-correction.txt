@@ -4,4 +4,5 @@ stave
 1/4 d, with stem up
 1/4 e, with stem up
 1/4 f, with stem up
-simile from unit 1 to unit 4 3 times 2 down
+
+repeat of previous beat 3 times in measure 1 from unit 1 to unit 4 2 down

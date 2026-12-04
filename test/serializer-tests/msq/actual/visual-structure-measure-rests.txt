@@ -1,0 +1,24 @@
+comment: "
+A measure of silence, and several of them counted into one bar.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+with measure rest
+
+measure
+with measure rest
+with multi measure rest 8 times
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up

@@ -1,0 +1,46 @@
+comment: "
+A glissando that reaches into another measure names it by number.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 a, with glissando after measure 2, with stem up
+stave
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed, with stem up
+
+measure
+stave
+stave
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed, with stem up
+
+measure
+stave
+1/4 a, with glissando before measure 2, with stem up
+stave
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed, with stem up

@@ -1,0 +1,29 @@
+comment: "
+Cross-stave notes carrying accidentals, which have to be stacked against
+the stave they belong to rather than the one they are written on.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/16 f on next stave, with sharp key, beamed with next, with stem up
+1/16 a on next stave, with flat key, beamed with next, with stem up
+1/16 c, with sharp key, beamed with next, with stem up
+1/16 e, with flat key, beamed with next, with stem up
+1/16 g, with sharp key, beamed with next, with stem up
+1/16 b, with flat key, beamed with next, with stem up
+1/16 d5, with sharp key, beamed with next, with stem up
+1/16 f5, with sharp key, not beamed, with stem up
+stave
+
+measure
+stave
+1/16 chord, with stem up
+c3 on next stave sharp, g3 on next stave sharp, e flat, g sharp, c5 sharp
+
+stave

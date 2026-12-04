@@ -1,0 +1,17 @@
+comment: "
+One wave spanning both hands, which is written on the upper chord.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 chord, is arpeggiated with chord below, with stem up
+c5, e5, g5
+
+stave
+1/4 chord, is arpeggiated, with stem up
+c3, g3, c

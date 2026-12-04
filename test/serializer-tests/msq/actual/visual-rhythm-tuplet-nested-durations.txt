@@ -1,0 +1,30 @@
+comment: "
+Tuplets over values other than eighths, including one that holds a rest.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+stave
+1/16 f, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 d5, not beamed, with stem up
+
+measure
+stave
+1/8 e5, beamed with next, with stem up
+1/8 f5, not beamed, with stem up
+1/8 rest
+
+tuplet 3 in measure 1 from unit 1 to unit 3
+
+tuplet 6 with brackets in measure 2 from unit 1 to unit 6
+
+tuplet 3 with brackets in measure 3 from unit 1 to unit 3

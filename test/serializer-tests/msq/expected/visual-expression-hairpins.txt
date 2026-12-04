@@ -1,0 +1,44 @@
+comment: "
+A crescendo and a diminuendo, each naming the dynamic it starts and ends on,
+then the same pair drawn above the stave and nudged clear of the notes.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+stave
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+
+crescendo up in measure 1
+starts with "p" at unit 1
+finishes with "f" at unit 4
+
+diminuendo up in measure 2
+starts with "f" at unit 1
+finishes with "pp" at unit 4
+
+crescendo up in measure 3 from unit 1 to unit 4
+
+diminuendo up in measure 4 from unit 1 to unit 4 1 up

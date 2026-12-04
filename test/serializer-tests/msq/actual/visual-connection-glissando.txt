@@ -1,0 +1,10 @@
+comment: "
+A glissando written on the unit it leaves or arrives at.
+"
+measure
+stave
+treble clef
+1/4 c5, with glissando after, with stem up
+1/4 g, with stem up
+1/4 c, with glissando before up, with stem up
+1/4 e, with stem up

@@ -1,0 +1,37 @@
+comment: "
+The marks that tell a player where to jump: a segno, a coda, and the words
+that name the jump.
+"
+measure
+sign at the start of the measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+coda at the end of the measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+repetition note "D.S. al Coda" at the end of the measure
+stave
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+sign at the start of the measure 1 up
+repetition note "Fine" at the start of the measure 2 up
+stave
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up

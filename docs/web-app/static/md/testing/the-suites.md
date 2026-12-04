@@ -10,6 +10,23 @@ MuSemantiQ is tested with golden files. Every test is a piece of MSQ. A run make
 - **Audio** (`scripts/audio-tests.js`): the same, plus the MIDI and the MIDI settings.
 - **Serializer** (`scripts/serializer-tests.js`): a round trip. A parsed page is written back as MSQ, the text is compared with the expected MSQ, and then it's parsed again and must give the same page back, with no errors.
 
+## Where the Serializer Tests Come From
+
+The serializer suite has four kinds of tests, all run by the same `npm run test:serializer:all`:
+
+1. **Small tests**, one feature each, written for the serializer.
+2. **Copies of the visual tests**, named `visual-…`. Every visual test is parsed once and stored as serializer inputs, so every score the engine can draw also has to survive being written back as MSQ. One more, `visual-all-in-one`, is all of them in one document, one page each, so that anything that leaks from one page into the next shows up.
+3. **Sources**, the MSQ in `test/serializer-tests/sources/`, which go where the visual tests don't, like `big-multi-line-score`: two pages, more than twenty lines, ties and slurs across bar lines, cross-stave notes and voltas.
+4. **Schema-only tests**, named `schema-only-…`. Their page schema is written by hand, not by the parser, the way an importer would hand it over: without stems, with a slur that crosses a line break, with a rest between the named heights. The parser fills in what such a schema leaves out, so it can't come back the same. Instead it must pass `isPageSchemaValid`, and the page it parses back to must give the same page when it's written and parsed once more.
+
+The copies and the sources are made by a script, which you run again when you add a visual test or a source, or when a change to the serializer changes its wording:
+
+```bash
+node scripts/copy-visual-tests-into-serializer-tests.js
+```
+
+**Side note:** its expected MSQ is whatever the serializer writes at the time, so read the diff before you commit it.
+
 ## What Each Test Makes
 
 Each test makes one file per kind of output, named after the test:
@@ -73,8 +90,9 @@ test/
     leland/                 the same tests, for Leland
   audio-tests/              the same shape
   serializer-tests/
-    page-schema/expected/   the inputs
+    page-schema/expected/   the inputs, with custom-styles/, midi-settings/ and comments/
     msq/expected/           the MSQ they must serialize to
+    sources/                MSQ written only for the serializer, copied into the inputs
 ```
 
 - The visual runner runs one suite per folder in `test/visual-tests/`, so a new font is a new folder.

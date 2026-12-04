@@ -1,0 +1,15 @@
+comment: "
+Parentheses around a whole chord, around one note of it, and around a
+range within it.
+"
+measure
+stave
+treble clef
+1/4 chord, with parentheses, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, e, g with parentheses, b
+
+1/4 chord, with parentheses from 2nd note to 3rd note, with stem up
+c, e, g, b

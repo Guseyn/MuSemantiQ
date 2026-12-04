@@ -1,0 +1,31 @@
+comment: "
+Where a chord sits changes how it is drawn. First chords whose notes are all
+on stave lines, then all in the spaces between them, then mixed — each with
+the stem up and again with the stem down.
+"
+measure
+stave
+treble clef
+1/4 chord, with stem up
+e, g, b, d5
+
+1/4 chord, with stem down
+e, g, b, d5
+
+
+measure
+stave
+1/4 chord, with stem down
+f, a, c5, e5
+
+1/4 chord, with stem down
+f, a, c5, e5
+
+
+measure
+stave
+1/4 chord, with stem down
+e, f, a, b
+
+1/4 chord, with stem down
+g, a, c5, d5

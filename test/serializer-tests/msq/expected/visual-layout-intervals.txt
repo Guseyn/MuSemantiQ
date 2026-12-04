@@ -1,0 +1,26 @@
+comment: "
+Everything on a page is measured against the interval between stave lines,
+so changing it scales the whole score.
+"
+font size is 10
+interval between staves is 11
+interval between lines is 16
+empty measure width is 10
+
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up

@@ -1,0 +1,23 @@
+comment: "
+A tuplet can name both sides of the ratio, and can run across a barline.
+"
+measure
+stave
+treble clef
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 f5, not beamed, with stem up
+
+measure
+stave
+1/4 g5, with stem up
+1/4 f5, with stem up
+1/4 e5, with stem up
+1/4 d5, with stem up
+
+tuplet 6:4 in measure 1 from unit 1 to unit 6
+
+tuplet 3 in measure 2 from unit 1 to unit 3

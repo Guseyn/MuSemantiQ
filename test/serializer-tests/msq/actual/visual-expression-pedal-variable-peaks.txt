@@ -1,0 +1,25 @@
+comment: "
+A pedal lifted and re-taken without fully releasing, which draws a peak,
+and one that carries past the barline before releasing.
+"
+measure
+stave
+treble clef
+1/4 e, with pedal, before, with stem up
+1/8 a, with stem up
+1/4 e, with variable peak, after, with stem up
+1/8 a, with stem up
+
+measure
+stave
+1/4 e, with variable peak, before, with stem up
+1/8 a, with stem up
+1/4 e, with variable peak "Soft", after, with stem up
+1/8 a, with stem up
+
+measure
+stave
+1/4 e, with variable peak, before, with stem up
+1/8 a, with stem up
+1/4 e, with stem up
+1/8 a, with stem up, with release after measure
