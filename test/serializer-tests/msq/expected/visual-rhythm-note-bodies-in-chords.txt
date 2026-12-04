@@ -1,0 +1,50 @@
+comment: "
+Chords in every note value, so each body is drawn stacked as well as alone.
+"
+measure
+stave
+treble clef
+4 chord, with stem up
+c, e, g
+
+
+measure
+stave
+2 chord, with stem up
+c, e, g
+
+1 chord, with stem up
+c, e, g
+
+
+measure
+stave
+1/2 chord, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, e, g
+
+1/8 chord, with stem up
+c, e, g
+
+1/8 chord, with stem up
+c, e, g
+
+
+measure
+stave
+1/16 chord, with stem up
+c, e, g
+
+1/16 chord, with stem up
+c, e, g
+
+1/32 chord, with stem up
+c, e, g
+
+1/32 chord, with stem up
+c, e, g
+
+1/4 rest
+1/4 rest

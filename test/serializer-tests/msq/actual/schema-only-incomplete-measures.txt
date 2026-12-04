@@ -1,0 +1,15 @@
+measure
+stave
+1/4 c
+
+measure
+stave
+1/4 c
+1/4 d
+1/4 e
+1/4 f
+
+measure
+stave
+1/4 g
+1/4 a

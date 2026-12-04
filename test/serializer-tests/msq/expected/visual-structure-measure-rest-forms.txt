@@ -1,0 +1,44 @@
+comment: "
+A bar of rest written as a measure rest, counted over several bars, and
+spread across the staves of a system.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+measure
+with measure rest
+
+measure
+with measure rest
+with multi measure rest 4 times
+
+measure
+with measure rest
+with multi measure rest 12 times
+
+measure
+stave
+1/4 g5, with stem up
+1/4 a5, with stem up
+1/4 b5, with stem up
+1/4 c5, with stem up
+stave
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+1/4 c3, with stem up

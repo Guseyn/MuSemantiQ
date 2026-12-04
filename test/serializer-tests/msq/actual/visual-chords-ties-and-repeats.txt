@@ -1,0 +1,17 @@
+comment: "
+A chord tied into the next, and a chord repeated by a simile.
+"
+measure
+stave
+treble clef
+1/2 chord, is tied with next up with roundness 6, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+1/4 chord, repeat 3 times, with stem up
+d, f, a

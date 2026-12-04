@@ -1,0 +1,31 @@
+comment: "
+A brace restated on every page line, the way a printed score repeats it.
+"
+measure
+brace from stave 1 to stave 2 for each line
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+stave
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+
+new line
+
+measure
+stave
+1/4 f5, with stem up
+1/4 g5, with stem up
+1/4 a5, with stem up
+stave
+1/4 f3, with stem up
+1/4 g3, with stem up
+1/4 a3, with stem up

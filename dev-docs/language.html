@@ -797,45 +797,48 @@ export default function (schemaOnInput) {
   // TODO:// USER READABLE MESSAGE IN JSON FORMAT
 }
 </script>
-<script type="text/plain" id="src-SER" data-path="src/language/serializer/serialize.js" data-start="314">
-export default function serialize (pageSchema, customStyles, midiSettings, comments) {
+<script type="text/plain" id="src-SER" data-path="src/language/serializer/serialize.js" data-start="71">
+export default function serialize (pageSchema, customStyles, midiSettings, comments, options = {}) {
   const schema = pageSchema || {}
+  const measures = schema.measuresParams || []
   const lines = [
     ...serializeSettings(customStyles, STYLE_COMMANDS),
     ...serializeSettings(midiSettings, MIDI_SETTING_COMMANDS),
     ...serializePageMeta(schema)
   ]
 
+  const spanGlissandoKeys = findSpanGlissandoKeys(measures)
+  const writtenForEachLineIds = new Set()
   let pageLineNumber = null
-  for (const measure of schema.measuresParams || []) {
+  // The key in force at the end of the music so far, which a new line starts in.
+  let keySignatureInForce
+  for (const measure of measures) {
     // A new page line is its own command, not a property of the measure after it.
-    if (pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber) {
+    const startsNewLine = pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber
+    if (startsNewLine) {
       lines.push('', 'new line')
     }
     pageLineNumber = measure.pageLineNumber
 
     lines.push('', 'measure')
-    lines.push(...serializeMeasureCommands(measure))
-
+    lines.push(...serializeMeasureCommands(
+      measure,
+      writtenForEachLineIds,
+      startsNewLine ? keySignatureInForce : undefined
+    ))
+    keySignatureInForce = findKeySignatureInForceAfter(measure, keySignatureInForce)
     for (const stave of measure.stavesParams || []) {
-      lines.push('stave')
-      if (stave.clef) {
-        lines.push(`${serializeClef(stave.clef)} clef`)
-      }
-      const voices = stave.voicesParams || []
-      voices.forEach((units, index) => {
-        // The first voice of a stave is implied; the rest are opened explicitly.
-        if (index > 0) {
-          lines.push('voice')
-        }
-        lines.push(...serializeVoice(units))
-      })
+      lines.push(...serializeStave(stave, spanGlissandoKeys))
     }
   }
 
-  lines.push(...serializeVoltas(schema.measuresParams || []))
+  lines.push(...serializeSpans(measures))
+  lines.push(...serializeVoltas(measures))
 
   const body = lines.join('\n').trim().split('\n')
+  if (options.followsPageDelimiter) {
+    body.unshift('')
+  }
   return `${addComments(body, comments).join('\n')}\n`
 }
 </script>
@@ -1285,11 +1288,11 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "The way back",
-        "x": "serializer/ writes a parsed page out as MSQ again. It is the parser in reverse.",
+        "x": "serializer/ writes a parsed page out as MSQ again. It is the parser in reverse, and it is laid out by what it writes: page/ for the settings, the page-wide commands, voltas and comments; measure/ for a measure's own commands, staves and voices; unit/ for one unit and everything on it; spans/ for slurs, tuplets, hairpins and the other marks that run across units, written as their own commands after the music; common/ for what they share. One function per file. serializeMultiplePages.js writes each page the same way and joins them with PAGE_DELIMITER, the one page break the parser, the CLI and the test suites all agree on.",
         "f": "SER",
         "l": [
-          314,
-          330
+          71,
+          103
         ],
         "on": [
           "SER"
@@ -1771,11 +1774,11 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "And back to words",
-        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser.",
+        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written.",
         "f": "SER",
         "l": [
-          314,
-          353
+          71,
+          113
         ],
         "on": [
           "SER"

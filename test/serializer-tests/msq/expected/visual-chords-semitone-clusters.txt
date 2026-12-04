@@ -1,0 +1,32 @@
+comment: "
+Chords packed in semitones. Every note is a second from the one beside it, so
+every head has to take a side of the stem and every accidental a column of its
+own — first rising, then the same falling, then deep enough to cross the whole
+stave.
+"
+measure
+stave
+treble clef
+1/4 chord, with stem up
+c, c sharp, d, d sharp, e
+
+1/4 chord, with stem up
+e, e flat, d, d flat, c
+
+
+measure
+stave
+1/4 chord, with stem up
+g, g sharp, a, a sharp, b, c5
+
+1/4 chord, with stem down
+c5, b, b flat, a, a flat, g, g flat
+
+
+measure
+stave
+1/4 chord, with stem down
+a3, b3, c, c sharp, d, e, f, f sharp, g
+
+1/4 chord, with stem down
+f5, e5, e5 flat, d5, c5, c5 sharp, b, b flat, a

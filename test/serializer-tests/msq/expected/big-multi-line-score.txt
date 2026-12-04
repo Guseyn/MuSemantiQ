@@ -1,0 +1,617 @@
+comment: "
+A long two-stave score over two pages, written to exercise what a
+recognizer will produce: many page lines, settings restated on every
+line, a key and a clef that change right where a line starts, ties that
+cross barlines and line breaks, slurs and hairpins over two measures,
+tuplets, two voices, notes that move to the other stave, grace notes,
+repeats, voltas and comments in the middle of the music.
+"
+title is "Long Study"
+left subtitle is "for the serializer"
+
+measure
+time signature is 4:4 for each line
+key signature is d major for each line
+brace from stave 1 to stave 2 for each line
+instrument title is "Piano" for stave 1
+stave
+treble clef
+1/4 a, with stem up
+stave
+bass clef
+1/4 d3, with stem up
+
+measure
+stave
+1/8 d, beamed with next, with stem up
+1/8 f, with sharp key, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/2 a, is tied with next up, with stem up
+stave
+1 d3, with stem up
+
+measure
+stave
+1/2 a, with stem up
+1/2 g, with stem up
+stave
+1/2 a3, with stem up
+1/2 b3, with stem up
+
+new line
+
+measure
+stave
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+1/4 e, with stem up
+stave
+1 a3, with stem up
+
+new line
+
+measure
+stave
+1/16 d5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 f, with sharp key, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 a3 on next stave, beamed with next, with stem up
+1/16 f3 on next stave, with sharp key, beamed with next, with stem up
+1/16 d3 on next stave, not beamed, with stem up
+1/2 d, with stem up
+stave
+1/4 rest
+1/4 rest
+1/2 d3, with stem up
+
+measure
+stave
+1/4 e, with stem up
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+stave
+1/2 c3, with sharp key, with stem up
+1/2 a2, with stem up
+
+new line
+
+measure
+stave
+1/8 c5, is grace, with sharp key, with stem up
+1/4 d5, with stem up
+1/4 chord, with stem up
+f sharp, a, d5
+
+1/2 d5, with stem up
+stave
+1/2 chord, with stem up
+d3, f3 sharp, a3
+
+1/2 d3, with stem up
+
+measure
+stave
+1/4 chord, with stem up
+e, g, c5 sharp
+
+1/4 rest
+1/2 a, with stem up
+stave
+1 a2, with stem up
+
+new line
+
+measure
+stave
+1/4 g, with bass clef before, with key signature g major before, with stem up
+1/4 b3, with stem up
+1/2 d, with stem up
+stave
+1 g2, with stem up
+
+measure
+stave
+1/4 g, with treble clef before, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+1/2 g3, with stem up
+1/2 d3, with stem up
+
+new line
+
+measure
+with repeat sign at the start
+stave
+1/2 d5, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+comment: "the upper voice holds while the lower one moves"
+1/2 d3, with stem up
+
+measure
+ends with double barline
+with repeat sign at the end
+stave
+1 g, with stem up
+stave
+1 g2, with stem up
+
+new line
+
+measure
+stave
+1/2 d5, with stem up
+1/2 c5, with stem up
+voice
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with stem down
+1/4 f, with sharp key, with stem down
+stave
+1 g3, with stem up
+
+measure
+stave
+1 b, with stem up
+voice
+1/2 g, with stem down
+1/2 g, with stem down
+stave
+1/2 e3, with stem up
+1/2 d3, with stem up
+
+new line
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+1/2 c3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with sharp key, with stem up
+1/4 g5, is tied with next up, with stem up
+stave
+1/2 b2, with stem up
+1/2 g2, with stem up
+
+new line
+
+measure
+stave
+1/8 d, beamed with next, with stem up
+1/8 f, with sharp key, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/2 a, is tied with next up, with stem up
+stave
+1 d3, with stem up
+
+measure
+stave
+1/2 a, with stem up
+1/2 g, with stem up
+stave
+1/2 a3, with stem up
+1/2 b3, with stem up
+
+new line
+
+measure
+stave
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+1/4 e, with stem up
+stave
+1 a3, with stem up
+
+new line
+
+measure
+stave
+1/16 d5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 f, with sharp key, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 a3 on next stave, beamed with next, with stem up
+1/16 f3 on next stave, with sharp key, beamed with next, with stem up
+1/16 d3 on next stave, not beamed, with stem up
+1/2 d, with stem up
+stave
+1/4 rest
+1/4 rest
+1/2 d3, with stem up
+
+measure
+stave
+1/4 e, with stem up
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+stave
+1/2 c3, with sharp key, with stem up
+1/2 a2, with stem up
+
+new line
+
+measure
+stave
+1/8 c5, is grace, with sharp key, with stem up
+1/4 d5, with stem up
+1/4 chord, with stem up
+f sharp, a, d5
+
+1/2 d5, with stem up
+stave
+1/2 chord, with stem up
+d3, f3 sharp, a3
+
+1/2 d3, with stem up
+
+measure
+stave
+1/4 chord, with stem up
+e, g, c5 sharp
+
+1/4 rest
+1/2 a, with stem up
+stave
+1 a2, with stem up
+
+new line
+
+measure
+stave
+1/4 g, with bass clef before, with key signature g major before, with stem up
+1/4 b3, with stem up
+1/2 d, with stem up
+stave
+1 g2, with stem up
+
+measure
+stave
+1/4 g, with treble clef before, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+1/2 g3, with stem up
+1/2 d3, with stem up
+
+tuplet 3 in line 2, in measure 1 from unit 1 to unit 3
+
+tuplet 3 in line 2, in measure 1 from unit 4 to unit 6
+
+tuplet 3 in line 10, in measure 1 from unit 1 to unit 3
+
+tuplet 3 in line 10, in measure 1 from unit 4 to unit 6
+
+slur in line 2, in measure 2 from unit 1 to unit 4
+
+slur in line 8
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 3 in measure 2 on stave 1
+
+slur in line 10, in measure 2 from unit 1 to unit 4
+
+crescendo down in line 8
+starts at unit 1 in measure 1
+finishes at unit 4 in measure 2
+
+volta in line 6 with text "1." from measure 2 to measure 2
+====next page====
+comment: "the second page restates nothing: every line setting carries on"
+measure
+time signature is 4:4 for each line
+key signature is d major for each line
+brace from stave 1 to stave 2 for each line
+stave
+treble clef
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+stave
+bass clef
+1 d3, with stem up
+
+new line
+
+measure
+stave
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+1/4 e, with stem up
+stave
+1 a3, with stem up
+
+new line
+
+measure
+stave
+1/16 d5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 f, with sharp key, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 a3 on next stave, beamed with next, with stem up
+1/16 f3 on next stave, with sharp key, beamed with next, with stem up
+1/16 d3 on next stave, not beamed, with stem up
+1/2 d, with stem up
+stave
+1/4 rest
+1/4 rest
+1/2 d3, with stem up
+
+measure
+stave
+1/4 e, with stem up
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+stave
+1/2 c3, with sharp key, with stem up
+1/2 a2, with stem up
+
+new line
+
+measure
+stave
+1/8 c5, is grace, with sharp key, with stem up
+1/4 d5, with stem up
+1/4 chord, with stem up
+f sharp, a, d5
+
+1/2 d5, with stem up
+stave
+1/2 chord, with stem up
+d3, f3 sharp, a3
+
+1/2 d3, with stem up
+
+measure
+stave
+1/4 chord, with stem up
+e, g, c5 sharp
+
+1/4 rest
+1/2 a, with stem up
+stave
+1 a2, with stem up
+
+new line
+
+measure
+stave
+1/4 g, with bass clef before, with key signature g major before, with stem up
+1/4 b3, with stem up
+1/2 d, with stem up
+stave
+1 g2, with stem up
+
+measure
+stave
+1/4 g, with treble clef before, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+1/2 g3, with stem up
+1/2 d3, with stem up
+
+new line
+
+measure
+with repeat sign at the start
+stave
+1/2 d5, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+comment: "the upper voice holds while the lower one moves"
+1/2 d3, with stem up
+
+measure
+ends with double barline
+with repeat sign at the end
+stave
+1 g, with stem up
+stave
+1 g2, with stem up
+
+new line
+
+measure
+stave
+1/2 d5, with stem up
+1/2 c5, with stem up
+voice
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with stem down
+1/4 f, with sharp key, with stem down
+stave
+1 g3, with stem up
+
+measure
+stave
+1 b, with stem up
+voice
+1/2 g, with stem down
+1/2 g, with stem down
+stave
+1/2 e3, with stem up
+1/2 d3, with stem up
+
+new line
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+1/2 c3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with sharp key, with stem up
+1/4 g5, is tied with next up, with stem up
+stave
+1/2 b2, with stem up
+1/2 g2, with stem up
+
+new line
+
+measure
+stave
+1/8 d, beamed with next, with stem up
+1/8 f, with sharp key, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/2 a, is tied with next up, with stem up
+stave
+1 d3, with stem up
+
+measure
+stave
+1/2 a, with stem up
+1/2 g, with stem up
+stave
+1/2 a3, with stem up
+1/2 b3, with stem up
+
+new line
+
+measure
+stave
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+1/2 b, with stem up
+stave
+1/2 g3, with stem up
+1/2 e3, with stem up
+
+measure
+stave
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+1/4 e, with stem up
+stave
+1 a3, with stem up
+
+new line
+
+measure
+stave
+1/16 d5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 f, with sharp key, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 a3 on next stave, beamed with next, with stem up
+1/16 f3 on next stave, with sharp key, beamed with next, with stem up
+1/16 d3 on next stave, not beamed, with stem up
+1/2 d, with stem up
+stave
+1/4 rest
+1/4 rest
+1/2 d3, with stem up
+
+measure
+stave
+1/4 e, with stem up
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+stave
+1/2 c3, with sharp key, with stem up
+1/2 a2, with stem up
+
+tuplet 3 in line 2, in measure 1 from unit 1 to unit 3
+
+tuplet 3 in line 2, in measure 1 from unit 4 to unit 6
+
+tuplet 3 in line 10, in measure 1 from unit 1 to unit 3
+
+tuplet 3 in line 10, in measure 1 from unit 4 to unit 6
+
+slur in line 2, in measure 2 from unit 1 to unit 4
+
+slur in line 8
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 3 in measure 2 on stave 1
+
+slur in line 10, in measure 2 from unit 1 to unit 4
+
+crescendo down in line 8
+starts at unit 1 in measure 1
+finishes at unit 4 in measure 2
+
+volta in line 6 with text "1." from measure 2 to measure 2

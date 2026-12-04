@@ -1,0 +1,22 @@
+comment: "
+Restated at the head of every page line.
+"
+measure
+time signature is 5:4
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+new line
+
+measure
+stave
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up

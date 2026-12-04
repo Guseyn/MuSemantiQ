@@ -1,0 +1,8 @@
+measure
+stave
+1/8 c
+1/8 d
+1/8 e
+1/2 f, dotted
+
+tuplet 3 in measure 1 from unit 1 to unit 3

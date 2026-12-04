@@ -1,0 +1,42 @@
+comment: "
+A tie leans away from the stem by default, and can be forced either way,
+on single notes and inside chords.
+"
+measure
+stave
+treble clef
+1/2 c, is tied with next up, with stem up
+1/2 c, with stem up
+
+measure
+stave
+1/2 c5, is tied with next down, with stem up
+1/2 c5, with stem up
+
+measure
+stave
+1/2 c, is tied with next down, with stem down
+1/2 c, with stem down
+
+measure
+stave
+1/2 c5, is tied with next up, with stem up
+1/2 c5, with stem up
+
+new line
+
+measure
+stave
+1/2 g, is tied with next up, with stem up
+1/2 g, with stem up
+voice
+1/2 c, is tied with next down, with stem down
+1/2 c, with stem down
+
+measure
+stave
+1/2 chord, is tied with next up, with stem up
+c, e, g, c5
+
+1/2 chord, with stem up
+c, e, g, c5

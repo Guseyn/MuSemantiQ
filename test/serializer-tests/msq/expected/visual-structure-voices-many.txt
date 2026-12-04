@@ -1,0 +1,37 @@
+comment: "
+Three voices on a stave, then four. Each after the first points its stems the
+other way, and the rests they need to keep out of each other have to stack
+rather than sit on top of one another.
+"
+measure
+stave
+treble clef
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+voice
+1/4 e, with stem down
+1/4 f, with stem down
+1/4 g, with stem down
+1/4 a, with stem down
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+
+measure
+stave
+1/2 c5, with stem up
+1/2 b, with stem up
+voice
+1/4 rest
+1/4 g, with stem down
+1/4 a, with stem down
+1/4 b, with stem down
+voice
+1/2 e, with stem down
+1/2 d, with stem down
+voice
+1 c, with stem down

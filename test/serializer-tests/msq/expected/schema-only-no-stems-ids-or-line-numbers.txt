@@ -1,0 +1,11 @@
+measure
+stave
+treble clef
+1/4 c
+1/4 d
+1/4 e
+1/4 f
+
+measure
+stave
+1 g

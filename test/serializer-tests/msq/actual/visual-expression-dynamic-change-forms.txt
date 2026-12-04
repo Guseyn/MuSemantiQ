@@ -1,0 +1,42 @@
+comment: "
+Hairpins drawn in every direction and placement, including one that ends
+without naming a dynamic.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+stave
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+
+crescendo up in measure 1 from unit 1 to unit 4
+
+diminuendo down in measure 2 from unit 1 to unit 4
+
+crescendo down in measure 3 from unit 1 to unit 4 1 down
+
+diminuendo up in measure 4
+starts with "ff" at unit 1
+finishes with "pp" at unit 4

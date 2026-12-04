@@ -1,0 +1,35 @@
+comment: "
+As its own command a glissando names both ends, so it can cross staves and
+measures, and can be drawn as a wave or as a straight line.
+"
+measure
+stave
+1/4 a, with stem up
+stave
+1/4 rest
+
+measure
+stave
+1/4 rest
+stave
+1/4 a, with stem up
+
+measure
+stave
+1/4 a, with stem up
+stave
+1/4 rest
+
+measure
+stave
+1/4 rest
+stave
+1/4 a, with stem up
+
+glissando as line
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 1 in measure 2 on stave 2
+
+glissando as wave
+starts at unit 1 in measure 3 on stave 1
+finishes at unit 1 in measure 4 on stave 2

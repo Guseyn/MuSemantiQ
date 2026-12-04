@@ -1,0 +1,25 @@
+comment: "
+The voices cross: the one written first dips below the one written second and
+comes back, so for part of the bar the upper voice is the lower sound and the
+stems point through each other.
+"
+measure
+stave
+treble clef
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+1/4 e, with stem up
+voice
+1/4 e, with stem down
+1/4 g, with stem down
+1/4 b, with stem down
+1/4 g, with stem down
+
+measure
+stave
+1/2 c, with stem up
+1/2 a, with stem up
+voice
+1/2 e, with stem down
+1/2 d, with stem down

@@ -1,0 +1,19 @@
+comment: "
+A tie takes `above` and `below` as well as `up` and `down`, and the
+hanging forms carry a roundness too.
+"
+measure
+stave
+treble clef
+1/2 a, is tied with next up, with stem up
+1/2 a, with stem up
+
+measure
+stave
+1/2 b, is tied with next down, with stem down
+1/2 b, with stem down
+
+measure
+stave
+1/2 c5, is tied after up with roundness 8, with stem down
+1/2 d5, with stem down

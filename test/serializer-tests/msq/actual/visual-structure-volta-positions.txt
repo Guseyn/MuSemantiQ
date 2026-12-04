@@ -1,0 +1,55 @@
+comment: "
+Volta brackets named by the page line they sit on, opening and closing
+before and after the measures they cover, and nudged clear of the stave.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+with repeat sign at the end
+stave
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+new line
+
+measure
+stave
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+stave
+1/4 c5, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+
+volta in line 1 with text "1." from measure 1 to measure 3
+
+volta in line 2 with text "2." starts before measure 1 and finishes after measure 3 1 up

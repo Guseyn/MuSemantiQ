@@ -1,0 +1,26 @@
+comment: "
+A slur that starts or finishes at a note with an articulation on the same
+side goes from beyond the articulation, not from the note head.
+"
+measure
+stave
+treble clef
+1/4 c, with staccato down, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with accent down, with stem up
+
+measure
+stave
+1/4 c5, with tenuto up, with stem down
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with staccato up, with stem down
+
+slur in measure 1
+starts below unit 1
+finishes below unit 4
+
+slur in measure 2
+starts above unit 1
+finishes above unit 4

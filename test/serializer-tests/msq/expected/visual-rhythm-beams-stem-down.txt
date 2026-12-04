@@ -1,0 +1,27 @@
+comment: "
+Beamed runs with their stems forced down: a falling line, a flat one where the
+beam stays level, and a pair of leaps wide enough that the beam would cut
+through a notehead if it were not held back.
+"
+measure
+stave
+treble clef
+1/16 a5, beamed with next, with stem down
+1/16 g5, beamed with next, with stem down
+1/16 f5, beamed with next, with stem down
+1/16 e5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 a, not beamed, with stem down
+
+measure
+stave
+1/8 c5, beamed with next, with stem down
+1/8 c5, beamed with next, with stem down
+1/8 c5, beamed with next, with stem down
+1/8 c5, not beamed, with stem down
+1/8 a5, beamed with next, with stem down
+1/8 b3, beamed with next, with stem down
+1/8 a5, beamed with next, with stem down
+1/8 b3, not beamed, with stem down

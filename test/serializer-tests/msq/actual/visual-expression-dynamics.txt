@@ -1,0 +1,33 @@
+comment: "
+A phrase that walks the whole dynamic range, from the quietest marking to
+the loudest and back.
+"
+measure
+stave
+treble clef
+1/4 c, with dynamic "pppppp", with stem up
+1/4 d, with dynamic "ppppp", with stem up
+1/4 e, with dynamic "pppp", with stem up
+1/4 f, with dynamic "ppp", with stem up
+
+measure
+stave
+1/4 g, with dynamic "pp", with stem up
+1/4 a, with dynamic "p", with stem up
+1/4 b, with dynamic "mp", with stem up
+1/4 c5, with dynamic "mf", with stem up
+
+new line
+
+measure
+stave
+1/4 d5, with dynamic "f", with stem up
+1/4 e5, with dynamic "ff", with stem up
+1/4 f5, with dynamic "fff", with stem up
+1/4 g5, with dynamic "ffff", with stem up
+
+measure
+stave
+1/4 a5, with dynamic "fffff", with stem up
+1/4 g5, with dynamic "ffffff", with stem up
+1/2 f5, with dynamic "p", with stem up

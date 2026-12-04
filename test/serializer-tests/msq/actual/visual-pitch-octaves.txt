@@ -1,0 +1,16 @@
+comment: "
+The same note name in five octaves. The digit after the letter names the
+octave, and it stays in force until another one is given.
+"
+measure
+stave
+treble clef
+1/4 c3, with stem up
+1/4 c, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+1/4 c5, with stem up
+1/4 c, with stem up
+1/4 c3, with stem up

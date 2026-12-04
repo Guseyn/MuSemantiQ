@@ -1,0 +1,32 @@
+comment: "
+A span that names only the voice it belongs to, leaving the line, the measure
+and the stave to be understood from where the music has got to.
+"
+measure
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+voice
+1/4 c5, with stem down
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with stem down
+
+measure
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+voice
+1/4 e, with stem down
+1/4 f, with stem down
+1/4 g, with stem down
+1/4 a, with stem down
+
+slur in measure 1 from unit 1 to unit 4
+
+octave up in measure 1, in voice 2 from unit 1 to unit 3

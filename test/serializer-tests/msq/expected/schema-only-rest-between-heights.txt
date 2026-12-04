@@ -1,0 +1,6 @@
+measure
+stave
+1/4 top rest
+1/4 rest
+1/4 bottom rest
+1/4 rest

@@ -1,0 +1,19 @@
+comment: "
+A whole-measure note centred over the bar rather than sitting at its start.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+1 a5, is centralized, with stem up
+voice
+1/4 a, with stem down
+1/4 b, with stem down
+1/4 c5, with stem down
+1/4 a, with stem down
+stave
+1 rest, is centralized

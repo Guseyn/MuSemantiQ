@@ -1,0 +1,40 @@
+comment: "
+The repeat dots on their own, and against the bold barlines that usually
+carry them, at the start and at the end of a measure.
+"
+measure
+with repeat sign at the start
+stave
+treble clef
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+with repeat sign at the end
+stave
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+with repeat sign at the start
+with repeat sign at the end
+stave
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+starts with double bold barline
+ends with double bold barline
+with repeat sign at the start
+with repeat sign at the end
+stave
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up

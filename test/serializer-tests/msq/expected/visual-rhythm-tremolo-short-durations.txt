@@ -1,0 +1,15 @@
+comment: "
+A tremolo between two notes short enough that its strokes and the beam they
+would otherwise be share the same space, and a pair asking for fewer strokes
+than the duration would give them.
+"
+measure
+stave
+treble clef
+1/4 f, with tremolo with next, with stem up
+1/4 a, with tremolo with next, with stem up
+
+measure
+stave
+1/2 f, with tremolo with next, with 2 strokes, with stem up
+1/2 a, with tremolo with next, with 2 strokes, with stem up

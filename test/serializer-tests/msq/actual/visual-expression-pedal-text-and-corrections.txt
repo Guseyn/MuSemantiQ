@@ -1,0 +1,18 @@
+comment: "
+A pedal can carry its own wording, be nudged vertically, and be released
+before or after the unit it is written on, or at the end of the measure.
+"
+measure
+stave
+treble clef
+1/4 c, with pedal 2 down, before, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with release, after, with stem up
+
+measure
+stave
+1/4 c, with pedal, before, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with release, at the end of measure, with stem up

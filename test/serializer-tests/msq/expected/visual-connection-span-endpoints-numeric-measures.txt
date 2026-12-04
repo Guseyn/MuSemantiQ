@@ -1,0 +1,34 @@
+comment: "
+Endpoints naming their measure by number, and tuplet brackets opening
+before and closing after the units they name.
+"
+measure
+stave
+treble clef
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed, with stem up
+
+measure
+stave
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed, with stem up
+
+repeat of previous beat in measure 1 from unit 1 to unit 2
+
+tuplet 3 in measure 2 starts before unit 1 finishes after unit 3
+
+slur
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 4 in measure 2 on stave 1
+
+glissando
+starts at unit 5 in measure 1 on stave 1
+finishes at unit 1 in measure 2 on stave 1
+
+crescendo up
+starts with "p" at unit 1 in measure 1
+finishes with "f" at unit 4 in measure 2

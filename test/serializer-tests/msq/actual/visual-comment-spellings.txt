@@ -1,0 +1,12 @@
+comment: "short"
+measure
+comment: "a comment whose colon stands apart from the word"
+stave
+comment: "a comment introduced with the word is"
+treble clef
+comment: "a comment written straight onto its colon"
+1/4 c, with stem up
+comment: "an aside, which is a comment by another name"
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up

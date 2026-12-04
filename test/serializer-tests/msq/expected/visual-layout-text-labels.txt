@@ -1,0 +1,18 @@
+comment: "
+Short labels on units, for fingerings and string numbers.
+"
+measure
+stave
+treble clef
+1/4 a, with text "1" up, with stem up
+1/4 b, with text "2" down, with stem up
+1/4 c5, with text "3" beside, with stem up
+1/4 d5, with text "4" up 1 up, with stem up
+
+measure
+stave
+1/4 chord, with text "1" up, with stem up
+c, e, g
+
+1/4 chord, with text "3" down, with text "1" up, with stem up
+c, e with text "2" beside, g

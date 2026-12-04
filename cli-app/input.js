@@ -9,13 +9,15 @@
 import { readFile, readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { InputOutputError } from './lib/errors.js'
+import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
 
 /*
-  The same delimiter the visual and audio test scripts use. It is a convention
-  of the tooling rather than part of the language, so keeping it identical
-  means CLI input and test fixtures stay interchangeable.
+  The delimiter the engine, the test scripts and the serializer share. It is a
+  convention of the tooling rather than part of the language, so taking it from
+  one place means CLI input, test fixtures and serialized documents stay
+  interchangeable.
 */
-export const DEFAULT_PAGE_DELIMITER = '====next page===='
+export const DEFAULT_PAGE_DELIMITER = PAGE_DELIMITER
 
 const PAGE_EXTENSIONS = new Set([ '.txt', '.msq' ])
 
