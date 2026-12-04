@@ -446,6 +446,31 @@ touches.
 | M8 | Pure-JS runtime (A) | op-set gate, weight converter, forward passes, `omr-compare-inference.js` | agreement ≤ 1e-4; latency vs budget known |
 | M9 | Decide + docs | pick the runtime that stays, `dev-docs/omr.html` finished, `dev-docs/language.html` serializer section, docs `omr/overview` + `omr/accuracy`, README, NOTICE/licenses | runtime decision recorded with data |
 
+## 8.1 Progress
+
+Everything is on the `feature/omr` branch, one commit per milestone.
+
+- **M1.5 done.** 413 serializer tests (227 original, 176 copied visual tests, `visual-all-in-one`,
+  `big-multi-line-score`, 8 `schema-only-*`); serializer split into one function per file.
+- **M1 done.**
+  - `npm run omr:fetch-models [-- --detector 2m|28m|both]`: pinned by HF revision + SHA-256 +
+    size in `src/omr/omrModelSources.js`; idempotent, resumes `.part` files, writes
+    `src/omr/model/onnx/manifest.json`. DocAligner is left out (no dewarp in v1).
+  - **Tap point found:** MusicOCR's `writeTree` (`write.js`) does the meter, rhythm Viterbi,
+    accidentals, ties, slurs and beams into an in-memory tree `built`, then emits XML. The reading
+    is taken from `built` right before the XML (one hook: `tools/omr/musicocr-tap.patch`). So M5's
+    `createReading` converts `built`; we never parse MusicXML.
+  - `src/omr/reading/readingShape.md` (reading v1) and `classCoverage.md` (all 270 classes, 37
+    families). Not decoded upstream, so `later`: glissandos, tremolos, quarter-tone accidentals.
+  - Reference fixtures: `test/omr-tests/upstream/` — three Clementi pages (public domain), dumped
+    at the tap point with the MusicXML beside them; deterministic; 36/38/37 measures, matching the
+    reference bar numbers. Regenerate with `tools/omr/dump-musicocr-tap.mjs`.
+  - First timing: ~1.7 s/page, 2m detector, onnxruntime-node on CPU. The test pages are small
+    (585×792 px); the §3 budget is for A4 at 300 dpi and is measured in M7.
+  - Deferred to M6: the `browser.importmap` entry `#msq/omr/`. Nothing copies `src/omr` to
+    `/js/msq/omr/` until the API exists, and the worker tree already covers it, so an entry now
+    would point nowhere. Also M6: `omr:setup`, the symlinks.
+
 ## 9. Open points (recommendations in brackets)
 1. **PDF in Node:** [browser only; Node takes pages that are already rendered; optional canvas
    backend later.]
@@ -455,8 +480,9 @@ touches.
    lay out.]
 5. **[new] Photo dewarp:** [not in v1; revisit if the phone-photo OMR-NED is above 2× the scan
    result.]
-6. **[new] Mirror license:** [if the license of `pauldubois98/musicocr-models` is unconfirmed,
-   self-export and host it in our own HF repo.]
+6. **[new] Mirror license:** **resolved in M1.** `pauldubois98/musicocr-models` is Apache-2.0
+   (model card, LICENSE and NOTICE), exported from copisteria @ `c685f280` and checked against
+   PyTorch to 1e-4. We download it pinned; no self-export needed.
 
 ## Sources for §1.1
 - [MusicOCR / pauldubois98/OpticalMusicRecognition](https://github.com/pauldubois98/OpticalMusicRecognition)
