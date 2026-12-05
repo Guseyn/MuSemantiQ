@@ -24,6 +24,15 @@ import repairBeamGroups from '#msq/omr/pageSchema/repairBeamGroups.js'
 import splitIntoTupletRests from '#msq/omr/pageSchema/splitIntoTupletRests.js'
 import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import calculateVoiceParams from '#msq/omr/pageSchema/calculateVoiceParams.js'
+import separateCentredNotes from '#msq/omr/pageSchema/separateCentredNotes.js'
+import dropGraceGaps from '#msq/omr/pageSchema/dropGraceGaps.js'
+import mergeCrossStaveBeams from '#msq/omr/pageSchema/mergeCrossStaveBeams.js'
+import meterOfLength from '#msq/omr/pageSchema/meterOfLength.js'
+import applyDirections from '#msq/omr/pageSchema/applyDirections.js'
+import createDirections from '#msq/omr/reading/createDirections.js'
+import findClefOctaves from '#msq/omr/reader/findClefOctaves.js'
+import findGraceHeads from '#msq/omr/reader/findGraceHeads.js'
+import runsPastSystem from '#msq/omr/frontEnd/runsPastSystem.js'
 import alignCrossStaveBeams from '#msq/omr/pageSchema/alignCrossStaveBeams.js'
 import joinSplitChords from '#msq/omr/pageSchema/joinSplitChords.js'
 import findSplitChords from '#msq/omr/reading/findSplitChords.js'
@@ -501,6 +510,148 @@ const UNIT_CASES = [
     assert.strictEqual(alignCrossStaveBeams(noGap), 1)
     assert.deepStrictEqual(noGap.measures[0].staves[1].voices[0].events.map((event) => `${event.kind}:${event.duration}`), [ 'gap:1/4', 'note:1/4' ])
     assert.strictEqual(alignCrossStaveBeams({ measures: [] }), 0)
+  } ],
+  [ 'a-note-centred-in-its-measure-gets-a-voice-of-its-own', () => {
+    const event = (id, x, duration, kind = 'note') => ({ id, kind, x, duration, onset: null, notes: [], beams: [], marks: [] })
+    const measureWith = (events) => ({ length: '8', staves: [ { time: '4/2', timeShown: false, voices: [ { events } ] } ] })
+    // a whole note between quarters, taking no room of its own
+    const centred = { measures: [ measureWith([ event(1, 10, '1'), event(2, 20, '1'), event(3, 26, '4'), event(4, 30, '1'), event(5, 40, '1') ]) ] }
+    assert.strictEqual(separateCentredNotes(centred), 1)
+    const stave = centred.measures[0].staves[0]
+    assert.deepStrictEqual(stave.voices.map((voice) => voice.events.map((one) => one.id)), [ [ 1, 2, 4, 5 ], [ 3 ] ])
+    assert.strictEqual(stave.voices[1].events[0].centred, true)
+    assert.deepStrictEqual([ centred.measures[0].length, stave.time ], [ '4', '4/4' ])
+    // a whole note that takes its room is one of the voice's notes
+    assert.strictEqual(separateCentredNotes({ measures: [ measureWith([ event(1, 10, '1'), event(2, 20, '1'), event(3, 30, '4'), event(4, 70, '1'), event(5, 80, '1') ]) ] }), 0)
+  } ],
+  [ 'time-after-a-grace-note-is-taken-out', () => {
+    const reading = {
+      measures: [ {
+        length: '3',
+        staves: [ {
+          time: '3/4',
+          timeShown: false,
+          voices: [ {
+            events: [
+              { id: 1, kind: 'note', grace: 'appoggiatura', duration: '0', notes: [], marks: [] },
+              { id: 2, kind: 'gap', duration: '1/2', notes: [], marks: [] },
+              { id: 3, kind: 'note', grace: null, duration: '1', notes: [], marks: [] },
+              { id: 4, kind: 'note', grace: null, duration: '1', notes: [], marks: [] }
+            ]
+          } ]
+        } ]
+      } ]
+    }
+    assert.strictEqual(dropGraceGaps(reading), 1)
+    assert.deepStrictEqual(reading.measures[0].staves[0].voices[0].events.map((event) => event.id), [ 1, 3, 4 ])
+    assert.deepStrictEqual([ reading.measures[0].length, reading.measures[0].staves[0].time ], [ '2', '2/4' ])
+    assert.deepStrictEqual([ meterOfLength({ n: 3, d: 1 }), meterOfLength({ n: 3, d: 2 }), meterOfLength({ n: 1, d: 3 }) ], [ '3/4', '3/8', null ])
+  } ],
+  [ 'a-beamed-group-across-staves-is-written-as-one', () => {
+    const note = (id, duration = '1/4') => ({ id, kind: 'note', duration, notes: [ { id } ], beams: [ { level: 1, value: 'continue' } ], marks: [] })
+    const gap = (id, duration) => ({ id, kind: 'gap', duration, notes: [], beams: [], marks: [] })
+    const reading = {
+      crossStaveBeams: [ [ 1, 2, 5, 6 ] ],
+      measures: [ {
+        staves: [
+          { voices: [ { events: [ note(1), note(2), gap(20, '1/2') ] } ] },
+          { voices: [ { events: [ gap(21, '1/2'), note(5), note(6) ] } ] }
+        ]
+      } ]
+    }
+    assert.strictEqual(mergeCrossStaveBeams(reading), 1)
+    const [ upper, lower ] = reading.measures[0].staves.map((stave) => stave.voices[0].events)
+    assert.deepStrictEqual(upper.map((event) => event.id), [ 1, 2, 5, 6 ])
+    assert.deepStrictEqual(lower.map((event) => `${event.kind}:${event.duration}`), [ 'gap:1' ])
+    assert.deepStrictEqual(upper.map((event) => event.beams[0].value), [ 'begin', 'continue', 'continue', 'end' ])
+    assert.deepStrictEqual(upper.map((event) => event.notes[0].stave || null), [ null, null, 'next', 'next' ])
+    // a note of the voice where the other stave's note would go: left as two groups
+    const blocked = {
+      crossStaveBeams: [ [ 1, 5 ] ],
+      measures: [ { staves: [ { voices: [ { events: [ note(1), note(2) ] } ] }, { voices: [ { events: [ gap(21, '1/4'), note(5) ] } ] } ] } ]
+    }
+    assert.strictEqual(mergeCrossStaveBeams(blocked), 0)
+    assert.strictEqual(mergeCrossStaveBeams({ measures: [] }), 0)
+  } ],
+  [ 'a-key-signature-inside-a-measure', () => {
+    const stave = { voices: [ { events: [ { id: 1, kind: 'note', x: 10 }, { id: 2, kind: 'note', x: 50 } ] } ] }
+    const directions = createDirections({ dirs: [ [ 30, 'key', 1, null ] ], voices: [] }, stave)
+    assert.deepStrictEqual(directions, [ { kind: 'key', key: 1, beforeEvent: 2 } ])
+    const unit = {}
+    applyDirections({ clef: 'G2', key: 6, directions }, {}, { unitOfEvent: new Map([ [ 2, { unit, voiceUnits: [ unit ] } ] ]) })
+    assert.strictEqual(unit.keySignatureBefore.split('|')[0], 'g major')
+    // the key already in force is not written again
+    const same = {}
+    applyDirections({ clef: 'G2', key: 1, directions }, {}, { unitOfEvent: new Map([ [ 2, { unit: same, voiceUnits: [ same ] } ] ]) })
+    assert.strictEqual(same.keySignatureBefore, undefined)
+  } ],
+  [ 'treble-clefs-with-an-8-or-a-15-the-detector-missed', () => {
+    // one stave, sp 15, lines from 100 to 160, three clefs 20 px wide
+    const image = createGrayscaleImage(240, 260)
+    image.data.fill(255)
+    const ink = (x0, x1, y0, y1) => {
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          image.data[y * 240 + x] = 0
+        }
+      }
+    }
+    for (const y of [ 100, 115, 130, 145, 160 ]) {
+      ink(0, 239, y, y)
+    }
+    ink(20, 40, 72, 187) // plain: 1.9 sp above, 1.8 below
+    ink(80, 100, 72, 187)
+    ink(86, 94, 62, 71) // an 8 above: 0.6 sp wide
+    ink(140, 160, 72, 187)
+    ink(142, 158, 188, 196) // a 15 below: over 1 sp wide
+    const clef = (i, x0, bar) => ({ i, staff: 0, bar, box: [ x0, 72, x0 + 20, 187 ] })
+    const tok = new Map([ 1, 2, 3 ].map((i) => [ i, { cls: { v: 'clef_G2' }, real: { p: 1 } } ]))
+    for (const bar of [ 90, 91, 92 ]) {
+      tok.set(bar, { clef: { v: 'G2' } })
+    }
+    const rd = { tok, layout: { syms: [ clef(1, 20, 0), clef(2, 80, 1), clef(3, 140, 2) ], staves: [ { sp: 15, y0: 100, y1: 160, bars: [ 90, 91, 92 ] } ] } }
+    assert.strictEqual(findClefOctaves(rd, image), 2)
+    assert.deepStrictEqual([ 1, 2, 3 ].map((i) => tok.get(i).cls.v), [ 'clef_G2', 'clef_G2_8a', 'clef_G2_15b' ])
+    assert.deepStrictEqual([ 90, 91, 92 ].map((bar) => tok.get(bar).clef.v), [ 'G2', 'G2_8a', 'G2_15b' ])
+    // text running into the clef, on past it, is not a numeral
+    ink(200, 220, 72, 187)
+    ink(204, 235, 62, 71)
+    tok.set(4, { cls: { v: 'clef_G2' }, real: { p: 1 } })
+    assert.strictEqual(findClefOctaves({ ...rd, layout: { ...rd.layout, syms: [ clef(4, 200, 0) ] } }, image), 0)
+    // a small page is left as it is
+    rd.layout.staves[0].sp = 5
+    tok.get(1).cls.v = 'clef_G2'
+    assert.strictEqual(findClefOctaves({ ...rd, layout: { ...rd.layout, syms: [ clef(1, 20, 0) ] } }, image), 0)
+  } ],
+  [ 'grace-notes-drawn-small', () => {
+    const head = (i, staff, height) => ({ i, staff, box: [ i * 30, 100, i * 30 + 20, 100 + height ] })
+    const syms = [ head(1, 0, 20), head(2, 0, 20), head(3, 0, 21), head(4, 0, 14), head(5, 0, 15), head(6, 1, 20), head(7, 1, 19), head(8, 1, 21) ]
+    const tok = new Map(syms.map((symbol) => [ symbol.i, { cls: { v: 'note_quarter' }, real: { p: 1 }, grace: { v: 'none' } } ]))
+    const rd = { tok, layout: { syms, staves: [ { sp: 17 }, { sp: 17 } ] } }
+    assert.strictEqual(findGraceHeads(rd), 2)
+    assert.deepStrictEqual(syms.map((symbol) => tok.get(symbol.i).grace.v), [ 'none', 'none', 'none', 'acc', 'acc', 'none', 'none', 'none' ])
+  } ],
+  [ 'a-stem-across-the-system-is-not-a-bar-line', () => {
+    const mask = { width: 40, height: 260, data: new Uint8Array(40 * 260) }
+    const line = (x, y0, y1) => {
+      for (let y = y0; y <= y1; y++) {
+        mask.data[y * 40 + x] = 1
+      }
+    }
+    line(10, 50, 200) // a bar line: from the top line to the bottom one
+    line(20, 35, 215) // a stem: on past both
+    const staves = [ { y0: 50, y1: 100 }, { y0: 150, y1: 200 } ]
+    assert.strictEqual(runsPastSystem(mask, staves, 10, 10, 10), false)
+    assert.strictEqual(runsPastSystem(mask, staves, 20, 20, 10), true)
+    assert.strictEqual(runsPastSystem(mask, staves, 30, 30, 10), false)
+  } ],
+  [ 'benchmark-similes-written-out', () => {
+    const notesOf = (pageText) => notesOfPageSchema(generateIntermediateStructuresForSinglePage({ pageText }).pageSchema)
+      .map(({ pitch, measure, onset }) => `${measure}:${pitch}@${onset}`)
+    assert.deepStrictEqual(
+      notesOf('measure\ntreble clef\n1/2 c5 d5\n\nmeasure with simile of previous measure 2 times\n\nmeasure\n\nmeasure\n1 e5'),
+      [ '0:72@0', '0:74@2', '1:72@0', '1:74@2', '2:72@0', '2:74@2', '3:76@0' ]
+    )
   } ],
   [ 'benchmark-note-error-rates', () => {
     const printed = [ { pitch: 60, measure: 0, onset: 0 }, { pitch: 62, measure: 0, onset: 1 }, { pitch: 64, measure: 1, onset: 0 } ]

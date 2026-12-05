@@ -24,12 +24,12 @@ With the 2m detector, on one thread of a laptop:
 
 | Set | Pages | Note error | Pitch error | MSQ that parses | Seconds a page |
 | --- | --- | --- | --- | --- | --- |
-| rondo (photos) | 3 | **4.9 %** | 4.0 % | 3 of 3 | 9.3 |
-| generated | 24 | **10.2 %** | 8.8 % | 24 of 24 | 2.3 |
-| generated-scan | 24 | **27.3 %** | 22.8 % | 24 of 24 | 2.6 |
+| rondo (photos) | 3 | **4.8 %** | 4.0 % | 3 of 3 | 9.2 |
+| generated | 24 | **9.5 %** | 8.5 % | 24 of 24 | 2.3 |
+| generated-scan | 24 | **27.3 %** | 22.8 % | 24 of 24 | 2.7 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
-| generated-text | 10 | **2.5 %** | 1.9 % | 10 of 10 | 2.7 |
-| visual (every visual test) | 176 | **22.3 %** | 14.0 % | 176 of 176 | 2.7 |
+| generated-text | 10 | **0.5 %** | 0.6 % | 10 of 10 | 2.9 |
+| visual (every visual test) | 176 | **23.7 %** | 16.2 % | 176 of 176 | 2.1 |
 
 The seconds include reading the words, except for the straightened row, which was measured before words were read.
 
@@ -50,7 +50,7 @@ The number over a rest of several measures is read too, on its own: the three on
 
 As you can see, a real page of piano music reads well: about one note in twenty needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
 
-The visual set reads worse than the others because it has the rarest notation in it, one thing per page. Most of its error comes from what isn't read at all: similes and chord repeats, three voices or more on a stave, ghost notes, glissandos, whole notes centred in their measure, a key changing inside a measure, and grace notes on a page with few other notes. What it does read, it mostly reads right: chords with a second, beamed groups across two staves and chords across two staves each read exactly on their pages.
+The visual set reads worse than the others because it has the rarest notation in it, one thing per page. Most of its error comes from what isn't read at all. Similes are the largest part: the detector finds no simile sign on the pages MSQ draws, and each simile counts as the measures it repeats. Without the ten simile pages, the set reads at 20.6 %. Then come three voices or more on a stave, ghost notes, and a chord repeated by a sign. What it does read, it mostly reads right: chords with a second, beamed groups and chords across two staves, treble clefs with an 8 or a 15, grace notes told apart only by their size, a note centred in its measure and a key changing inside a measure each read exactly on their pages.
 
 ## 3. Straightening and Light
 
@@ -72,8 +72,9 @@ From the generated pages, measure by measure, these are the places to look first
 3. **Double sharps and double flats** are read as single ones. Quarter tones aren't read at all at the moment.
 4. **Accidentals stacked beside a dense chord** are given to the wrong notes.
 5. **64th and 128th notes** are read too long.
-6. **Grace notes on a sparse page** can be read as ordinary notes.
-7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Fingerings and page numbers aren't read at all, on purpose.
+6. **Three or four voices on a stave**: the third and the fourth are folded into the second.
+7. **Similes**, a chord repeated by a sign, and notes in parentheses, on the pages MSQ draws: their signs aren't found.
+8. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Fingerings and page numbers aren't read at all, on purpose.
 
 The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
 

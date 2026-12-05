@@ -6,8 +6,8 @@
  * nearest to. Each is attached to an event of the same stave, so the mapper
  * never deals in pixels.
  *
- * A dynamic goes on the event nearest to it. A clef goes before the first event
- * to its right; one with nothing to its right is the clef the measure ends in,
+ * A dynamic goes on the event nearest to it. A clef, or a key signature, goes
+ * before the first event to its right; one with nothing to its right is the clef the measure ends in,
  * which is `clefAtEnd`, and is left out here. Hairpins are spans, and are made
  * with the other spans.
  */
@@ -25,10 +25,10 @@ export default function createDirections (upstream, stave) {
       if (event) {
         directions.push({ kind: 'dynamic', value, below: Boolean(below), atEvent: event.id })
       }
-    } else if (kind === 'clef') {
+    } else if (kind === 'clef' || kind === 'key') {
       const after = events.filter((event) => event.x > x).sort((one, other) => one.x - other.x)[0]
       if (after) {
-        directions.push({ kind: 'clef', clef: value, beforeEvent: after.id })
+        directions.push(kind === 'clef' ? { kind, clef: value, beforeEvent: after.id } : { kind, key: value, beforeEvent: after.id })
       }
     }
   }

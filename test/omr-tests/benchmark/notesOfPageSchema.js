@@ -26,6 +26,10 @@
  * with a rest that makes up the difference, and each measure starts where its
  * longest voice ends. Measures with similes keep their voices as they are.
  *
+ * A simile of one or two measures is written out as the measures it stands for,
+ * as many times as it is counted, so a simile read as one is the same as the
+ * notes it repeats, written out; the engine doesn't play them.
+ *
  * A measure with nothing in it (no units, no rest of a whole measure, no
  * simile), as the visual tests start with to declare the staves, takes no
  * time in the engine's MIDI and isn't counted: recognition finds no measure
@@ -56,6 +60,32 @@ const PERFORMANCE_FIELDS_OF_MEASURE = [
 // Rests are written with a velocity of 1/127 or so; the softest dynamic is 20.
 const SOUNDING_VELOCITY = 0.05
 const SMALLEST_DIFFERENCE = 1 / 1024
+
+// A simile of the measure before it, or of the two before it, stands for the
+// bars it repeats, as many times as it is counted: the simile measure and the
+// empty measures written after it for the room. The engine plays none of them,
+// so each becomes a copy of the measure it repeats.
+function withSimilesWrittenOut (measures) {
+  const isEmpty = (measure) => !measure.stavesParams || measure.stavesParams.every((stave) => (stave.voicesParams || []).every((voice) => voice.length === 0))
+  for (let index = 0; index < measures.length; index++) {
+    const measure = measures[index]
+    const span = measure.simileTwoPreviousMeasuresCount ? 2 : (measure.similePreviousMeasureCount ? 1 : 0)
+    if (span === 0 || index < span) {
+      continue
+    }
+    const times = Math.max(1, Number(measure.simileTwoPreviousMeasuresCount || measure.similePreviousMeasureCount) || 1)
+    const sources = measures.slice(index - span, index)
+    for (let bar = 0; bar < span * times && index + bar < measures.length; bar++) {
+      const target = measures[index + bar]
+      if (bar > 0 && (!isEmpty(target) || target.similePreviousMeasureCount || target.simileTwoPreviousMeasuresCount)) {
+        break
+      }
+      target.stavesParams = structuredClone(sources[bar % span].stavesParams)
+      delete target.similePreviousMeasureCount
+      delete target.simileTwoPreviousMeasuresCount
+    }
+  }
+}
 
 function withoutGraceUnits (voice) {
   const units = []
@@ -111,6 +141,7 @@ export default function notesOfPageSchema (pageSchema, midiSettings = {}) {
     return []
   }
   const page = structuredClone(pageSchema)
+  withSimilesWrittenOut(page.measuresParams)
   const measureStarts = []
   let start = 0
   let meter = 1

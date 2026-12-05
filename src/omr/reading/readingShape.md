@@ -82,7 +82,30 @@ event ids from left to right: groups with a note whose stem was followed, on
 the picture, to the beam over the other stave (`findNotesUnderFarBeams`). The
 evidence model starts the notes on the second stave of such a group too early,
 so the mapper starts each note of it where the one before it ends
-(`alignCrossStaveBeams`).
+(`alignCrossStaveBeams`), and writes the group as one, in the voice of its
+first note, with the other stave's notes `on next stave` or `on previous
+stave` (`mergeCrossStaveBeams`).
+
+The reader has a few passes of MSQ's own, each a no-op on a page without what
+it is for, so the Rondo pages still read as MusicOCR reads them:
+
+- a long stem through a whole system is not a bar line (`runsPastSystem`);
+- a note under a beam over the other stave gets the beam's value
+  (`findNotesUnderFarBeams`);
+- a treble clef whose 8 or 15 the detector didn't see is found by how far it
+  reaches past the stave (`findClefOctaves`), on a page with a staff space of
+  10 pixels or more;
+- grace notes read as ordinary ones are found by their smaller heads
+  (`findGraceHeads`), and the heads of a grace chord are joined to it
+  (`voices`);
+- a key signature inside a measure is in force from there on, and after it
+  (`events`), as a `key` direction.
+
+And the mapper repairs two things the rhythm decoding gets wrong: a note
+centred in its measure, read inside another voice, gets a voice of its own
+(`separateCentredNotes`), and the time a voice skips right after a grace note
+is taken out (`dropGraceGaps`); for each, a measure with no time signature
+printed is then as long as its music.
 
 `layout` is where the staves are on the picture, top to bottom, in its pixels:
 from it the mapper keeps the proportions of the page (`calculatePageStyles`):
@@ -225,6 +248,7 @@ left out of a system to save room).
 ```js
 { kind: 'dynamic', value: 'p', below: true, atEvent: 17 }
 { kind: 'clef', clef: 'F4', beforeEvent: 22 }
+{ kind: 'key', key: 1, beforeEvent: 22 }       // a key signature inside a measure
 { kind: 'segno', atEvent: 17 }
 { kind: 'coda', atEvent: 17 }
 ```
@@ -338,7 +362,10 @@ listed in `classCoverage.md`:
 - which stave a beamed group that crosses to the other stave belongs to: its
   notes are on the staves they are printed on, each with its value (a note
   under the beam over the other stave gets it from the beams by its stem,
-  `findNotesUnderFarBeams`), one after the other (`crossStaveBeams`), but
-  written as two groups, one on each stave;
+  `findNotesUnderFarBeams`), one after the other, but only those under the
+  part of the beam the detector found: the notes at its ends can be left out;
+- a third and a fourth voice on a stave: the reader decodes two at most, so
+  they are folded into the second, overlapping it;
+- similes in MSQ's own font: the detector finds no simile sign on them;
 - page and measure numbers, fingerings and handwriting. The rest of the printed words are in `texts`
   (above), when OCR ran.
