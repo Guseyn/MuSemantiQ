@@ -19,13 +19,16 @@
  *   - `name`: what to call the picture in the reading (its file name);
  *   - `confidenceCommentThreshold`: units read with less confidence than this
  *     are listed in the comment at the top of the MSQ (0.6; 0 lists none);
+ *   - `pageStyles`: false to leave out the sizes measured on the picture (the
+ *     page line width, the space between staves and lines, the font sizes of
+ *     the headings), which are written as styles at the top otherwise;
  *   - `onProgress({ stage, ratio })`: called as it goes, `ratio` from 0 to 1;
  *   - `signal`: an `AbortSignal`. A running network cannot be stopped, so it
  *     stops at the next step, throwing the signal's reason. With a signal, it
  *     gives the event loop a turn between the steps, so that a worker can take
  *     the message that aborts it.
  *
- * Returns `{ msqText, reading, pageSchema, comments, diagnostics }`:
+ * Returns `{ msqText, reading, pageSchema, customStyles, comments, diagnostics }`:
  * `diagnostics` holds whether the page schema is valid, the repairs made, the
  * models and picture the reading came from, what preprocessing did, and how
  * long each step took, in milliseconds.
@@ -90,12 +93,13 @@ export default async function translateImageToMsq (picture, options = {}) {
     timings.text = textMs
   }
   step('writing MSQ', 0.96)
-  const { msqText, pageSchema, comments, diagnostics } = translateReadingToMsq(reading, {
-    ...(confidenceCommentThreshold === undefined ? {} : { confidenceCommentThreshold })
+  const { msqText, pageSchema, customStyles, comments, diagnostics } = translateReadingToMsq(reading, {
+    ...(confidenceCommentThreshold === undefined ? {} : { confidenceCommentThreshold }),
+    ...(options.pageStyles === undefined ? {} : { pageStyles: options.pageStyles })
   })
   took('msq')
   onProgress?.({ stage: 'done', ratio: 1 })
-  return { msqText, reading, pageSchema, comments, diagnostics: { ...diagnostics, preprocessing, timings } }
+  return { msqText, reading, pageSchema, customStyles, comments, diagnostics: { ...diagnostics, preprocessing, timings } }
 }
 
 /*

@@ -18,6 +18,12 @@ import splitIntoRestValues from '#msq/omr/pageSchema/splitIntoRestValues.js'
 import tupletValue from '#msq/omr/pageSchema/tupletValue.js'
 import keySignatureNameOfFifths from '#msq/omr/pageSchema/keySignatureNameOfFifths.js'
 import calculateStemDirection from '#msq/omr/pageSchema/calculateStemDirection.js'
+import calculateGroupStemDirection from '#msq/omr/pageSchema/calculateGroupStemDirection.js'
+import articulationDirection from '#msq/omr/pageSchema/articulationDirection.js'
+import repairBeamGroups from '#msq/omr/pageSchema/repairBeamGroups.js'
+import splitIntoTupletRests from '#msq/omr/pageSchema/splitIntoTupletRests.js'
+import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
+import calculateVoiceParams from '#msq/omr/pageSchema/calculateVoiceParams.js'
 import calculateInstrumentLines from '#msq/omr/pageSchema/calculateInstrumentLines.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import describeQuarters from '#msq/omr/pageSchema/describeQuarters.js'
@@ -153,6 +159,86 @@ const UNIT_CASES = [
     assert.strictEqual(calculateStemDirection(event([ note('C', 4) ]), { clef: 'G2', voiceIndex: 1, voiceCount: 2 }), 'down')
     assert.strictEqual(calculateStemDirection(event([ note('C', 4) ], 'down'), { clef: 'G2', voiceIndex: 0, voiceCount: 1 }), 'down')
     assert.strictEqual(calculateStemDirection({ kind: 'rest', notes: [] }, { clef: 'G2', voiceIndex: 0, voiceCount: 1 }), null)
+    // the note farthest from the middle line decides a chord
+    assert.strictEqual(calculateStemDirection(event([ note('E', 4), note('C', 6) ]), { clef: 'G2', voiceIndex: 0, voiceCount: 1 }), 'down')
+    assert.strictEqual(calculateStemDirection(event([ note('A', 3), note('C', 5) ]), { clef: 'G2', voiceIndex: 0, voiceCount: 1 }), 'up')
+  } ],
+  [ 'one-stem-direction-for-a-beamed-group', () => {
+    const layout = { clef: 'G2', voiceIndex: 0, voiceCount: 1 }
+    const event = (stem, ...notes) => ({ kind: 'note', stem, notes })
+    assert.strictEqual(calculateGroupStemDirection([ event('up', note('G', 4)), event('down', note('D', 5)), event('up', note('A', 4)) ], layout), 'up')
+    assert.strictEqual(calculateGroupStemDirection([ event('down', note('G', 4)), event('up', note('D', 5)) ], layout), 'down')
+    // none seen: all the notes of the group together, the farthest deciding
+    assert.strictEqual(calculateGroupStemDirection([ event(null, note('A', 4)), event(null, note('G', 5)) ], layout), 'down')
+    assert.strictEqual(calculateGroupStemDirection([ event(null, note('C', 5)), event(null, note('D', 4)) ], layout), 'up')
+  } ],
+  [ 'articulations-on-their-side', () => {
+    const one = { voiceIndex: 0, voiceCount: 1 }
+    assert.strictEqual(articulationDirection('staccato', 'up', one), 'down')
+    assert.strictEqual(articulationDirection('staccato', 'down', one), 'up')
+    assert.strictEqual(articulationDirection('accent', 'up', one), 'down')
+    assert.strictEqual(articulationDirection('fermata', 'up', one), 'up')
+    assert.strictEqual(articulationDirection('marcato', 'up', one), 'up')
+    assert.strictEqual(articulationDirection('tenuto', null, one), 'up')
+    assert.strictEqual(articulationDirection('staccato', 'down', { voiceIndex: 1, voiceCount: 2 }), 'down')
+    assert.strictEqual(articulationDirection('staccato', 'up', { voiceIndex: 0, voiceCount: 2 }), 'up')
+  } ],
+  [ 'beam-groups-from-labels-that-disagree', () => {
+    const entry = (value, unitDuration = 1 / 8, extra = {}) => ({
+      unit: { unitDuration, ...extra },
+      event: { kind: extra.isRest ? 'rest' : 'note', beams: value ? [ { level: 1, value } ] : [] }
+    })
+    const beamedOf = (entries) => entries.map(({ unit }) => unit.beamedWithNext)
+    // F begin, A end, C continue: one group, the middle label wrong
+    const three = [ entry('begin'), entry('end'), entry('continue') ]
+    assert.deepStrictEqual(repairBeamGroups(three).map((group) => group.length), [ 3 ])
+    assert.deepStrictEqual(beamedOf(three), [ true, true, false ])
+    // both agree: two groups; the last of the measure ends one
+    const two = [ entry('begin'), entry('end'), entry('begin'), entry('end') ]
+    assert.deepStrictEqual(repairBeamGroups(two).map((group) => group.length), [ 2, 2 ])
+    assert.deepStrictEqual(beamedOf(two), [ true, false, true, false ])
+    // a quarter is never beamed, whatever it says
+    const quarter = [ entry('begin'), entry('continue', 1 / 4), entry('end') ]
+    assert.deepStrictEqual(repairBeamGroups(quarter), [])
+    assert.deepStrictEqual(beamedOf(quarter), [ false, undefined, false ])
+    // a rest under the beam, when the notes on both sides say so; a rest after the end ends it
+    const under = [ entry('begin', 1 / 16), entry(null, 1 / 16, { isRest: true }), entry('end', 1 / 16), entry(null, 1 / 16, { isRest: true }) ]
+    assert.deepStrictEqual(repairBeamGroups(under).map((group) => group.length), [ 3 ])
+    assert.deepStrictEqual(beamedOf(under), [ true, true, false, undefined ])
+  } ],
+  [ 'rests-in-a-tuplet-for-a-third-of-a-quarter', () => {
+    assert.deepStrictEqual(splitIntoTupletRests(createFraction(1, 3)), { tuplet: { actual: 3, normal: 2 }, rests: [ { unitDuration: 1 / 8 } ] })
+    assert.deepStrictEqual(splitIntoTupletRests(createFraction(1, 12)), { tuplet: { actual: 3, normal: 2 }, rests: [ { unitDuration: 1 / 32 } ] })
+    assert.strictEqual(splitIntoTupletRests(createFraction(1, 11)), null)
+  } ],
+  [ 'every-voice-filled-to-the-measure-with-rests-out-of-the-way', () => {
+    const context = { counters: { tuplet: 0 }, repairs: [], unitOfEvent: new Map() }
+    const voice = {
+      events: [
+        { id: 1, kind: 'gap', duration: '1', notes: [], beams: [], marks: [] },
+        { id: 2, kind: 'note', type: 'quarter', dots: 0, duration: '1', stem: null, notes: [ { id: 9, step: 'C', octave: 4, alter: 0, accidental: null } ], beams: [], marks: [], tuplet: null, grace: null, ties: [], confidence: {} }
+      ]
+    }
+    const units = calculateVoiceParams(voice, { clef: 'G2', voiceIndex: 1, voiceCount: 2, measureLength: createFraction(3), where: { line: 1, measure: 1, stave: 1, voice: 2 } }, context)
+    assert.deepStrictEqual(units.map((unit) => [ unit.unitDuration, Boolean(unit.isRest), unit.isRest ? unit.notes[0].positionNumber : null ]), [
+      [ 1 / 4, true, 3.5 ], [ 1 / 4, false, null ], [ 1 / 4, true, 3.5 ]
+    ])
+    assert.deepStrictEqual(context.repairs.map((repair) => repair.kind), [ 'padded' ])
+  } ],
+  [ 'page-styles-from-the-picture', () => {
+    const stave = (system, y0) => ({ system, x0: 50, x1: 550, y0, y1: y0 + 40 })
+    const reading = {
+      layout: { staffSpace: 10, staves: [ stave(0, 100), stave(0, 200), stave(1, 340), stave(1, 440), stave(2, 580), stave(2, 680) ] },
+      texts: { title: { text: 'RONDO', size: 4.12 }, subtitle: { text: 'Op. 36', size: 40 } }
+    }
+    // 500 px is 50 staff spaces, drawn at 8.5 px each; 60 px between staves, 100 between systems
+    assert.deepStrictEqual(calculatePageStyles(reading), {
+      pageLineMaxWidth: '425',
+      intervalBetweenStaves: '6',
+      intervalBetweenPageLines: '10',
+      titleFontSize: '4.1'
+    })
+    assert.deepStrictEqual(calculatePageStyles({ texts: {} }), {})
   } ],
   [ 'instrument-lines-from-groups-and-parts', () => {
     const reading = { parts: [ { staveCount: 1 }, { staveCount: 1 }, { staveCount: 2 } ], groups: [ { firstPart: 0, lastPart: 1, symbol: 'bracket' }, { firstPart: 0, lastPart: 2, symbol: 'line' } ] }

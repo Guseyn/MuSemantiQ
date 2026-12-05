@@ -195,6 +195,7 @@ export const sitemap = [
       { slug: 'setup', title: 'Setup' },
       { slug: 'api', title: 'API' },
       { slug: 'worker', title: 'In a Worker' },
+      { slug: 'components', title: 'Web Components' },
       { slug: 'accuracy', title: 'How Well It Reads' }
     ]
   },

@@ -1,17 +1,16 @@
 comment: "
 omr: check these places
-line 1, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/6 of a quarter
 line 1, measure 1, stave 1, voice 1, unit 1: the duration (0.44)
-line 1, measure 1, stave 1, voice 1, unit 3: a skip of 1/6 of a quarter cannot be written as rests and was left out
-line 1, measure 1, stave 1, voice 1, unit 5: the duration (0.48)
+line 1, measure 1, stave 1, voice 1, unit 3: a skip of 1/6 of a quarter is filled with rests in a tuplet
+line 1, measure 1, stave 1, voice 1, unit 6: the duration (0.48)
 line 1, measure 1, stave 2, voice 1, unit 1: the duration (0.36)
 line 1, measure 1, stave 2, voice 1, unit 2: the duration (0.51)
 line 1, measure 1, stave 2, voice 1, unit 3: where it starts (0.29)
-line 1, measure 2, stave 1, voice 1: the voice is shorter than the measure by 5/12 of a quarter
 line 1, measure 2, stave 1, voice 1, unit 1: the duration (0.31)
 line 1, measure 2, stave 1, voice 1, unit 2: where it starts (0.55)
-line 1, measure 2, stave 1, voice 1, unit 4: a skip of 1/3 of a quarter cannot be written as rests and was left out
-line 1, measure 2, stave 1, voice 1, unit 6: the duration (0.47)
+line 1, measure 2, stave 1, voice 1, unit 4: a skip of 1/3 of a quarter is filled with rests in a tuplet
+line 1, measure 2, stave 1, voice 1, unit 7: the duration (0.47)
+line 1, measure 2, stave 1, voice 1, unit 8: rests of 1/12 of a quarter were added to fill the measure
 line 1, measure 5, stave 2, voice 1, unit 2: the duration (0.51)
 line 2, measure 1, stave 2, voice 1, unit 1: the duration (0.42)
 line 2, measure 3, stave 1, voice 1, unit 2: the duration (0.34)
@@ -37,8 +36,8 @@ line 3, measure 5, stave 2, voice 1, unit 3: the duration (0.49)
 line 3, measure 6, stave 1, voice 1, unit 3: rests of 1/2 of a quarter were added to fill the measure
 line 3, measure 6, stave 2, voice 1, unit 3: where it starts (0.51)
 line 4, measure 5, stave 2, voice 1, unit 1: a diminuendo that could not be placed was left out
-line 5, measure 1, stave 1, voice 1: the voice is longer than the measure by 1/12 of a quarter
-line 5, measure 1, stave 1, voice 1, unit 3: a skip of 1/6 of a quarter cannot be written as rests and was left out
+line 5, measure 1, stave 1, voice 1: the voice is longer than the measure by 1/4 of a quarter
+line 5, measure 1, stave 1, voice 1, unit 3: a skip of 1/6 of a quarter is filled with rests in a tuplet
 line 5, measure 4, stave 1, voice 1, unit 1: the duration (0.45)
 line 5, measure 4, stave 1, voice 1, unit 2: the duration (0.35)
 line 5, measure 4, stave 2, voice 1: the voice is longer than the measure by 3/4 of a quarter
@@ -57,6 +56,7 @@ stave
 treble clef
 1/16 b5, beamed with next, with stem down
 1/16 a5, beamed with next, with stem down
+1/16 rest, beamed with next
 1/16 g5, beamed with next, with stem down
 1/16 f5, beamed with next, with stem down
 1/16 e5, with spiccato, beamed with next, with stem down
@@ -72,9 +72,11 @@ stave
 1/16 c5, with sharp key, with stem up
 1/16 b4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
+1/8 rest, beamed with next
 1/16 g4, beamed with next, with stem up
 1/16 f4, not beamed, with stem up
 1/16 e4, with stem up
+1/32 rest
 stave
 1/4 g3, is tied with next, with stem down
 1/8 g3, with sharp key, with stem down
@@ -203,8 +205,8 @@ treble clef
 stave
 bass clef
 1/8 g3, with staccato, beamed with next, with stem down
-1/8 a3, with staccato, not beamed, with stem down
-1/8 b3, with staccato, beamed with next, with stem down
+1/8 a3, with staccato, beamed with next, with stem down
+1/8 b3, with staccato, not beamed, with stem down
 
 measure
 stave
@@ -229,12 +231,12 @@ stave
 1/16 d5, not beamed, with stem down
 stave
 1/8 g3, with sharp key, with staccato, beamed with next, with stem down
-1/8 a3, with staccato, not beamed, with stem down
-1/8 b3, with staccato, beamed with next, with stem down
+1/8 a3, with staccato, beamed with next, with stem down
+1/8 b3, with staccato, not beamed, with stem down
 
 measure
 stave
-1/8 a4, with staccato, beamed with next, with stem up
+1/8 a4, with staccato down, beamed with next, with stem up
 1/8 d5, beamed with next, with stem up
 1/8 f4, not beamed, with stem up
 stave
@@ -296,7 +298,7 @@ bass clef
 
 measure
 stave
-1/4 f4, with staccato, with dynamic "p" down, with stem up
+1/4 f4, with staccato down, with dynamic "p" down, with stem up
 1/16 b4, beamed with next, with stem up
 1/16 a4, not beamed, with stem up
 stave
@@ -353,6 +355,7 @@ stave
 treble clef
 1/16 e4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
+1/16 rest, beamed with next
 1/8 g4, with sharp key, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
 1/16 b4, beamed with next, with stem up
@@ -374,7 +377,7 @@ stave
 
 measure
 stave
-1/8 e4, with staccato, with stem up
+1/8 e4, with staccato down, with stem up
 1/8 rest
 1/8 rest
 stave
@@ -443,7 +446,7 @@ bass clef
 
 measure
 stave
-1/8 a4, with staccato, beamed with next, with stem up
+1/8 a4, with staccato down, beamed with next, with stem up
 1/8 d5, beamed with next, with stem up
 1/8 f4, not beamed, with stem up
 stave
@@ -460,7 +463,7 @@ measure
 stave
 1/8 a4, with stem up
 1/8 g4, with natural key, beamed with next, with stem up
-1/16 e4, with spiccato, not beamed, with stem up
+1/16 e4, with spiccato down, not beamed, with stem up
 1/16 f4, with stem up
 stave
 1/16 a2, beamed with next, with stem down
@@ -473,21 +476,21 @@ stave
 
 measure
 stave
-1/8 d4, with staccato, beamed with next, with stem up
-1/8 d4, with staccato, beamed with next, with stem up
-1/8 d4, with staccato, with spiccato, not beamed, with stem up
+1/8 d4, with staccato down, beamed with next, with stem up
+1/8 d4, with staccato down, beamed with next, with stem up
+1/8 d4, with staccato down, with spiccato down, not beamed, with stem up
 stave
 1/4 d3, dotted, with accent, with stem down
 
 measure
 stave
-1/8 chord, with staccato, beamed with next, with stem up
+1/8 chord, with staccato down, beamed with next, with stem up
 c4 sharp, e4
 
-1/8 chord, with staccato, beamed with next, with stem up
+1/8 chord, with staccato down, beamed with next, with stem up
 c4, e4
 
-1/8 chord, with staccato, not beamed, with stem up
+1/8 chord, with staccato down, not beamed, with stem up
 c4, e4
 
 stave
@@ -495,13 +498,13 @@ stave
 
 measure
 stave
-1/8 chord, with staccato, with dynamic "p" up, beamed with next, with stem up
+1/8 chord, with staccato down, with dynamic "p" up, beamed with next, with stem up
 c4 natural, f4
 
-1/8 chord, with staccato, beamed with next, with stem up
+1/8 chord, with staccato down, beamed with next, with stem up
 c4, f4
 
-1/8 chord, with staccato, not beamed, with stem up
+1/8 chord, with staccato down, not beamed, with stem up
 c4, f4
 
 stave
@@ -515,13 +518,19 @@ stave
 
 tuplet 6 in line 1, in measure 1 from unit 1 to unit 2
 
+tuplet 3 in line 1, in measure 1 from unit 3 to unit 3
+
 tuplet 3 in line 1, in measure 2 from unit 1 to unit 1
 
 tuplet 6 in line 1, in measure 2 from unit 2 to unit 3
 
-tuplet 6 in line 1, in measure 2 from unit 4 to unit 4
+tuplet 3 in line 1, in measure 2 from unit 4 to unit 4
 
-tuplet 6 in line 1, in measure 2 from unit 6 to unit 6
+tuplet 6 in line 1, in measure 2 from unit 5 to unit 5
+
+tuplet 6 in line 1, in measure 2 from unit 7 to unit 7
+
+tuplet 3 in line 1, in measure 2 from unit 8 to unit 8
 
 tuplet 6 in line 3, in measure 4, on stave 2 from unit 1 to unit 1
 
@@ -530,6 +539,8 @@ tuplet 3 in line 3, in measure 4, on stave 2 from unit 2 to unit 3
 tuplet 3 in line 3, in measure 5, on stave 2 from unit 1 to unit 3
 
 tuplet 3 in line 5, in measure 1 from unit 1 to unit 2
+
+tuplet 3 in line 5, in measure 1 from unit 3 to unit 3
 
 slur in line 1, in measure 3, on stave 2 from unit 1 to unit 2
 

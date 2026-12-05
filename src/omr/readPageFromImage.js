@@ -60,6 +60,13 @@ export default async function readPageFromImage (image, { models, meta, textRead
     source: decoded.source,
     models: { repository: OMR_MODEL_SOURCES.repository, revision: OMR_MODEL_SOURCES.revision, detector: meta.size }
   })
+  // where each stave is on the page, for the mapper to keep its proportions
+  reading.layout = {
+    staffSpace: Math.round(rd.layout.sp * 100) / 100,
+    staves: rd.layout.staves
+      .filter((stave) => stave.system >= 0)
+      .map(({ system, x0, x1, y0, y1 }) => ({ system, x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1) }))
+  }
   let textMs = null
   if (textReader) {
     await checkpoint?.()

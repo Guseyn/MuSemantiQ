@@ -50,6 +50,35 @@ const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.
 // a word, an initial (J.), a number, or a hyphen between syllables
 const isWord = (text) => /\p{L}.*\p{L}|^\p{L}\.?$|\d/u.test(text.replace(/^-|-$/g, '')) || text === '-'
 const hasName = (line) => line.words.some((word) => /\p{L}{2}/u.test(word.text))
+// a composer's or a poet's years, "(1752-1832)", a line of a heading with no letters
+const isYears = (line) => /^\(?\d{3,4}\s*[-–—]\s*\d{2,4}\)?$/.test(line.text.replace(/\s+/g, ''))
+// years are read with less confidence than words, and their shape says enough
+const MIN_YEARS_CONFIDENCE = 0.5
+// The size of a line's font, in pixels, measured two ways, and the smaller
+// taken: both go wrong only upwards. Its height: capitals and ascenders reach
+// about 0.72 of the font, descenders and brackets the whole of it; a pencil
+// mark caught in the box makes it taller. Its width: what the letters of a
+// serif font take, as parts of the font, summed; a letter OCR missed leaves
+// the box wider than the text read.
+const fontOfBoxHeight = (text) => /[gjpqyQ(),;[\]{}]/.test(text) ? 0.95 : 0.72
+function fontSizeOfLine (line) {
+  const fromHeight = (line.box[3] - line.box[1]) / fontOfBoxHeight(line.text)
+  const ems = [ ...line.text ].reduce((sum, letter) => sum + letterWidth(letter), 0)
+  const fromWidth = ems > 0 ? (line.box[2] - line.box[0]) / ems : Infinity
+  return Math.min(fromHeight, fromWidth)
+}
+function letterWidth (letter) {
+  if (/[ilIjtfr.,:;'’()[\]!|]/.test(letter)) {
+    return 0.3
+  }
+  if (/[mwMW]/.test(letter)) {
+    return 0.9
+  }
+  if (letter === ' ') {
+    return 0.25
+  }
+  return /\p{Lu}/u.test(letter) ? 0.7 : 0.5
+}
 
 function lineOf (words) {
   return {
@@ -260,14 +289,28 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
 
   const sides = { middle: [], left: [], right: [] }
   const letters = (line) => (line.text.match(/\p{L}/gu) || []).length
-  for (const line of header.filter((line) => line.confidence >= MIN_HEADER_CONFIDENCE && hasName(line) && letters(line) >= 3 && !line.text.includes('='))) {
+  const named = (line) => hasName(line) && letters(line) >= 3
+  const isHeading = (line) => (named(line) && line.confidence >= MIN_HEADER_CONFIDENCE) || (isYears(line) && line.confidence >= MIN_YEARS_CONFIDENCE)
+  for (const line of header.filter((line) => isHeading(line) && !line.text.includes('='))) {
     const centre = (line.box[0] + line.box[2]) / 2
     sides[centre < width * 0.4 ? 'left' : (centre > width * 0.6 ? 'right' : 'middle')].push(line)
   }
-  const joined = (group) => group.length === 0
-    ? null
-    : { text: group.map((line) => line.text).join(' '), confidence: Math.min(...group.map((line) => line.confidence)) }
-  const byHeight = [ ...sides.middle ].sort((one, other) => (other.box[3] - other.box[1]) - (one.box[3] - one.box[1]))
+  // The lines of one heading, top to bottom, each on its own line of the text
+  // (MSQ breaks a title at "\n"); `size` is the height of its font, in staff
+  // spaces, the median of its lines'. Years alone are not a heading.
+  const joined = (group) => {
+    const lines = [ ...group ].sort((one, other) => one.box[1] - other.box[1])
+    if (!lines.some(named)) {
+      return null
+    }
+    const sizes = lines.map((line) => fontSizeOfLine(line) / sp).sort((one, other) => one - other)
+    return {
+      text: lines.map((line) => line.text).join('\\n'),
+      confidence: Math.min(...lines.map((line) => line.confidence)),
+      size: Math.round(sizes[Math.floor(sizes.length / 2)] * 10) / 10
+    }
+  }
+  const byHeight = sides.middle.filter(named).sort((one, other) => (other.box[3] - other.box[1]) - (one.box[3] - one.box[1]))
   if (byHeight.length > 0) {
     texts.title = joined([ byHeight[0] ])
     texts.subtitle = joined(sides.middle.filter((line) => line !== byHeight[0]))
