@@ -47,7 +47,8 @@ const layout = /*css*/`
  * With data-omr-models, the name a msq-omr-models-loader registered its models
  * under, the toolbar has one more button, pictureIcon: it reads a photo or a
  * PDF of printed music into MSQ, which replaces the text, and shows its score.
- * A bar at the top says how the reading goes, and can stop it.
+ * While it reads, a card in the middle says how far along it is, and can stop
+ * it; after, a bar at the top says what came of it.
  */
 class MuSemantiQEditor extends MSQTemplateElement {
   // Which view the settings were opened from, so closing them goes back to it.
@@ -91,9 +92,11 @@ class MuSemantiQEditor extends MSQTemplateElement {
           ${this.hasAttribute('data-omr-models') ? /*html*/`
             <input type="file" accept="image/*,application/pdf" data-picture-file hidden>
             <div data-omr-status role="status" hidden>
-              <progress max="1"></progress>
-              <span data-omr-message></span>
-              <button type="button" data-omr-stop>Cancel</button>
+              <div data-omr-card>
+                <span data-omr-message></span>
+                <progress max="1"></progress>
+                <button type="button" data-omr-stop>Cancel</button>
+              </div>
             </div>
           ` : ''}
           <div data-svg-container data-scroll tabindex="0" role="group" aria-label="Score"></div>
@@ -602,6 +605,7 @@ class MuSemantiQEditor extends MSQTemplateElement {
     progress.hidden = false
     progress.removeAttribute('value')
     stop.textContent = 'Cancel'
+    status.setAttribute('data-state', 'reading')
     status.hidden = false
     try {
       const reply = await readMusicFromPicture({
@@ -633,6 +637,7 @@ class MuSemantiQEditor extends MSQTemplateElement {
       button.disabled = false
       progress.hidden = true
       stop.textContent = 'Close'
+      status.setAttribute('data-state', 'done')
     }
   }
 }

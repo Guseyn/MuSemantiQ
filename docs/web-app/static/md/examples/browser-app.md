@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-The browser app is one page with all the web components on it: a score, a player, a score with a player, an editor that can also read a photo or a PDF of sheet music, and sheet music recognition, with a photo of a real page to read and compare. It runs on [nodes](https://github.com/Guseyn/nodes.js).
+The browser app is one page with all the web components on it, each with two tabs, **Preview** and **Code**: the element, and the HTML that makes it. They are a score, a player, a score with a player, an editor that can also read a photo or a PDF of sheet music, and sheet music recognition, with a photo of a real page to read and compare. It runs on [nodes](https://github.com/Guseyn/nodes.js).
 
 ## Setup
 
@@ -60,6 +60,7 @@ browser-app/
       font/               links to the fonts in src/drawer/font/
       images/omr/         the photo the recognition example reads
       omr-model/          a link to src/omr/model/, the recognition models
+      js/tabs.js          the Preview and Code tabs of each example
       js/msq/             worker/, language/ and web-components/, made by the setup
       magenta-sound-font/ links to the sound fonts
       midi/               two sample MIDI files

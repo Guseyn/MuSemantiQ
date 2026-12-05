@@ -2,7 +2,8 @@
 
 A small web app demonstrating the MuSemantiQ web components: music written as
 text, engraved as SVG and played back as MIDI, entirely in the browser, and a
-photo of a printed page read back into that text, shown beside it to compare.
+photo of a printed page read back into that text, to compare with it. Each
+example has two tabs: the element, and the HTML that makes it.
 Reading pictures needs the recognition models: `npm run omr:fetch-models` once.
 
 ```
@@ -41,6 +42,7 @@ browser-app/
         ├── midi/       a couple of sample .mid files
         ├── images/omr/ the photo the recognition example reads (from MusicOCR, MIT)
         ├── omr-model/  link to src/omr/model, the recognition models (not tracked)
+        ├── js/tabs.js  the Preview and Code tabs of each example
         └── js/msq/     the browser build of MuSemantiQ (generated, not tracked)
             ├── web-components/   copied from web-components/
             ├── language/         src/language, for the editor on the page

@@ -1,7 +1,7 @@
 /*
 Just enough layout for the examples: a readable column of prose, and each
-example as its code beside the element it makes, one above the other on a
-narrow screen. The components bring their own look.
+example as tabs, the element it makes and its code, the whole width. The
+components bring their own look.
 */
 :root {
   --paper: #fbfaf7;
@@ -61,17 +61,52 @@ code {
   font-size: 0.9em;
 }
 
-[data-split] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 1.5rem;
-  align-items: start;
-  margin-top: 1rem;
+/*
+Each example is two tabs, the element and the code that makes it, the whole
+width of the column, so a score has room to be seen.
+*/
+[data-example] {
+  margin-top: 1.25rem;
+}
+
+[data-example] [role="tablist"] {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: var(--surface);
+}
+
+[data-example] [role="tab"] {
+  padding: 0.35rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+[data-example] [role="tab"][aria-selected="true"] {
+  background-color: var(--ink);
+  color: var(--surface);
+}
+
+[data-example] [role="tab"]:not([aria-selected="true"]):hover {
+  color: var(--ink);
+}
+
+[data-example] [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 [data-code] {
   margin: 0;
-  max-height: 32rem;
+  max-height: 40rem;
   overflow: auto;
   padding: 1rem 1.2rem;
   border: 1px solid var(--rule);
@@ -86,18 +121,12 @@ code {
   overflow-x: auto;
 }
 
-/* An example that needs the whole width: the picture and the editor beside it */
+/* Recognition's card follows the page while it reads, which it can only do if
+   nothing around it scrolls on its own */
 [data-live][data-wide] {
-  margin-top: 1rem;
-  overflow-x: visible;
+  overflow: visible;
 }
 
 [data-credit] {
   font-size: 0.875rem;
-}
-
-@media (max-width: 900px) {
-  [data-split] {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

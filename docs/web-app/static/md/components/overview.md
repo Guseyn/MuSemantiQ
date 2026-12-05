@@ -535,7 +535,7 @@ data-omr-models="myOmrModels"
 - the source view, with line numbers, colours and suggestions as you type.
 - a toolbar: download the SVG, edit or render, copy the MSQ, and the settings of this one element.
 - the links between the two views: hold **⌘** or **Ctrl** and click a word to see what it drew, or click a glyph to see the words that drew it.
-- with the `data-omr-models` attribute, a button that reads a photo or a PDF of printed music: the MSQ it reads replaces the text, the way typing would, and its score is shown. A bar across the top says how far along it is, lets you cancel, and says how many places to check it listed at the top of the text.
+- with the `data-omr-models` attribute, a button that reads a photo or a PDF of printed music: the MSQ it reads replaces the text, the way typing would, and its score is shown. While it reads, the score is dimmed under a card that says how far along it is and lets you cancel; after, a bar across the top says how many places to check it listed at the top of the text, until you close it.
 
 For example:
 
@@ -605,7 +605,7 @@ data-omr-model-config-src="/js/omr-model-config.json"
 <details is="e-details">
 <summary>Purpose</summary>
 
-Reads a picture of printed music into MSQ, and shows the MSQ in a `<template is="msq-editor">` beside the picture, so you can compare the two and correct what it read wrong. The picture is an image or a PDF, all of whose pages are read into one text. It's read when you press the button, not when the page loads, because that takes seconds.
+Reads a picture of printed music into MSQ, and shows the MSQ in a `<template is="msq-editor">`, so you can compare it with the picture and correct what it read wrong. The picture is an image or a PDF, all of whose pages are read into one text. It's read when you press the button, not when the page loads, because that takes seconds.
 
 It has to be inside a `<template is="msq-omr-models-loader">`, for the models, and inside a `<template is="msq-font-loader">`, for the editor's fonts.
 
@@ -649,10 +649,11 @@ data-file-name="sonata"
 <details is="e-details">
 <summary>Renders</summary>
 
+- three views, as tabs, each the whole width: **Picture**, **MSQ** and **Side by side**. The last two can be chosen once the picture has been read.
 - the picture, and buttons to choose another one and to read it; a picture can also be dropped on it.
-- while it reads, a progress bar and a button to cancel.
-- when it's read, how long it took and how many places to check it listed at the top of the MSQ.
-- the MSQ, in a `<template is="msq-editor">` beside the picture, or under it on a narrow screen. Reading again makes a new editor.
+- while it reads, the picture dimmed under a card in the middle of the window, with a progress bar and a button to cancel.
+- when it's read, the **MSQ** view, with how long it took and how many places to check it listed at the top of the MSQ.
+- the MSQ, in a `<template is="msq-editor">`; **Side by side** puts the picture beside it, or above it on a narrow screen, and the picture stays in view while the score scrolls. Reading again makes a new editor.
 
 For example:
 

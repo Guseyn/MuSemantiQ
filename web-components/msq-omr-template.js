@@ -5,15 +5,21 @@ import escapedHtml from '#msq/web-components/utils/escapedHtml.js'
 
 import omrCss from '#msq/web-components/css/omr.js'
 
+const VIEWS = [ 'picture', 'msq', 'both' ]
+
 /**
  * Sheet music recognition: a picture of printed music, read into MSQ, and the
- * MSQ shown in a msq-editor beside the picture, so the two can be compared and
- * the MSQ corrected where it reads the page wrong.
+ * MSQ shown in a msq-editor, so it can be compared with the picture and
+ * corrected where it reads the page wrong.
  *
- * The picture is the one at data-src, or one chosen or dropped on it: an image,
- * or a PDF (all of its pages are read, into one text). It is read when the
- * button says so, not on load: that takes seconds, and the models it needs are
- * tens of megabytes. Reading runs in the recognition worker, with the models a
+ * Three views, as tabs, each the whole width: the picture, the MSQ, and both
+ * side by side. The picture is the one at data-src, or one chosen or dropped on
+ * it: an image, or a PDF (all of its pages are read, into one text). It is read
+ * when the button says so, not on load: that takes seconds, and the models it
+ * needs are tens of megabytes. While it reads, a card in the middle shows how
+ * far along it is and can cancel it; then the MSQ view opens.
+ *
+ * Reading runs in the recognition worker, with the models a
  * msq-omr-models-loader registered under data-omr-models; the editor draws in
  * the other one, with the fonts under data-font-sources.
  *
@@ -40,27 +46,38 @@ class MuSemantiQOMR extends MSQTemplateElement {
       styles: [ omrCss ],
       html: /*html*/`
         <div data-inner-wrapper data-omr>
-          <div data-picture-panel>
+          <div data-bar>
+            <div role="tablist" aria-label="Views">
+              <button type="button" role="tab" data-view-tab="picture" aria-selected="true">Picture</button>
+              <button type="button" role="tab" data-view-tab="msq" aria-selected="false" tabindex="-1" disabled>MSQ</button>
+              <button type="button" role="tab" data-view-tab="both" aria-selected="false" tabindex="-1" disabled>Side by side</button>
+            </div>
             <div data-controls role="toolbar" aria-label="Recognition">
               <label data-button>
                 Choose a picture
                 <input type="file" accept="image/*,application/pdf" data-file>
               </label>
               <button type="button" data-read disabled>Read the music</button>
-              <button type="button" data-cancel hidden>Cancel</button>
-            </div>
-            <div data-picture tabindex="0" role="group" aria-label="The picture">
-              <p data-hint>Choose a picture of printed music, or drop one here.</p>
-              <img data-image alt="${escapedHtml(alt)}" hidden>
-            </div>
-            <div data-status>
-              <progress data-progress max="1" value="0" hidden></progress>
-              <p data-message aria-live="polite"></p>
             </div>
           </div>
-          <div data-result>
-            <p data-result-hint>The MSQ it reads will be here, in an editor, to correct by the picture.</p>
-            <slot></slot>
+          <p data-message aria-live="polite" hidden></p>
+          <div data-views data-view="picture">
+            <div data-picture-pane role="tabpanel" aria-label="Picture">
+              <div data-picture tabindex="0" role="group" aria-label="The picture">
+                <p data-hint>Choose a picture of printed music, or drop one here.</p>
+                <img data-image alt="${escapedHtml(alt)}" hidden>
+              </div>
+            </div>
+            <div data-result-pane role="tabpanel" aria-label="MSQ">
+              <slot></slot>
+            </div>
+            <div data-reading role="status" hidden>
+              <div data-reading-card>
+                <p data-reading-message></p>
+                <progress data-progress max="1"></progress>
+                <button type="button" data-cancel>Cancel</button>
+              </div>
+            </div>
           </div>
         </div>
       `
@@ -69,21 +86,27 @@ class MuSemantiQOMR extends MSQTemplateElement {
     const find = (selector) => root.querySelector(selector)
     const view = {
       host: elm,
+      tabs: [ ...root.querySelectorAll('button[data-view-tab]') ],
+      views: find('div[data-views]'),
       file: find('input[data-file]'),
       read: find('button[data-read]'),
       cancel: find('button[data-cancel]'),
       picture: find('div[data-picture]'),
       hint: find('p[data-hint]'),
       image: find('img[data-image]'),
+      reading: find('div[data-reading]'),
+      readingMessage: find('p[data-reading-message]'),
       progress: find('progress[data-progress]'),
-      message: find('p[data-message]'),
-      resultHint: find('p[data-result-hint]')
+      message: find('p[data-message]')
     }
 
+    this.#wireTabs(view)
     view.file.addEventListener('change', () => {
       if (view.file.files[0]) {
         this.#choose(view, view.file.files[0], view.file.files[0].name)
       }
+      // the same file can be chosen again
+      view.file.value = ''
     })
     view.picture.addEventListener('dragover', (event) => {
       event.preventDefault()
@@ -111,9 +134,43 @@ class MuSemantiQOMR extends MSQTemplateElement {
         }
         this.#choose(view, await response.blob(), src.split('/').pop())
       } catch (error) {
-        view.message.textContent = `The picture could not be loaded (${error.message}).`
+        this.#say(view, `The picture could not be loaded (${error.message}).`)
       }
     }
+  }
+
+  /* Tabs as the ARIA pattern has them: arrows move between the ones that can be chosen. */
+  #wireTabs(view) {
+    view.tabs.forEach((tab) => {
+      tab.addEventListener('click', () => this.#showView(view, tab.getAttribute('data-view-tab')))
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+          return
+        }
+        const enabled = view.tabs.filter((one) => !one.disabled)
+        const at = enabled.indexOf(tab)
+        const next = enabled[(at + (event.key === 'ArrowRight' ? 1 : enabled.length - 1)) % enabled.length]
+        this.#showView(view, next.getAttribute('data-view-tab'))
+        next.focus()
+      })
+    })
+  }
+
+  #showView(view, name) {
+    if (!VIEWS.includes(name)) {
+      return
+    }
+    view.views.setAttribute('data-view', name)
+    view.tabs.forEach((tab) => {
+      const selected = tab.getAttribute('data-view-tab') === name
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+    })
+  }
+
+  #say(view, text) {
+    view.message.textContent = text
+    view.message.hidden = !text
   }
 
   #choose(view, blob, name) {
@@ -131,7 +188,8 @@ class MuSemantiQOMR extends MSQTemplateElement {
     view.hint.hidden = isImage
     view.hint.textContent = isImage ? '' : `${name}: every page of it will be read.`
     view.read.disabled = false
-    view.message.textContent = ''
+    this.#say(view, '')
+    this.#showView(view, 'picture')
   }
 
   async #read(view, omrModelsReference, fontSourcesReference) {
@@ -140,9 +198,11 @@ class MuSemantiQOMR extends MSQTemplateElement {
     }
     const startedAt = performance.now()
     view.read.disabled = true
-    view.cancel.hidden = false
-    view.progress.hidden = false
     view.progress.removeAttribute('value')
+    view.reading.hidden = false
+    this.#say(view, '')
+    this.#showView(view, 'picture')
+    view.cancel.focus()
     const jobId = crypto.randomUUID()
     this.#jobId = jobId
     try {
@@ -153,27 +213,26 @@ class MuSemantiQOMR extends MSQTemplateElement {
         name: this.#picture.name,
         jobId,
         onStatus: (message) => {
-          view.message.textContent = message
+          view.readingMessage.textContent = message
         },
         onProgress: (ratio) => {
           view.progress.value = ratio
         }
       })
       if (reply.status === 'cancelled') {
-        view.message.textContent = 'Cancelled.'
+        this.#say(view, 'Cancelled.')
         return
       }
-      view.message.textContent = readingSummary(reply, (performance.now() - startedAt) / 1000)
+      this.#say(view, readingSummary(reply, (performance.now() - startedAt) / 1000))
       this.#showMsq(view, reply.msqText, fontSourcesReference)
     } catch (error) {
-      view.message.textContent = `It could not be read: ${error.message}`
+      this.#say(view, `It could not be read: ${error.message}`)
     } finally {
       if (this.#jobId === jobId) {
         this.#jobId = null
       }
+      view.reading.hidden = true
       view.read.disabled = false
-      view.cancel.hidden = true
-      view.progress.hidden = true
     }
   }
 
@@ -184,8 +243,16 @@ class MuSemantiQOMR extends MSQTemplateElement {
     cancelReadingMusic(this, this.#jobId)
   }
 
-  /* A new editor each time: an editor renders once, from the text it starts with. */
+  /*
+    A new editor each time: an editor renders once, from the text it starts
+    with. The MSQ view is opened first, so the editor is laid out while it can
+    be seen: it measures itself as it renders.
+  */
   #showMsq(view, msqText, fontSourcesReference) {
+    view.tabs.forEach((tab) => {
+      tab.disabled = false
+    })
+    this.#showView(view, 'msq')
     const holder = document.createElement('div')
     holder.innerHTML = /*html*/`<template is="msq-editor" data-font-sources="${escapedHtml(fontSourcesReference)}"></template>`
     const editor = holder.firstElementChild
@@ -195,7 +262,6 @@ class MuSemantiQOMR extends MSQTemplateElement {
     }
     editor.content.textContent = msqText
     view.host.replaceChildren(holder)
-    view.resultHint.hidden = true
   }
 }
 
