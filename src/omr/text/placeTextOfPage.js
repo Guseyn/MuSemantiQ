@@ -4,14 +4,16 @@
  * What each line of printed words is, from where it is on the page against
  * the staves, and the reading's `texts`:
  *
- *   - above the first system, away from it: the title (the tallest line in the
+ *   - above the first system, 4 staff spaces or more: the title (the tallest line in the
  *     middle), the subtitle (other lines in the middle), and the left and
  *     right subtitles (lines at either side, usually the poet and the
  *     composer);
  *   - left of a system, level with a part, starting with a capital: the part's
  *     instrument title, on the first measure of that system;
  *   - above a stave, starting with a tempo word: a tempo mark on the measure it
- *     starts over;
+ *     starts over; a metronome mark (`marks`, read by `readMetronomeMarks`
+ *     from the line its `line` index names) the same way, with its note and
+ *     number, and before a tempo word of the same measure;
  *   - below a stave, words each under a note: lyrics, one syllable to the note
  *     nearest its middle; a hyphen between two syllables, or at the end of
  *     one, joins it to the next; a word read as "Glo-ri" is two syllables. One
@@ -24,7 +26,7 @@
  *   - anything else (page and plate numbers, measure numbers, handwriting, what
  *     OCR made of a symbol): left out. A heading needs three letters or more,
  *     and an instrument title a word of two, so a line of numbers is never
- *     one; a syllable needs a letter.
+ *     one; a syllable needs a letter; a line with "=" in it is not a heading.
  *
  * `lines` are tesseract's, in page pixels; words read with less confidence
  * than 0.55, or without two letters or a digit, are dropped first, and lines
@@ -41,6 +43,7 @@ import MUSICAL_WORDS from '#msq/omr/text/musicalWords.js'
 const MIN_WORD_CONFIDENCE = 0.55
 const MIN_HEADER_CONFIDENCE = 0.7
 const MIN_FREE_WORD_CONFIDENCE = 0.85
+const HEADING_CLEARANCE = 4
 
 const bare = (word) => word.toLowerCase().replace(/[.,:;!?()]+/g, '')
 const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length
@@ -62,7 +65,7 @@ function lineOf (words) {
   }
 }
 
-export default function placeTextOfPage (lines, layout, reading, placed) {
+export default function placeTextOfPage (lines, layout, reading, placed, marks = []) {
   const texts = { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [] }
   const staves = layout.staves
   if (staves.length === 0) {
@@ -74,9 +77,12 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
   const musicBottom = Math.max(...staves.map((stave) => stave.y1))
 
   // a bar line or a stem beside a word comes back as [ or |
-  const cleaned = lines.map((words) => words
-    .map((word) => ({ ...word, text: word.text.replace(/^[[\]|{}]+|[[\]|{}]+$/g, '') }))
-    .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && isWord(word.text)))
+  const markLines = new Set(marks.map((mark) => mark.line))
+  const cleaned = lines.map((words, index) => markLines.has(index)
+    ? []
+    : words
+      .map((word) => ({ ...word, text: word.text.replace(/^[[\]|{}]+|[[\]|{}]+$/g, '') }))
+      .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && isWord(word.text)))
   const kept = mergeRows(cleaned.filter((words) => words.length > 0).map(lineOf), musicTop - sp * 0.5)
   // below the music, lines are kept while each is close under the one before:
   // verses of lyrics stack down; a page number far below is left out
@@ -123,13 +129,29 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
   // Allegro, Meno mosso, a tempo, Andante con moto: musical words, one of them a tempo word
   const isTempoLine = (line) => isMusicalLine(line) && line.words.some((word) => MUSICAL_WORDS.tempo.has(bare(word.text)))
 
+  for (const mark of marks) {
+    const staff = nearestStaff((mark.box[1] + mark.box[3]) / 2)
+    const stave = staves[staff]
+    const event = mark.box[3] < stave.y0 + sp && stave.y0 - mark.box[3] < sp * 6 ? nearestEvent(staff, mark.box[0], sp * 8) : null
+    if (event) {
+      texts.tempos.push({
+        measure: event.measure,
+        text: mark.text,
+        metronome: { note: mark.note, dotted: mark.dotted, perMinute: mark.perMinute },
+        confidence: mark.confidence
+      })
+    }
+  }
+
   const header = []
   const lyricRows = []
   const loneWords = []
   for (const line of kept) {
     const [ x0, y0, x1, y1 ] = line.box
     const middle = (y0 + y1) / 2
-    if (y1 < musicTop - sp * 0.5) {
+    // headings stand well clear of the music (7 to 17 staff spaces on the pages
+    // measured); a line closer is read like any line above a stave
+    if (y1 < musicTop - sp * HEADING_CLEARANCE) {
       if (isTempoLine(line) && musicTop - y1 < sp * 6) {
         const event = nearestEvent(nearestStaff(middle), x0)
         if (event) {
@@ -238,7 +260,7 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
 
   const sides = { middle: [], left: [], right: [] }
   const letters = (line) => (line.text.match(/\p{L}/gu) || []).length
-  for (const line of header.filter((line) => line.confidence >= MIN_HEADER_CONFIDENCE && hasName(line) && letters(line) >= 3)) {
+  for (const line of header.filter((line) => line.confidence >= MIN_HEADER_CONFIDENCE && hasName(line) && letters(line) >= 3 && !line.text.includes('='))) {
     const centre = (line.box[0] + line.box[2]) / 2
     sides[centre < width * 0.4 ? 'left' : (centre > width * 0.6 ? 'right' : 'middle')].push(line)
   }
@@ -255,7 +277,6 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
   return texts
 }
 
-// lines level with each other, at least half of the shorter's height, are one row;
 // The verse of each syllable, from 1. Under a note with a syllable in every
 // verse, they are numbered top to bottom. Under a note with fewer (a note
 // held in one verse and sung in another), each goes to the verse whose height
@@ -298,6 +319,7 @@ function numberVerses (lyricRows, placed) {
   return lyrics
 }
 
+// lines level with each other, at least half of the shorter's height, are one row;
 // lines above the music (titles) are left as they are
 function mergeRows (lines, musicTop) {
   const rows = []

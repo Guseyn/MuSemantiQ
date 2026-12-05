@@ -543,7 +543,24 @@ Everything is on the `feature/omr` branch, one commit per milestone.
       with nothing at that note; the benchmark counts every verse (`lyric 2`, …).
     - layout-lyrics-verses: 6 of 10 words to 8 of 10; the two missing, "how" and "they",
       are drawn touching by MSQ and read as one word. Rondo words unchanged.
-  - **Not done**: metronome marks, languages
+  - **Metronome marks (after M10)**: `readMetronomeMarks`. The detector finds nothing above
+    the staves (0 of 33 detections on the test page), and OCR makes "J", "(=", "G." of the
+    note or drops it with the "=". So the note is read from pixels: the line, thresholded
+    at 70 % from ink to paper (at 50 % a scan's blurred stem came apart from its head), cut
+    into connected shapes; each "=" (two flat shapes) is a mark; the nearest shape left of
+    it with a stem and a head at its foot is the note: filled or open head, 0–2 flags, a
+    dot after it; an open stemless oval is a whole. The number: the shapes right of the "=",
+    up to a taller one (a bracket read as digits became a "1": "1321"), reread as digits.
+    - OCR joined three marks over three measures into one line: every "=" is a mark.
+    - a "(J" read at 0.87 hid the note as a sure word: sure words need two letters.
+    - a line of words within 4 sp above the first stave was taken for a title (headings
+      measured: 7–17 sp above); now it's placed like any line above a stave.
+    - a mark and a word on separate lines over one measure are joined; the mapper writes
+      `"Allegro (quarter = 132)"`, which MSQ's MIDI plays at.
+    - Test page `omr-metronome-marks` (written for the benchmark in
+      `benchmark/sources/`, which the renderer now reads): quarter, half, dotted quarter,
+      eighth, whole, sixteenth: all six read, in their measures, clean and scanned.
+  - **Not done**: languages other than English
     other than English (only `eng.traineddata` is fetched).
 
 - **M9 done.**

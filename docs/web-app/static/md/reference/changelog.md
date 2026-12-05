@@ -14,6 +14,7 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- Sheet music recognition reads metronome marks, like "Allegro (♩ = 132)": the word and the number with OCR, the note (whole to sixteenth, dotted or not) from the picture, since the symbol detector doesn't find notes above the staves. The MIDI then plays at that tempo. A line of words close above the music is no longer taken for a title.
 - Sheet music recognition reads every verse of lyrics, not only the first: syllables under a note are verses top to bottom, and a note held in one verse keeps its place in the others (an empty `with lyrics ""`).
 - Sheet music recognition reads the number over a rest of several measures, with OCR, so `with multi measure rest N times` comes out with its N instead of 1 and a comment to check it. A number read with doubt is listed with the places to check.
 - Sheet music recognition reads the printed words: the title, the subtitles at the sides, instrument titles, tempo marks, the first verse of lyrics and words by the notes, with [Tesseract](https://github.com/tesseract-ocr/tesseract) in WebAssembly, which `npm run omr:fetch-models` now also downloads (~6 MB). A word read with doubt is listed with the places to check. `setupOmrModels({ text: false })` and `msq omr --no-text` skip it. Without the Tesseract files, words are not read, with no error.

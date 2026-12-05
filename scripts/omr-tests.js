@@ -42,6 +42,14 @@
  *      `msq omr` runs it: the page files are named in order and equal the
  *      expected MSQ, and the all-pages file parses back into the same pages,
  *      without errors. Needs the models.
+ *   9. words: the printed words read on those pages with tesseract, and where
+ *      they went, equal `texts/expected/<page>.json`. Needs the models and
+ *      tesseract.
+ *  10. metronome: `benchmark/generated-text/omr-metronome-marks.png`, read
+ *      from start to end, has the tempo marks printed on it, in their
+ *      measures: a tempo word, the note (quarter, dotted quarter, half,
+ *      eighth, whole, sixteenth) and the number. Needs the models and
+ *      tesseract.
  *
  * Whatever a run produces is written to the matching `actual` folder, so a
  * failure can be diffed and, once it is the intended output, adopted by copying
@@ -67,6 +75,7 @@ import build from '#msq/omr/frontEnd/build.js'
 import detectPage from '#msq/omr/detector/detectPage.js'
 import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import readPageFromImage from '#msq/omr/readPageFromImage.js'
+import translateImageToMsq from '#msq/omr/translateImageToMsq.js'
 import decodePageTree from '#msq/omr/reader/decodePageTree.js'
 import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
 import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageFiles.js'
@@ -204,7 +213,7 @@ function assertSameDescription (produced, expected, what) {
 const modelsAreThere = existsSync(MANIFEST) &&
   existsSync(`${MODEL_DIR}/${OMR_MODEL_SOURCES.runtime.folder}/${OMR_MODEL_SOURCES.runtime.files[0].name}`)
 const pages = await namesIn(`${ROOT}/pages`, '.png')
-const openedModels = modelsAreThere && pages.length > 0
+const openedModels = modelsAreThere && (pages.length > 0 || matches('omr-metronome-marks'))
   ? await (await import('#msq/omr/node/openOmrModelsFromDisk.js')).default({ modelDir: MODEL_DIR })
   : null
 const tesseractIsThere = existsSync(`${MODEL_DIR}/${OMR_MODEL_SOURCES.tesseract.folder}/${OMR_MODEL_SOURCES.tesseract.files[0].name}`)
@@ -291,6 +300,16 @@ if (openedModels && matches('files')) {
     } finally {
       await fs.rm(outputDir, { recursive: true, force: true })
     }
+  })
+}
+if (textReader && matches('omr-metronome-marks')) {
+  await check('omr-metronome-marks', 'metronome', async () => {
+    const page = `${ROOT}/benchmark/generated-text/omr-metronome-marks`
+    const tempos = (msqText) => generateIntermediateStructuresForSinglePage({ pageText: msqText }).pageSchema.measuresParams
+      .map((measure, index) => measure.tempoMark ? [ index, measure.tempoMark.textValueParts.join('') ] : null).filter(Boolean)
+    const image = await decodeImageToGrayscale(new Uint8Array(await fs.readFile(`${page}.png`)))
+    const { msqText } = await translateImageToMsq(image, { omrModels: { ...openedModels, textReader } })
+    assert.deepStrictEqual(tempos(msqText), tempos(await fs.readFile(`${page}.msq`, 'utf-8')))
   })
 }
 if (modelsAreThere && !tesseractIsThere) {
