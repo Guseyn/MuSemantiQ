@@ -8,7 +8,7 @@ Before a page can be read, recognition needs its models, and they are not in the
 
 Recognition runs neural networks, so it needs two things that are not in the repository:
 
-1. **The models**: the copista symbol detector and the evidence model, by KobiMusic, as ONNX files.
+1. **The models**: the copista symbol detector and the evidence model, by [KobiMusic](https://kobi.music) ([copisteria](https://github.com/kobimusic/copisteria)), as ONNX files exported by [MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition).
 2. **ONNX Runtime Web**, which runs them, in the browser and in Node.js alike.
 
 In the browser, it also uses **pdf.js** to draw the pages of a PDF.
@@ -95,6 +95,6 @@ It's important to mention that it is about **20 times slower**: a page takes mor
 
 ## 5. Licenses
 
-The models and recognition code are Apache-2.0, Copyright 2026 KobiMusic. The JavaScript port they come through, MusicOCR, is MIT. ONNX Runtime Web is MIT and pdf.js is Apache-2.0. Each downloaded folder has its LICENSE, and `src/omr/NOTICE` says what came from where. More about that you can read [here](/docs/reference/license).
+The models and recognition code are Apache-2.0, Copyright 2026 [KobiMusic](https://kobi.music) ([copisteria](https://github.com/kobimusic/copisteria)). The JavaScript port they come through, [MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition), is MIT. ONNX Runtime Web is MIT and pdf.js is Apache-2.0. Each downloaded folder has its LICENSE, and `src/omr/NOTICE` says what came from where. More about that you can read [here](/docs/reference/license).
 
 Read next: [API](/docs/omr/api)

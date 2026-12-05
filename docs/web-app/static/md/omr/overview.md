@@ -62,7 +62,7 @@ flowchart LR
   e6@{ animation: fast }
 ```
 
-The networks and the decoder come from **copista** by KobiMusic, through **MusicOCR**, its port to JavaScript. Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
+The networks and the decoder come from **[copisteria](https://github.com/kobimusic/copisteria)** and its **copista** models ([2m](https://huggingface.co/kobimusic/copista-2m), [28m](https://huggingface.co/kobimusic/copista-28m)) by [KobiMusic](https://kobi.music), through **[MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition)** by the MusicOCR authors, its port to JavaScript, whose ONNX exports of the models ([musicocr-models](https://huggingface.co/pauldubois98/musicocr-models)) are what we download. Thanks to both: the hard part, reading music, is their work. Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
 
 ## 4. The Places to Check
 
