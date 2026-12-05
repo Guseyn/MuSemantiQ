@@ -14,6 +14,7 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- A note tied into a chord no longer stops the score from being drawn when the note it is tied to isn't the chord's last one ("Cannot read properties of undefined (reading 'leftJunctionPoints')"). Recognition writes such ties often, so a page read from a picture could fail to show.
 - Two new web components for sheet music recognition: `<template is="msq-omr-models-loader">` names the recognition models, and loads them only when a picture is first read; `<template is="msq-omr">` reads a photo or a PDF and shows the MSQ in an editor beside the picture, to compare and correct. `<template is="msq-editor">` has a new attribute, `data-omr-models`, which adds a toolbar button that reads a picture into its text. Recognition runs in a worker of its own. The browser app shows both, with a photo of a page of Clementi to read.
 - The docs' Contents lists no longer number twice the sections that carry their own number, and Sheet Music Recognition is after With EHTML in the sidebar.
 - Sheet music recognition reads metronome marks, like "Allegro (♩ = 132)": the word and the number with OCR, the note (whole to sixteenth, dotted or not) from the picture, since the symbol detector doesn't find notes above the staves. The MIDI then plays at that tempo. A line of words close above the music is no longer taken for a title.

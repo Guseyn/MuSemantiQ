@@ -39,6 +39,12 @@ export default function (voicesOnPageLine, voicesBodiesOnPageLine, styles) {
                   if (tiesStack[keyForTie]) {
                     tiesStack[keyForTie].rightSingleUnit = currentSingleUnit
                     for (let tieJunctionPointIndex = 0; tieJunctionPointIndex < currentSingleUnit.sortedNotes.length; tieJunctionPointIndex++) {
+                      // Every tie from the left has found its note, so the
+                      // entry is gone: the rest of this chord isn't tied into
+                      // (a note tied into a chord, ending on one of its first notes).
+                      if (!tiesStack[keyForTie]) {
+                        break
+                      }
                       const currentNotePositionNumberInRightSingleUnitOfTie = currentSingleUnit.sortedNotes[tieJunctionPointIndex].positionNumber
                       const currentStaveInRightSingleUnitOfTie = currentSingleUnit.sortedNotes[tieJunctionPointIndex].stave
                       const correspondingTieJunctionPointIndexWithCurrentNotePositionNumberInLeftSingleUnit = tiesStack[keyForTie].leftJunctionPoints.findIndex(leftJunctionPoint => leftJunctionPoint.notePositionNumber === currentNotePositionNumberInRightSingleUnitOfTie && leftJunctionPoint.stave === currentStaveInRightSingleUnitOfTie)
