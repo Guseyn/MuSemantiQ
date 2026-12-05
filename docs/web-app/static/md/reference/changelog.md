@@ -14,6 +14,7 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- The 28m detector is measured: 8 to 9 times slower than 2m, and not better on the whole (Rondo photos 7.0 % against 4.8 %, generated pages 8.8 % against 9.5 %); see [How Well It Reads](/docs/omr/accuracy). The browser app reads pictures with it.
 - The MSQ that sheet music recognition writes starts with `background color is white`, so the page is drawn white, like paper (`backgroundColor: null` leaves it out).
 - Sheet music recognition reads measure numbers as measure numbers (`measure numbers for first measures`, or `for all measures`, above or below), not as text; a page numbered from another measure than 1 is listed with the places to check. Digits over the notes one by one are fingerings, written `with text "3" above` on their notes, and a tuplet the reader made of fingered notes is plain notes again. A "Ped." read as a word, where the symbol detector missed the sign, is a pedal.
 - The serializer writes the structure whole: every measure opens with `measure`, the first of a line too, and every voice with `voice`, the first too. A note of an eighth or shorter that ends a beamed group, or that the page says isn't beamed, says `not beamed with next` (was `not beamed`).

@@ -76,7 +76,14 @@ From the generated pages, measure by measure, these are the places to look first
 7. **Similes**, a chord repeated by a sign, and notes in parentheses, on the pages MSQ draws: their signs aren't found.
 8. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Page numbers aren't read, on purpose, and neither are fingerings on a photo as small as the Rondo's: they're about 4 pixels tall there. Measure numbers are read, but MSQ numbers a page's measures from 1, so a page that starts at measure 37 is listed with the places to check.
 
-The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
+The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better. It's a network 14 times larger, and on one thread of a laptop it reads 8 to 9 times slower, and not better on the whole:
+
+| Set | 2m | 28m | Seconds a page, 2m → 28m |
+| --- | --- | --- | --- |
+| rondo (photos) | **4.8 %** | 7.0 % | 9.2 → 71.9 |
+| generated | 9.5 % | **8.8 %** | 2.3 → 21.2 |
+
+Page by page it goes both ways: of the Rondo photos, the first reads better (3.7 → 2.2 %) and the second much worse (9.4 → 15.6 %); of the generated pages, it reads the time signatures, the voices and the broken spans that 2m misses, and misses ties into chords and tuplets that 2m reads. The repairs MSQ adds were made on what 2m reads, which may count for some of it. So 2m stays the default; `npm run omr:benchmark -- --size=28m` measures 28m on your machine.
 
 ## 5. Without WebAssembly
 
