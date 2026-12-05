@@ -99,4 +99,4 @@ While a job runs, the worker sends `{ id, status: 'progress', stage, ratio }` fo
 
 **Side note:** a running network can't be interrupted, so `omr.cancel` stops the job at its next step. The worker gives itself a turn between steps to take the message, so that takes a second or two at most.
 
-Read next: [Web Components](/docs/components/overview)
+Read next: [How Well It Reads](/docs/omr/accuracy)

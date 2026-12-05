@@ -1,0 +1,96 @@
+# Sheet Music Recognition
+
+<nav is="docs-contents"></nav>
+
+Sheet music recognition (OMR) reads a picture of **printed** music and writes it as MSQ, so a score you already have on paper doesn't have to be typed again. You get a draft that sounds and looks like the page, with the places to check listed at the top, and you correct it instead of typing it.
+
+## 1. What It Reads
+
+It reads the music:
+
+- notes, rests and chords, with their durations, dots and tuplets;
+- clefs, key signatures and time signatures, and where they change;
+- bar lines, repeats and voltas;
+- ties, slurs, hairpins, octave signs and pedal marks;
+- articulations, dynamics, grace notes and arpeggios;
+- several voices on a stave, several staves of a part, and the braces and brackets that join them.
+
+It doesn't read text (titles, lyrics, tempo words, fingerings) at the moment, and it doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't keep how the page looks: the MSQ it writes uses the default styles, so the result is drawn the way MSQ draws, not the way the page was engraved. The one thing it keeps is the lines: **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from.
+
+## 2. What It Takes
+
+| Input | Where |
+| --- | --- |
+| PNG, JPEG | Node.js and the browser |
+| a photo from a phone | the same, with `preprocess` turned on (see [API](/docs/omr/api)); it's turned upright by its EXIF data |
+| PDF | the browser, where pdf.js draws its pages; in Node.js, give the pages as pictures |
+| `ImageBitmap`, `Blob`, `File` | the browser |
+
+A scan at 300 dpi or a photo taken straight on, in even light, works best. A page photographed at an angle, bent, or in a shadow is read worse: the page is straightened and its light evened out, but a curved page isn't flattened at the moment.
+
+## 3. How It Works
+
+Let's take a look at what happens to a page:
+
+1. The picture is decoded to gray, and (for photos) straightened and evenly lit.
+2. A **symbol detector**, a neural network, finds every symbol on the page: note heads, stems, beams, rests, clefs, accidentals and the rest, 270 kinds in all.
+3. The **front end** finds the staves, the systems and the bars from those symbols.
+4. An **evidence model**, a second network, reads every symbol again, this time with the whole system around it, and says how sure it is of each one.
+5. A **decoder** works out the meter, the rhythm of each voice, the accidentals, ties and slurs. The result is called a **reading**.
+6. The reading becomes a **page schema**, the same structure the MSQ parser builds, and the page schema is written as **MSQ text**.
+
+```mermaid
+flowchart LR
+  picture@{ icon: "material:image", label: "picture", pos: "b", h: 36, w: 36 }
+  symbols@{ icon: "material:center-focus-strong", label: "symbols", pos: "b", h: 36, w: 36 }
+  staves@{ icon: "material:view-headline", label: "staves, systems, bars", pos: "b", h: 36, w: 36 }
+  evidence@{ icon: "material:fact-check", label: "evidence", pos: "b", h: 36, w: 36 }
+  reading@{ icon: "material:data-object", label: "reading", pos: "b", h: 36, w: 36 }
+  pageSchema@{ icon: "material:account-tree", label: "pageSchema", pos: "b", h: 36, w: 36 }
+  msq@{ icon: "material:description", label: "MSQ text", pos: "b", h: 36, w: 36 }
+  picture e1@--> symbols
+  symbols e2@--> staves
+  staves e3@--> evidence
+  evidence e4@--> reading
+  reading e5@--> pageSchema
+  pageSchema e6@--> msq
+  e1@{ animation: fast }
+  e2@{ animation: fast }
+  e3@{ animation: fast }
+  e4@{ animation: fast }
+  e5@{ animation: fast }
+  e6@{ animation: fast }
+```
+
+The networks and the decoder come from **copista** by KobiMusic, through **MusicOCR**, its port to JavaScript. Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
+
+## 4. The Places to Check
+
+Recognition is never sure of everything, so the MSQ it writes starts with a comment:
+
+```text
+comment: "
+omr: check these places
+line 2, measure 3, stave 1, voice 1, unit 5: the duration (0.39)
+line 2, measure 3, stave 1, voice 1, unit 7: rests of 1/16 of a quarter were added to fill the measure
+line 3, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/12 of a quarter
+"
+```
+
+Each line says where, the way MSQ counts: the line, the measure in that line, the stave, the voice and the unit, all from **1**. There are two kinds of lines:
+
+1. **Something it wasn't sure of**, with what (that the symbol is there, which symbol, its duration, its pitch, its voice, where it starts) and how sure it was, from **0** to **1**. Below **0.6** by default.
+2. **Something it repaired** so that the MSQ is correct: a voice that didn't fill its measure, a slur without an end, a clef MSQ has no name for. It says what it did.
+
+It's important to mention that recognition never stops on a page it can't make sense of: whatever it can't write is repaired where it is and listed there, so you always get MSQ that parses. To correct the page, open it in the editor next to the picture, go through the list, and delete the comment when you are done.
+
+## 5. Where to Start
+
+1. [Setup](/docs/omr/setup): download the models, and load them with `setupOmrModels`.
+2. [API](/docs/omr/api): a picture, several pages, a PDF, or a folder of files.
+3. [In a Worker](/docs/omr/worker): in the browser, without freezing the page.
+4. [How Well It Reads](/docs/omr/accuracy): what to expect, measured.
+
+Or from the command line, with `msq omr` (see [CLI](/docs/examples/cli)).
+
+Read next: [Setup](/docs/omr/setup)

@@ -35,7 +35,9 @@ rendered as:
 - **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal, and with
   `msq omr`, MSQ files from pictures of printed music.
 - **Sheet music recognition** (`src/omr/`): pictures and PDFs of printed music as MSQ,
-  through the API, the worker or the CLI. The models come from `npm run omr:fetch-models`.
+  through the API, the worker or the CLI, with the places to check listed at the top. The
+  models come from `npm run omr:fetch-models`. About 8 % of notes need correcting on a
+  phone photo of a printed page (see the docs, *How Well It Reads*).
 
 ## Where things are
 
@@ -62,7 +64,8 @@ src/
     font/                  the music fonts as JavaScript tables
     lib/                   vendored opentype.js and svgpath
   midi/                    the page schema as MIDI; vendored @tonejs/midi and midi-file in lib/
-  omr/                     sheet music recognition, image → MSQ (in progress, see omr-plan.md)
+  omr/                     sheet music recognition, image → MSQ (how it is built: omr-plan.md,
+                           dev-docs/omr.html)
     omrModelSources.js     the models it uses, pinned by revision and SHA-256
     model/                 the models, ONNX Runtime Web and pdf.js, not tracked:
                            npm run omr:fetch-models; the apps serve it at /omr-model/
@@ -93,6 +96,7 @@ browser-app/               the example app in the browser
 cli-app/                   the example app in the terminal
 dev-tools/                 the app for working on MSQ itself
 docs/                      the landing page and the documentation site
+dev-docs/                  how src/ works inside: language, drawer, midi, omr
 ```
 
 `src/` and `web-components/` are copied into every app (`static/js/msq/`). The copies are

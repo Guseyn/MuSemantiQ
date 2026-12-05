@@ -33,7 +33,7 @@ export function omrHelpText () {
     option('--name <basename>', 'files are <basename>-page-01.msq… (default: the first picture\'s name)'),
     option('--all-pages', 'also <basename>.msq, every page in one text'),
     option('--diagnostics', 'also <basename>-page-01.omr.json…: what was read, how sure, what was repaired'),
-    option('--photo', 'straighten the page and even out the light first (for photos)'),
+    option('--photo', 'straighten the page and even out the light first (for a crooked scan; a phone photo usually reads better without it)'),
     option('--model <2m|28m>', 'the detector (default: 2m)'),
     option('--models <folder>', 'where the models are (default: src/omr/model)'),
     option('-q, --quiet', 'only report problems'),

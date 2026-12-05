@@ -450,6 +450,53 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M9 done.**
+  - **Runtime decision (§9 point 3), from M7 and M8:** **onnxruntime-web stays the default and
+    the only runtime of the CLI, the worker and the apps.** The pure-JS runtime stays in the
+    tree as an opt-in fallback (`runtime: 'purejs'`) for places where WebAssembly isn't allowed.
+    - Why: same music read (0 of 271 notes differ on Rondo page 0), but 160 s a page against
+      7.8 s. Only onnxruntime comes near §3's budgets.
+    - It costs nothing when unused: `setupOmrModels` imports `purejs/` only when the option
+      is given, so the browser never loads it otherwise.
+    - Not chosen: removing it. It would give up the only way to run without WASM, and its
+      7 unit cases keep it correct at no cost.
+  - **Preprocessing decision (the M7 recommendation, checked and dropped):** both steps were
+    measured one at a time (note error):
+
+    | Set | none | orientation | illumination | both |
+    |---|---|---|---|---|
+    | rondo (photos) | **7.6 %** | 10.6 % | 7.6 % | 10.6 % |
+    | generated-scan | 27.5 % | 14.9 % | 31.3 % | **12.1 %** |
+
+    - The M7 recommendation ("straighten by default above 0.5°") doesn't hold. All three
+      Rondo photos are skewed by more than 1° (−1.70°, 1.05°, −1.41°), so the rule would
+      straighten them all, and page 1 goes from 13.0 % to 23.6 %.
+    - Straightening a photo by one global angle helps where the photo is turned evenly (page
+      0: 7.7 → 5.9 %) and hurts where it isn't. The detector already copes with 1–2°.
+    - Illumination alone hurts the scans; it helps only after straightening.
+    - So both stay **off by default**. The docs (API, CLI, accuracy) now advise: both for a
+      crooked scan, neither for a phone photo first, orientation for a page on its side. The
+      earlier docs advice ("for photos, turn both on") was wrong by the data and is corrected.
+  - **Docs**:
+    - `omr/overview`: what it reads and doesn't, inputs, how it works (diagram), the places
+      to check;
+    - `omr/accuracy`: the benchmark, the preprocessing table, the weak spots, how to report a
+      page;
+    - the section is now overview, setup, API, worker, accuracy; links updated;
+    - `dev-docs/omr.html`: the tree, the reading, the mapper, repairs and confidence, the two
+      runtimes, models and serving, tests and scripts, numbers;
+    - `dev-docs/language.html`: its serializer frame names the recognizer as the producer of
+      schemas the parser doesn't make; the dev docs link each other;
+    - README, `src/omr/NOTICE` (purejs is our own, jpeg-js, pdf.js) and the license page.
+  - **Left open, for a person:**
+    - the correction-time measurement (minutes a page, by hand, on five pages);
+    - the 28m detector: not downloaded or measured here
+      (`npm run omr:benchmark -- --size=28m`);
+    - a hand-checked IMSLP scan set (§7), to replace the generated scans as the "real scan"
+      number;
+    - §3's 5 s budget is missed on full pages (7.5 s); a second thread in the browser is the
+      cheapest gain to try.
+
 - **M8 done.**
   - **The op-set gate** (`tools/omr/list-onnx-ops.mjs`, which reads the protobuf itself):
     - three graphs at opset 17, 44 standard ops, no custom domain, no subgraphs;
