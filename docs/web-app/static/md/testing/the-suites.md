@@ -53,24 +53,28 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
 
 ## How Well Recognition Reads
 
-The OMR suite checks that recognition reads the same as MusicOCR, not how well it reads. That is measured by the benchmark, which is not part of `npm run test:all`: it needs the models, and it takes about 6 minutes.
+The OMR suite checks that recognition reads the same as MusicOCR, not how well it reads. That is measured by the benchmark, which is not part of `npm run test:all`: it needs the models, and it takes about 6 minutes, or about 13 with the `visual` set.
 
 ```bash
 npm run omr:benchmark
 npm run omr:benchmark -- --set=rondo
 npm run omr:benchmark -- --only=pitch --size=28m
+# draw every visual test, once, for the visual set
+npm run omr:benchmark:draw-visual
+npm run omr:benchmark -- --set=visual
 ```
 
-It reads every page of four sets, in `test/omr-tests/benchmark/`:
+It reads every page of five sets, in `test/omr-tests/benchmark/`:
 
 | Set | Pages | What is printed on them comes from |
 | --- | --- | --- |
 | `rondo` | three phone photos of a printed Clementi Rondo, with pencil marks on it | a MIDI of the piece, by measure (`rondo/manifest.json`) |
 | `generated` | 24 visual tests, drawn by MSQ itself | their MSQ |
 | `generated-scan` | the same pages, turned by 1°, blurred, grainy and saved as JPEG | their MSQ |
+| `visual` | every visual test but those with errors on purpose (176), drawn by MSQ: drawn by `npm run omr:benchmark:draw-visual` into `benchmark/visual/`, which git ignores, and measured only when it's there | their MSQ |
 | `generated-text` | 9 visual tests with printed words (titles, instrument titles, tempo and metronome marks, lyrics, the counts of rests of several measures), and a page of metronome marks written for the benchmark, in `benchmark/sources/` | their MSQ; every verse of lyrics counts, and a syllable in the wrong verse is a word wrong |
 
-Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. A rest of several measures counts as that many measures. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
+Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. A rest of several measures counts as that many measures. Repeats, grace notes, articulations, breath marks, arpeggios, glissandos and tremolos are left out on both sides, because they change how the music is played, not what is written: the engine plays a tremolo as many notes, and a glissando as the notes between its ends, none of them printed. A measure with nothing in it, as visual tests start with to declare their staves, isn't counted.
 
 The printed words are measured too: **words found** is how many of the printed words were read as the same word, in the same role (a title, a lyric, a tempo mark, an instrument title or a label), and **words right** is how many of the words read are such words. For the Rondo photos, the words printed are written down by hand in `rondo/texts.json`.
 

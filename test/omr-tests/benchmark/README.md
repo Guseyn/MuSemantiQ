@@ -9,6 +9,7 @@ The suites page of the docs (Testing → The four suites) says how.
 | --- | --- |
 | `rondo/` | what is printed on the three Rondo pages in `../pages/`: a MIDI of the piece, and which measures each page has |
 | `generated/` | pages MSQ drew, with the MSQ they were drawn from: `<name>.png` as drawn, `<name>-scan.jpg` as a scanner might give it |
+| `visual/` | every visual test drawn as `<name>.png`, with its MSQ: not in git, drawn by `npm run omr:benchmark:draw-visual` |
 | `results.json` | the last run's results, with the machine and models they were measured with |
 | `notesOfPageSchema.js` | the notes a page schema sounds, by measure, as written |
 | `notesOfReferenceMidi.js` | the notes of one page of a reference MIDI, in the same shape |

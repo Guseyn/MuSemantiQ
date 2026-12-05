@@ -227,3 +227,6 @@ docs/web-app/static/images/logo.svg
 docs/web-app/static/js/showdown-extensions
 
 .DS_Store
+
+# every visual test drawn for the OMR benchmark: npm run omr:benchmark:draw-visual
+test/omr-tests/benchmark/visual/

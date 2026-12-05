@@ -20,6 +20,10 @@
  *                   tools/omr/render-benchmark-pages.mjs).
  *   generated-scan  the same pages as a scanner might give them: turned by 1°,
  *                   a little blurred, grainy, JPEG.
+ *   generated-text  pages MSQ drew with printed words, for the OCR.
+ *   visual          every visual test, drawn by MSQ (visual/, which git
+ *                   ignores: `npm run omr:benchmark:draw-visual` draws it).
+ *                   Measured only when it has been drawn.
  *
  * For each page it reports:
  *
@@ -91,7 +95,8 @@ const SETS = {
   'rondo': rondoPages,
   'generated': () => generatedPages('.png'),
   'generated-scan': () => generatedPages('-scan.jpg'),
-  'generated-text': () => generatedPages('.png', 'generated-text')
+  'generated-text': () => generatedPages('.png', 'generated-text'),
+  'visual': async () => existsSync(`${ROOT}/visual/manifest.json`) ? generatedPages('.png', 'visual') : []
 }
 
 function rates (pages) {

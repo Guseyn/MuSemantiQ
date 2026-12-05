@@ -3,6 +3,13 @@
 /**
  * Ported by tools/omr/port-musicocr.mjs from MusicOCR's write.js,
  * part of its port of copisteria (Apache-2.0); see src/omr/NOTICE.
+ *
+ * Changed for MSQ, so keep it when porting again: a note whose stem reaches a
+ * beam over the other stave (`rd.notesUnderFarBeams`, from
+ * `findNotesUnderFarBeams`) is under that beam, however far from it; and
+ * a group with such a note, on two staves, is recorded, in
+ * `rd.crossStaffBeamGroups` (their symbols, left to right), for the mapper to
+ * put them one after the other in time. Neither changes what is decoded.
  */
 
 import BEAM_LEVEL from '#msq/omr/reader/constants/beamLevel.js'
@@ -85,7 +92,8 @@ export default function attach (rd, built, plans, place, drawn = []) {
           e.grace === 'none' &&
           !claimed.has(e) &&
           reach(e) &&
-          Math.abs(sym[e.si].cy - b.cy) <= (k === b.staff ? 8 : 4.5) * sp &&
+          (Math.abs(sym[e.si].cy - b.cy) <= (k === b.staff ? 8 : 4.5) * sp ||
+            rd.notesUnderFarBeams?.get(e.si) === b.i) &&
           e.typ in BEAM_LEVEL
         ) {
           out.push(e)
@@ -139,6 +147,12 @@ export default function attach (rd, built, plans, place, drawn = []) {
         }
         e.beams.push([ n, val ])
       })
+    }
+    // a group across the staves the picture showed: a stem traced to the beam
+    // from the other stave (the reach to a neighbouring stave alone also
+    // takes in notes of the other hand)
+    if (new Set(group.map((e) => sym[e.si].staff)).size > 1 && group.some((e) => rd.notesUnderFarBeams?.get(e.si) === b.i)) {
+      rd.crossStaffBeamGroups = [ ...(rd.crossStaffBeamGroups ?? []), group.map((e) => e.si) ]
     }
     for (const e of group) {
       claimed.add(e)

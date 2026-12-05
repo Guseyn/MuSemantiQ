@@ -56,7 +56,9 @@ be checked against them.
     staffSpace: 22.4,                         // between staff lines, in pixels
     staves: [ { system: 0, x0: 210, x1: 2290, y0: 610, y1: 700 } ]  // each stave's box, in pixels
   },
-  crossStaveChords: [ { upper: 12, lower: 31 } ]  // only when read from a picture, and there are any
+  crossStaveChords: [ { upper: 12, lower: 31 } ],  // only when read from a picture, and there are any
+  splitChords: [ [ 40, 41 ] ],                    // the same
+  crossStaveBeams: [ [ 50, 51, 52, 53, 60, 61 ] ] // the same
 }
 ```
 
@@ -66,6 +68,21 @@ events, one on each stave, and these are their ids. They are found on the
 picture (`findCrossStaveChords`): two notes at the same place and time on the
 two staves, and a line of ink from one stave to the other by them that is not
 a bar line. The mapper writes each as one chord (`joinCrossStaveChords`).
+
+`splitChords` are chords with a second in them, read as two notes one after
+the other: one head of a second is printed on the other side of the stem, and
+the reader takes each side for a unit. They are found on the picture
+(`findSplitChords`): two notes next to each other in a voice, a head's width
+apart, with a second between them or at the same time, and one stem by them,
+where two notes would have two. The mapper writes each as one chord
+(`joinSplitChords`).
+
+`crossStaveBeams` are the beamed groups whose notes are on two staves, as
+event ids from left to right: groups with a note whose stem was followed, on
+the picture, to the beam over the other stave (`findNotesUnderFarBeams`). The
+evidence model starts the notes on the second stave of such a group too early,
+so the mapper starts each note of it where the one before it ends
+(`alignCrossStaveBeams`).
 
 `layout` is where the staves are on the picture, top to bottom, in its pixels:
 from it the mapper keeps the proportions of the page (`calculatePageStyles`):
@@ -319,7 +336,9 @@ listed in `classCoverage.md`:
 - quarter-tone and arrow accidentals;
 - tablature, and percussion beyond unpitched notes;
 - which stave a beamed group that crosses to the other stave belongs to: its
-  notes are on the staves they are printed on, and its long stems can be
-  taken for bar lines;
+  notes are on the staves they are printed on, each with its value (a note
+  under the beam over the other stave gets it from the beams by its stem,
+  `findNotesUnderFarBeams`), one after the other (`crossStaveBeams`), but
+  written as two groups, one on each stave;
 - page and measure numbers, fingerings and handwriting. The rest of the printed words are in `texts`
   (above), when OCR ran.
