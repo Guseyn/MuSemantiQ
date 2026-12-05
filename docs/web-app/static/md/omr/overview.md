@@ -29,7 +29,7 @@ And it reads the printed words:
 - words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels;
 - the number over a rest of several measures;
 - measure numbers, which MSQ then draws itself, over the first measure of each line or over all of them, above or below;
-- fingerings, the digits over or under the notes one by one, as `with text "3" above` on their notes, and not as tuplets;
+- fingerings, the digits over or under the notes one by one, as `with text "3" above` on their notes, and not as tuplets: a row of three digits or more, over the notes of a sequence or over every other note, is fingerings, also on a page too small to read the digits;
 - a *Ped.* the symbol detector missed, read as a word: it's written as a pedal, not as text.
 
 Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers and pencil notes are left out on purpose, and so are fingerings on a small picture, where they're only a few pixels tall.

@@ -21,7 +21,7 @@ node cli-app/msq.js --input score.txt --out build --svg --midi
 
 With no flags, in a terminal, it asks you a few questions instead:
 
-1. What to generate: **SVG**, **MIDI**, or **SVG and MIDI**.
+1. What to generate: **SVG**, **MIDI**, or **SVG and MIDI**; or **MSQ, from pictures of sheet music**, which goes on to the questions in section 7, Reading Pictures of Music.
 2. Where the text is: in a file or a folder, or pasted.
 3. The path, or the text itself. Pasted text ends with **Ctrl + D** on a new line.
 4. The font config, only when it engraves. **Enter** uses the built-in fonts.
@@ -146,6 +146,22 @@ And as a result you get `build/sonata-page-01.msq` to `build/sonata-page-03.msq`
 | `--model <2m\|28m>` | the detector; **2m** by default |
 | `--models <folder>` | where the models are; `src/omr/model` by default |
 | `-q`, `--quiet` | only report problems |
+
+With no pictures, in a terminal, `msq omr` asks you instead:
+
+```bash
+npm run cli-app -- omr
+```
+
+1. The picture of the page, or a folder of pages (its PNG and JPEG files, by name, so `page-2` comes before `page-10`). After a picture it asks for another page; **Enter** alone reads the pages so far.
+2. Which detector, **2m** or **28m**, only when you downloaded 28m.
+3. Whether the page is crooked or unevenly lit, which is `--photo`.
+4. Whether to read the printed words too, which `--no-text` turns off.
+5. Which files: a file for each page; also all the pages in one file; also what was read and how sure.
+6. The name of the files. **Enter** keeps the first picture's name.
+7. Where to write. **Enter** uses the current folder.
+
+`--models` and `--quiet` given with it are kept.
 
 A PDF is not read here, because Node.js has no canvas to draw its pages on: save its pages as images first. `msq omr --help` lists the flags too.
 

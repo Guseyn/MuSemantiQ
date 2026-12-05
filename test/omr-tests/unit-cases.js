@@ -62,6 +62,7 @@ import editDistance from './benchmark/editDistance.js'
 import compareNotes from './benchmark/compareNotes.js'
 import notesOfPageSchema from './benchmark/notesOfPageSchema.js'
 import fitPageLineWidth from '#msq/omr/fitPageLineWidth.js'
+import fingeringRows from '#msq/omr/detector/fingeringRows.js'
 import fitPageLineWidthsOfText from '#msq/omr/fitPageLineWidthsOfText.js'
 import { setupFonts, supportedFontNamesFrom } from '#msq/api.js'
 
@@ -425,7 +426,9 @@ const UNIT_CASES = [
     )
     assert.deepStrictEqual([ options.text, parseOmrArgs([ 'a.png', '--no-text' ]).text ], [ true, false ], 'words are read unless --no-text')
     assert.strictEqual(parseOmrArgs([ '--help' ]).mode, 'help')
-    assert.throws(() => parseOmrArgs([]), /at least one picture/)
+    assert.throws(() => parseOmrArgs([], { interactive: false }), /at least one picture/)
+    // in a terminal, no pictures means questions, with the flags given kept
+    assert.deepStrictEqual(parseOmrArgs([ '--models', 'm', '-q' ], { interactive: true }), { mode: 'interactive', modelDir: 'm', quiet: true })
     assert.throws(() => parseOmrArgs([ 'a.png', '--model', '5m' ]), /2m or 28m/)
     assert.throws(() => parseOmrArgs([ 'a.png', '--svg' ]), /unknown option/)
   } ],
@@ -587,6 +590,20 @@ const UNIT_CASES = [
     const same = {}
     applyDirections({ clef: 'G2', key: 1, directions }, {}, { unitOfEvent: new Map([ [ 2, { unit: same, voiceUnits: [ same ] } ] ]) })
     assert.strictEqual(same.keySignatureBefore, undefined)
+  } ],
+  [ 'digits-over-every-other-note-are-fingerings', () => {
+    // staff space 10; six sixteenths, unbeamed as the detector may see them
+    const box = (cls, x, y, w, h) => ({ cls, conf: 0.9, xyxy: [ x - w / 2, y - h / 2, x + w / 2, y + h / 2 ] })
+    const notes = [ 100, 120, 140, 160, 180, 200 ].map((x, index) => box('note_16th', x, 150 + (index % 2) * 15, 10, 8))
+    const measure = box('measure', 150, 160, 200, 40)
+    // 5 · 4 · 3 over the first, third and fifth, following them down: fingerings
+    const fingered = [ ...notes, measure, box('tupletNum', 100, 110, 5, 7), box('tupletNum', 140, 104, 5, 7), box('tupletNum', 180, 125, 5, 7) ]
+    assert.deepStrictEqual([ ...fingeringRows(fingered) ].sort(), [ 7, 8, 9 ])
+    // a "3" over the second and the fifth, two triplets: tuplet numbers
+    const triplets = [ ...notes, measure, box('tupletNum', 120, 110, 5, 7), box('tupletNum', 180, 110, 5, 7) ]
+    assert.deepStrictEqual([ ...fingeringRows(triplets) ], [])
+    // two digits a note apart are not yet a row
+    assert.deepStrictEqual([ ...fingeringRows(fingered.slice(0, 9)) ], [])
   } ],
   [ 'a-dynamic-goes-on-the-nearest-note-that-has-none', () => {
     const stave = { voices: [ { events: [ { id: 0, kind: 'note', x: 10 }, { id: 1, kind: 'note', x: 50 }, { id: 2, kind: 'rest', x: 90 } ] } ] }

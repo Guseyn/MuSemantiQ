@@ -2,6 +2,7 @@
  * `msq omr`: pictures of printed music, read as MSQ, one file a page.
  *
  *   msq omr page-1.png page-2.jpg --out build --name sonata
+ *   msq omr                            (in a terminal: asks, see omr-interactive.js)
  *
  * A thin wrapper over translateFilesToMsqPageFiles (src/omr/node): the same
  * files, the same names, with the models from src/omr/model (npm run
@@ -15,6 +16,7 @@ import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageF
 import { UsageError, InputOutputError } from './lib/errors.js'
 import { accent, bold, heading, muted, success, warning } from './lib/colors.js'
 import { write } from './report.js'
+import { askForOmrPlan } from './omr-interactive.js'
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..')
 const FLAGS_WITH_VALUES = new Set([ '--out', '-o', '--name', '--model', '--models' ])
@@ -28,6 +30,7 @@ export function omrHelpText () {
     '',
     bold('USAGE'),
     '  msq omr <picture…> [options]       ' + muted('PNG or JPEG, one page each, in page order'),
+    '  msq omr                            ' + muted('in a terminal: a few questions instead'),
     '',
     bold('OPTIONS'),
     option('-o, --out <folder>', 'where to write (default: current folder)'),
@@ -47,7 +50,7 @@ export function omrHelpText () {
   ].join('\n')
 }
 
-export function parseOmrArgs (argv) {
+export function parseOmrArgs (argv, { interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY) } = {}) {
   const values = {}
   const pictures = []
   for (let index = 0; index < argv.length; index++) {
@@ -73,7 +76,13 @@ export function parseOmrArgs (argv) {
   if (values['--help'] || values['-h']) {
     return { mode: 'help' }
   }
+  const modelDir = values['--models'] ?? path.join(REPO_ROOT, 'src/omr/model')
+  const quiet = Boolean(values['--quiet'] || values['-q'])
+  // no pictures: the questions, where they can be asked
   if (pictures.length === 0) {
+    if (interactive) {
+      return { mode: 'interactive', modelDir, quiet }
+    }
     throw new UsageError('msq omr needs at least one picture: msq omr page-1.png page-2.png')
   }
   const model = values['--model'] ?? '2m'
@@ -86,29 +95,37 @@ export function parseOmrArgs (argv) {
     out: values['--out'] ?? values['-o'] ?? '.',
     name: values['--name'] ?? path.parse(pictures[0]).name,
     model,
-    modelDir: values['--models'] ?? path.join(REPO_ROOT, 'src/omr/model'),
+    modelDir,
     photo: Boolean(values['--photo']),
     text: !values['--no-text'],
     allPages: Boolean(values['--all-pages']),
     diagnostics: Boolean(values['--diagnostics']),
-    quiet: Boolean(values['--quiet'] || values['-q'])
+    quiet
   }
 }
 
-export async function runOmr (argv) {
-  const options = parseOmrArgs(argv)
-  if (options.mode === 'help') {
+/**
+ * `greet: false` when `msq`'s own questions led here and greeted already.
+ */
+export async function runOmr (argv, { greet = true } = {}) {
+  const parsed = parseOmrArgs(argv)
+  if (parsed.mode === 'help') {
     process.stdout.write(omrHelpText() + '\n')
     return
   }
+  if (parsed.mode === 'interactive') {
+    // no questions for a reading that can't happen
+    checkModels(parsed.modelDir)
+  }
+  const options = parsed.mode === 'interactive'
+    ? await askForOmrPlan({ modelDir: parsed.modelDir, quiet: parsed.quiet, greet })
+    : parsed
   for (const picture of options.pictures) {
     if (!fs.existsSync(picture)) {
       throw new InputOutputError(`${picture}: no such file`)
     }
   }
-  if (!fs.existsSync(path.join(options.modelDir, 'onnx', 'manifest.json'))) {
-    throw new InputOutputError(`no models in ${options.modelDir}: run npm run omr:fetch-models`)
-  }
+  checkModels(options.modelDir)
   const omrModels = await setupOmrModels({ modelDir: options.modelDir, size: options.model, text: options.text })
   // to draw each page once, so its line width fits what MSQ draws
   const fontSources = await loadFontSources()
@@ -140,5 +157,11 @@ export async function runOmr (argv) {
       '',
       warning('Read the comment at the top of each page: it lists the places to check.')
     ])
+  }
+}
+
+function checkModels (modelDir) {
+  if (!fs.existsSync(path.join(modelDir, 'onnx', 'manifest.json'))) {
+    throw new InputOutputError(`no models in ${modelDir}: run npm run omr:fetch-models`)
   }
 }

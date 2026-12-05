@@ -256,7 +256,7 @@ for (const name of pages) {
     })
     await check(name, 'image to msq', async () => {
       const { models, meta } = openedModels
-      const { decoded, reading } = await readPageFromImage(image, { models, meta, source: { image: `${name}.png` } })
+      const { decoded, reading } = await readPageFromImage(image, { models, meta, source: { image: `${name}.png` }, asUpstream: true })
       const expectedTap = await fs.readFile(`${ROOT}/upstream/${name}.tap.json`, 'utf-8')
       if (JSON.stringify(decoded) !== expectedTap) {
         assertSameDescription(decoded, JSON.parse(expectedTap), 'the decoded page')
@@ -291,7 +291,7 @@ if (openedModels && matches('files')) {
         inputPaths: names.map((name) => `${ROOT}/pages/${name}.png`),
         outputDir,
         baseName: 'rondo',
-        options: { omrModels: openedModels, writeAllPages: true, writeDiagnostics: true, pageStyles: false }
+        options: { omrModels: openedModels, writeAllPages: true, writeDiagnostics: true, pageStyles: false, asUpstream: true }
       })
       assert.deepStrictEqual(
         pageFiles.map(({ msqPath, diagnosticsPath }) => [ path.basename(msqPath), path.basename(diagnosticsPath) ]),
