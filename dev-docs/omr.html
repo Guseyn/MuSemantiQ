@@ -83,7 +83,7 @@ td code { font-size: 12.5px; }
     </div>
     <span><a href="midi.html">src/midi</a> · <a href="language.html">src/language</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
   </header>
-  <p class="intro">Sheet music recognition: a picture or a PDF of printed music becomes MSQ. Two halves meet at one JSON contract, the <em>reading</em>. Recognition (ported from MusicOCR's JavaScript port of copisteria) makes it from the picture; the mapper makes a page schema of it, which the serializer writes as MSQ. The plan, the milestones and every number measured on the way are in <code>omr-plan.md</code>.</p>
+  <p class="intro">Sheet music recognition: a picture or a PDF of printed music becomes MSQ. Two halves meet at one JSON contract, the <em>reading</em>. Recognition (ported from <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a>'s JavaScript port of <a href="https://github.com/kobimusic/copisteria">copisteria</a> by <a href="https://kobi.music">KobiMusic</a>) makes it from the picture; the mapper makes a page schema of it, which the serializer writes as MSQ. The plan, the milestones and every number measured on the way are in <code>omr-plan.md</code>.</p>
   <nav class="toc">
     <a href="#tree">the tree</a><a href="#reading">the reading</a><a href="#mapper">the mapper</a><a href="#repairs">repairs and confidence</a>
     <a href="#runtimes">the two runtimes</a><a href="#models">models and serving</a><a href="#tests">tests and scripts</a><a href="#numbers">numbers</a>
@@ -223,7 +223,7 @@ line 3, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/
         <li>The detector comes in two sizes, <b>2m</b> (default) and <b>28m</b> (~123 MB): <code>npm run omr:fetch-models -- --detector 28m|both</code>, then <code>setupOmrModels({ size: '28m' })</code>.</li>
         <li><code>scripts/setup-symlinks.js</code> links <code>src/omr/model</code> into each app as <code>static/omr-model</code>, and each app's routes serve it. The copy scripts (<code>copy-msq-into-apps.js</code>, <code>create-msq-worker.js</code>) skip the folder: it isn't modules.</li>
         <li>onnxruntime's <code>.mjs</code> files are saved under <code>.js</code> names, because not every server knows <code>.mjs</code>; <code>detector/onnxRuntimeFiles</code> gives the runtime their URLs.</li>
-        <li>Licenses: copisteria and its weights Apache-2.0 (KobiMusic), MusicOCR MIT, ONNX Runtime MIT, pdf.js Apache-2.0, jpeg-js BSD-3. <code>src/omr/NOTICE</code> says what came from where.</li>
+        <li>Licenses: <a href="https://github.com/kobimusic/copisteria">copisteria</a> and its weights (<a href="https://huggingface.co/kobimusic/copista-2m">copista-2m</a>, <a href="https://huggingface.co/kobimusic/copista-28m">copista-28m</a>) Apache-2.0 (KobiMusic), <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a> MIT, ONNX Runtime MIT, pdf.js Apache-2.0, jpeg-js BSD-3. <code>src/omr/NOTICE</code> says what came from where.</li>
       </ul>
     </div>
   </section>

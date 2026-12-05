@@ -48,9 +48,9 @@ Based on MuSemantiQ — https://github.com/Guseyn/MuSemantiQ
 | `web-components/lib/html-midi-player` | html-midi-player | BSD-2-Clause |
 | `web-components/lib/custom-elements-polyfill.js` | the custom elements polyfill by Andrea Giammarchi | ISC |
 | `src/omr/lib/jpeg-js` | the JPEG decoder of jpeg-js, which came from pdf.js | BSD-3-Clause, the decoder Apache-2.0 |
-| `src/omr/common`, `src/omr/vocabulary`, `src/omr/detector`, `src/omr/frontEnd`, `src/omr/evidence`, `src/omr/reader` | the files ported from MusicOCR, which ported them from copisteria (see `src/omr/NOTICE`) | MIT, from Apache-2.0 code |
+| `src/omr/common`, `src/omr/vocabulary`, `src/omr/detector`, `src/omr/frontEnd`, `src/omr/evidence`, `src/omr/reader` | the files ported from [MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition), which ported them from [copisteria](https://github.com/kobimusic/copisteria) (see `src/omr/NOTICE`) | MIT, from Apache-2.0 code |
 | `src/omr/purejs` | MuSemantiQ's own ONNX interpreter, written from the ONNX specification; where it leaves a choice open it does what ONNX Runtime does | the license of this repository |
-| `src/omr/model`, downloaded, not in the repository | the copista recognition models | Apache-2.0 |
+| `src/omr/model`, downloaded, not in the repository | the copista recognition models ([2m](https://huggingface.co/kobimusic/copista-2m), [28m](https://huggingface.co/kobimusic/copista-28m)) by [KobiMusic](https://kobi.music) | Apache-2.0 |
 | `src/omr/model/onnxruntime-web`, downloaded, not in the repository | ONNX Runtime Web, which runs the models | MIT |
 | `src/omr/model/pdfjs`, downloaded, not in the repository | pdf.js, which draws the pages of a PDF in the browser | Apache-2.0 |
 | `src/drawer/font/music` | Bravura, Leland, Petaluma, MuseJazz | SIL Open Font License 1.1 |
