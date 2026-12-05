@@ -1,8 +1,11 @@
+background color is white
+
 measure
 time signature is 4:4
 brace from stave 1 to stave 2 for each line
 stave
 treble clef
+voice
 1/8 d5, is crushed grace, with stem up
 1/4 c5, with staccato down, with dynamic "p" down, with stem up
 1/4 e5, with accent down, with stem up
@@ -10,6 +13,7 @@ treble clef
 1/4 c6, with spiccato down, with stem up
 stave
 bass clef
+voice
 1/2 chord, is arpeggiated, with pedal, with stem up
 c3, e3, g3
 
@@ -18,11 +22,13 @@ c3, e3, g3
 
 measure
 stave
+voice
 1/8 g5, with dynamic "f" up, beamed with next, with stem up
-1/8 f5, not beamed, with stem up
+1/8 f5, not beamed with next, with stem up
 1/2 e5, with trill, with stem up
 1/4 rest
 stave
+voice
 1 chord, is two octaves down, with stem up
 c4, g4
 

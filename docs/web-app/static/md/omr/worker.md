@@ -93,6 +93,7 @@ As you may notice, the page uses `omr.translate.pages` even for one picture, bec
 | `omr.setup` | `omrModelsReference`: a name you pick; `modelConfig`: as for `setupOmrModels` | `{ status: 'ok' }`. A name already set up is kept, not loaded again |
 | `omr.translate` | `omrModelsReference`; `picture`: an `ArrayBuffer` (or a `Blob`); `options` | `{ status: 'ok', msqText, diagnostics }` |
 | `omr.translate.pages` | `omrModelsReference`; `pictures`: an array of them; `options`, with also `names` and `dpi` | `{ status: 'ok', msqText, pages }`, `pages` holding `{ msqText, diagnostics }` for each page |
+| `omr.fit` | `inputText`: MSQ that recognition wrote; `fontSourcesReference`: fonts set up in **this** worker | `{ status: 'ok', msqText }`, with each page's `page line width` as wide as its widest line drawn. Send it to the worker that draws, which has the fonts |
 | `omr.cancel` | `jobId`: the `id` of the message to stop | `{ status: 'ok', cancelled }`; the job itself replies `{ status: 'cancelled' }` |
 
 `options` can have `preprocess`, `confidenceCommentThreshold` and `name`, as in the [API](/docs/omr/api), and `withReading: true` to also get each page's `reading` back. Without it, the reading stays in the worker, because it can be large.

@@ -4,12 +4,14 @@ The three ornaments, plain and inverted, with a trill carrying its wave.
 measure
 stave
 treble clef
+voice
 1/4 a, with trill, with stem up
 1/2 b, with trill with wave after, with stem up
 1/4 c5, with mordent, with stem up
 
 measure
 stave
+voice
 1/4 d5, with mordent inverted, with stem up
 1/4 e5, with turn, with stem up
 1/4 f5, with turn inverted, with stem up

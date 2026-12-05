@@ -5,6 +5,7 @@ each way, and several stacked on one chord.
 measure
 stave
 treble clef
+voice
 1/4 chord, with staccato up, with stem up
 c, e, g
 
@@ -20,6 +21,7 @@ d, f, a
 
 measure
 stave
+voice
 1/4 chord, with tenuto up, with stem down
 e, g, b
 

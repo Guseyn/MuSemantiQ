@@ -21,11 +21,11 @@
  */
 
 import prepareImageForText from '#msq/omr/text/prepareImageForText.js'
+import cropForDigits from '#msq/omr/text/cropForDigits.js'
 
 const HALF_WIDTH = 4 // staff spaces each side of the rest
 const HEIGHT = 4 // staff spaces above the stave
 const MIN_CONFIDENCE = 0.5
-const MIN_CONTRAST = 64
 
 export default function readMultiRestCounts (image, layout, reading, placed, textReader) {
   const sp = layout.sp || 10
@@ -47,7 +47,7 @@ export default function readMultiRestCounts (image, layout, reading, placed, tex
       if (x1 - x0 < 2 || y1 - y0 < 2) {
         return
       }
-      const crop = cropImage(image, x0, y0, x1, y1)
+      const crop = cropForDigits(image, x0, y0, x1, y1)
       if (!crop) {
         return
       }
@@ -60,34 +60,4 @@ export default function readMultiRestCounts (image, layout, reading, placed, tex
     })
   })
   return [ ...counts.values() ]
-}
-
-// in black and white, with a white border: tesseract reads a word that
-// touches the edge of its image badly. Null when there is no ink in it.
-function cropImage (image, x0, y0, x1, y1) {
-  let darkest = 255
-  let lightest = 0
-  for (let y = y0; y < y1; y++) {
-    for (let x = x0; x < x1; x++) {
-      const value = image.data[y * image.width + x]
-      darkest = Math.min(darkest, value)
-      lightest = Math.max(lightest, value)
-    }
-  }
-  if (lightest - darkest < MIN_CONTRAST) {
-    return null
-  }
-  const threshold = (darkest + lightest) / 2
-  const margin = 10
-  const width = x1 - x0 + 2 * margin
-  const height = y1 - y0 + 2 * margin
-  const data = new Uint8Array(width * height).fill(255)
-  for (let y = y0; y < y1; y++) {
-    for (let x = x0; x < x1; x++) {
-      if (image.data[y * image.width + x] < threshold) {
-        data[(y - y0 + margin) * width + x - x0 + margin] = 0
-      }
-    }
-  }
-  return { data, width, height }
 }

@@ -6,6 +6,7 @@ chord and then apart, including on ledger notes.
 measure
 stave
 treble clef
+voice
 1/2 chord, dotted, with stem up
 e, g, b, d5
 
@@ -15,6 +16,7 @@ f, a, c5, e5
 
 measure
 stave
+voice
 1/2 chord, dotted, with stem up
 e, f, g, a
 
@@ -24,6 +26,7 @@ c5, e5, g5
 
 measure
 stave
+voice
 1/2 chord, dotted, with stem up
 a3, c, e
 

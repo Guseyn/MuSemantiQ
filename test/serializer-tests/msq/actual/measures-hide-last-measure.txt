@@ -2,4 +2,5 @@ hide the last measure
 
 measure
 stave
+voice
 1/4 a, with stem up

@@ -15,7 +15,8 @@
  *
  * The page is written in this order: the settings that live beside the schema,
  * the page-wide ones that live in it, then measure by measure with a `new line`
- * between page lines, then every span and volta of the page (they name their
+ * between page lines (every measure, stave and voice opened by its own command,
+ * so the structure reads whole: `new line`, `measure`, `stave`, `voice`), then every span and volta of the page (they name their
  * units, and a span can leave its measure), and last the comments, put back on
  * the lines they came from. Each part lives in its own folder:
  *
@@ -50,7 +51,6 @@ import serializePageMeta from '#msq/language/serializer/page/serializePageMeta.j
 import serializeVoltas from '#msq/language/serializer/page/serializeVoltas.js'
 import addComments from '#msq/language/serializer/page/addComments.js'
 import serializeMeasureCommands from '#msq/language/serializer/measure/serializeMeasureCommands.js'
-import serializeKeySignature from '#msq/language/serializer/measure/serializeKeySignature.js'
 import findKeySignatureInForceAfter from '#msq/language/serializer/measure/findKeySignatureInForceAfter.js'
 import serializeStave from '#msq/language/serializer/measure/serializeStave.js'
 import serializeSpans from '#msq/language/serializer/spans/serializeSpans.js'
@@ -83,8 +83,6 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
   let pageLineNumber = null
   // The key in force at the end of the music so far, which a new line starts in.
   let keySignatureInForce
-  // Whether that key was declared for each line, so that a new line starts with it.
-  let keySignatureIsForEachLine = false
   for (const measure of measures) {
     // A new page line is its own command, not a property of the measure after it.
     const startsNewLine = pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber
@@ -94,22 +92,16 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
     pageLineNumber = measure.pageLineNumber
 
     /*
-      `new line` already opens the line's first measure, and when a key is
-      declared for each line that measure starts with it. A key signature written
-      there after another `measure`, or after any other command of the measure,
-      finds a key already in it and opens a second measure; so such a new key goes
-      straight after `new line`, first, and the measure's other commands after it
-      in the forms that can go anywhere in a measure.
+      Every measure is opened with `measure`, the first of a line too, though
+      `new line` opens it already: the structure is always written out whole,
+      line, measure, stave, voice. A key or a time signature the line's first
+      measure gets from the lines above can still be changed after it (the
+      parser takes it as the measure's own, not as a new measure).
     */
     const carriedKeySignatureName = startsNewLine ? keySignatureInForce : undefined
-    const keyChangesAtLineStart = startsNewLine && keySignatureIsForEachLine &&
-      serializeKeySignature(measure, new Set(writtenForEachLineIds), carriedKeySignatureName).length > 0
-    const commands = serializeMeasureCommands(measure, writtenForEachLineIds, carriedKeySignatureName, { keyFirst: keyChangesAtLineStart })
-    lines.push(...(keyChangesAtLineStart ? [] : [ '', 'measure' ]), ...commands)
+    const commands = serializeMeasureCommands(measure, writtenForEachLineIds, carriedKeySignatureName)
+    lines.push('', 'measure', ...commands)
     keySignatureInForce = findKeySignatureInForceAfter(measure, keySignatureInForce)
-    if (measure.keySignatureName) {
-      keySignatureIsForEachLine = measure.keySignatureNameForEachLineId !== undefined
-    }
     for (const stave of measure.stavesParams || []) {
       lines.push(...serializeStave(stave, spanGlissandoKeys))
     }

@@ -27,9 +27,12 @@ And it reads the printed words:
 - tempo marks, like *Allegro* or *Meno mosso*, and metronome marks, like *Allegro (♩ = 132)*, which the player then plays at;
 - lyrics, every verse, with the dashes between syllables;
 - words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels;
-- the number over a rest of several measures.
+- the number over a rest of several measures;
+- measure numbers, which MSQ then draws itself, over the first measure of each line or over all of them, above or below;
+- fingerings, the digits over or under the notes one by one, as `with text "3" above` on their notes, and not as tuplets;
+- a *Ped.* the symbol detector missed, read as a word: it's written as a pedal, not as text.
 
-Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers, measure numbers, fingerings and pencil notes are left out on purpose.
+Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers and pencil notes are left out on purpose, and so are fingerings on a small picture, where they're only a few pixels tall.
 
 It doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't copy how the page was engraved: the music is drawn the way MSQ draws it. What it keeps is the lines, since **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from, and the proportions of the page: how wide a line is, how far apart the staves are, and how big the headings are, written as styles at the top of the MSQ ([see the API](/docs/omr/api)).
 

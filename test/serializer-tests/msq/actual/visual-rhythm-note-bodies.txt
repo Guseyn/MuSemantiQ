@@ -5,21 +5,25 @@ stem directions are used.
 measure
 stave
 treble clef
+voice
 4 c, with stem up
 4 c5, with stem up
 
 measure
 stave
+voice
 2 c, with stem up
 2 c5, with stem up
 
 measure
 stave
+voice
 1 c, with stem up
 1 c5, with stem up
 
 measure
 stave
+voice
 1/2 c, with stem up
 1/2 c5, with stem up
 
@@ -27,6 +31,7 @@ new line
 
 measure
 stave
+voice
 1/4 c, with stem up
 1/4 c5, with stem up
 1/8 c, with stem up
@@ -36,6 +41,7 @@ stave
 
 measure
 stave
+voice
 1/32 c, with stem up
 1/32 c5, with stem up
 1/64 c, with stem up

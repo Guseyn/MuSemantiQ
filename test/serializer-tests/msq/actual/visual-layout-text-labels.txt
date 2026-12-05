@@ -4,6 +4,7 @@ Short labels on units, for fingerings and string numbers.
 measure
 stave
 treble clef
+voice
 1/4 a, with text "1" up, with stem up
 1/4 b, with text "2" down, with stem up
 1/4 c5, with text "3" beside, with stem up
@@ -11,6 +12,7 @@ treble clef
 
 measure
 stave
+voice
 1/4 chord, with text "1" up, with stem up
 c, e, g
 

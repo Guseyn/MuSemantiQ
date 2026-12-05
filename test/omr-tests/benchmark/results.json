@@ -13,7 +13,7 @@
     "node": "v24.19.0",
     "cpu": "Apple M2",
     "threads": 1,
-    "peakMemoryMegabytes": 949
+    "peakMemoryMegabytes": 1056
   },
   "sets": {
     "rondo": {
@@ -24,11 +24,11 @@
         "pitchErrorRate": 0.04016620498614958,
         "valid": 3,
         "parsedWithoutErrors": 3,
-        "repairs": 28,
+        "repairs": 30,
         "printedWords": 16,
         "wordsFound": 0.4375,
         "wordsRight": 1,
-        "secondsPerPage": 9.187333333333333
+        "secondsPerPage": 9.158333333333333
       },
       "pages": [
         {
@@ -46,13 +46,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 11,
-          "milliseconds": 9686,
+          "milliseconds": 9567,
           "timings": {
-            "decode": 36,
+            "decode": 50,
             "preprocess": 0,
-            "recognize": 7764,
-            "text": 1843,
-            "msq": 42
+            "recognize": 7652,
+            "text": 1823,
+            "msq": 41
           }
         },
         {
@@ -69,14 +69,14 @@
           "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
-          "repairs": 12,
-          "milliseconds": 9052,
+          "repairs": 13,
+          "milliseconds": 9073,
           "timings": {
             "decode": 25,
             "preprocess": 0,
-            "recognize": 7383,
-            "text": 1612,
-            "msq": 30
+            "recognize": 7394,
+            "text": 1619,
+            "msq": 33
           }
         },
         {
@@ -93,14 +93,14 @@
           "foundWords": 1,
           "valid": true,
           "parseErrors": 0,
-          "repairs": 5,
-          "milliseconds": 8824,
+          "repairs": 6,
+          "milliseconds": 8835,
           "timings": {
             "decode": 26,
             "preprocess": 0,
-            "recognize": 7245,
-            "text": 1519,
-            "msq": 28
+            "recognize": 7225,
+            "text": 1554,
+            "msq": 27
           }
         }
       ]
@@ -117,7 +117,7 @@
         "printedWords": 7,
         "wordsFound": 0.8571428571428571,
         "wordsRight": 1,
-        "secondsPerPage": 2.3252083333333333
+        "secondsPerPage": 2.3162083333333334
       },
       "pages": [
         {
@@ -135,13 +135,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 6411,
+          "milliseconds": 6079,
           "timings": {
-            "decode": 90,
+            "decode": 74,
             "preprocess": 0,
-            "recognize": 5848,
-            "text": 463,
-            "msq": 9
+            "recognize": 5655,
+            "text": 344,
+            "msq": 5
           }
         },
         {
@@ -159,13 +159,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1549,
+          "milliseconds": 1450,
           "timings": {
-            "decode": 24,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 1378,
-            "text": 135,
-            "msq": 11
+            "recognize": 1289,
+            "text": 131,
+            "msq": 4
           }
         },
         {
@@ -183,12 +183,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1551,
+          "milliseconds": 1521,
           "timings": {
-            "decode": 20,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1471,
-            "text": 56,
+            "recognize": 1441,
+            "text": 55,
             "msq": 3
           }
         },
@@ -207,13 +207,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1574,
+          "milliseconds": 1513,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1485,
-            "text": 65,
-            "msq": 3
+            "recognize": 1417,
+            "text": 71,
+            "msq": 4
           }
         },
         {
@@ -231,12 +231,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2654,
+          "milliseconds": 2640,
           "timings": {
-            "decode": 33,
+            "decode": 40,
             "preprocess": 0,
-            "recognize": 2303,
-            "text": 314,
+            "recognize": 2275,
+            "text": 322,
             "msq": 3
           }
         },
@@ -255,13 +255,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2535,
+          "milliseconds": 2636,
           "timings": {
-            "decode": 34,
+            "decode": 39,
             "preprocess": 0,
-            "recognize": 2267,
-            "text": 229,
-            "msq": 5
+            "recognize": 2369,
+            "text": 224,
+            "msq": 4
           }
         },
         {
@@ -279,13 +279,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1519,
+          "milliseconds": 1600,
           "timings": {
-            "decode": 20,
+            "decode": 25,
             "preprocess": 0,
-            "recognize": 1422,
-            "text": 74,
-            "msq": 3
+            "recognize": 1503,
+            "text": 70,
+            "msq": 2
           }
         },
         {
@@ -303,12 +303,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1500,
+          "milliseconds": 1602,
           "timings": {
-            "decode": 20,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 1419,
-            "text": 55,
+            "recognize": 1513,
+            "text": 59,
             "msq": 4
           }
         },
@@ -327,13 +327,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 7611,
+          "milliseconds": 7867,
           "timings": {
-            "decode": 107,
+            "decode": 139,
             "preprocess": 0,
-            "recognize": 7103,
-            "text": 395,
-            "msq": 5
+            "recognize": 7319,
+            "text": 404,
+            "msq": 4
           }
         },
         {
@@ -351,11 +351,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2359,
+          "milliseconds": 2510,
           "timings": {
-            "decode": 41,
+            "decode": 39,
             "preprocess": 0,
-            "recognize": 2223,
+            "recognize": 2377,
             "text": 88,
             "msq": 6
           }
@@ -375,13 +375,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2349,
+          "milliseconds": 2340,
           "timings": {
-            "decode": 28,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2218,
-            "text": 99,
-            "msq": 4
+            "recognize": 2206,
+            "text": 97,
+            "msq": 6
           }
         },
         {
@@ -399,13 +399,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1501,
+          "milliseconds": 1557,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1422,
-            "text": 56,
-            "msq": 2
+            "recognize": 1478,
+            "text": 55,
+            "msq": 3
           }
         },
         {
@@ -423,13 +423,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1565,
+          "milliseconds": 1550,
           "timings": {
             "decode": 18,
             "preprocess": 0,
-            "recognize": 1437,
-            "text": 105,
-            "msq": 5
+            "recognize": 1425,
+            "text": 103,
+            "msq": 3
           }
         },
         {
@@ -447,12 +447,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1532,
+          "milliseconds": 1511,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1434,
-            "text": 74,
+            "recognize": 1416,
+            "text": 72,
             "msq": 3
           }
         },
@@ -471,13 +471,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2369,
+          "milliseconds": 2345,
           "timings": {
             "decode": 27,
             "preprocess": 0,
-            "recognize": 2215,
-            "text": 121,
-            "msq": 5
+            "recognize": 2194,
+            "text": 120,
+            "msq": 4
           }
         },
         {
@@ -495,12 +495,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2384,
+          "milliseconds": 2336,
           "timings": {
-            "decode": 29,
+            "decode": 27,
             "preprocess": 0,
-            "recognize": 2231,
-            "text": 119,
+            "recognize": 2187,
+            "text": 117,
             "msq": 4
           }
         },
@@ -519,13 +519,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1520,
+          "milliseconds": 1493,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1438,
+            "recognize": 1412,
             "text": 58,
-            "msq": 4
+            "msq": 3
           }
         },
         {
@@ -543,13 +543,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1581,
+          "milliseconds": 1521,
           "timings": {
-            "decode": 23,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1464,
-            "text": 90,
-            "msq": 3
+            "recognize": 1412,
+            "text": 86,
+            "msq": 4
           }
         },
         {
@@ -567,13 +567,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1535,
+          "milliseconds": 1491,
           "timings": {
-            "decode": 18,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1441,
-            "text": 73,
-            "msq": 2
+            "recognize": 1397,
+            "text": 71,
+            "msq": 3
           }
         },
         {
@@ -591,13 +591,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1515,
+          "milliseconds": 1480,
           "timings": {
-            "decode": 19,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1436,
-            "text": 57,
-            "msq": 3
+            "recognize": 1401,
+            "text": 54,
+            "msq": 4
           }
         },
         {
@@ -615,12 +615,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1505,
+          "milliseconds": 1468,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1424,
-            "text": 57,
+            "recognize": 1391,
+            "text": 54,
             "msq": 3
           }
         },
@@ -639,13 +639,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2396,
+          "milliseconds": 2374,
           "timings": {
             "decode": 29,
             "preprocess": 0,
-            "recognize": 2268,
-            "text": 94,
-            "msq": 5
+            "recognize": 2247,
+            "text": 93,
+            "msq": 4
           }
         },
         {
@@ -663,12 +663,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2418,
+          "milliseconds": 2374,
           "timings": {
-            "decode": 30,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 2222,
-            "text": 162,
+            "recognize": 2185,
+            "text": 157,
             "msq": 4
           }
         },
@@ -687,13 +687,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 2372,
+          "milliseconds": 2331,
           "timings": {
-            "decode": 29,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2232,
-            "text": 105,
-            "msq": 5
+            "recognize": 2195,
+            "text": 97,
+            "msq": 9
           }
         }
       ]
@@ -706,11 +706,11 @@
         "pitchErrorRate": 0.22802197802197802,
         "valid": 24,
         "parsedWithoutErrors": 24,
-        "repairs": 19,
+        "repairs": 20,
         "printedWords": 7,
         "wordsFound": 0.8571428571428571,
         "wordsRight": 1,
-        "secondsPerPage": 2.6625833333333335
+        "secondsPerPage": 2.51575
       },
       "pages": [
         {
@@ -728,13 +728,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 6636,
+          "milliseconds": 6219,
           "timings": {
-            "decode": 160,
+            "decode": 157,
             "preprocess": 0,
-            "recognize": 5971,
-            "text": 494,
-            "msq": 10
+            "recognize": 5688,
+            "text": 366,
+            "msq": 7
           }
         },
         {
@@ -752,13 +752,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1609,
+          "milliseconds": 1514,
           "timings": {
-            "decode": 54,
+            "decode": 53,
             "preprocess": 0,
-            "recognize": 1415,
-            "text": 128,
-            "msq": 11
+            "recognize": 1334,
+            "text": 122,
+            "msq": 4
           }
         },
         {
@@ -776,13 +776,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1275,
+          "milliseconds": 1189,
           "timings": {
-            "decode": 52,
+            "decode": 49,
             "preprocess": 0,
-            "recognize": 1204,
-            "text": 14,
-            "msq": 4
+            "recognize": 1125,
+            "text": 11,
+            "msq": 2
           }
         },
         {
@@ -800,13 +800,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1927,
+          "milliseconds": 1821,
           "timings": {
             "decode": 50,
             "preprocess": 0,
-            "recognize": 1499,
-            "text": 373,
-            "msq": 3
+            "recognize": 1406,
+            "text": 362,
+            "msq": 2
           }
         },
         {
@@ -824,12 +824,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2725,
+          "milliseconds": 2658,
           "timings": {
-            "decode": 71,
+            "decode": 72,
             "preprocess": 0,
-            "recognize": 2356,
-            "text": 294,
+            "recognize": 2301,
+            "text": 280,
             "msq": 3
           }
         },
@@ -848,12 +848,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2321,
+          "milliseconds": 2214,
           "timings": {
-            "decode": 72,
+            "decode": 69,
             "preprocess": 0,
-            "recognize": 1830,
-            "text": 413,
+            "recognize": 1746,
+            "text": 395,
             "msq": 2
           }
         },
@@ -872,12 +872,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1651,
+          "milliseconds": 1595,
           "timings": {
-            "decode": 50,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1466,
-            "text": 132,
+            "recognize": 1411,
+            "text": 130,
             "msq": 2
           }
         },
@@ -896,12 +896,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1931,
+          "milliseconds": 1866,
           "timings": {
-            "decode": 50,
+            "decode": 48,
             "preprocess": 0,
-            "recognize": 1508,
-            "text": 367,
+            "recognize": 1458,
+            "text": 355,
             "msq": 3
           }
         },
@@ -920,12 +920,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 8185,
+          "milliseconds": 7918,
           "timings": {
             "decode": 198,
             "preprocess": 0,
-            "recognize": 7111,
-            "text": 871,
+            "recognize": 6907,
+            "text": 807,
             "msq": 3
           }
         },
@@ -944,13 +944,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2997,
+          "milliseconds": 2676,
           "timings": {
-            "decode": 86,
+            "decode": 72,
             "preprocess": 0,
-            "recognize": 2515,
-            "text": 388,
-            "msq": 7
+            "recognize": 2253,
+            "text": 347,
+            "msq": 3
           }
         },
         {
@@ -968,13 +968,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2642,
+          "milliseconds": 2540,
           "timings": {
-            "decode": 82,
+            "decode": 68,
             "preprocess": 0,
-            "recognize": 2399,
-            "text": 155,
-            "msq": 6
+            "recognize": 2311,
+            "text": 154,
+            "msq": 4
           }
         },
         {
@@ -992,13 +992,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1796,
+          "milliseconds": 1632,
           "timings": {
-            "decode": 52,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1230,
-            "text": 511,
-            "msq": 2
+            "recognize": 1117,
+            "text": 459,
+            "msq": 3
           }
         },
         {
@@ -1016,12 +1016,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1630,
+          "milliseconds": 1461,
           "timings": {
-            "decode": 58,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1277,
-            "text": 291,
+            "recognize": 1130,
+            "text": 275,
             "msq": 3
           }
         },
@@ -1039,14 +1039,14 @@
           "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
-          "repairs": 0,
-          "milliseconds": 4053,
+          "repairs": 1,
+          "milliseconds": 3961,
           "timings": {
             "decode": 53,
             "preprocess": 0,
-            "recognize": 1450,
-            "text": 2548,
-            "msq": 2
+            "recognize": 1398,
+            "text": 2506,
+            "msq": 3
           }
         },
         {
@@ -1064,12 +1064,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2794,
+          "milliseconds": 2711,
           "timings": {
-            "decode": 75,
+            "decode": 71,
             "preprocess": 0,
-            "recognize": 2230,
-            "text": 487,
+            "recognize": 2172,
+            "text": 465,
             "msq": 2
           }
         },
@@ -1088,12 +1088,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2956,
+          "milliseconds": 2531,
           "timings": {
-            "decode": 79,
+            "decode": 71,
             "preprocess": 0,
-            "recognize": 2637,
-            "text": 236,
+            "recognize": 2253,
+            "text": 203,
             "msq": 2
           }
         },
@@ -1112,13 +1112,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1821,
+          "milliseconds": 1602,
           "timings": {
-            "decode": 59,
+            "decode": 52,
             "preprocess": 0,
-            "recognize": 1322,
-            "text": 434,
-            "msq": 6
+            "recognize": 1135,
+            "text": 411,
+            "msq": 3
           }
         },
         {
@@ -1136,12 +1136,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1520,
+          "milliseconds": 1440,
           "timings": {
-            "decode": 53,
+            "decode": 49,
             "preprocess": 0,
-            "recognize": 1401,
-            "text": 62,
+            "recognize": 1326,
+            "text": 60,
             "msq": 3
           }
         },
@@ -1160,12 +1160,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1666,
+          "milliseconds": 1609,
           "timings": {
-            "decode": 58,
+            "decode": 54,
             "preprocess": 0,
-            "recognize": 1154,
-            "text": 453,
+            "recognize": 1106,
+            "text": 448,
             "msq": 1
           }
         },
@@ -1184,12 +1184,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1698,
+          "milliseconds": 1615,
           "timings": {
-            "decode": 55,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1270,
-            "text": 369,
+            "recognize": 1116,
+            "text": 444,
             "msq": 3
           }
         },
@@ -1208,12 +1208,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1695,
+          "milliseconds": 1619,
           "timings": {
             "decode": 52,
             "preprocess": 0,
-            "recognize": 1474,
-            "text": 167,
+            "recognize": 1404,
+            "text": 160,
             "msq": 2
           }
         },
@@ -1232,12 +1232,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2783,
+          "milliseconds": 2627,
           "timings": {
-            "decode": 72,
+            "decode": 63,
             "preprocess": 0,
-            "recognize": 2387,
-            "text": 319,
+            "recognize": 2258,
+            "text": 302,
             "msq": 3
           }
         },
@@ -1256,13 +1256,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2824,
+          "milliseconds": 2701,
           "timings": {
-            "decode": 76,
+            "decode": 73,
             "preprocess": 0,
-            "recognize": 2292,
-            "text": 452,
-            "msq": 3
+            "recognize": 2182,
+            "text": 441,
+            "msq": 2
           }
         },
         {
@@ -1280,13 +1280,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 2767,
+          "milliseconds": 2659,
           "timings": {
-            "decode": 73,
+            "decode": 75,
             "preprocess": 0,
-            "recognize": 1833,
-            "text": 856,
-            "msq": 5
+            "recognize": 1763,
+            "text": 815,
+            "msq": 4
           }
         }
       ]
@@ -1303,7 +1303,7 @@
         "printedWords": 76,
         "wordsFound": 0.7105263157894737,
         "wordsRight": 0.8852459016393442,
-        "secondsPerPage": 2.8721
+        "secondsPerPage": 2.7243
       },
       "pages": [
         {
@@ -1321,13 +1321,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 8032,
+          "milliseconds": 7465,
           "timings": {
-            "decode": 115,
+            "decode": 90,
             "preprocess": 0,
-            "recognize": 7245,
-            "text": 663,
-            "msq": 8
+            "recognize": 6861,
+            "text": 509,
+            "msq": 4
           }
         },
         {
@@ -1345,12 +1345,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1590,
+          "milliseconds": 1517,
           "timings": {
-            "decode": 26,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1470,
-            "text": 90,
+            "recognize": 1407,
+            "text": 86,
             "msq": 3
           }
         },
@@ -1369,12 +1369,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1595,
+          "milliseconds": 1514,
           "timings": {
-            "decode": 19,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1457,
-            "text": 117,
+            "recognize": 1384,
+            "text": 110,
             "msq": 2
           }
         },
@@ -1393,13 +1393,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1607,
+          "milliseconds": 1508,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1486,
-            "text": 94,
-            "msq": 4
+            "recognize": 1397,
+            "text": 87,
+            "msq": 3
           }
         },
         {
@@ -1417,13 +1417,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 7040,
+          "milliseconds": 6736,
           "timings": {
-            "decode": 91,
+            "decode": 74,
             "preprocess": 0,
-            "recognize": 6570,
-            "text": 373,
-            "msq": 5
+            "recognize": 6303,
+            "text": 354,
+            "msq": 4
           }
         },
         {
@@ -1441,12 +1441,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1558,
+          "milliseconds": 1493,
           "timings": {
-            "decode": 29,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1441,
-            "text": 86,
+            "recognize": 1392,
+            "text": 80,
             "msq": 2
           }
         },
@@ -1465,13 +1465,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1536,
+          "milliseconds": 1469,
           "timings": {
-            "decode": 21,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1445,
-            "text": 66,
-            "msq": 4
+            "recognize": 1382,
+            "text": 67,
+            "msq": 2
           }
         },
         {
@@ -1489,13 +1489,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2615,
+          "milliseconds": 2536,
           "timings": {
             "decode": 35,
             "preprocess": 0,
-            "recognize": 2396,
+            "recognize": 2318,
             "text": 178,
-            "msq": 5
+            "msq": 4
           }
         },
         {
@@ -1513,12 +1513,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1620,
+          "milliseconds": 1546,
           "timings": {
-            "decode": 19,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1450,
-            "text": 147,
+            "recognize": 1390,
+            "text": 132,
             "msq": 3
           }
         },
@@ -1537,12 +1537,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1528,
+          "milliseconds": 1459,
           "timings": {
-            "decode": 32,
+            "decode": 36,
             "preprocess": 0,
-            "recognize": 1261,
-            "text": 230,
+            "recognize": 1202,
+            "text": 216,
             "msq": 5
           }
         }
@@ -1560,7 +1560,7 @@
         "printedWords": 98,
         "wordsFound": 0.673469387755102,
         "wordsRight": 0.825,
-        "secondsPerPage": 2.1414772727272724
+        "secondsPerPage": 2.110164772727273
       },
       "pages": [
         {
@@ -1578,12 +1578,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1764,
+          "milliseconds": 1747,
           "timings": {
-            "decode": 36,
+            "decode": 39,
             "preprocess": 0,
-            "recognize": 1590,
-            "text": 128,
+            "recognize": 1562,
+            "text": 137,
             "msq": 9
           }
         },
@@ -1602,11 +1602,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1586,
+          "milliseconds": 1649,
           "timings": {
-            "decode": 21,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1503,
+            "recognize": 1565,
             "text": 57,
             "msq": 4
           }
@@ -1626,12 +1626,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1629,
+          "milliseconds": 1563,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1530,
-            "text": 77,
+            "recognize": 1463,
+            "text": 76,
             "msq": 2
           }
         },
@@ -1650,13 +1650,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 2525,
+          "milliseconds": 2415,
           "timings": {
-            "decode": 40,
+            "decode": 34,
             "preprocess": 0,
-            "recognize": 2361,
-            "text": 117,
-            "msq": 6
+            "recognize": 2262,
+            "text": 114,
+            "msq": 5
           }
         },
         {
@@ -1674,12 +1674,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1802,
+          "milliseconds": 1785,
           "timings": {
-            "decode": 24,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 1428,
-            "text": 347,
+            "recognize": 1404,
+            "text": 352,
             "msq": 3
           }
         },
@@ -1698,12 +1698,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1540,
+          "milliseconds": 1880,
           "timings": {
-            "decode": 25,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 1432,
-            "text": 81,
+            "recognize": 1611,
+            "text": 239,
             "msq": 2
           }
         },
@@ -1722,13 +1722,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1527,
+          "milliseconds": 1616,
           "timings": {
-            "decode": 23,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1420,
-            "text": 82,
-            "msq": 2
+            "recognize": 1516,
+            "text": 75,
+            "msq": 3
           }
         },
         {
@@ -1746,12 +1746,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1517,
+          "milliseconds": 1487,
           "timings": {
-            "decode": 22,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1435,
-            "text": 56,
+            "recognize": 1407,
+            "text": 52,
             "msq": 3
           }
         },
@@ -1770,13 +1770,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1537,
+          "milliseconds": 1493,
           "timings": {
-            "decode": 24,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1443,
-            "text": 66,
-            "msq": 3
+            "recognize": 1410,
+            "text": 61,
+            "msq": 2
           }
         },
         {
@@ -1794,13 +1794,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1662,
+          "milliseconds": 1483,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1577,
-            "text": 59,
-            "msq": 4
+            "recognize": 1408,
+            "text": 51,
+            "msq": 3
           }
         },
         {
@@ -1818,13 +1818,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1583,
+          "milliseconds": 1481,
           "timings": {
-            "decode": 25,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1496,
-            "text": 58,
-            "msq": 3
+            "recognize": 1410,
+            "text": 52,
+            "msq": 2
           }
         },
         {
@@ -1842,13 +1842,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1579,
+          "milliseconds": 1489,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1474,
-            "text": 79,
-            "msq": 4
+            "recognize": 1396,
+            "text": 70,
+            "msq": 3
           }
         },
         {
@@ -1866,13 +1866,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2641,
+          "milliseconds": 2511,
           "timings": {
-            "decode": 35,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2471,
-            "text": 132,
-            "msq": 2
+            "recognize": 2353,
+            "text": 123,
+            "msq": 4
           }
         },
         {
@@ -1890,12 +1890,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1517,
+          "milliseconds": 1481,
           "timings": {
-            "decode": 25,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1433,
-            "text": 55,
+            "recognize": 1407,
+            "text": 52,
             "msq": 3
           }
         },
@@ -1914,12 +1914,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1540,
+          "milliseconds": 1500,
           "timings": {
-            "decode": 26,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1433,
-            "text": 77,
+            "recognize": 1407,
+            "text": 71,
             "msq": 4
           }
         },
@@ -1938,13 +1938,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1515,
+          "milliseconds": 1530,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1437,
-            "text": 55,
-            "msq": 3
+            "recognize": 1457,
+            "text": 51,
+            "msq": 2
           }
         },
         {
@@ -1962,13 +1962,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1533,
+          "milliseconds": 1471,
           "timings": {
-            "decode": 19,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1453,
-            "text": 57,
-            "msq": 3
+            "recognize": 1399,
+            "text": 52,
+            "msq": 2
           }
         },
         {
@@ -1986,13 +1986,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1520,
+          "milliseconds": 1481,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1440,
-            "text": 55,
-            "msq": 4
+            "recognize": 1407,
+            "text": 51,
+            "msq": 3
           }
         },
         {
@@ -2010,12 +2010,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1754,
+          "milliseconds": 1475,
           "timings": {
-            "decode": 20,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1617,
-            "text": 114,
+            "recognize": 1402,
+            "text": 53,
             "msq": 2
           }
         },
@@ -2034,12 +2034,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1737,
+          "milliseconds": 1496,
           "timings": {
-            "decode": 23,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1655,
-            "text": 55,
+            "recognize": 1419,
+            "text": 51,
             "msq": 3
           }
         },
@@ -2058,12 +2058,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1519,
+          "milliseconds": 1471,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1439,
-            "text": 55,
+            "recognize": 1396,
+            "text": 52,
             "msq": 3
           }
         },
@@ -2082,13 +2082,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1523,
+          "milliseconds": 1480,
           "timings": {
-            "decode": 21,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1427,
-            "text": 72,
-            "msq": 3
+            "recognize": 1390,
+            "text": 68,
+            "msq": 2
           }
         },
         {
@@ -2106,13 +2106,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2602,
+          "milliseconds": 2539,
           "timings": {
-            "decode": 28,
+            "decode": 27,
             "preprocess": 0,
-            "recognize": 2258,
-            "text": 313,
-            "msq": 3
+            "recognize": 2211,
+            "text": 299,
+            "msq": 2
           }
         },
         {
@@ -2130,13 +2130,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1523,
+          "milliseconds": 1507,
           "timings": {
-            "decode": 20,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1425,
-            "text": 72,
-            "msq": 5
+            "recognize": 1415,
+            "text": 68,
+            "msq": 2
           }
         },
         {
@@ -2154,12 +2154,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1517,
+          "milliseconds": 1485,
           "timings": {
             "decode": 18,
             "preprocess": 0,
-            "recognize": 1423,
-            "text": 74,
+            "recognize": 1395,
+            "text": 69,
             "msq": 2
           }
         },
@@ -2178,12 +2178,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1581,
+          "milliseconds": 1488,
           "timings": {
-            "decode": 23,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1479,
-            "text": 77,
+            "recognize": 1398,
+            "text": 69,
             "msq": 2
           }
         },
@@ -2202,12 +2202,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2576,
+          "milliseconds": 2554,
           "timings": {
-            "decode": 37,
+            "decode": 33,
             "preprocess": 0,
-            "recognize": 2417,
-            "text": 120,
+            "recognize": 2403,
+            "text": 116,
             "msq": 2
           }
         },
@@ -2226,13 +2226,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1539,
+          "milliseconds": 1509,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1437,
-            "text": 79,
-            "msq": 2
+            "recognize": 1412,
+            "text": 73,
+            "msq": 3
           }
         },
         {
@@ -2250,12 +2250,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 2541,
+          "milliseconds": 2468,
           "timings": {
-            "decode": 35,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 2405,
-            "text": 98,
+            "recognize": 2343,
+            "text": 92,
             "msq": 3
           }
         },
@@ -2274,13 +2274,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1537,
+          "milliseconds": 1508,
           "timings": {
-            "decode": 20,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1421,
-            "text": 94,
-            "msq": 1
+            "recognize": 1398,
+            "text": 85,
+            "msq": 3
           }
         },
         {
@@ -2298,13 +2298,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 7,
-          "milliseconds": 2630,
+          "milliseconds": 2500,
           "timings": {
-            "decode": 38,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2448,
-            "text": 136,
-            "msq": 7
+            "recognize": 2335,
+            "text": 131,
+            "msq": 3
           }
         },
         {
@@ -2322,13 +2322,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2610,
+          "milliseconds": 2499,
           "timings": {
-            "decode": 32,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2462,
-            "text": 111,
-            "msq": 5
+            "recognize": 2363,
+            "text": 99,
+            "msq": 6
           }
         },
         {
@@ -2346,12 +2346,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2551,
+          "milliseconds": 2483,
           "timings": {
             "decode": 31,
             "preprocess": 0,
-            "recognize": 2390,
-            "text": 128,
+            "recognize": 2328,
+            "text": 122,
             "msq": 2
           }
         },
@@ -2370,13 +2370,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 3456,
+          "milliseconds": 3342,
           "timings": {
-            "decode": 39,
+            "decode": 40,
             "preprocess": 0,
-            "recognize": 3170,
-            "text": 234,
-            "msq": 13
+            "recognize": 3069,
+            "text": 220,
+            "msq": 12
           }
         },
         {
@@ -2394,12 +2394,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1505,
+          "milliseconds": 1466,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1421,
-            "text": 59,
+            "recognize": 1388,
+            "text": 55,
             "msq": 3
           }
         },
@@ -2418,12 +2418,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1543,
+          "milliseconds": 1475,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1443,
-            "text": 76,
+            "recognize": 1384,
+            "text": 69,
             "msq": 2
           }
         },
@@ -2442,12 +2442,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1623,
+          "milliseconds": 1600,
           "timings": {
-            "decode": 18,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1470,
-            "text": 131,
+            "recognize": 1404,
+            "text": 172,
             "msq": 3
           }
         },
@@ -2466,13 +2466,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1507,
+          "milliseconds": 1468,
           "timings": {
-            "decode": 22,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1425,
-            "text": 58,
-            "msq": 2
+            "recognize": 1393,
+            "text": 53,
+            "msq": 3
           }
         },
         {
@@ -2490,13 +2490,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1512,
+          "milliseconds": 1488,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1422,
-            "text": 67,
-            "msq": 3
+            "recognize": 1401,
+            "text": 66,
+            "msq": 1
           }
         },
         {
@@ -2514,13 +2514,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2518,
+          "milliseconds": 2417,
           "timings": {
-            "decode": 30,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2268,
-            "text": 215,
-            "msq": 5
+            "recognize": 2180,
+            "text": 202,
+            "msq": 6
           }
         },
         {
@@ -2538,13 +2538,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2597,
+          "milliseconds": 2570,
           "timings": {
-            "decode": 34,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2414,
-            "text": 147,
-            "msq": 2
+            "recognize": 2396,
+            "text": 140,
+            "msq": 3
           }
         },
         {
@@ -2562,12 +2562,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1522,
+          "milliseconds": 1489,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1438,
-            "text": 60,
+            "recognize": 1409,
+            "text": 57,
             "msq": 2
           }
         },
@@ -2586,12 +2586,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2068,
+          "milliseconds": 1972,
           "timings": {
-            "decode": 18,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1988,
-            "text": 60,
+            "recognize": 1898,
+            "text": 55,
             "msq": 2
           }
         },
@@ -2610,12 +2610,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 2594,
+          "milliseconds": 2519,
           "timings": {
-            "decode": 32,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2427,
-            "text": 131,
+            "recognize": 2359,
+            "text": 125,
             "msq": 3
           }
         },
@@ -2634,12 +2634,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 4,
-          "milliseconds": 2585,
+          "milliseconds": 2510,
           "timings": {
             "decode": 30,
             "preprocess": 0,
-            "recognize": 2405,
-            "text": 147,
+            "recognize": 2337,
+            "text": 139,
             "msq": 3
           }
         },
@@ -2658,12 +2658,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1532,
+          "milliseconds": 1498,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1434,
-            "text": 73,
+            "recognize": 1407,
+            "text": 67,
             "msq": 3
           }
         },
@@ -2682,12 +2682,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 4691,
+          "milliseconds": 4551,
           "timings": {
-            "decode": 57,
+            "decode": 52,
             "preprocess": 0,
-            "recognize": 4373,
-            "text": 257,
+            "recognize": 4253,
+            "text": 242,
             "msq": 4
           }
         },
@@ -2706,13 +2706,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2440,
+          "milliseconds": 2326,
           "timings": {
-            "decode": 33,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2276,
-            "text": 127,
-            "msq": 4
+            "recognize": 2168,
+            "text": 126,
+            "msq": 3
           }
         },
         {
@@ -2730,12 +2730,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1497,
+          "milliseconds": 1513,
           "timings": {
-            "decode": 20,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1418,
-            "text": 56,
+            "recognize": 1442,
+            "text": 51,
             "msq": 2
           }
         },
@@ -2754,13 +2754,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1506,
+          "milliseconds": 1474,
           "timings": {
-            "decode": 18,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1418,
-            "text": 67,
-            "msq": 2
+            "recognize": 1387,
+            "text": 63,
+            "msq": 3
           }
         },
         {
@@ -2778,12 +2778,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1525,
+          "milliseconds": 1480,
           "timings": {
-            "decode": 22,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1421,
-            "text": 79,
+            "recognize": 1388,
+            "text": 70,
             "msq": 2
           }
         },
@@ -2802,12 +2802,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2358,
+          "milliseconds": 2297,
           "timings": {
-            "decode": 31,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 2220,
-            "text": 104,
+            "recognize": 2169,
+            "text": 97,
             "msq": 3
           }
         },
@@ -2826,13 +2826,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1518,
+          "milliseconds": 1564,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1437,
-            "text": 57,
-            "msq": 2
+            "recognize": 1489,
+            "text": 51,
+            "msq": 3
           }
         },
         {
@@ -2850,13 +2850,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1535,
+          "milliseconds": 1491,
           "timings": {
-            "decode": 19,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1450,
-            "text": 61,
-            "msq": 4
+            "recognize": 1410,
+            "text": 59,
+            "msq": 3
           }
         },
         {
@@ -2876,11 +2876,11 @@
           "repairs": 1,
           "milliseconds": 1526,
           "timings": {
-            "decode": 21,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1424,
-            "text": 79,
-            "msq": 2
+            "recognize": 1429,
+            "text": 74,
+            "msq": 3
           }
         },
         {
@@ -2898,13 +2898,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1558,
+          "milliseconds": 1745,
           "timings": {
-            "decode": 19,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1427,
-            "text": 107,
-            "msq": 5
+            "recognize": 1567,
+            "text": 154,
+            "msq": 7
           }
         },
         {
@@ -2922,12 +2922,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1560,
+          "milliseconds": 1750,
           "timings": {
-            "decode": 20,
+            "decode": 77,
             "preprocess": 0,
-            "recognize": 1428,
-            "text": 108,
+            "recognize": 1550,
+            "text": 118,
             "msq": 4
           }
         },
@@ -2946,13 +2946,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2425,
+          "milliseconds": 2767,
           "timings": {
             "decode": 30,
             "preprocess": 0,
-            "recognize": 2228,
-            "text": 163,
-            "msq": 4
+            "recognize": 2558,
+            "text": 169,
+            "msq": 10
           }
         },
         {
@@ -2970,13 +2970,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1574,
+          "milliseconds": 1650,
           "timings": {
-            "decode": 20,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1460,
-            "text": 91,
-            "msq": 2
+            "recognize": 1529,
+            "text": 98,
+            "msq": 1
           }
         },
         {
@@ -2994,13 +2994,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1525,
+          "milliseconds": 1595,
           "timings": {
-            "decode": 20,
+            "decode": 19,
             "preprocess": 0,
-            "recognize": 1424,
-            "text": 76,
-            "msq": 4
+            "recognize": 1494,
+            "text": 77,
+            "msq": 5
           }
         },
         {
@@ -3018,13 +3018,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1588,
+          "milliseconds": 1611,
           "timings": {
-            "decode": 19,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1426,
-            "text": 139,
-            "msq": 4
+            "recognize": 1449,
+            "text": 137,
+            "msq": 3
           }
         },
         {
@@ -3042,12 +3042,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1534,
+          "milliseconds": 1505,
           "timings": {
-            "decode": 21,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1436,
-            "text": 75,
+            "recognize": 1404,
+            "text": 77,
             "msq": 2
           }
         },
@@ -3066,13 +3066,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1539,
+          "milliseconds": 1518,
           "timings": {
-            "decode": 18,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1434,
+            "recognize": 1407,
             "text": 85,
-            "msq": 2
+            "msq": 4
           }
         },
         {
@@ -3090,13 +3090,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2556,
+          "milliseconds": 2529,
           "timings": {
-            "decode": 35,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2424,
+            "recognize": 2400,
             "text": 95,
-            "msq": 2
+            "msq": 3
           }
         },
         {
@@ -3114,11 +3114,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1693,
+          "milliseconds": 1709,
           "timings": {
-            "decode": 20,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1436,
+            "recognize": 1450,
             "text": 233,
             "msq": 3
           }
@@ -3138,11 +3138,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1567,
+          "milliseconds": 1508,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1489,
+            "recognize": 1430,
             "text": 55,
             "msq": 2
           }
@@ -3162,13 +3162,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1546,
+          "milliseconds": 1587,
           "timings": {
-            "decode": 17,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1430,
-            "text": 94,
-            "msq": 4
+            "recognize": 1473,
+            "text": 90,
+            "msq": 3
           }
         },
         {
@@ -3186,13 +3186,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1513,
+          "milliseconds": 1545,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1417,
-            "text": 73,
-            "msq": 2
+            "recognize": 1448,
+            "text": 72,
+            "msq": 3
           }
         },
         {
@@ -3210,13 +3210,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2551,
+          "milliseconds": 2548,
           "timings": {
-            "decode": 31,
+            "decode": 37,
             "preprocess": 0,
-            "recognize": 2421,
-            "text": 96,
-            "msq": 3
+            "recognize": 2414,
+            "text": 95,
+            "msq": 2
           }
         },
         {
@@ -3234,13 +3234,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1540,
+          "milliseconds": 1558,
           "timings": {
-            "decode": 21,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 1412,
-            "text": 104,
-            "msq": 2
+            "recognize": 1429,
+            "text": 100,
+            "msq": 3
           }
         },
         {
@@ -3258,13 +3258,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2379,
+          "milliseconds": 2455,
           "timings": {
-            "decode": 34,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2232,
-            "text": 112,
-            "msq": 1
+            "recognize": 2302,
+            "text": 120,
+            "msq": 2
           }
         },
         {
@@ -3282,12 +3282,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 3666,
+          "milliseconds": 3708,
           "timings": {
-            "decode": 46,
+            "decode": 49,
             "preprocess": 0,
-            "recognize": 3388,
-            "text": 229,
+            "recognize": 3420,
+            "text": 236,
             "msq": 3
           }
         },
@@ -3306,13 +3306,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2357,
+          "milliseconds": 2531,
           "timings": {
-            "decode": 27,
+            "decode": 34,
             "preprocess": 0,
-            "recognize": 2204,
-            "text": 121,
-            "msq": 5
+            "recognize": 2217,
+            "text": 275,
+            "msq": 4
           }
         },
         {
@@ -3330,13 +3330,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1796,
+          "milliseconds": 1905,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1400,
-            "text": 374,
-            "msq": 1
+            "recognize": 1503,
+            "text": 379,
+            "msq": 2
           }
         },
         {
@@ -3354,12 +3354,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1513,
+          "milliseconds": 1512,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1415,
-            "text": 73,
+            "recognize": 1419,
+            "text": 69,
             "msq": 3
           }
         },
@@ -3378,12 +3378,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1498,
+          "milliseconds": 1471,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1408,
-            "text": 67,
+            "recognize": 1397,
+            "text": 51,
             "msq": 2
           }
         },
@@ -3402,13 +3402,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 6985,
+          "milliseconds": 6951,
           "timings": {
-            "decode": 76,
+            "decode": 75,
             "preprocess": 0,
-            "recognize": 6530,
-            "text": 375,
-            "msq": 3
+            "recognize": 6500,
+            "text": 372,
+            "msq": 4
           }
         },
         {
@@ -3426,11 +3426,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2617,
+          "milliseconds": 2592,
           "timings": {
-            "decode": 40,
+            "decode": 41,
             "preprocess": 0,
-            "recognize": 2554,
+            "recognize": 2528,
             "text": 21,
             "msq": 2
           }
@@ -3450,12 +3450,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1555,
+          "milliseconds": 1611,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1439,
-            "text": 92,
+            "recognize": 1498,
+            "text": 89,
             "msq": 3
           }
         },
@@ -3474,13 +3474,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1561,
+          "milliseconds": 1537,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1426,
-            "text": 111,
-            "msq": 3
+            "recognize": 1406,
+            "text": 108,
+            "msq": 2
           }
         },
         {
@@ -3498,11 +3498,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2579,
+          "milliseconds": 2512,
           "timings": {
-            "decode": 36,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2410,
+            "recognize": 2350,
             "text": 130,
             "msq": 2
           }
@@ -3522,12 +3522,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1567,
+          "milliseconds": 1549,
           "timings": {
             "decode": 22,
             "preprocess": 0,
-            "recognize": 1425,
-            "text": 118,
+            "recognize": 1411,
+            "text": 114,
             "msq": 2
           }
         },
@@ -3546,13 +3546,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2369,
+          "milliseconds": 2306,
           "timings": {
-            "decode": 30,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2238,
-            "text": 97,
-            "msq": 4
+            "recognize": 2177,
+            "text": 98,
+            "msq": 2
           }
         },
         {
@@ -3570,11 +3570,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1507,
+          "milliseconds": 1474,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1422,
+            "recognize": 1389,
             "text": 61,
             "msq": 3
           }
@@ -3594,13 +3594,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1636,
+          "milliseconds": 1614,
           "timings": {
-            "decode": 23,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1556,
-            "text": 56,
-            "msq": 1
+            "recognize": 1534,
+            "text": 55,
+            "msq": 2
           }
         },
         {
@@ -3618,12 +3618,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 5977,
+          "milliseconds": 5853,
           "timings": {
-            "decode": 72,
+            "decode": 74,
             "preprocess": 0,
-            "recognize": 5583,
-            "text": 320,
+            "recognize": 5464,
+            "text": 313,
             "msq": 2
           }
         },
@@ -3642,13 +3642,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 3264,
+          "milliseconds": 3117,
           "timings": {
-            "decode": 41,
+            "decode": 37,
             "preprocess": 0,
-            "recognize": 3023,
+            "recognize": 2881,
             "text": 197,
-            "msq": 3
+            "msq": 2
           }
         },
         {
@@ -3666,13 +3666,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 6452,
+          "milliseconds": 6301,
           "timings": {
-            "decode": 67,
+            "decode": 69,
             "preprocess": 0,
-            "recognize": 6127,
-            "text": 255,
-            "msq": 3
+            "recognize": 5971,
+            "text": 258,
+            "msq": 2
           }
         },
         {
@@ -3690,13 +3690,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1522,
+          "milliseconds": 1496,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1428,
-            "text": 72,
-            "msq": 2
+            "recognize": 1402,
+            "text": 71,
+            "msq": 3
           }
         },
         {
@@ -3714,13 +3714,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1514,
+          "milliseconds": 1470,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1435,
-            "text": 56,
-            "msq": 2
+            "recognize": 1392,
+            "text": 54,
+            "msq": 3
           }
         },
         {
@@ -3738,12 +3738,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1504,
+          "milliseconds": 1485,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1423,
-            "text": 57,
+            "recognize": 1406,
+            "text": 55,
             "msq": 3
           }
         },
@@ -3762,11 +3762,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2370,
+          "milliseconds": 2332,
           "timings": {
-            "decode": 31,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2245,
+            "recognize": 2209,
             "text": 90,
             "msq": 4
           }
@@ -3786,13 +3786,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1541,
+          "milliseconds": 1523,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1444,
+            "recognize": 1425,
             "text": 74,
-            "msq": 2
+            "msq": 3
           }
         },
         {
@@ -3810,12 +3810,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1513,
+          "milliseconds": 1537,
           "timings": {
-            "decode": 21,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1432,
-            "text": 56,
+            "recognize": 1449,
+            "text": 61,
             "msq": 3
           }
         },
@@ -3834,13 +3834,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1544,
+          "milliseconds": 1494,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1446,
-            "text": 75,
-            "msq": 2
+            "recognize": 1399,
+            "text": 73,
+            "msq": 1
           }
         },
         {
@@ -3858,13 +3858,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 7617,
+          "milliseconds": 7407,
           "timings": {
-            "decode": 101,
+            "decode": 87,
             "preprocess": 0,
-            "recognize": 7111,
-            "text": 399,
-            "msq": 4
+            "recognize": 6923,
+            "text": 393,
+            "msq": 3
           }
         },
         {
@@ -3882,12 +3882,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1531,
+          "milliseconds": 1495,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1430,
-            "text": 76,
+            "recognize": 1392,
+            "text": 78,
             "msq": 3
           }
         },
@@ -3906,12 +3906,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 4586,
+          "milliseconds": 4507,
           "timings": {
-            "decode": 56,
+            "decode": 54,
             "preprocess": 0,
-            "recognize": 4352,
-            "text": 174,
+            "recognize": 4282,
+            "text": 168,
             "msq": 3
           }
         },
@@ -3930,12 +3930,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2357,
+          "milliseconds": 2303,
           "timings": {
             "decode": 31,
             "preprocess": 0,
-            "recognize": 2230,
-            "text": 91,
+            "recognize": 2178,
+            "text": 89,
             "msq": 4
           }
         },
@@ -3954,13 +3954,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2389,
+          "milliseconds": 2318,
           "timings": {
-            "decode": 34,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2252,
-            "text": 98,
-            "msq": 4
+            "recognize": 2187,
+            "text": 97,
+            "msq": 3
           }
         },
         {
@@ -3978,11 +3978,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1511,
+          "milliseconds": 1477,
           "timings": {
-            "decode": 22,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1432,
+            "recognize": 1403,
             "text": 55,
             "msq": 2
           }
@@ -4002,13 +4002,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1549,
+          "milliseconds": 1487,
           "timings": {
-            "decode": 19,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1455,
-            "text": 72,
-            "msq": 2
+            "recognize": 1392,
+            "text": 71,
+            "msq": 3
           }
         },
         {
@@ -4026,12 +4026,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1510,
+          "milliseconds": 1477,
           "timings": {
-            "decode": 21,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1431,
-            "text": 55,
+            "recognize": 1404,
+            "text": 54,
             "msq": 2
           }
         },
@@ -4050,13 +4050,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1507,
+          "milliseconds": 1480,
           "timings": {
-            "decode": 21,
+            "decode": 25,
             "preprocess": 0,
-            "recognize": 1418,
-            "text": 66,
-            "msq": 2
+            "recognize": 1396,
+            "text": 55,
+            "msq": 3
           }
         },
         {
@@ -4074,13 +4074,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 5097,
+          "milliseconds": 4796,
           "timings": {
-            "decode": 55,
+            "decode": 52,
             "preprocess": 0,
-            "recognize": 4538,
-            "text": 500,
-            "msq": 3
+            "recognize": 4530,
+            "text": 211,
+            "msq": 2
           }
         },
         {
@@ -4098,12 +4098,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1514,
+          "milliseconds": 1488,
           "timings": {
-            "decode": 21,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1428,
-            "text": 63,
+            "recognize": 1401,
+            "text": 66,
             "msq": 2
           }
         },
@@ -4122,12 +4122,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1518,
+          "milliseconds": 1490,
           "timings": {
-            "decode": 20,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1427,
-            "text": 68,
+            "recognize": 1400,
+            "text": 70,
             "msq": 2
           }
         },
@@ -4146,13 +4146,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1334,
+          "milliseconds": 1263,
           "timings": {
-            "decode": 32,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 1193,
-            "text": 104,
-            "msq": 5
+            "recognize": 1125,
+            "text": 102,
+            "msq": 8
           }
         },
         {
@@ -4170,12 +4170,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1505,
+          "milliseconds": 1491,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1429,
-            "text": 52,
+            "recognize": 1414,
+            "text": 54,
             "msq": 2
           }
         },
@@ -4194,12 +4194,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1554,
+          "milliseconds": 1529,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1430,
-            "text": 100,
+            "recognize": 1402,
+            "text": 103,
             "msq": 3
           }
         },
@@ -4218,13 +4218,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2631,
+          "milliseconds": 2527,
           "timings": {
             "decode": 32,
             "preprocess": 0,
-            "recognize": 2465,
-            "text": 130,
-            "msq": 4
+            "recognize": 2358,
+            "text": 133,
+            "msq": 3
           }
         },
         {
@@ -4242,12 +4242,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1612,
+          "milliseconds": 1591,
           "timings": {
-            "decode": 18,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1448,
-            "text": 140,
+            "recognize": 1425,
+            "text": 142,
             "msq": 4
           }
         },
@@ -4266,12 +4266,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1510,
+          "milliseconds": 1492,
           "timings": {
-            "decode": 17,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1420,
-            "text": 70,
+            "recognize": 1396,
+            "text": 73,
             "msq": 2
           }
         },
@@ -4290,13 +4290,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1097,
+          "milliseconds": 1079,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 937,
-            "text": 135,
-            "msq": 4
+            "recognize": 916,
+            "text": 137,
+            "msq": 5
           }
         },
         {
@@ -4314,13 +4314,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1188,
+          "milliseconds": 1157,
           "timings": {
-            "decode": 18,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1084,
-            "text": 80,
-            "msq": 6
+            "recognize": 1054,
+            "text": 78,
+            "msq": 4
           }
         },
         {
@@ -4338,12 +4338,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1563,
+          "milliseconds": 1508,
           "timings": {
-            "decode": 19,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1462,
-            "text": 79,
+            "recognize": 1405,
+            "text": 81,
             "msq": 3
           }
         },
@@ -4362,11 +4362,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1543,
+          "milliseconds": 1516,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1428,
+            "recognize": 1402,
             "text": 91,
             "msq": 3
           }
@@ -4386,12 +4386,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1511,
+          "milliseconds": 1488,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1418,
-            "text": 69,
+            "recognize": 1392,
+            "text": 72,
             "msq": 3
           }
         },
@@ -4410,13 +4410,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2364,
+          "milliseconds": 2330,
           "timings": {
-            "decode": 32,
+            "decode": 33,
             "preprocess": 0,
-            "recognize": 2210,
+            "recognize": 2173,
             "text": 119,
-            "msq": 3
+            "msq": 4
           }
         },
         {
@@ -4434,12 +4434,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1537,
+          "milliseconds": 1484,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1444,
-            "text": 69,
+            "recognize": 1387,
+            "text": 74,
             "msq": 2
           }
         },
@@ -4458,13 +4458,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1544,
+          "milliseconds": 1495,
           "timings": {
-            "decode": 21,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1444,
-            "text": 76,
-            "msq": 3
+            "recognize": 1400,
+            "text": 71,
+            "msq": 2
           }
         },
         {
@@ -4482,12 +4482,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1517,
+          "milliseconds": 1499,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1423,
-            "text": 71,
+            "recognize": 1397,
+            "text": 79,
             "msq": 2
           }
         },
@@ -4506,13 +4506,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2400,
+          "milliseconds": 2341,
           "timings": {
             "decode": 32,
             "preprocess": 0,
-            "recognize": 2258,
-            "text": 106,
-            "msq": 4
+            "recognize": 2197,
+            "text": 108,
+            "msq": 3
           }
         },
         {
@@ -4530,12 +4530,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1278,
+          "milliseconds": 1262,
           "timings": {
             "decode": 31,
             "preprocess": 0,
-            "recognize": 1153,
-            "text": 89,
+            "recognize": 1135,
+            "text": 92,
             "msq": 4
           }
         },
@@ -4554,13 +4554,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1507,
+          "milliseconds": 1506,
           "timings": {
-            "decode": 18,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1432,
-            "text": 53,
-            "msq": 4
+            "recognize": 1427,
+            "text": 56,
+            "msq": 5
           }
         },
         {
@@ -4578,13 +4578,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2352,
+          "milliseconds": 2325,
           "timings": {
-            "decode": 30,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2202,
-            "text": 116,
-            "msq": 4
+            "recognize": 2174,
+            "text": 119,
+            "msq": 3
           }
         },
         {
@@ -4602,13 +4602,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1559,
+          "milliseconds": 1553,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1424,
-            "text": 112,
-            "msq": 2
+            "recognize": 1395,
+            "text": 134,
+            "msq": 3
           }
         },
         {
@@ -4626,12 +4626,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2366,
+          "milliseconds": 2462,
           "timings": {
-            "decode": 29,
+            "decode": 35,
             "preprocess": 0,
-            "recognize": 2220,
-            "text": 114,
+            "recognize": 2301,
+            "text": 123,
             "msq": 3
           }
         },
@@ -4650,13 +4650,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1573,
+          "milliseconds": 1597,
           "timings": {
-            "decode": 21,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1463,
-            "text": 85,
-            "msq": 3
+            "recognize": 1477,
+            "text": 95,
+            "msq": 2
           }
         },
         {
@@ -4674,13 +4674,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1497,
+          "milliseconds": 1486,
           "timings": {
-            "decode": 19,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1415,
-            "text": 60,
-            "msq": 2
+            "recognize": 1401,
+            "text": 61,
+            "msq": 1
           }
         },
         {
@@ -4698,13 +4698,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1596,
+          "milliseconds": 1573,
           "timings": {
-            "decode": 21,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1427,
-            "text": 144,
-            "msq": 4
+            "recognize": 1401,
+            "text": 145,
+            "msq": 3
           }
         },
         {
@@ -4722,12 +4722,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1521,
+          "milliseconds": 1494,
           "timings": {
-            "decode": 21,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1433,
-            "text": 65,
+            "recognize": 1408,
+            "text": 67,
             "msq": 2
           }
         },
@@ -4746,12 +4746,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1548,
+          "milliseconds": 1501,
           "timings": {
-            "decode": 22,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1435,
-            "text": 89,
+            "recognize": 1391,
+            "text": 87,
             "msq": 2
           }
         },
@@ -4770,12 +4770,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1526,
+          "milliseconds": 1486,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1444,
-            "text": 57,
+            "recognize": 1405,
+            "text": 56,
             "msq": 3
           }
         },
@@ -4794,13 +4794,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1426,
+          "milliseconds": 1399,
           "timings": {
             "decode": 17,
             "preprocess": 0,
-            "recognize": 1275,
-            "text": 129,
-            "msq": 4
+            "recognize": 1247,
+            "text": 131,
+            "msq": 3
           }
         },
         {
@@ -4818,13 +4818,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 7688,
+          "milliseconds": 7507,
           "timings": {
-            "decode": 96,
+            "decode": 90,
             "preprocess": 0,
-            "recognize": 7045,
-            "text": 543,
-            "msq": 4
+            "recognize": 6897,
+            "text": 517,
+            "msq": 3
           }
         },
         {
@@ -4842,13 +4842,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 6065,
+          "milliseconds": 6042,
           "timings": {
-            "decode": 77,
-            "preprocess": 0,
-            "recognize": 5636,
-            "text": 346,
-            "msq": 5
+            "decode": 67,
+            "preprocess": 1,
+            "recognize": 5588,
+            "text": 377,
+            "msq": 8
           }
         },
         {
@@ -4866,12 +4866,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1496,
+          "milliseconds": 1487,
           "timings": {
-            "decode": 21,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1419,
-            "text": 52,
+            "recognize": 1407,
+            "text": 54,
             "msq": 3
           }
         },
@@ -4890,13 +4890,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2345,
+          "milliseconds": 2315,
           "timings": {
-            "decode": 31,
+            "decode": 29,
             "preprocess": 0,
-            "recognize": 2220,
-            "text": 87,
-            "msq": 6
+            "recognize": 2191,
+            "text": 90,
+            "msq": 5
           }
         },
         {
@@ -4914,12 +4914,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1505,
+          "milliseconds": 1526,
           "timings": {
-            "decode": 23,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1427,
-            "text": 52,
+            "recognize": 1447,
+            "text": 55,
             "msq": 3
           }
         },
@@ -4938,13 +4938,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1567,
+          "milliseconds": 1509,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1483,
-            "text": 59,
-            "msq": 4
+            "recognize": 1425,
+            "text": 60,
+            "msq": 3
           }
         },
         {
@@ -4962,13 +4962,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2567,
+          "milliseconds": 2484,
           "timings": {
             "decode": 36,
             "preprocess": 0,
-            "recognize": 2436,
-            "text": 92,
-            "msq": 3
+            "recognize": 2350,
+            "text": 96,
+            "msq": 2
           }
         },
         {
@@ -4986,13 +4986,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 4930,
+          "milliseconds": 4850,
           "timings": {
-            "decode": 57,
+            "decode": 56,
             "preprocess": 0,
-            "recognize": 4561,
-            "text": 309,
-            "msq": 3
+            "recognize": 4522,
+            "text": 270,
+            "msq": 2
           }
         },
         {
@@ -5010,13 +5010,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 4727,
+          "milliseconds": 4678,
           "timings": {
-            "decode": 58,
+            "decode": 55,
             "preprocess": 0,
-            "recognize": 4443,
-            "text": 224,
-            "msq": 2
+            "recognize": 4393,
+            "text": 226,
+            "msq": 3
           }
         },
         {
@@ -5034,13 +5034,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 4,
-          "milliseconds": 2555,
+          "milliseconds": 2540,
           "timings": {
-            "decode": 38,
+            "decode": 41,
             "preprocess": 0,
-            "recognize": 2398,
-            "text": 115,
-            "msq": 4
+            "recognize": 2370,
+            "text": 124,
+            "msq": 5
           }
         },
         {
@@ -5058,12 +5058,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2553,
+          "milliseconds": 2507,
           "timings": {
-            "decode": 31,
+            "decode": 37,
             "preprocess": 0,
-            "recognize": 2396,
-            "text": 123,
+            "recognize": 2344,
+            "text": 124,
             "msq": 2
           }
         },
@@ -5082,12 +5082,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 5,
-          "milliseconds": 2643,
+          "milliseconds": 2655,
           "timings": {
-            "decode": 32,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2408,
-            "text": 199,
+            "recognize": 2411,
+            "text": 210,
             "msq": 4
           }
         },
@@ -5106,13 +5106,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 6,
-          "milliseconds": 3752,
+          "milliseconds": 3974,
           "timings": {
-            "decode": 47,
+            "decode": 46,
             "preprocess": 0,
-            "recognize": 3513,
-            "text": 187,
-            "msq": 5
+            "recognize": 3521,
+            "text": 399,
+            "msq": 7
           }
         },
         {
@@ -5130,13 +5130,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 4,
-          "milliseconds": 2563,
+          "milliseconds": 2520,
           "timings": {
-            "decode": 34,
+            "decode": 32,
             "preprocess": 0,
-            "recognize": 2397,
-            "text": 129,
-            "msq": 3
+            "recognize": 2357,
+            "text": 126,
+            "msq": 4
           }
         },
         {
@@ -5154,13 +5154,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 4,
-          "milliseconds": 6903,
+          "milliseconds": 6610,
           "timings": {
-            "decode": 82,
+            "decode": 75,
             "preprocess": 0,
-            "recognize": 6469,
-            "text": 345,
-            "msq": 7
+            "recognize": 6190,
+            "text": 340,
+            "msq": 4
           }
         },
         {
@@ -5178,12 +5178,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1453,
+          "milliseconds": 1422,
           "timings": {
-            "decode": 19,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1359,
-            "text": 72,
+            "recognize": 1330,
+            "text": 67,
             "msq": 3
           }
         },
@@ -5202,13 +5202,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1522,
+          "milliseconds": 1470,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1434,
-            "text": 64,
-            "msq": 3
+            "recognize": 1387,
+            "text": 60,
+            "msq": 2
           }
         },
         {
@@ -5226,12 +5226,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1566,
+          "milliseconds": 1468,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1486,
-            "text": 56,
+            "recognize": 1391,
+            "text": 53,
             "msq": 3
           }
         },
@@ -5250,11 +5250,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2640,
+          "milliseconds": 2532,
           "timings": {
-            "decode": 37,
+            "decode": 33,
             "preprocess": 0,
-            "recognize": 2424,
+            "recognize": 2319,
             "text": 176,
             "msq": 3
           }
@@ -5274,12 +5274,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1504,
+          "milliseconds": 1478,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1419,
-            "text": 61,
+            "recognize": 1394,
+            "text": 59,
             "msq": 4
           }
         },
@@ -5298,13 +5298,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1493,
+          "milliseconds": 1464,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1416,
-            "text": 52,
-            "msq": 4
+            "recognize": 1390,
+            "text": 51,
+            "msq": 3
           }
         },
         {
@@ -5322,13 +5322,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1502,
+          "milliseconds": 1471,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1422,
-            "text": 56,
-            "msq": 3
+            "recognize": 1396,
+            "text": 52,
+            "msq": 2
           }
         },
         {
@@ -5346,13 +5346,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1556,
+          "milliseconds": 1524,
           "timings": {
-            "decode": 21,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1433,
-            "text": 98,
-            "msq": 4
+            "recognize": 1407,
+            "text": 93,
+            "msq": 3
           }
         },
         {
@@ -5370,12 +5370,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1523,
+          "milliseconds": 1479,
           "timings": {
-            "decode": 20,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1430,
-            "text": 70,
+            "recognize": 1388,
+            "text": 68,
             "msq": 2
           }
         },
@@ -5394,12 +5394,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2337,
+          "milliseconds": 2303,
           "timings": {
-            "decode": 28,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2209,
-            "text": 96,
+            "recognize": 2177,
+            "text": 91,
             "msq": 3
           }
         },
@@ -5418,13 +5418,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2625,
+          "milliseconds": 2578,
           "timings": {
-            "decode": 35,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2411,
-            "text": 175,
-            "msq": 3
+            "recognize": 2374,
+            "text": 169,
+            "msq": 4
           }
         },
         {
@@ -5442,13 +5442,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1373,
+          "milliseconds": 1339,
           "timings": {
-            "decode": 21,
+            "decode": 17,
             "preprocess": 0,
-            "recognize": 1292,
-            "text": 56,
-            "msq": 3
+            "recognize": 1264,
+            "text": 53,
+            "msq": 4
           }
         },
         {
@@ -5466,12 +5466,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1516,
+          "milliseconds": 1567,
           "timings": {
-            "decode": 21,
+            "decode": 24,
             "preprocess": 0,
-            "recognize": 1438,
-            "text": 54,
+            "recognize": 1488,
+            "text": 53,
             "msq": 2
           }
         },
@@ -5490,13 +5490,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2333,
+          "milliseconds": 2411,
           "timings": {
-            "decode": 34,
+            "decode": 32,
             "preprocess": 0,
-            "recognize": 2204,
-            "text": 87,
-            "msq": 4
+            "recognize": 2286,
+            "text": 85,
+            "msq": 8
           }
         },
         {
@@ -5514,11 +5514,11 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1480,
+          "milliseconds": 1461,
           "timings": {
-            "decode": 21,
+            "decode": 22,
             "preprocess": 0,
-            "recognize": 1404,
+            "recognize": 1385,
             "text": 52,
             "msq": 2
           }
@@ -5538,13 +5538,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1512,
+          "milliseconds": 1486,
           "timings": {
             "decode": 21,
             "preprocess": 0,
-            "recognize": 1419,
-            "text": 70,
-            "msq": 2
+            "recognize": 1394,
+            "text": 68,
+            "msq": 3
           }
         },
         {
@@ -5562,13 +5562,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1299,
+          "milliseconds": 1265,
           "timings": {
-            "decode": 23,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1209,
-            "text": 65,
-            "msq": 2
+            "recognize": 1178,
+            "text": 62,
+            "msq": 4
           }
         },
         {
@@ -5586,13 +5586,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 3697,
+          "milliseconds": 3689,
           "timings": {
-            "decode": 49,
+            "decode": 43,
             "preprocess": 0,
-            "recognize": 3503,
-            "text": 138,
-            "msq": 6
+            "recognize": 3493,
+            "text": 150,
+            "msq": 3
           }
         },
         {
@@ -5610,12 +5610,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1524,
+          "milliseconds": 1523,
           "timings": {
-            "decode": 22,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1443,
-            "text": 54,
+            "recognize": 1437,
+            "text": 61,
             "msq": 4
           }
         },
@@ -5634,13 +5634,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 4806,
+          "milliseconds": 4774,
           "timings": {
-            "decode": 63,
+            "decode": 56,
             "preprocess": 0,
-            "recognize": 4504,
-            "text": 230,
-            "msq": 8
+            "recognize": 4486,
+            "text": 228,
+            "msq": 4
           }
         },
         {
@@ -5658,13 +5658,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1552,
+          "milliseconds": 1476,
           "timings": {
-            "decode": 22,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1472,
+            "recognize": 1397,
             "text": 55,
-            "msq": 3
+            "msq": 2
           }
         },
         {
@@ -5682,13 +5682,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 1508,
+          "milliseconds": 1485,
           "timings": {
-            "decode": 22,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1429,
-            "text": 53,
-            "msq": 3
+            "recognize": 1409,
+            "text": 51,
+            "msq": 4
           }
         },
         {
@@ -5706,13 +5706,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1114,
+          "milliseconds": 1083,
           "timings": {
-            "decode": 22,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 958,
-            "text": 128,
-            "msq": 6
+            "recognize": 926,
+            "text": 126,
+            "msq": 7
           }
         },
         {
@@ -5730,12 +5730,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1533,
+          "milliseconds": 1470,
           "timings": {
             "decode": 17,
             "preprocess": 0,
-            "recognize": 1455,
-            "text": 57,
+            "recognize": 1397,
+            "text": 53,
             "msq": 3
           }
         },
@@ -5754,13 +5754,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2383,
+          "milliseconds": 2442,
           "timings": {
             "decode": 29,
             "preprocess": 0,
-            "recognize": 2263,
-            "text": 88,
-            "msq": 3
+            "recognize": 2322,
+            "text": 86,
+            "msq": 4
           }
         },
         {
@@ -5778,12 +5778,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2375,
+          "milliseconds": 2345,
           "timings": {
-            "decode": 29,
+            "decode": 34,
             "preprocess": 0,
-            "recognize": 2253,
-            "text": 88,
+            "recognize": 2222,
+            "text": 85,
             "msq": 4
           }
         }

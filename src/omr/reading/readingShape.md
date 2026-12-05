@@ -293,9 +293,22 @@ texts: {
   tempos: [ { measure: 0, text: 'Allegro', confidence: 0.96 },   // a metronome mark also has
             { measure: 4, text: 'Andante', metronome: { note: 'quarter', dotted: true, perMinute: 72 }, confidence: 0.95 } ],
   lyrics: [ { event: 3, text: 'Glo', dashAfter: true, verse: 1, confidence: 0.95 } ],  // verse from 1; missing means 1
-  labels: [ { event: 202, text: 'dim', placement: 'below', confidence: 0.88 } ]
+  labels: [ { event: 202, text: 'dim', placement: 'below', confidence: 0.88 },
+            { event: 40, text: '3', placement: 'above', confidence: 0.97, fingering: true } ],
+  pedals: [ { from: 12, to: 15, confidence: 0.94 } ],  // a "Ped." read as a word
+  measureNumbers: { application: 'first', direction: 'up', first: 37, confidence: 0.69 }  // or null
 }
 ```
+
+A fingering is a digit the detector found over (or under) a note and
+`fingeringDigits` told from a tuplet number, read with tesseract one by one
+(`readFingerings`), on pages with a staff space of 8 px or more. A pedal is a
+"Ped." the detector missed, read as a word: from its event to the one before
+its release ("*"), before the next "Ped.", or the last of its measure; it is
+put in `spans` too, unless one starts there already. `measureNumbers` are the
+numbers alone over the measure starts: over the first measure of each line
+(`first`) or others too (`all`), `up` or `down`; `first` is the number of the
+page's first measure, as the numbers say (MSQ numbers from 1).
 
 `measure` is an index into `measures` (the first measure of the system, for
 an instrument title); `firstStave` and `lastStave` are indices into a
@@ -367,5 +380,6 @@ listed in `classCoverage.md`:
 - a third and a fourth voice on a stave: the reader decodes two at most, so
   they are folded into the second, overlapping it;
 - similes in MSQ's own font: the detector finds no simile sign on them;
-- page and measure numbers, fingerings and handwriting. The rest of the printed words are in `texts`
-  (above), when OCR ran.
+- page numbers and handwriting; fingerings on a page with a staff space under
+  8 px (they are taken out, not written). The rest of the printed words are in
+  `texts` (above), when OCR ran.

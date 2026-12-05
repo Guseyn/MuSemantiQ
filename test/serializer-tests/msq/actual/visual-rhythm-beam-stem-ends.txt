@@ -5,17 +5,19 @@ which is what decides how the beam slopes and how long each stem runs.
 measure
 stave
 treble clef
+voice
 1/8 c3, beamed with next, with stem up
 1/8 d, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
-1/8 f5, not beamed, with stem up
+1/8 f5, not beamed with next, with stem up
 1/8 g5, beamed with next, with stem up
 1/8 f, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
-1/8 d3, not beamed, with stem up
+1/8 d3, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/16 c, beamed with next, with stem up
 1/16 c, beamed with next, with stem up
 1/16 c, beamed with next, with stem up
@@ -23,10 +25,11 @@ stave
 1/16 c5, beamed with next, with stem up
 1/16 c5, beamed with next, with stem up
 1/16 c5, beamed with next, with stem up
-1/16 c5, not beamed, with stem up
+1/16 c5, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/16 a5, beamed with next, with stem up
 1/16 g5, beamed with next, with stem up
 1/16 f5, beamed with next, with stem up
@@ -34,10 +37,11 @@ stave
 1/16 d5, beamed with next, with stem up
 1/16 c5, beamed with next, with stem up
 1/16 b, beamed with next, with stem up
-1/16 a, not beamed, with stem up
+1/16 a, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/32 c, beamed with next, with stem up
 1/32 d, beamed with next, with stem up
 1/32 e, beamed with next, with stem up
@@ -53,4 +57,4 @@ stave
 1/32 a5, beamed with next, with stem up
 1/32 b5, beamed with next, with stem up
 1/32 c5, beamed with next, with stem up
-1/32 d5, not beamed, with stem up
+1/32 d5, not beamed with next, with stem up

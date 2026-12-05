@@ -5,6 +5,7 @@ read without ledger lines.
 measure
 stave
 treble clef
+voice
 1/4 g5, with stem up
 1/4 e5, with stem up
 1/4 c5, with stem up
@@ -12,6 +13,7 @@ treble clef
 
 measure
 stave
+voice
 1/4 f3, with stem up
 1/4 d3, with stem up
 1/4 b3, with treble clef before, with stem up

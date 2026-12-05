@@ -7,6 +7,7 @@ tie hangs off the end of the line.
 measure
 stave
 treble clef
+voice
 1/2 chord, is tied with next, with stem up
 c, e, g
 
@@ -16,6 +17,7 @@ c, e, g
 
 measure
 stave
+voice
 1/2 chord, is tied with next, with stem up
 c, d, f, a
 
@@ -25,6 +27,7 @@ c, d, f, a
 
 measure
 stave
+voice
 1/2 chord, is tied with next up, with stem up
 c, e, g, c5
 
@@ -36,6 +39,7 @@ new line
 
 measure
 stave
+voice
 1/2 chord, is tied after up, with stem up
 c, e, g
 

@@ -13,16 +13,19 @@ bass clef
 
 measure
 stave
+voice
 1/4 c5, with stem up
 1/4 e5, with stem up
 1/4 g5, with stem up
 1/4 e5, with stem up
 stave
+voice
 1/4 c on prev stave, with stem up
 1/4 e, with stem up
 1/4 g on next stave, with stem up
 1/4 e, with stem up
 stave
+voice
 1/4 c3, with stem up
 1/4 e3, with stem up
 1/4 g3, with stem up
@@ -31,6 +34,7 @@ stave
 measure
 stave
 stave
+voice
 1/4 chord, with stem up
 c3 on next stave, g3 on next stave, e, g, c5 on prev stave
 
@@ -38,6 +42,7 @@ stave
 
 measure
 stave
+voice
 1/8 c5, beamed with next, with stem up
 1/8 g, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
@@ -45,6 +50,6 @@ stave
 1/8 g3 on next stave, beamed with next, with stem up
 1/8 e3 on next stave, beamed with next, with stem up
 1/8 c3 on next stave, beamed with next, with stem up
-1/8 g3 on next stave, not beamed, with stem up
+1/8 g3 on next stave, not beamed with next, with stem up
 stave
 stave

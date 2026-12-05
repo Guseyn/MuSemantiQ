@@ -2,4 +2,5 @@ measure
 with measure rest
 with multi measure rest 4 times
 stave
+voice
 1/4 a, with stem up

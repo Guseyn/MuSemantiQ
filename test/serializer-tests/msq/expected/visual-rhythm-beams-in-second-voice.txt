@@ -5,6 +5,7 @@ told to, under held notes in the first.
 measure
 stave
 treble clef
+voice
 1/2 c5, with stem up
 1/2 d5, with stem up
 voice
@@ -15,10 +16,11 @@ voice
 1/8 g, beamed with next, with stem down
 1/8 a, beamed with next, with stem down
 1/8 b, beamed with next, with stem down
-1/8 c5, not beamed, with stem down
+1/8 c5, not beamed with next, with stem down
 
 measure
 stave
+voice
 1 e5, with stem up
 voice
 1/16 e, beamed with next, with stem down
@@ -36,4 +38,4 @@ voice
 1/16 g, beamed with next, with stem down
 1/16 f, beamed with next, with stem down
 1/16 e, beamed with next, with stem down
-1/16 d, not beamed, with stem down
+1/16 d, not beamed with next, with stem down

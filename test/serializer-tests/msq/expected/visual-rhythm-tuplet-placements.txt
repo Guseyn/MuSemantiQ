@@ -5,21 +5,23 @@ the stave, with or without a bracket, and nudged.
 measure
 stave
 treble clef
+voice
 1/8 c, beamed with next, with stem up
 1/8 d, beamed with next, with stem up
-1/8 e, not beamed, with stem up
+1/8 e, not beamed with next, with stem up
 1/8 f, beamed with next, with stem up
 1/8 g, beamed with next, with stem up
-1/8 a, not beamed, with stem up
+1/8 a, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/8 b3, beamed with next, with stem up
 1/8 c, beamed with next, with stem up
-1/8 d, not beamed, with stem up
+1/8 d, not beamed with next, with stem up
 1/8 e, beamed with next, with stem up
 1/8 f, beamed with next, with stem up
-1/8 g, not beamed, with stem up
+1/8 g, not beamed with next, with stem up
 
 tuplet 3 with brackets up in measure 1 from unit 1 to unit 3
 

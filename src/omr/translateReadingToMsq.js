@@ -13,6 +13,15 @@
  * measured on the picture (`calculatePageStyles`), unless `options.pageStyles`
  * is false.
  *
+ * The page is white (`background color is white`), as paper is, rather than
+ * MSQ's own cream: `options.backgroundColor` sets another colour, or null
+ * leaves it out.
+ *
+ * With `options.fontSources` (what `setupFonts` gives), the page is drawn once,
+ * and `page line width` is made as wide as its widest line when MSQ's spacing
+ * needs more room than the picture's line had (`fitPageLineWidth`): no line is
+ * drawn past the width, with the red dashed line that marks it.
+ *
  * Returns `{ msqText, pageSchema, customStyles, comments, diagnostics }`. `diagnostics` holds
  * the repairs, the models the reading came from and whether the page schema
  * is valid; an invalid one is a bug of the mapper, and is reported, not thrown.
@@ -22,6 +31,7 @@ import buildPageSchemaFromReading from '#msq/omr/pageSchema/buildPageSchemaFromR
 import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import serialize from '#msq/language/serializer/serialize.js'
 import validatePageSchema from '#msq/language/schema/validatePageSchema.js'
+import fitPageLineWidth from '#msq/omr/fitPageLineWidth.js'
 
 export default function translateReadingToMsq (reading, options = {}) {
   const { pageSchema, comments: lines, repairs } = buildPageSchemaFromReading(reading, options)
@@ -34,7 +44,15 @@ export default function translateReadingToMsq (reading, options = {}) {
         startLineNumber: 1,
         endLineNumber: lines.length + 3
       } ]
-  const customStyles = options.pageStyles === false ? {} : calculatePageStyles(reading)
+  // white, as paper is, rather than MSQ's own cream, unless asked otherwise
+  const backgroundColor = options.backgroundColor === undefined ? 'white' : options.backgroundColor
+  const measuredStyles = {
+    ...(backgroundColor ? { backgroundColor } : {}),
+    ...(options.pageStyles === false ? {} : calculatePageStyles(reading))
+  }
+  const customStyles = options.fontSources && validation.valid
+    ? fitPageLineWidth(pageSchema, measuredStyles, options.fontSources)
+    : measuredStyles
   const msqText = serialize(pageSchema, customStyles, {}, comments)
   return {
     msqText,

@@ -5,6 +5,7 @@ whichever one it is, and the chord's other notes have none.
 measure
 stave
 treble clef
+voice
 1/4 e4, is tied with next, with stem up
 1/4 chord, with stem up
 e4, g4, c5
@@ -16,6 +17,7 @@ e4, g4, c5
 
 measure
 stave
+voice
 1/4 c5, is tied with next, with stem up
 1/4 chord, with stem up
 e4, g4, c5

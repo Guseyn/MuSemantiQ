@@ -11,6 +11,7 @@ bass clef
 
 measure
 stave
+voice
 1/4 chord, with stem up
 c3 on next stave, g3 on next stave, e, g, c5
 
@@ -19,5 +20,6 @@ stave
 measure
 stave
 stave
+voice
 1/4 chord, with stem up
 c3, g3, e on prev stave, g on prev stave

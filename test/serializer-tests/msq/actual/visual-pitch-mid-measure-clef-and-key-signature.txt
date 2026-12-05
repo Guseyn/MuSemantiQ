@@ -5,6 +5,7 @@ measure
 key signature is g major
 stave
 treble clef
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 d3, with bass clef before, with key signature f major before, with stem up

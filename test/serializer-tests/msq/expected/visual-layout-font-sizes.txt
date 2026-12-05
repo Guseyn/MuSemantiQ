@@ -21,6 +21,7 @@ measure
 instrument title is "Violin" for stave 1
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up

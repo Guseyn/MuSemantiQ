@@ -40,19 +40,27 @@ export default function (scenarios) {
         pageLineNumber: parserState.numberOfPageLines
       })
       parserState.newlineAlreadyIntroducedNewMeasure = true
+      // what the line's first measure gets from the lines above, which a
+      // command of that measure may still change (see
+      // initNewMeasureParamsIfThereIsAlreadySuchMeasurePropertyOrNoMeasuresAtAll)
+      parserState.settingsCopiedByNewLine = []
       const updatedLastMeasureParamsValue = getLastMeasureParams(parserState.pageSchema)
       if (parserState.lastCrossStaveConnectionsParamsForEachLine) {
         updatedLastMeasureParamsValue.connectionsParams = JSON.parse(JSON.stringify(parserState.lastCrossStaveConnectionsParamsForEachLine))
+        parserState.settingsCopiedByNewLine.push('connectionsParams')
       }
       if (parserState.lastInstrumentTitlesParamsForEachLine) {
         updatedLastMeasureParamsValue.instrumentTitlesParams = JSON.parse(JSON.stringify(parserState.lastInstrumentTitlesParamsForEachLine))
+        parserState.settingsCopiedByNewLine.push('instrumentTitlesParams')
       }
       if (parserState.lastKeySignatureName) {
         updatedLastMeasureParamsValue.keySignatureName = parserState.lastKeySignatureName
         updatedLastMeasureParamsValue.keySignatureNameForEachLineId = parserState.lastKeySignatureNameForEachLineId
+        parserState.settingsCopiedByNewLine.push('keySignatureName')
       }
       if (parserState.lastTimeSignatureParams) {
         updatedLastMeasureParamsValue.timeSignatureParams = parserState.lastTimeSignatureParams
+        parserState.settingsCopiedByNewLine.push('timeSignatureParams')
       }
       parserState.lastBeamStatus = {}
     },

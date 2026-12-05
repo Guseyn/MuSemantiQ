@@ -9,6 +9,7 @@ treble clef
 stave
 bass clef
 stave
+voice
 1/4 c5, with stem up
 1/4 b, with stem up
 1/4 a, with stem up
@@ -21,15 +22,18 @@ c3 on next stave, g3 on next stave, e
 d3 on next stave, a3 on next stave, f
 
 stave
+voice
 1/2 c3, with stem up
 1/2 g3, with stem up
 
 measure
 stave
+voice
 1/4 chord, with stem up
 e, g, c5
 
 stave
+voice
 1/4 c3, with stem up
 1/4 e3, with stem up
 1/4 g3, with stem up

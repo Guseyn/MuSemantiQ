@@ -6,6 +6,7 @@ hide the last measure
 measure
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up
@@ -13,6 +14,7 @@ treble clef
 
 measure
 stave
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 b, with stem up

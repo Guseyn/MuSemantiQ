@@ -5,21 +5,25 @@ Written as a rising line so each sign is read against the one before it.
 measure
 stave
 treble clef
+voice
 1/4 a, with flat key, with stem up
 1/4 a, with natural key, with stem up
 1/4 a, with sharp key, with stem up
 
 measure
 stave
+voice
 1/4 a, with double flat key, with stem up
 1/4 a, with double sharp key, with stem up
 
 measure
 stave
+voice
 1/4 a, with demiflat key, with stem up
 1/4 a, with demisharp key, with stem up
 
 measure
 stave
+voice
 1/4 a, with sesquiflat key, with stem up
 1/4 a, with sesquisharp key, with stem up

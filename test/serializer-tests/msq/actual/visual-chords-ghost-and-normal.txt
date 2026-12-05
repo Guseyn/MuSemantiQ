@@ -6,6 +6,7 @@ once with a second in the chord as well.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 c is ghost, e is not ghost, g
 
@@ -15,6 +16,7 @@ c5 is ghost, e5 is not ghost, g5
 
 measure
 stave
+voice
 1/4 chord, with stem down
 c is ghost, d is not ghost, f, a is ghost
 

@@ -6,14 +6,16 @@ different shape from a beam whose notes all point the same way.
 measure
 stave
 treble clef
+voice
 1/8 c, beamed with next, with stem up
 1/8 a5, beamed with next, with stem down
 1/8 d, beamed with next, with stem up
-1/8 b5, not beamed, with stem down
+1/8 b5, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 g5, beamed with next, with stem down
 1/8 e, beamed with next, with stem up
 1/8 f5, beamed with next, with stem down
-1/8 f, not beamed, with stem up
+1/8 f, not beamed with next, with stem up

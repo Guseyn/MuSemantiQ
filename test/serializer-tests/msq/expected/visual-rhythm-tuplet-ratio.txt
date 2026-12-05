@@ -4,15 +4,17 @@ A tuplet can name both sides of the ratio, and can run across a barline.
 measure
 stave
 treble clef
+voice
 1/8 a, beamed with next, with stem up
 1/8 b, beamed with next, with stem up
 1/8 c5, beamed with next, with stem up
 1/8 d5, beamed with next, with stem up
 1/8 e5, beamed with next, with stem up
-1/8 f5, not beamed, with stem up
+1/8 f5, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/4 g5, with stem up
 1/4 f5, with stem up
 1/4 e5, with stem up

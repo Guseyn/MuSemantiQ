@@ -6,6 +6,7 @@ having to find room on the other side of its stem.
 measure
 stave
 treble clef
+voice
 1/8 c5, is grace, with stem down
 1/4 b, with stem down
 1/8 chord, is grace, with stem down
@@ -15,6 +16,7 @@ c5, d5, e5
 
 measure
 stave
+voice
 1/8 chord, is grace, with stem up
 c, d, e
 

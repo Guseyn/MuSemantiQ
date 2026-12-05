@@ -11,6 +11,7 @@ bass clef
 
 measure
 stave
+voice
 1/4 chord, with stem up
 c is ghost, e is ghost, g is ghost
 
@@ -18,6 +19,7 @@ c is ghost, e is ghost, g is ghost
 c, e, g
 
 stave
+voice
 1/4 chord, with stem up
 c3 on next stave, e3 on next stave, g3 on next stave
 

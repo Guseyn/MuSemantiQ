@@ -7,6 +7,7 @@ stave.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 c, c sharp, d, d sharp, e
 
@@ -16,6 +17,7 @@ e, e flat, d, d flat, c
 
 measure
 stave
+voice
 1/4 chord, with stem up
 g, g sharp, a, a sharp, b, c5
 
@@ -25,6 +27,7 @@ c5, b, b flat, a, a flat, g, g flat
 
 measure
 stave
+voice
 1/4 chord, with stem down
 a3, b3, c, c sharp, d, e, f, f sharp, g
 

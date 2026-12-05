@@ -6,6 +6,7 @@ both again with the stem down, where the displaced note swaps sides.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 c, d
 
@@ -15,6 +16,7 @@ c, d, e
 
 measure
 stave
+voice
 1/4 chord, with stem down
 c5, d5
 
@@ -24,6 +26,7 @@ c5, d5, e5
 
 measure
 stave
+voice
 1/4 chord, with stem down
 c, d, f, a
 
