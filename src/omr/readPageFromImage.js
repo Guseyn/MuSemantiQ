@@ -46,6 +46,8 @@ import listPlacedEvents from '#msq/omr/text/listPlacedEvents.js'
 import findCrossStaveChords from '#msq/omr/reading/findCrossStaveChords.js'
 import findSplitChords from '#msq/omr/reading/findSplitChords.js'
 import findNotesUnderFarBeams from '#msq/omr/reader/findNotesUnderFarBeams.js'
+import findClefOctaves from '#msq/omr/reader/findClefOctaves.js'
+import findGraceHeads from '#msq/omr/reader/findGraceHeads.js'
 
 export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint } = {}) {
   await checkpoint?.()
@@ -57,6 +59,10 @@ export default async function readPageFromImage (image, { models, meta, textRead
   await checkpoint?.()
   onProgress?.({ stage: 'decoding the music', ratio: 0.9 })
   // notes of a beamed group that crosses to the other stave, read as quarters
+  // treble clefs with an 8 or a 15 the detector didn't see
+  findClefOctaves(rd, image)
+  // grace notes drawn small, read as ordinary notes
+  findGraceHeads(rd)
   const notesUnderFarBeams = findNotesUnderFarBeams(rd, image)
   if (notesUnderFarBeams.size > 0) {
     rd.notesUnderFarBeams = notesUnderFarBeams

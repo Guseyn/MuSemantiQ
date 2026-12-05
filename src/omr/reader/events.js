@@ -3,6 +3,11 @@
 /**
  * Ported by tools/omr/port-musicocr.mjs from MusicOCR's write.js,
  * part of its port of copisteria (Apache-2.0); see src/omr/NOTICE.
+ *
+ * Changed for MSQ, so keep it when porting again: a key signature inside the
+ * measure, after its first note, is in force for the notes after it, as a clef
+ * there is; it is a `key` direction, and `marks.endKey` when there is one, for
+ * the measures after it. A measure without one is read as MusicOCR reads it.
  */
 
 import AFTER_MARK from '#msq/omr/reader/constants/afterMark.js'
@@ -48,6 +53,10 @@ export default function events (rd, staff, bar, clef, key) {
     .map((s) => s.cx)
   const firstX = notesX.length ? Math.min(...notesX) : Number.POSITIVE_INFINITY
   const midClefs = clefChanges.filter(([ x ]) => x > firstX)
+  const midKeys = syms
+    .filter((s) => fam(clsOf(rd, s.i)) === 'keySig' && s.cx > firstX)
+    .map((s) => [ s.cx, fifthsOfKeySig(clsOf(rd, s.i)) ])
+    .sort(cmpTuple)
   const evs = []
   let dirs = []
   const marks = {
@@ -58,6 +67,9 @@ export default function events (rd, staff, bar, clef, key) {
     repeatBar: false,
     endClef: midClefs.length ? midClefs[midClefs.length - 1][1] : null,
     meter: syms.some((s) => fam(clsOf(rd, s.i)) === 'meterSig'),
+  }
+  if (midKeys.length) {
+    marks.endKey = midKeys[midKeys.length - 1][1]
   }
   const [ bx0, , bx1 ] = barBox(L, staff, bar)
   for (const s of syms) {
@@ -72,7 +84,13 @@ export default function events (rd, staff, bar, clef, key) {
         }
       }
       const [ step, octv ] = pitch(cur, r.pos.v)
-      const alt = r.alter.v === 'key' ? keyAlter(step, key) : r.alter.v
+      let curKey = key
+      for (const [ x, kk ] of midKeys) {
+        if (x < s.cx) {
+          curKey = kk
+        }
+      }
+      const alt = r.alter.v === 'key' ? keyAlter(step, curKey) : r.alter.v
       const stemDir = s.attrs.stem_dir
       evs.push(
         event({
@@ -164,6 +182,8 @@ export default function events (rd, staff, bar, clef, key) {
       marks.endings.push([ c.slice('ending_'.length), s.box ])
     } else if (f === 'clef' && s.cx > firstX) {
       dirs.push([ s.cx, 'clef', clefOfCls(c), null ])
+    } else if (f === 'keySig' && s.cx > firstX) {
+      dirs.push([ s.cx, 'key', fifthsOfKeySig(c), null ])
     }
   }
   decodeAlters(rd, syms, evs, sp)
@@ -185,4 +205,11 @@ export default function events (rd, staff, bar, clef, key) {
     }
   }
   return [ evs, dirs, marks ]
+}
+
+// the fifths of a key signature's class: keySig_3s is 3, keySig_2f is -2
+function fifthsOfKeySig (cls) {
+  const name = cls.slice('keySig_'.length)
+  const count = parseInt(name, 10) || 0
+  return name.endsWith('f') ? -count : count
 }

@@ -130,6 +130,9 @@ export default function decodePageTree (
             marks.right = marks2.right || marks.right
             marks.endings.push(...marks2.endings)
             marks.endClef = marks2.endClef || marks.endClef
+            if (marks2.endKey !== undefined) {
+              marks.endKey = marks2.endKey
+            }
             marks.repeatBar = marks.repeatBar || marks2.repeatBar
           }
           if (marks.repeatBar && !ev.length && prevEvents[ki]) {
@@ -165,6 +168,9 @@ export default function decodePageTree (
           })
           if (marks.endClef) {
             state[ki].clef = marks.endClef
+          }
+          if (marks.endKey !== undefined) {
+            state[ki].key = marks.endKey
           }
           for (const evs of vs.values()) {
             for (const e of evs) {

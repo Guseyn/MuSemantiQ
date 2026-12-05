@@ -3,6 +3,11 @@
 /**
  * Ported by tools/omr/port-musicocr.mjs from MusicOCR's write.js,
  * part of its port of copisteria (Apache-2.0); see src/omr/NOTICE.
+ *
+ * Changed for MSQ, so keep it when porting again: a head of a grace chord
+ * joins the grace note nearest to it, as a head of an ordinary chord joins an
+ * ordinary note, instead of being left on its own, which put it into the chord
+ * of the note after it.
  */
 
 import decodeRhythm from '#msq/omr/reader/decodeRhythm.js'
@@ -25,14 +30,15 @@ export default function voices (evs, sp, singleStaffPart = true, barLen = null, 
   }
   const nVoices = vs.size
   for (const [ v, list ] of vs) {
+    // MSQ: a grace chord's heads are joined too, to a grace root
     const roots = list.filter(
-      (e) => e.kind === 'note' && e.grace === 'none' && !e.chord
+      (e) => e.kind === 'note' && !e.chord
     )
     const members = new Map()
     const order = []
     for (const e of list) {
-      if (e.kind === 'note' && e.chord && e.grace === 'none') {
-        const near = roots.filter((r) => Math.abs(r.x - e.x) <= 1.5 * sp)
+      if (e.kind === 'note' && e.chord) {
+        const near = roots.filter((r) => (r.grace === 'none') === (e.grace === 'none') && Math.abs(r.x - e.x) <= 1.5 * sp)
         if (near.length) {
           const root = minBy(near, (r) => Math.abs(r.x - e.x))
           if (!members.has(root)) {

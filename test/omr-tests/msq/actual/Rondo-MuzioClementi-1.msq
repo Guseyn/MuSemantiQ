@@ -27,10 +27,10 @@ line 3, measure 4, stave 2, voice 1, unit 6: the duration (0.46)
 line 3, measure 4, stave 2, voice 1, unit 7: the pitch (0.54)
 line 3, measure 5, stave 1, voice 1, unit 1: it may not be there (0.50)
 line 3, measure 5, stave 1, voice 1, unit 2: the duration (0.00)
-line 3, measure 5, stave 1, voice 1, unit 4: the duration (0.00)
-line 3, measure 5, stave 1, voice 1, unit 5: where it starts (0.50)
-line 3, measure 5, stave 1, voice 1, unit 6: the symbol (0.53)
-line 3, measure 5, stave 1, voice 1, unit 7: rests of 1/4 of a quarter were added to fill the measure
+line 3, measure 5, stave 1, voice 1, unit 3: the duration (0.00)
+line 3, measure 5, stave 1, voice 1, unit 4: where it starts (0.50)
+line 3, measure 5, stave 1, voice 1, unit 5: the symbol (0.53)
+line 3, measure 5, stave 1, voice 1, unit 6: rests of 1/2 of a quarter were added to fill the measure
 line 3, measure 5, stave 2, voice 1, unit 2: the duration (0.43)
 line 3, measure 5, stave 2, voice 1, unit 3: the duration (0.49)
 line 3, measure 6, stave 1, voice 1, unit 3: rests of 1/2 of a quarter were added to fill the measure
@@ -256,13 +256,12 @@ measure
 stave
 1/16 f4, is crushed grace, with stem up
 1/16 e4, is grace, with stem up
-1/16 rest
 1/4 chord, with stem up
 e4, b4
 
 1/16 d4, is grace, with stem up
 1/32 e4, is grace, with stem up
-1/16 rest
+1/8 rest
 stave
 1/16 a2, beamed with next, with stem down
 1/16 e3, beamed with next, with stem down
@@ -566,7 +565,7 @@ slur in line 2, in measure 6, on stave 2 from unit 1 to unit 2
 
 slur in line 3
 starts at unit 2 in measure 4 on stave 1
-finishes at unit 4 in measure 5 on stave 1
+finishes at unit 3 in measure 5 on stave 1
 
 slur in line 3, in measure 4, on stave 2 from unit 2 to unit 5
 

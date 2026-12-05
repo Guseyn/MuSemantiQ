@@ -58,6 +58,10 @@ export default function createUnit (event, stemDirection) {
   if (articulationParams.length > 0) {
     unit.articulationParams = articulationParams
   }
+  // a note centred in its measure (`separateCentredNotes`), drawn there again
+  if (event.centred) {
+    unit.isFullMeasure = true
+  }
   if (event.arpeggiate && event.notes.length > 1) {
     unit.arpeggiated = {}
   }

@@ -9,13 +9,16 @@ Sheet music recognition (OMR) reads a picture of **printed** music and writes it
 It reads the music:
 
 - notes, rests and chords, with their durations, dots and tuplets;
-- clefs, key signatures and time signatures, and where they change;
+- clefs, key signatures and time signatures, and where they change, inside a measure too; treble clefs with an 8 or a 15 above or below;
 - bar lines, repeats and voltas;
 - ties, slurs, hairpins, octave signs and pedal marks;
-- articulations, dynamics, grace notes and arpeggios;
+- articulations, dynamics, grace notes (also when they are told apart only by their size) and arpeggios;
+- a note centred in its measure, over another voice's notes;
 - several voices on a stave, several staves of a part, and the braces and brackets that join them;
 - chords printed across two staves with one stem, written as one chord with the notes of the other stave `on next stave` or `on previous stave`, and chords with a second in them, whose heads sit on both sides of the stem;
-- beamed groups that cross to the other stave, each note on the stave it's printed on, with its value and in its time. The group is written as two, one on each stave, and a very long beam (a whole measure of sixteenths, say) isn't found at all.
+- beamed groups that cross to the other stave, each note on the stave it's printed on, with its value and in its time, written as one group with the other stave's notes `on next stave` or `on previous stave`. The notes at the ends of such a beam can be left out of the group, and a very long beam (a whole measure of sixteenths, say) isn't found at all.
+
+It doesn't read a third or a fourth voice on a stave yet: they are folded into the second. Similes, a chord repeated by a sign, and notes in parentheses aren't read either: on the pages MSQ draws, the detector doesn't find their signs.
 
 And it reads the printed words:
 

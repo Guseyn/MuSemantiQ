@@ -21,7 +21,8 @@
  * on each side of the stem were read as two notes one after the other
  * (`reading.splitChords`), is written as one (`joinSplitChords`). The notes of
  * a beamed group across two staves (`reading.crossStaveBeams`) follow each
- * other in time (`alignCrossStaveBeams`).
+ * other in time (`alignCrossStaveBeams`), and the group is written as one, in
+ * the voice of its first note (`mergeCrossStaveBeams`).
  *
  * It never throws on a reading: what does not fit is repaired where it is and
  * recorded. Returns `{ pageSchema, comments, repairs }`; `comments` are the
@@ -43,21 +44,24 @@ import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfiden
 import parseFraction from '#msq/omr/fraction/parseFraction.js'
 import joinCrossStaveChords from '#msq/omr/pageSchema/joinCrossStaveChords.js'
 import joinSplitChords from '#msq/omr/pageSchema/joinSplitChords.js'
+import dropGraceGaps from '#msq/omr/pageSchema/dropGraceGaps.js'
+import separateCentredNotes from '#msq/omr/pageSchema/separateCentredNotes.js'
 import alignCrossStaveBeams from '#msq/omr/pageSchema/alignCrossStaveBeams.js'
+import mergeCrossStaveBeams from '#msq/omr/pageSchema/mergeCrossStaveBeams.js'
 
 // a count read by OCR with less confidence than this is listed to check
 const DOUBTFUL_COUNT = 0.8
 const CLOSING_BAR_LINE_NAMES = { double: 'doubleBarLine', final: 'boldDoubleBarLine', dashed: 'dottedBarLine', dotted: 'dottedBarLine' }
 
 export default function buildPageSchemaFromReading (givenReading, { confidenceCommentThreshold = 0.6 } = {}) {
-  // a chord read as two, one on each stave or one after the other, is joined
-  // into one; on a copy, so the reading given stays as it was read
-  const changes = [ 'splitChords', 'crossStaveChords', 'crossStaveBeams' ].some((field) => givenReading[field] && givenReading[field].length > 0)
-  const reading = changes
-    ? structuredClone(givenReading)
-    : givenReading
+  // what was read as two is made one, a centred note gets a voice of its own,
+  // and so on: on a copy, so the reading given stays as it was read
+  const reading = structuredClone(givenReading)
   joinSplitChords(reading)
+  separateCentredNotes(reading)
+  dropGraceGaps(reading)
   alignCrossStaveBeams(reading)
+  mergeCrossStaveBeams(reading)
   const joinedChords = joinCrossStaveChords(reading)
   const context = {
     unitOfEvent: new Map(),
@@ -112,6 +116,12 @@ export default function buildPageSchemaFromReading (givenReading, { confidenceCo
           }
         }
         carriedKey = first.key
+      }
+      // a key changed inside the measure (written before its unit, by
+      // applyDirections) is the key the next measure starts in
+      const keyChanges = (first.directions || []).filter((direction) => direction.kind === 'key')
+      if (keyChanges.length > 0) {
+        carriedKey = keyChanges[keyChanges.length - 1].key
       }
       if (first.time !== 'other' && (first.time !== carriedTime || (first.timeShown && measureIndex === 0))) {
         const [ numerator, denominator ] = first.time.split('/')
