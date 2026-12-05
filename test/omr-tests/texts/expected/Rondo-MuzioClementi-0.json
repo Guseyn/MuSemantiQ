@@ -16,7 +16,18 @@
     "size": 2.1
   },
   "instruments": [],
-  "tempos": [],
+  "tempos": [
+    {
+      "measure": 0,
+      "text": "",
+      "metronome": {
+        "note": "eighth",
+        "dotted": false,
+        "perMinute": 168
+      },
+      "confidence": 0.84
+    }
+  ],
   "labels": [],
   "lyrics": [],
   "pedals": [],

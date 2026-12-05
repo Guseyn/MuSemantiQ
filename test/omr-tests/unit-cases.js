@@ -588,6 +588,17 @@ const UNIT_CASES = [
     applyDirections({ clef: 'G2', key: 1, directions }, {}, { unitOfEvent: new Map([ [ 2, { unit: same, voiceUnits: [ same ] } ] ]) })
     assert.strictEqual(same.keySignatureBefore, undefined)
   } ],
+  [ 'a-dynamic-goes-on-the-nearest-note-that-has-none', () => {
+    const stave = { voices: [ { events: [ { id: 0, kind: 'note', x: 10 }, { id: 1, kind: 'note', x: 50 }, { id: 2, kind: 'rest', x: 90 } ] } ] }
+    // "p" over the first note; "f" and "sf" both nearest the second, between it and the rest
+    const directions = createDirections({ dirs: [ [ 64, 'dyn', 'sf', true ], [ 8, 'dyn', 'p', false ], [ 58, 'dyn', 'f', true ] ], voices: [] }, stave)
+    assert.deepStrictEqual(directions.map(({ value, atEvent }) => [ value, atEvent ]), [ [ 'p', 0 ], [ 'f', 1 ], [ 'sf', 2 ] ])
+    // the page's first event has id 0: its dynamic is kept
+    const units = [ {}, {}, {} ]
+    applyDirections({ clef: 'G2', key: 0, directions }, {}, { unitOfEvent: new Map(units.map((unit, id) => [ id, { unit, voiceUnits: units } ])) })
+    assert.deepStrictEqual(units.map((unit) => unit.articulationParams[0].textValue), [ 'p', 'f', 'sf' ])
+    assert.strictEqual(units[0].articulationParams[0].direction, 'up')
+  } ],
   [ 'treble-clefs-with-an-8-or-a-15-the-detector-missed', () => {
     // one stave, sp 15, lines from 100 to 160, three clefs 20 px wide
     const image = createGrayscaleImage(240, 260)

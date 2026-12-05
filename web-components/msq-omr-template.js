@@ -14,8 +14,8 @@ const VIEWS = [ 'picture', 'msq', 'both' ]
  *
  * Three views, as tabs, each the whole width: the picture, the MSQ, and both
  * side by side. The picture is the one at data-src, or one chosen or dropped on
- * it: an image, or a PDF (all of its pages are read, into one text). It is read
- * when the button says so, not on load: that takes seconds, and the models it
+ * it: an image, or a PDF (all of its pages are read, each into an editor of
+ * its own). It is read when the button says so, not on load: that takes seconds, and the models it
  * needs are tens of megabytes. While it reads, a card in the middle shows how
  * far along it is and can cancel it; then the MSQ view opens.
  *
@@ -224,7 +224,10 @@ class MuSemantiQOMR extends MSQTemplateElement {
         return
       }
       this.#say(view, readingSummary(reply, (performance.now() - startedAt) / 1000))
-      this.#showMsq(view, await this.#fitted(reply.msqText, fontSourcesReference), fontSourcesReference)
+      // a text of its own for each page, with its own sizes, in an editor of its own
+      const pageTexts = reply.pages && reply.pages.length > 1 ? reply.pages.map((page) => page.msqText) : [ reply.msqText ]
+      const fitted = await Promise.all(pageTexts.map((msqText) => this.#fitted(msqText, fontSourcesReference)))
+      this.#showMsq(view, fitted, fontSourcesReference)
     } catch (error) {
       this.#say(view, `It could not be read: ${error.message}`)
     } finally {
@@ -258,24 +261,38 @@ class MuSemantiQOMR extends MSQTemplateElement {
   }
 
   /*
-    A new editor each time: an editor renders once, from the text it starts
-    with. The MSQ view is opened first, so the editor is laid out while it can
-    be seen: it measures itself as it renders.
+    New editors each time: an editor renders once, from the text it starts
+    with. The MSQ view is opened first, so the editors are laid out while they
+    can be seen: an editor measures itself as it renders. One editor for each
+    page, under "Page 2 of 3", named "<file name>-page-2" when the element has
+    a file name.
   */
-  #showMsq(view, msqText, fontSourcesReference) {
+  #showMsq(view, pageTexts, fontSourcesReference) {
     view.tabs.forEach((tab) => {
       tab.disabled = false
     })
     this.#showView(view, 'msq')
-    const holder = document.createElement('div')
-    holder.innerHTML = /*html*/`<template is="msq-editor" data-font-sources="${escapedHtml(fontSourcesReference)}"></template>`
-    const editor = holder.firstElementChild
     const fileName = this.getAttribute('data-file-name')
-    if (fileName) {
-      editor.setAttribute('data-file-name', fileName)
-    }
-    editor.content.textContent = msqText
-    view.host.replaceChildren(holder)
+    const several = pageTexts.length > 1
+    const holders = pageTexts.map((msqText, index) => {
+      const holder = document.createElement(several ? 'section' : 'div')
+      const label = several ? `Page ${index + 1} of ${pageTexts.length}` : ''
+      holder.innerHTML = /*html*/`
+        ${several ? `<p data-omr-page-label><strong>${label}</strong></p>` : ''}
+        <template is="msq-editor" data-font-sources="${escapedHtml(fontSourcesReference)}"></template>
+      `
+      if (several) {
+        holder.setAttribute('data-omr-page', '')
+        holder.setAttribute('aria-label', label)
+      }
+      const editor = holder.querySelector('template')
+      if (fileName) {
+        editor.setAttribute('data-file-name', several ? `${fileName}-page-${index + 1}` : fileName)
+      }
+      editor.content.textContent = msqText
+      return holder
+    })
+    view.host.replaceChildren(...holders)
   }
 }
 

@@ -67,7 +67,7 @@ data-omr-model-config-src="/js/omr-model-config.json"
 <details is="e-details">
 <summary>Purpose</summary>
 
-Reads a picture of printed music into MSQ, and shows the MSQ in a `<template is="msq-editor">`, so you can compare it with the picture and correct what it read wrong. The picture is an image or a PDF, all of whose pages are read into one text. It's read when you press the button, not when the page loads, because that takes seconds.
+Reads a picture of printed music into MSQ, and shows the MSQ in a `<template is="msq-editor">`, so you can compare it with the picture and correct what it read wrong. The picture is an image or a PDF, all of whose pages are read. Each page gets an editor of its own, under *Page 2 of 3* and so on, with its own sizes; with `data-file-name="sonata"`, page 2's editor downloads as `sonata-page-2`. It's read when you press the button, not when the page loads, because that takes seconds.
 
 It has to be inside a `<template is="msq-omr-models-loader">`, for the models, and inside a `<template is="msq-font-loader">`, for the editor's fonts.
 

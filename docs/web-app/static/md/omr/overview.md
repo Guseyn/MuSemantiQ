@@ -12,7 +12,7 @@ It reads the music:
 - clefs, key signatures and time signatures, and where they change, inside a measure too; treble clefs with an 8 or a 15 above or below;
 - bar lines, repeats and voltas;
 - ties, slurs, hairpins, octave signs and pedal marks;
-- articulations, dynamics, grace notes (also when they are told apart only by their size) and arpeggios;
+- articulations, dynamics (each on the note nearest to it, even when it isn't printed right under one), grace notes (also when they are told apart only by their size) and arpeggios;
 - a note centred in its measure, over another voice's notes;
 - several voices on a stave, several staves of a part, and the braces and brackets that join them;
 - chords printed across two staves with one stem, written as one chord with the notes of the other stave `on next stave` or `on previous stave`, and chords with a second in them, whose heads sit on both sides of the stem;

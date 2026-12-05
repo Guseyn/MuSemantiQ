@@ -256,7 +256,9 @@ left out of a system to save room).
 `value` of a dynamic is one of `p pp ppp pppp ppppp mp mf f ff fff ffff fffff
 fp fz sf sfz sffz sfp sfpp rf rfz pf`. The reader places these by their x
 position; `createReading` attaches each to the event nearest to it in the
-same stave, so the mapper never deals in pixels.
+same stave, wherever it is printed, so the mapper never deals in pixels. An
+event holds one dynamic: of two nearest the same event, the second (left to
+right) goes on the nearest event that has none yet.
 
 ### Span (something that runs from one event to another)
 

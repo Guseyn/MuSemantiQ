@@ -171,6 +171,38 @@ const TEXT_CASES = [
     )
     assert.deepStrictEqual(readMetronomeMarks(image, [ { text: 'dolce', confidence: 0.9, box: [ 10, 35, 70, 60 ] } ], 10, textReader), [], 'no "=" and no number: not a mark')
   } ],
+  [ 'a-metronome-mark-on-a-small-page', () => {
+    // "♪ = 168" with the "=" blurred into one block, and digits that reading
+    // them alone gives nothing for: the "=" and the number OCR read in the line
+    const width = 200
+    const image = { width, height: 60, data: new Uint8Array(width * 60).fill(240) }
+    const ink = (x0, y0, x1, y1) => {
+      for (let y = y0; y < y1; y++) {
+        image.data.fill(20, y * width + x0, y * width + x1)
+      }
+    }
+    // an eighth: a filled head, a stem up from its right side, a flag
+    ink(20, 36, 30, 42)
+    ink(28, 18, 30, 40)
+    for (let i = 0; i < 8; i++) {
+      ink(30 + Math.floor(i * 0.6), 18 + i, 32 + Math.floor(i * 0.6), 19 + i)
+    }
+    ink(42, 34, 48, 39) // the "=", one block
+    ink(54, 30, 57, 42) // "1"
+    ink(60, 30, 75, 42) // "68", touching
+    // a note of the music below, not a digit
+    ink(60, 52, 68, 58)
+    const words = [
+      { text: 'J', confidence: 0.8, box: [ 20, 18, 33, 42 ] },
+      { text: '=', confidence: 0.84, box: [ 42, 34, 48, 39 ] },
+      { text: '168', confidence: 0.84, box: [ 54, 30, 75, 42 ] }
+    ]
+    const textReader = { readWords: () => [] }
+    assert.deepStrictEqual(
+      readMetronomeMarks(image, words, 5, textReader).map(({ note, perMinute, confidence }) => [ note, perMinute, confidence ]),
+      [ [ 'eighth', 168, 0.84 ] ]
+    )
+  } ],
   [ 'ped-read-as-a-word-is-a-pedal', () => {
     // "Ped." under the lower stave at its second note, released after its fourth
     const texts = placeTextOfPage([ [ word('Ped.', [ 240, 360, 280, 375 ]) ], [ word('*', [ 455, 360, 465, 375 ]) ] ], LAYOUT, READING, PLACED)

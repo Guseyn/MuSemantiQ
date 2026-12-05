@@ -128,6 +128,11 @@ export default /*css*/`
   div[data-result-pane] {
     min-width: 0;
   }
+  /* a page of several: its label over its editor, a gap before the next page */
+  div[data-result-pane] ::slotted(section[data-omr-page]) {
+    display: block;
+    margin-bottom: 2em;
+  }
   /* The picture alone is as wide as reads well, in the middle; beside the
      editor, it keeps its place while the score scrolls past */
   div[data-views][data-view="picture"] div[data-picture] {

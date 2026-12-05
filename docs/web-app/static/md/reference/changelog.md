@@ -14,6 +14,9 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- `<template is="msq-omr">` shows a picture of several pages (a PDF) in an editor for each page, under *Page 1 of 3* and so on, each with its own sizes, instead of all the pages in one editor.
+- Sheet music recognition reads metronome marks on small pages, where the "=" blurs into one blot and the digits touch: the "=" and the number OCR read stand in (the Rondo's *♪ = 168*).
+- Sheet music recognition keeps a dynamic on the first note of a page; it was left out. Of two dynamics nearest the same note, the second goes on the nearest note without one, instead of being left out.
 - The 28m detector is measured: 8 to 9 times slower than 2m, and not better on the whole (Rondo photos 7.0 % against 4.8 %, generated pages 8.8 % against 9.5 %); see [How Well It Reads](/docs/omr/accuracy).
 - The MSQ that sheet music recognition writes starts with `background color is white`, so the page is drawn white, like paper (`backgroundColor: null` leaves it out).
 - Sheet music recognition reads measure numbers as measure numbers (`measure numbers for first measures`, or `for all measures`, above or below), not as text; a page numbered from another measure than 1 is listed with the places to check. Digits over the notes one by one are fingerings, written `with text "3" above` on their notes, and a tuplet the reader made of fingered notes is plain notes again. A "Ped." read as a word, where the symbol detector missed the sign, is a pedal.
