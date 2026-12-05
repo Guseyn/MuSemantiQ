@@ -24,6 +24,8 @@ import repairBeamGroups from '#msq/omr/pageSchema/repairBeamGroups.js'
 import splitIntoTupletRests from '#msq/omr/pageSchema/splitIntoTupletRests.js'
 import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import calculateVoiceParams from '#msq/omr/pageSchema/calculateVoiceParams.js'
+import findCrossStaveChords from '#msq/omr/reading/findCrossStaveChords.js'
+import createGrayscaleImage from '#msq/omr/input/createGrayscaleImage.js'
 import calculateInstrumentLines from '#msq/omr/pageSchema/calculateInstrumentLines.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import describeQuarters from '#msq/omr/pageSchema/describeQuarters.js'
@@ -224,6 +226,40 @@ const UNIT_CASES = [
       [ 1 / 4, true, 3.5 ], [ 1 / 4, false, null ], [ 1 / 4, true, 3.5 ]
     ])
     assert.deepStrictEqual(context.repairs.map((repair) => repair.kind), [ 'padded' ])
+  } ],
+  [ 'chords-across-two-staves-found-by-their-stem', () => {
+    // two staves of one part, 10 px apart from line to line; three chords
+    // read as two halves each: at x 100 a stem crosses the gap, at x 200 it
+    // doesn't, and at x 300 the only line across is a bar line
+    const image = createGrayscaleImage(400, 300)
+    image.data.fill(255)
+    const line = (x, from, to) => {
+      for (let y = from; y <= to; y++) {
+        image.data[y * 400 + x] = 0
+      }
+    }
+    line(106, 40, 190)
+    line(206, 40, 90)
+    line(300, 50, 190)
+    const rd = {
+      layout: {
+        sp: 10,
+        staves: [ { system: 0, x0: 20, x1: 380, y0: 50, y1: 90 }, { system: 0, x0: 20, x1: 380, y0: 150, y1: 190 } ],
+        syms: [ { i: 0, staff: 0, cx: 300 } ]
+      },
+      tok: new Map([ [ 0, { cls: { v: 'barLine_single' } } ] ])
+    }
+    const half = (id, x) => ({ id, kind: 'note', type: 'quarter', dots: 0, onset: '0', grace: null, x })
+    const reading = { measures: [ { staves: [ { voices: [ { events: [ half(1, 100), half(3, 200), half(5, 298) ] } ] }, { voices: [ { events: [ half(2, 101), half(4, 200), half(6, 298) ] } ] } ] } ] }
+    const placed = {
+      events: [ 1, 3, 5 ].map((id, index) => ({ id, measure: 0, stave: 0, staff: 0, x: [ 100, 200, 298 ][index] }))
+        .concat([ 2, 4, 6 ].map((id, index) => ({ id, measure: 0, stave: 1, staff: 1, x: [ 101, 200, 298 ][index] }))),
+      staveOfStaff: new Map([ [ 0, { stave: 0, part: 0 } ], [ 1, { stave: 1, part: 0 } ] ])
+    }
+    assert.deepStrictEqual(findCrossStaveChords(image, rd, reading, placed), [ { upper: 1, lower: 2 } ])
+    // staves of two parts are never joined
+    placed.staveOfStaff.set(1, { stave: 1, part: 1 })
+    assert.deepStrictEqual(findCrossStaveChords(image, rd, reading, placed), [])
   } ],
   [ 'page-styles-from-the-picture', () => {
     const stave = (system, y0) => ({ system, x0: 50, x1: 550, y0, y1: y0 + 40 })

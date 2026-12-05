@@ -23,9 +23,9 @@ With the 2m detector, on one thread of a laptop:
 
 | Set | Pages | Note error | Pitch error | MSQ that parses | Seconds a page |
 | --- | --- | --- | --- | --- | --- |
-| rondo (photos) | 3 | **7.6 %** | 5.7 % | 3 of 3 | 9.3 |
-| generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.3 |
-| generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.6 |
+| rondo (photos) | 3 | **4.9 %** | 4.0 % | 3 of 3 | 9.3 |
+| generated | 24 | **10.2 %** | 8.8 % | 24 of 24 | 2.3 |
+| generated-scan | 24 | **27.3 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
 | generated-text | 10 | **2.5 %** | 1.9 % | 10 of 10 | 2.7 |
 
@@ -35,21 +35,21 @@ And the printed words:
 
 | Set | Words printed | Words found | Words right |
 | --- | --- | --- | --- |
-| rondo (photos) | 16 | **37.5 %** | 100 % |
+| rondo (photos) | 16 | **43.8 %** | 100 % |
 | generated (the one page with words) | 7 | **85.7 %** | 100 % |
 | generated-text | 76 | **71.1 %** | 88.5 % |
 
-On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line and the composer are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
+On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line, the composer and his years are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
 
 Metronome marks are read whole: on a page of six, with a quarter, a half, a dotted quarter, an eighth, a whole and a sixteenth, with a tempo word and without, all 22 words and notes are read, in their measures, clean and scanned. One page of the set reads badly on purpose, and pulls its numbers down: `expression-metronome-mark`, MSQ's showcase of every note symbol a tempo mark can draw, in lists like *1 dotted, 1/2 with dot, …* with no "=". It is not a mark a score prints, so only 3 of its 18 words are read, and 5 bits of its lists are read as text labels. Without it, the set reads 51 of 58 printed words, 88 %.
 
 The number over a rest of several measures is read too, on its own: the three on the drawn pages (4, 8 and 12) are all read, clean and scanned. A rest of N measures counts as N measures in the note error rate, so a count read wrong moves every note after it.
 
-As you can see, a real page of piano music reads well: about one note in thirteen needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
+As you can see, a real page of piano music reads well: about one note in twenty needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
 
 ## 3. Straightening and Light
 
-The two `preprocess` steps were measured one at a time:
+The two `preprocess` steps were measured one at a time, before recognition filled every voice with rests and made the beams agree, so the column without them is a little worse than the results above; what each step does is the same:
 
 | Set | none | `orientation` | `illumination` | both |
 | --- | --- | --- | --- | --- |
