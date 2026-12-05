@@ -13,7 +13,7 @@
     "node": "v24.19.0",
     "cpu": "Apple M2",
     "threads": 1,
-    "peakMemoryMegabytes": 996
+    "peakMemoryMegabytes": 892
   },
   "sets": {
     "rondo": {
@@ -1242,17 +1242,17 @@
     },
     "generated-text": {
       "total": {
-        "pages": 6,
-        "printedNotes": 83,
-        "noteErrorRate": 0.01098901098901099,
-        "pitchErrorRate": 0.012048192771084338,
-        "valid": 6,
-        "parsedWithoutErrors": 6,
+        "pages": 8,
+        "printedNotes": 107,
+        "noteErrorRate": 0.006993006993006993,
+        "pitchErrorRate": 0.009345794392523364,
+        "valid": 8,
+        "parsedWithoutErrors": 8,
         "repairs": 4,
         "printedWords": 32,
         "wordsFound": 0.84375,
         "wordsRight": 0.9642857142857143,
-        "secondsPerPage": 3.455666666666667
+        "secondsPerPage": 3.199375
       },
       "pages": [
         {
@@ -1270,12 +1270,13 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 7617,
+          "milliseconds": 7979,
           "timings": {
-            "decode": 100,
+            "decode": 121,
             "preprocess": 0,
-            "recognize": 7512,
-            "msq": 4
+            "recognize": 7193,
+            "text": 657,
+            "msq": 8
           }
         },
         {
@@ -1293,11 +1294,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1528,
+          "milliseconds": 1595,
           "timings": {
-            "decode": 18,
+            "decode": 28,
             "preprocess": 0,
-            "recognize": 1507,
+            "recognize": 1475,
+            "text": 89,
             "msq": 3
           }
         },
@@ -1316,11 +1318,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1558,
+          "milliseconds": 1572,
           "timings": {
-            "decode": 21,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1535,
+            "recognize": 1431,
+            "text": 116,
             "msq": 2
           }
         },
@@ -1339,11 +1342,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1531,
+          "milliseconds": 1667,
           "timings": {
-            "decode": 18,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1509,
+            "recognize": 1537,
+            "text": 105,
             "msq": 3
           }
         },
@@ -1362,11 +1366,12 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 6986,
+          "milliseconds": 7130,
           "timings": {
-            "decode": 73,
+            "decode": 83,
             "preprocess": 0,
-            "recognize": 6908,
+            "recognize": 6667,
+            "text": 375,
             "msq": 4
           }
         },
@@ -1385,11 +1390,60 @@
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1514,
+          "milliseconds": 1541,
           "timings": {
-            "decode": 18,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 1493,
+            "recognize": 1425,
+            "text": 87,
+            "msq": 2
+          }
+        },
+        {
+          "name": "structure-measure-rests",
+          "printedNotes": 8,
+          "printedTokens": 18,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1516,
+          "timings": {
+            "decode": 22,
+            "preprocess": 0,
+            "recognize": 1421,
+            "text": 70,
+            "msq": 2
+          }
+        },
+        {
+          "name": "structure-measure-rest-forms",
+          "printedNotes": 16,
+          "printedTokens": 34,
+          "readNotes": 16,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 2595,
+          "timings": {
+            "decode": 38,
+            "preprocess": 0,
+            "recognize": 2377,
+            "text": 176,
             "msq": 3
           }
         }

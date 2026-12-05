@@ -517,7 +517,20 @@ Everything is on the `feature/omr` branch, one commit per milestone.
     check on the three pages when Tesseract is there (`texts/expected/`).
   - **Browser**: checked in headless Chrome through the worker (`omr.setup` with
     `/omr-model/`): title, instrument titles and lyrics read, as in Node.
-  - **Not done**: lyrics after verse 1, metronome marks, multi-rest counts, languages
+  - **Multi-rest counts (after M10)**: `readMultiRestCounts` crops the area above each
+    detected `multiRest` (±4 sp, 4 sp high), makes it black and white, and reads it as one
+    line of digits (`readWords(image, { digits: true })`: page segmentation 7, a digit
+    whitelist). Findings:
+    - the detector's `multiRest` box covers the number, so erasing it for the page OCR
+      erased the count: `multiRest` is no longer erased (the bar is in the stave band);
+    - sparse mode on the page misses a lone digit; in a crop on gray paper Tesseract still
+      read nothing for "4" (0.49 at best), and 0.97 once the crop is black and white;
+    - a count under 0.8 is listed with the places to check.
+    - Benchmark: `structure-measure-rests` (8) and `structure-measure-rest-forms` (4, 12,
+      two staves) added to generated-text; all three counts read, also on the scans; the
+      benchmark now counts a rest of N measures as N bars, so a wrong count costs every
+      note after it (a "3" for "8" costs 28 %).
+  - **Not done**: lyrics after verse 1, metronome marks, languages
     other than English (only `eng.traineddata` is fetched).
 
 - **M9 done.**

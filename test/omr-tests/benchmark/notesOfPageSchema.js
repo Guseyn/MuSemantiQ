@@ -121,8 +121,13 @@ export default function notesOfPageSchema (pageSchema, midiSettings = {}) {
         }
       })
     }
-    measureStarts.push(start)
-    start += longest * 4
+    // a rest of several measures is that many measures: a count read wrong
+    // moves every note after it
+    const count = measure.isMeasureRest ? Math.max(1, Number(measure.multiMeasureRestCount) || 1) : 1
+    for (let bar = 0; bar < count; bar++) {
+      measureStarts.push(start)
+      start += longest * 4
+    }
   })
 
   const midi = new Midi(generateMidi(page, [ midiSettings ]).data)

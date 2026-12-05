@@ -67,9 +67,9 @@ It reads every page of four sets, in `test/omr-tests/benchmark/`:
 | `rondo` | three phone photos of a printed Clementi Rondo, with pencil marks on it | a MIDI of the piece, by measure (`rondo/manifest.json`) |
 | `generated` | 24 visual tests, drawn by MSQ itself | their MSQ |
 | `generated-scan` | the same pages, turned by 1°, blurred, grainy and saved as JPEG | their MSQ |
-| `generated-text` | 6 visual tests with printed words: titles, instrument titles, tempo marks, lyrics | their MSQ |
+| `generated-text` | 8 visual tests with printed words: titles, instrument titles, tempo marks, lyrics, and the counts of rests of several measures | their MSQ |
 
-Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
+Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. A rest of several measures counts as that many measures. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
 
 The printed words are measured too: **words found** is how many of the printed words were read as the same word, in the same role (a title, a lyric, a tempo mark, an instrument title or a label), and **words right** is how many of the words read are such words. For the Rondo photos, the words printed are written down by hand in `rondo/texts.json`.
 

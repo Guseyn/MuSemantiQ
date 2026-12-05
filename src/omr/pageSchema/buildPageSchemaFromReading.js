@@ -34,6 +34,8 @@ import applyTexts from '#msq/omr/pageSchema/applyTexts.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import parseFraction from '#msq/omr/fraction/parseFraction.js'
 
+// a count read by OCR with less confidence than this is listed to check
+const DOUBTFUL_COUNT = 0.8
 const CLOSING_BAR_LINE_NAMES = { double: 'doubleBarLine', final: 'boldDoubleBarLine', dashed: 'dottedBarLine', dotted: 'dottedBarLine' }
 
 export default function buildPageSchemaFromReading (reading, { confidenceCommentThreshold = 0.6 } = {}) {
@@ -114,9 +116,12 @@ export default function buildPageSchemaFromReading (reading, { confidenceComment
     if (isWholeRest) {
       params.isMeasureRest = true
       if (present.some((stave) => stave.multiRest)) {
-        const count = present.map((stave) => stave.multiRest && stave.multiRest.count).find(Boolean)
-        if (count) {
-          params.multiMeasureRestCount = `${count}`
+        const multiRest = present.map((stave) => stave.multiRest).find((rest) => rest && rest.count)
+        if (multiRest) {
+          params.multiMeasureRestCount = `${multiRest.count}`
+          if (typeof multiRest.confidence === 'number' && multiRest.confidence < DOUBTFUL_COUNT) {
+            context.repairs.push({ ...where, kind: 'multiRestCount', text: `a rest of ${multiRest.count} measures: the number was read with some doubt (${multiRest.confidence.toFixed(2)})` })
+          }
         } else {
           context.repairs.push({ ...where, kind: 'multiRestCount', text: 'a rest of several measures: how many was not read, so it is written as one' })
         }

@@ -3,7 +3,7 @@ omr: check these places
 line 1: the right subtitle “A. ”Anon” Composer” was read with some doubt (0.71)
 line 1, measure 1, stave 1, voice 1, unit 3: the syllable “a” was read with some doubt (0.70)
 line 1, measure 2, stave 1, voice 1, unit 2: the text “cresc.” was read with some doubt (0.75)
-line 2, measure 3: a rest of several measures: how many was not read, so it is written as one
+line 2, measure 3: a rest of 3 measures: the number was read with some doubt (0.66)
 "
 title is "Sonatina"
 subtitle is "in C"
@@ -57,6 +57,7 @@ stave
 
 measure
 with measure rest
+with multi measure rest 3 times
 stave
 
 new line

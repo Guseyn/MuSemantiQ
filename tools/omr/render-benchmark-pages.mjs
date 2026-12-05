@@ -81,7 +81,9 @@ const TEXT_TESTS = [
   'layout-lyrics-verses',
   'expression-tempo',
   'layout-instrument-titles',
-  'expression-pedal-text-and-corrections'
+  'expression-pedal-text-and-corrections',
+  'structure-measure-rests',
+  'structure-measure-rest-forms'
 ]
 
 function chromePathFromArgs (args) {

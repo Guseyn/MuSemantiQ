@@ -27,7 +27,7 @@ Status in the last column:
 | `note` | `whole half quarter eighth 16th 32nd 64th 128th 256 512 breve long x` | yes | `event.kind: 'note'`, `type` | `unitDuration` 4 … 1/256 | yes; `512` no (MSQ stops at 1/256); `x` (unreadable head) is read as the duration the model settles on |
 | `rest` | `whole half quarter eighth 16th 32nd 64th 128th breve long x` | yes | `kind: 'rest'` | rest of that duration | yes |
 | `mRest` | `measure` | yes | `kind: 'measureRest'`, `measureRest` | `with measure rest` | yes |
-| `multiRest` | `multiRest` | yes, count no | `multiRest` | `with multi measure rest N times` | near: the count is text, so it is 1 until OCR comes |
+| `multiRest` | `multiRest` | yes, count by OCR | `multiRest` | `with multi measure rest N times` | the count is read by OCR above the rest; without OCR, or unread, it is 1, with a comment |
 | `mRpt` | `mRpt` | yes | `repeatsPrevious`, `copied` events | `with simile of previous measure` | yes |
 | `multiRpt` | `multiRpt` | yes | `repeatsPrevious` | `with simile of two previous measures` | near: upstream reads it as repeating one measure |
 | `dots` | `1 2 3 4` | yes | `dots` | `dotted`, `with N dots` | yes |
@@ -82,9 +82,10 @@ attributes too, and map to `with stem up/down` and to MSQ voices.
 None of the 270 classes is text. Titles, tempo words, lyrics, instrument names
 and words by the notes are read by OCR instead, tesseract, in `src/omr/text/`,
 into the reading's `texts` (see `readingShape.md`). Still not read: lyrics after
-the first verse, metronome marks, the count of a multi-measure rest. Fingering
+the first verse, metronome marks. The count of a multi-measure rest is read by
+OCR too, apart: digits only, in the area above each rest. Fingering
 digits read as tuplet numbers are dropped before the reader (MusicOCR's
-fingering filter), and OCR leaves out digits on purpose.
+fingering filter), and OCR leaves out digits anywhere else on purpose.
 
 ## Where to change this
 
