@@ -14,6 +14,8 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- The CLI asks its questions for sheet music recognition too: `msq omr` with no pictures, in a terminal, or **MSQ, from pictures of sheet music** among `msq`'s own questions. See [CLI](/docs/examples/cli).
+- Sheet music recognition takes a row of three digits or more over the notes of a sequence, one by one or over every other note, as fingerings, not as a tuplet over each note (`fingeringRows`). The Rondo's *5 · 4 · 3* over six sixteenths is no longer read as tuplets.
 - `<template is="msq-omr">` shows a picture of several pages (a PDF) in an editor for each page, under *Page 1 of 3* and so on, each with its own sizes, instead of all the pages in one editor.
 - Sheet music recognition reads metronome marks on small pages, where the "=" blurs into one blot and the digits touch: the "=" and the number OCR read stand in (the Rondo's *♪ = 168*).
 - Sheet music recognition keeps a dynamic on the first note of a page; it was left out. Of two dynamics nearest the same note, the second goes on the nearest note without one, instead of being left out.

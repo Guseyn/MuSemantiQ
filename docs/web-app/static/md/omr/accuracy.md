@@ -24,7 +24,7 @@ With the 2m detector, on one thread of a laptop:
 
 | Set | Pages | Note error | Pitch error | MSQ that parses | Seconds a page |
 | --- | --- | --- | --- | --- | --- |
-| rondo (photos) | 3 | **4.8 %** | 4.0 % | 3 of 3 | 9.2 |
+| rondo (photos) | 3 | **4.7 %** | 4.0 % | 3 of 3 | 9.1 |
 | generated | 24 | **9.5 %** | 8.5 % | 24 of 24 | 2.3 |
 | generated-scan | 24 | **27.3 %** | 22.8 % | 24 of 24 | 2.7 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |

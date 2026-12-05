@@ -6,7 +6,9 @@
  * (`createReading`), the contract the mapper turns into MSQ.
  *
  *   1. `detectPage`: the symbols, at the scale that puts the staff space at
- *      10.6 px; `dropFingerings` takes out fingering digits.
+ *      10.6 px; the fingering digits are taken out: those MusicOCR's
+ *      `fingeringDigits` finds, and (this app) rows of them over the notes of
+ *      a sequence that `fingeringRows` finds, unless `asUpstream`.
  *   2. `readRevised`: the front end (staves, systems, bars), then the evidence
  *      model over every symbol; again with the bar lines it shows were missed.
  *   3. `decodePageTree`: meter, rhythm, accidentals, voices, ties, slurs and
@@ -22,6 +24,10 @@
  * about the picture (its `image` name, for one). `onProgress({ stage, ratio })`
  * is called as it goes, and `checkpoint()`, when given, is awaited between the
  * steps: it may throw to stop.
+ *
+ * `asUpstream` reads the page as MusicOCR does, without what this app adds
+ * before the reader (the fingering rows): the tests compare that with
+ * MusicOCR's own reading.
  *
  * The networks run without giving the event loop a turn, so a worker sees no
  * message while they do; a checkpoint that waits for a timer lets it see one
@@ -39,8 +45,8 @@ import createReading from '#msq/omr/reading/createReading.js'
 import decodePageTree from '#msq/omr/reader/decodePageTree.js'
 import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
 import detectPage from '#msq/omr/detector/detectPage.js'
-import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import fingeringDigits from '#msq/omr/detector/fingeringDigits.js'
+import fingeringRows from '#msq/omr/detector/fingeringRows.js'
 import readRevised from '#msq/omr/evidence/readRevised.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import readTextOfPage from '#msq/omr/text/readTextOfPage.js'
@@ -51,12 +57,12 @@ import findNotesUnderFarBeams from '#msq/omr/reader/findNotesUnderFarBeams.js'
 import findClefOctaves from '#msq/omr/reader/findClefOctaves.js'
 import findGraceHeads from '#msq/omr/reader/findGraceHeads.js'
 
-export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint } = {}) {
+export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint, asUpstream = false } = {}) {
   await checkpoint?.()
   const detected = await detectPage(image.data, image.width, image.height, models, meta, { onProgress })
-  const detections = dropFingerings(detected.dets)
   // the digits taken out, read later as fingerings, text over their notes
-  const fingeringIndexes = fingeringDigits(detected.dets)
+  const fingeringIndexes = new Set([ ...fingeringDigits(detected.dets), ...(asUpstream ? [] : fingeringRows(detected.dets)) ])
+  const detections = detected.dets.filter((_, index) => !fingeringIndexes.has(index))
   const fingerings = detected.dets.filter((_, index) => fingeringIndexes.has(index))
   await checkpoint?.()
   onProgress?.({ stage: 'reading the page', ratio: 0.7 })

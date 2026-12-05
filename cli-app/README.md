@@ -23,6 +23,13 @@ Running `node cli-app/msq.js` directly works too, and avoids the `--`.
 or the text itself, which fonts, and where the output goes. Arrow keys move,
 Enter chooses, Tab completes paths, Ctrl-C cancels.
 
+Choosing *MSQ, from pictures of sheet music* there, or running `msq omr` with
+no pictures, asks about reading pictures instead: the picture or a folder of
+them (and more pages, one at a time), the detector (only when 28m was
+downloaded), whether the page is crooked, whether to read the words, which
+files, their name and where they go. The answers make the same options the
+flags do.
+
 **Flags.** Anything scriptable. Exit codes are meaningful, so failures are
 detectable, and output goes to stdout while problems go to stderr.
 
@@ -143,6 +150,8 @@ msq.js            entry point: picks a mode, maps errors to exit codes
 args.js           flag parsing
 help.js           --help and --version
 interactive.js    the five questions
+omr.js            msq omr: its flags, and the reading
+omr-interactive.js  msq omr's questions
 generate.js       the pipeline — the only place output is produced
 fonts.js          the built-in font config, and loading a custom one
 input.js          file, folder or text  ->  a list of pages

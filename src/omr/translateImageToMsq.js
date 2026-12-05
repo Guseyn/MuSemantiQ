@@ -22,6 +22,8 @@
  *   - `pageStyles`: false to leave out the sizes measured on the picture (the
  *     page line width, the space between staves and lines, the font sizes of
  *     the headings), which are written as styles at the top otherwise;
+ *   - `asUpstream`: read the page as MusicOCR does, without the steps this
+ *     app adds before the reader (see `readPageFromImage`); for tests;
  *   - `backgroundColor`: the page's colour, written as a style at the top
  *     ('white'; null leaves it out, for MSQ's own);
  *   - `fontSources`: what `setupFonts` gives, to make `page line width` as wide
@@ -84,6 +86,7 @@ export default async function translateImageToMsq (picture, options = {}) {
     meta: omrModels.meta,
     textReader: omrModels.textReader || null,
     source: { image: name },
+    asUpstream: Boolean(options.asUpstream),
     onProgress: ({ stage, ratio }) => step(stage, 0.05 + 0.9 * ratio),
     checkpoint: signal
       ? async () => {

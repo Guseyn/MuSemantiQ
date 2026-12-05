@@ -81,6 +81,12 @@ async function main() {
     ? await askForPlan()
     : await planFromOptions(options)
 
+  /* Reading pictures was chosen among the questions: its own questions follow. */
+  if (plan.omr) {
+    await runOmr([], { greet: false })
+    return
+  }
+
   if (!plan.quiet) {
     write(formatPlan({
       formats: plan.formats,
