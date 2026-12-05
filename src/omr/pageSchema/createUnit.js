@@ -22,7 +22,9 @@ export default function createUnit (event, stemDirection) {
         notes: event.notes.map((note, index) => ({
           noteName: note.step.toLowerCase(),
           octaveNumber: `${note.octave}`,
-          id: index
+          id: index,
+          // a note of a chord across two staves, drawn on the other one
+          ...(note.stave ? { stave: note.stave } : {})
         }))
       }
   unit.unitDuration = unitDurationOfType(event.type)

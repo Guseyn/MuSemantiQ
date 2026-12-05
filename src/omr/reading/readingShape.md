@@ -55,9 +55,17 @@ be checked against them.
   layout: {                                   // only when read from a picture
     staffSpace: 22.4,                         // between staff lines, in pixels
     staves: [ { system: 0, x0: 210, x1: 2290, y0: 610, y1: 700 } ]  // each stave's box, in pixels
-  }
+  },
+  crossStaveChords: [ { upper: 12, lower: 31 } ]  // only when read from a picture, and there are any
 }
 ```
+
+`crossStaveChords` are the chords printed across two staves of a part, with
+one stem: the reader reads each stave on its own, so such a chord is two
+events, one on each stave, and these are their ids. They are found on the
+picture (`findCrossStaveChords`): two notes at the same place and time on the
+two staves, and a line of ink from one stave to the other by them that is not
+a bar line. The mapper writes each as one chord (`joinCrossStaveChords`).
 
 `layout` is where the staves are on the picture, top to bottom, in its pixels:
 from it the mapper keeps the proportions of the page (`calculatePageStyles`):
@@ -310,5 +318,8 @@ listed in `classCoverage.md`:
 - glissandos, single-note and two-note tremolos;
 - quarter-tone and arrow accidentals;
 - tablature, and percussion beyond unpitched notes;
+- which stave a beamed group that crosses to the other stave belongs to: its
+  notes are on the staves they are printed on, and its long stems can be
+  taken for bar lines;
 - page and measure numbers, fingerings and handwriting. The rest of the printed words are in `texts`
   (above), when OCR ran.

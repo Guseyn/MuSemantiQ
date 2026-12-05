@@ -15,6 +15,10 @@
  * that line; at a line start it is plain `c major`, for each line. The brackets and braces are declared once, for each line, too.
  * Every note is written with its octave and only its printed accidental.
  *
+ * A chord printed across two staves (`reading.crossStaveChords`) is written as
+ * one, on one of them, with the notes of the other `on next stave` or `on
+ * previous stave` (`joinCrossStaveChords`).
+ *
  * It never throws on a reading: what does not fit is repaired where it is and
  * recorded. Returns `{ pageSchema, comments, repairs }`; `comments` are the
  * lines `collectLowConfidenceComments` makes, for the uncertain units under
@@ -33,12 +37,19 @@ import applyVoltas from '#msq/omr/pageSchema/applyVoltas.js'
 import applyTexts from '#msq/omr/pageSchema/applyTexts.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import parseFraction from '#msq/omr/fraction/parseFraction.js'
+import joinCrossStaveChords from '#msq/omr/pageSchema/joinCrossStaveChords.js'
 
 // a count read by OCR with less confidence than this is listed to check
 const DOUBTFUL_COUNT = 0.8
 const CLOSING_BAR_LINE_NAMES = { double: 'doubleBarLine', final: 'boldDoubleBarLine', dashed: 'dottedBarLine', dotted: 'dottedBarLine' }
 
-export default function buildPageSchemaFromReading (reading, { confidenceCommentThreshold = 0.6 } = {}) {
+export default function buildPageSchemaFromReading (givenReading, { confidenceCommentThreshold = 0.6 } = {}) {
+  // a chord read as two, one on each stave, is joined into one; on a copy, so
+  // the reading given stays as it was read
+  const reading = givenReading.crossStaveChords && givenReading.crossStaveChords.length > 0
+    ? structuredClone(givenReading)
+    : givenReading
+  const joinedChords = joinCrossStaveChords(reading)
   const context = {
     unitOfEvent: new Map(),
     eventOfNote: new Map(),
@@ -181,6 +192,12 @@ export default function buildPageSchemaFromReading (reading, { confidenceComment
       }
     })
   })
+  // a span that starts or ends on the half of a chord that was joined into the other
+  for (const [ gapId, chordId ] of joinedChords) {
+    if (context.unitOfEvent.has(chordId)) {
+      context.unitOfEvent.set(gapId, context.unitOfEvent.get(chordId))
+    }
+  }
   applySpans(reading, context)
   applyVoltas(reading, measuresParams, context.counters)
   const pageSchema = { measuresParams }

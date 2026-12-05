@@ -26,6 +26,9 @@
  * message while they do; a checkpoint that waits for a timer lets it see one
  * (a request to cancel, for one) between the steps.
  *
+ * The reading also gets what only the picture has: `layout`, where its staves
+ * are, and `crossStaveChords` (`findCrossStaveChords`), when there are any.
+ *
  * Returns `{ decoded, reading }`: the decoded page as JSON, and the reading.
  */
 
@@ -37,6 +40,8 @@ import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import readRevised from '#msq/omr/evidence/readRevised.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import readTextOfPage from '#msq/omr/text/readTextOfPage.js'
+import listPlacedEvents from '#msq/omr/text/listPlacedEvents.js'
+import findCrossStaveChords from '#msq/omr/reading/findCrossStaveChords.js'
 
 export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint } = {}) {
   await checkpoint?.()
@@ -66,6 +71,11 @@ export default async function readPageFromImage (image, { models, meta, textRead
     staves: rd.layout.staves
       .filter((stave) => stave.system >= 0)
       .map(({ system, x0, x1, y0, y1 }) => ({ system, x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1) }))
+  }
+  // chords across two staves, which the reader reads as one on each
+  const crossStaveChords = findCrossStaveChords(image, rd, reading, listPlacedEvents(reading, decoded))
+  if (crossStaveChords.length > 0) {
+    reading.crossStaveChords = crossStaveChords
   }
   let textMs = null
   if (textReader) {

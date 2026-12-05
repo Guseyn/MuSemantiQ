@@ -11,7 +11,8 @@
 
 export const normalizeWord = (word) => word.toLowerCase().replace(/^[.,:;!?()"'[\]]+|[.,:;!?()"'[\]]+$/g, '')
 
-const wordsOf = (kind, text) => String(text).split(/\s+/).map(normalizeWord).filter(Boolean).map((word) => ({ kind, word }))
+// "\n" (a backslash and an n) breaks a title or a subtitle into lines in MSQ
+const wordsOf = (kind, text) => String(text).split(/\s+|\\n/).map(normalizeWord).filter(Boolean).map((word) => ({ kind, word }))
 
 export default function textsOfPageSchema (pageSchema) {
   const texts = []

@@ -13,7 +13,8 @@ It reads the music:
 - bar lines, repeats and voltas;
 - ties, slurs, hairpins, octave signs and pedal marks;
 - articulations, dynamics, grace notes and arpeggios;
-- several voices on a stave, several staves of a part, and the braces and brackets that join them.
+- several voices on a stave, several staves of a part, and the braces and brackets that join them;
+- chords printed across two staves with one stem, written as one chord with the notes of the other stave `on next stave` or `on previous stave`. A beamed group that crosses to the other stave is not read well yet: its long stems can be taken for bar lines.
 
 And it reads the printed words:
 
