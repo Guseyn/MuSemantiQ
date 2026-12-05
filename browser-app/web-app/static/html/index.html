@@ -260,15 +260,19 @@
             runs in a worker of its own, with the models that
             <code>&lt;template is="msq-omr-models-loader"&gt;</code> names. It
             loads nothing until a picture is read, and then loads them once for
-            the whole page. The models aren't in the repository: download them
-            once with <code>npm run omr:fetch-models</code>, and
+            the whole page. It uses the larger detector, 28m, which reads
+            small and crowded notation better and is slower: about 115 MB to
+            download the first time. The models aren't in the repository:
+            download them once with
+            <code>npm run omr:fetch-models -- --detector 28m</code> (or drop
+            <code>"size"</code> for the default 2m, and fetch that), and
             <code>npm run browser-app:setup</code> serves them at
             <code>/omr-model/</code>.
           </p>
           <pre data-code><code>&lt;template
   is="msq-omr-models-loader"
   data-omr-models-reference="msqOmrModels"
-  data-omr-model-config='{ "modelUrl": "/omr-model/" }'
+  data-omr-model-config='{ "modelUrl": "/omr-model/", "size": "28m" }'
 &gt;
   &lt;!-- the elements that read pictures --&gt;
 &lt;/template&gt;</code></pre>
@@ -277,7 +281,7 @@
         <template
           is="msq-omr-models-loader"
           data-omr-models-reference="msqOmrModels"
-          data-omr-model-config='{ "modelUrl": "/omr-model/" }'
+          data-omr-model-config='{ "modelUrl": "/omr-model/", "size": "28m" }'
         >
           <section id="editor" aria-labelledby="editor-heading">
             <h2 id="editor-heading">
