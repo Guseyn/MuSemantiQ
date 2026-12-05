@@ -37,12 +37,12 @@ And the printed words:
 
 | Set | Words printed | Words found | Words right |
 | --- | --- | --- | --- |
-| rondo (photos) | 16 | **43.8 %** | 100 % |
+| rondo (photos) | 19 | **52.6 %** | 100 % |
 | generated (the one page with words) | 7 | **85.7 %** | 100 % |
 | generated-text | 76 | **71.1 %** | 88.5 % |
 | visual | 98 | **67.3 %** | 82.5 % |
 
-On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line, the composer and his years are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
+On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line, the composer and his years are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. The metronome mark of the first page, *♪ = 168*, is read, although its "=" is a blot there: the "=" and the number OCR read in the line stand in for what the pixels can't show. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
 
 Metronome marks are read whole: on a page of six, with a quarter, a half, a dotted quarter, an eighth, a whole and a sixteenth, with a tempo word and without, all 22 words and notes are read, in their measures, clean and scanned. One page of the set reads badly on purpose, and pulls its numbers down: `expression-metronome-mark`, MSQ's showcase of every note symbol a tempo mark can draw, in lists like *1 dotted, 1/2 with dot, …* with no "=". It is not a mark a score prints, so only 3 of its 18 words are read, and 5 bits of its lists are read as text labels. Without it, the set reads 51 of 58 printed words, 88 %.
 

@@ -18,7 +18,7 @@ export default function applyDirections (stave, measureParams, context) {
   let clef = stave.clef
   let key = stave.key
   for (const direction of stave.directions) {
-    const placed = context.unitOfEvent.get(direction.atEvent || direction.beforeEvent)
+    const placed = context.unitOfEvent.get(direction.atEvent ?? direction.beforeEvent)
     if (!placed) {
       continue
     }

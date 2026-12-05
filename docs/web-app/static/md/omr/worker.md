@@ -84,7 +84,7 @@ Let's take a look at a page that reads a picture you pick, shows the progress, a
 </script>
 ```
 
-As you may notice, the page uses `omr.translate.pages` even for one picture, because then a PDF works too: all its pages come back in one text.
+As you may notice, the page uses `omr.translate.pages` even for one picture, because then a PDF works too: all its pages come back, in one text (`msqText`, which this page shows) and each in its own (`pages[i].msqText`, with its own sizes; `<template is="msq-omr">` shows these, an editor for each).
 
 ## 3. Messages
 

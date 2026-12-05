@@ -14,15 +14,17 @@
  *     head) and cut into connected shapes; shapes inside the words OCR is
  *     sure of are not looked at, so a "d" or a "b" is never taken for a note;
  *   - each "=" is two flat shapes, one over the other: a mark. OCR joins
- *     marks over different measures into one line;
+ *     marks over different measures into one line. On a small page the two
+ *     bars blur into one block; then a "=" OCR read is the shapes under it;
  *   - the note is the nearest shape left of the "=" that is one: a stem with
  *     a head at its foot, the head filled (a quarter) or open (a half), with
  *     one or two flags on the stem (an eighth, a sixteenth), or an open oval
  *     without a stem (a whole); a small round shape after it is its dot;
- *   - the number is the shapes in a row right of the "=", up to the first
+ *   - the number is the shapes in a row right of the "=", level with it, up to the first
  *     taller one (a closing bracket, which reading digits alone takes for a
  *     "1"), read again by OCR as digits alone, enlarged like the words (`sp`
- *     is the staff space);
+ *     is the staff space); when that reads nothing, the number OCR read over
+ *     them in the line;
  *   - the tempo word is the words OCR is sure of left of the note, after the
  *     mark before.
  *
@@ -72,7 +74,7 @@ export default function readMetronomeMarks (image, words, sp, textReader) {
   const marks = []
   // every "=" of the line is a mark: OCR joins marks over different measures
   let from = -Infinity
-  for (const equals of findEquals(shapes)) {
+  for (const equals of [ ...findEquals(shapes), ...equalsOcrRead(shapes, line.words, x0, y0, findEquals(shapes)) ].sort((one, other) => one.x0 - other.x0)) {
     if (equals.x0 < from) {
       continue
     }
@@ -92,7 +94,8 @@ export default function readMetronomeMarks (image, words, sp, textReader) {
     }
     const end = digits[digits.length - 1].x1
     const number = readNumber(image, x0 + digits[0].x0 - 2, y0 + Math.min(...digits.map((shape) => shape.top)) - 2,
-      x0 + end + 2, y0 + Math.max(...digits.map((shape) => shape.bottom)) + 2, sp, textReader)
+      x0 + end + 2, y0 + Math.max(...digits.map((shape) => shape.bottom)) + 2, sp, textReader) ||
+      numberOcrRead(line.words, x0 + digits[0].x0, x0 + end)
     if (!number) {
       continue
     }
@@ -115,7 +118,9 @@ export default function readMetronomeMarks (image, words, sp, textReader) {
 function digitsAfter (shapes, equals, height) {
   const row = []
   const middle = (shape) => (shape.top + shape.bottom) / 2
-  for (const shape of shapes.filter((shape) => shape.x0 >= equals.x1 && Math.abs(middle(shape) - middle(equals)) < height * 0.6)
+  // level with the "=": a digit is taller than it and reaches over and under it
+  const level = (shape) => shape.top < equals.bottom && shape.bottom > equals.top && Math.abs(middle(shape) - middle(equals)) < height * 0.6
+  for (const shape of shapes.filter((shape) => shape.x0 >= equals.x1 && level(shape))
     .sort((one, other) => one.x0 - other.x0)) {
     const gap = shape.x0 - (row.length ? row[row.length - 1].x1 : equals.x1)
     if (gap > height * (row.length ? 0.6 : 1.5)) {
@@ -211,6 +216,33 @@ function findEquals (shapes) {
     }
   }
   return found.sort((one, other) => one.x0 - other.x0)
+}
+
+// a "=" OCR read where the pixels show no two bars: on a small page the two
+// bars blur into one block. The shapes whose middle is inside the word's box,
+// unless a "=" was found there already
+function equalsOcrRead (shapes, words, x0, y0, found) {
+  const equals = []
+  for (const word of words.filter((word) => word.text === '=' && word.confidence >= MIN_NUMBER_CONFIDENCE)) {
+    const box = [ word.box[0] - x0, word.box[1] - y0, word.box[2] - x0, word.box[3] - y0 ]
+    if (found.some((one) => one.x1 > box[0] && one.x0 < box[2])) {
+      continue
+    }
+    const inside = shapes.filter((shape) => {
+      const cx = (shape.x0 + shape.x1) / 2
+      const cy = (shape.top + shape.bottom) / 2
+      return cx >= box[0] - 1 && cx <= box[2] + 1 && cy >= box[1] - 1 && cy <= box[3] + 1
+    })
+    if (inside.length > 0) {
+      equals.push({
+        x0: Math.min(...inside.map((shape) => shape.x0)),
+        x1: Math.max(...inside.map((shape) => shape.x1)),
+        top: Math.min(...inside.map((shape) => shape.top)),
+        bottom: Math.max(...inside.map((shape) => shape.bottom))
+      })
+    }
+  }
+  return equals
 }
 
 // the dark runs of one row (or column) of a shape, as [ start, end ) pairs
@@ -325,6 +357,14 @@ function isDot (shape, head) {
   const headHeight = head.bottom - head.top
   return w <= headHeight * 0.8 && h <= headHeight * 0.8 && w <= 2 * h && h <= 2 * w &&
     shape.bottom > head.top && shape.top < head.bottom + headHeight * 0.5
+}
+
+// the number OCR read in the line over the digits, when reading them alone
+// gave nothing (digits a few pixels tall, touching each other)
+function numberOcrRead (words, from, to) {
+  const word = words.find((word) => /^\(?[0-9]{2,3}\)?$/.test(word.text) && word.confidence >= MIN_NUMBER_CONFIDENCE &&
+    word.box[2] > from && word.box[0] < to)
+  return word ? { value: Number(word.text.replace(/[()]/g, '')), confidence: word.confidence } : null
 }
 
 function readNumber (image, x0, y0, x1, y1, sp, textReader) {

@@ -1,10 +1,11 @@
 {
-  "about": "The printed words of the three Rondo photos, written down by hand, as textsOfPageSchema gives them. Page numbers, the plate number (26 126 H.L.), fingerings and the pencil notes are not counted: recognition leaves them out on purpose.",
+  "about": "The printed words of the three Rondo photos, written down by hand, as textsOfPageSchema gives them. Page numbers, the plate number (26 126 H.L.), fingerings and the pencil notes are not counted: recognition leaves them out on purpose. A metronome mark is written as MSQ names its note (\u266a = 168 is eighth = 168).",
   "pages": {
     "Rondo-MuzioClementi-0": [
       { "kind": "heading", "text": "RONDO" },
       { "kind": "heading", "text": "(Op.36 N°2, Finale)" },
       { "kind": "heading", "text": "Muzio CLEMENTI (1752-1832)" },
+      { "kind": "tempo", "text": "eighth = 168" },
       { "kind": "label", "text": "dolce" },
       { "kind": "label", "text": "dim." },
       { "kind": "label", "text": "cresc." }
