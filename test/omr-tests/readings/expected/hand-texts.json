@@ -1345,6 +1345,20 @@
         "text": "a",
         "dashAfter": false,
         "confidence": 0.7
+      },
+      {
+        "event": 0,
+        "text": "Sing",
+        "dashAfter": false,
+        "verse": 2,
+        "confidence": 0.93
+      },
+      {
+        "event": 3,
+        "text": "Deo",
+        "dashAfter": false,
+        "verse": 2,
+        "confidence": 0.75
       }
     ],
     "labels": [

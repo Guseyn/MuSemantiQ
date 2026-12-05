@@ -20,7 +20,7 @@ And it reads the printed words:
 - the title, the subtitle, and the lines at the sides (the composer, the poet);
 - the instrument titles at the left of each system;
 - tempo marks, like *Allegro* or *Meno mosso*;
-- lyrics, the first verse, with the dashes between syllables;
+- lyrics, every verse, with the dashes between syllables;
 - words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels;
 - the number over a rest of several measures.
 
