@@ -404,4 +404,4 @@ A showdown extension:
 
 </details>
 
-Read next: [Browser app](/docs/examples/browser-app)
+Read next: [Sheet Music Recognition](/docs/omr/overview)

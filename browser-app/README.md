@@ -1,7 +1,9 @@
 # MuSemantiQ in the browser
 
 A small web app demonstrating the MuSemantiQ web components: music written as
-text, engraved as SVG and played back as MIDI, entirely in the browser.
+text, engraved as SVG and played back as MIDI, entirely in the browser, and a
+photo of a printed page read back into that text, shown beside it to compare.
+Reading pictures needs the recognition models: `npm run omr:fetch-models` once.
 
 ```
 npm run browser-app:setup   # once, and after changing src/ or web-components/
@@ -37,6 +39,8 @@ browser-app/
         ├── html/       index.html — the demo page, and 404.html
         ├── css/        e-ui.css (unused by this example)
         ├── midi/       a couple of sample .mid files
+        ├── images/omr/ the photo the recognition example reads (from MusicOCR, MIT)
+        ├── omr-model/  link to src/omr/model, the recognition models (not tracked)
         └── js/msq/     the browser build of MuSemantiQ (generated, not tracked)
             ├── web-components/   copied from web-components/
             ├── language/         src/language, for the editor on the page
@@ -48,7 +52,7 @@ Inside `static/js/msq/web-components/` (a copy of the top-level
 
 | Path | What it is |
 | --- | --- |
-| `msq-*-template.js` | The five components, plus their shared base class |
+| `msq-*-template.js` | The seven components, plus their shared base class |
 | `css/` | Stylesheets as JS strings, injected into each shadow root |
 | `editor/` | The editor's DOM work: highlighting, line numbers, autocomplete, caret and scroll syncing, score ↔ source navigation |
 | `icons/` | Inline SVG icons for the toolbars |

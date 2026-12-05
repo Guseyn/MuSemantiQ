@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-The browser app is one page with all the web components on it: a score, a player, a score with a player, and an editor. It runs on [nodes](https://github.com/Guseyn/nodes.js).
+The browser app is one page with all the web components on it: a score, a player, a score with a player, an editor that can also read a photo or a PDF of sheet music, and sheet music recognition, with a photo of a real page to read and compare. It runs on [nodes](https://github.com/Guseyn/nodes.js).
 
 ## Setup
 
@@ -18,6 +18,15 @@ It does three things:
 - copies the fonts into `js/msq/worker/drawer/font/`
 - copies `src/` into `static/js/msq/worker/` and `src/language/` into `static/js/msq/language/`
 - copies `web-components/` into `static/js/msq/web-components/`
+
+Reading pictures needs the recognition models too, which aren't in the repository. Download them once:
+
+```sh
+# the models, ONNX Runtime Web, pdf.js and Tesseract, into src/omr/model/
+npm run omr:fetch-models
+```
+
+`npm run browser-app:setup` links that folder into the app as `static/omr-model/`, which the page serves at `/omr-model/`. Without it, everything else on the page still works, and a reading says it couldn't load the models.
 
 If you change `src/` or `web-components/` a lot, you can run `npm run watch:src` and `npm run watch:web-components`.
 
@@ -49,6 +58,8 @@ browser-app/
       html/index.html     the page
       css/app.css         the styles of the page
       font/               links to the fonts in src/drawer/font/
+      images/omr/         the photo the recognition example reads
+      omr-model/          a link to src/omr/model/, the recognition models
       js/msq/             worker/, language/ and web-components/, made by the setup
       magenta-sound-font/ links to the sound fonts
       midi/               two sample MIDI files

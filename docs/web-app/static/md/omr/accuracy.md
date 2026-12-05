@@ -80,4 +80,4 @@ With `runtime: 'purejs'` (see [Setup](/docs/omr/setup)), the same networks run i
 
 If a page of printed music comes out much worse than this, it's very welcome as an issue at [github.com/Guseyn/MuSemantiQ](https://github.com/Guseyn/MuSemantiQ/issues). Attach the picture (only one you may share), the MSQ it wrote, and the `<page>.omr.json` that `msq omr --diagnostics` writes beside it: it has everything recognition found, with how sure it was of each thing.
 
-Read next: [Web Components](/docs/components/overview)
+Read next: [Browser app](/docs/examples/browser-app)
