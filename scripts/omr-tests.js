@@ -36,8 +36,9 @@
  *   7. image: each of those pages read from start to end by
  *      `readPageFromImage`. The decoded page has to equal
  *      `upstream/<page>.tap.json` (MusicOCR's, on the same runtime), byte for
- *      byte, and the MSQ made from its reading `msq/expected/<page>.msq`. Needs
- *      the models too.
+ *      byte, and the MSQ made from its reading `msq/expected/<page>.msq`, with
+ *      the page sizes measured on the picture (`calculatePageStyles`) apart,
+ *      in `msq/expected/<page>.styles.json`. Needs the models too.
  *   8. files: two of the pages through `translateFilesToMsqPageFiles`, as
  *      `msq omr` runs it: the page files are named in order and equal the
  *      expected MSQ, and the all-pages file parses back into the same pages,
@@ -68,6 +69,7 @@ import assert from 'assert'
 import { generateIntermediateStructuresForSinglePage } from '#msq/language/api.js'
 import serialize from '#msq/language/serializer/serialize.js'
 import createReading from '#msq/omr/reading/createReading.js'
+import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import translateReadingToMsq from '#msq/omr/translateReadingToMsq.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import decodeImageToGrayscale from '#msq/omr/input/decodeImageToGrayscale.js'
@@ -259,8 +261,13 @@ for (const name of pages) {
       if (JSON.stringify(decoded) !== expectedTap) {
         assertSameDescription(decoded, JSON.parse(expectedTap), 'the decoded page')
       }
-      const { msqText } = translateReadingToMsq(reading)
+      // the music as the decoded page gives it, and the sizes of the page, which only the picture has, apart
+      const { msqText, customStyles } = translateReadingToMsq(reading, { pageStyles: false })
+      const styles = `${JSON.stringify(calculatePageStyles(reading), null, 2)}\n`
+      await fs.writeFile(`${ROOT}/msq/actual/${name}.styles.json`, styles)
       assert.strictEqual(msqText, await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'), 'the MSQ differs from msq/expected')
+      assert.ok(Object.keys(customStyles).length === 0)
+      assert.strictEqual(styles, await fs.readFile(`${ROOT}/msq/expected/${name}.styles.json`, 'utf-8'), 'the page styles differ from msq/expected')
     })
   }
   if (textReader) {
@@ -283,7 +290,7 @@ if (openedModels && matches('files')) {
         inputPaths: names.map((name) => `${ROOT}/pages/${name}.png`),
         outputDir,
         baseName: 'rondo',
-        options: { omrModels: openedModels, writeAllPages: true, writeDiagnostics: true }
+        options: { omrModels: openedModels, writeAllPages: true, writeDiagnostics: true, pageStyles: false }
       })
       assert.deepStrictEqual(
         pageFiles.map(({ msqPath, diagnosticsPath }) => [ path.basename(msqPath), path.basename(diagnosticsPath) ]),

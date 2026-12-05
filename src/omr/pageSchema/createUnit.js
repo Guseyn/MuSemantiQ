@@ -2,7 +2,8 @@
 
 /**
  * A unit of the page schema from one note or rest event of a reading: its
- * notes and printed accidentals, its value, stem, beam, grace and marks.
+ * notes and printed accidentals, its value, stem, grace and marks. Its beam
+ * is written later, with the voice's (`repairBeamGroups`).
  * Spans and directions are put on the units later, once every unit of the page
  * exists.
  *
@@ -57,10 +58,6 @@ export default function createUnit (event, stemDirection) {
   }
   if (event.arpeggiate && event.notes.length > 1) {
     unit.arpeggiated = {}
-  }
-  if (event.kind === 'note' && unit.unitDuration <= 1 / 8 && !event.grace) {
-    const primary = event.beams.find((beam) => beam.level === 1)
-    unit.beamedWithNext = Boolean(primary && (primary.value === 'begin' || primary.value === 'continue'))
   }
   return unit
 }

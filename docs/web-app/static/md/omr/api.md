@@ -40,6 +40,7 @@ The options:
 | `omrModels` | what `setupOmrModels` returned; required | — |
 | `preprocess` | `{ orientation, illumination }`: for photos, turn both on (see below) | both **false** |
 | `confidenceCommentThreshold` | places read with less confidence than this are listed in the comment; **0** lists only the repairs | **0.6** |
+| `pageStyles` | **false** to leave out the sizes measured on the picture (see below) | **true** |
 | `name` | what to call the picture in the reading | **null** |
 | `onProgress` | called with `{ stage, ratio }` as it goes, `ratio` from **0** to **1** | — |
 | `signal` | an `AbortSignal` to stop it | — |
@@ -50,9 +51,23 @@ It returns an object:
 | --- | --- |
 | `msqText` | the page as MSQ |
 | `pageSchema` | the same page as a page schema, which you can draw directly |
+| `customStyles` | the sizes measured on the picture, as written at the top of the MSQ |
 | `reading` | everything recognition found, with how sure it was of each thing; the printed words are in its `texts` |
 | `comments` | the comment at the top, as the serializer takes it |
 | `diagnostics` | `valid` (the page schema passes its check), `repairs`, the `models` and picture it came from, `preprocessing`, and `timings` of each step in milliseconds (`text` is the time spent reading the words) |
+
+The page keeps the proportions of the picture. Its sizes are measured in staff spaces, the distance between two lines of a stave, and written as styles at the top of the MSQ, so it's drawn with as many measures on a line, the staves as far apart, and the headings as big against the music as on the paper:
+
+```text
+page line width is 891
+interval between staves is 5.5
+interval between lines is 8
+title font size is 4.1
+subtitle font size is 2.5
+right subtitle font size is 2.1
+```
+
+A size that comes out far from what a page has is left out, and MSQ's own is used instead. Delete any of them to get MSQ's.
 
 ## 2. Photos
 

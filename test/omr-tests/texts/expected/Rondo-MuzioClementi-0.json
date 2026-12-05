@@ -1,16 +1,19 @@
 {
   "title": {
     "text": "RONDO",
-    "confidence": 0.97
+    "confidence": 0.97,
+    "size": 4.1
   },
   "subtitle": {
     "text": "(Op.36 Finale)",
-    "confidence": 0.78
+    "confidence": 0.78,
+    "size": 2.5
   },
   "leftSubtitle": null,
   "rightSubtitle": {
-    "text": "Muzio CLEMENTI",
-    "confidence": 0.92
+    "text": "Muzio CLEMENTI\\n(1752-1832)",
+    "confidence": 0.62,
+    "size": 2.1
   },
   "instruments": [],
   "tempos": [],

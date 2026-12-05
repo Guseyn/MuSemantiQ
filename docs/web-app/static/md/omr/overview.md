@@ -17,7 +17,7 @@ It reads the music:
 
 And it reads the printed words:
 
-- the title, the subtitle, and the lines at the sides (the composer, the poet);
+- the title, the subtitle, and the lines at the sides (the composer, the poet), each with its lines as printed, the years under a name too;
 - the instrument titles at the left of each system;
 - tempo marks, like *Allegro* or *Meno mosso*, and metronome marks, like *Allegro (♩ = 132)*, which the player then plays at;
 - lyrics, every verse, with the dashes between syllables;
@@ -26,7 +26,13 @@ And it reads the printed words:
 
 Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers, measure numbers, fingerings and pencil notes are left out on purpose.
 
-It doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't keep how the page looks: the MSQ it writes uses the default styles, so the result is drawn the way MSQ draws, not the way the page was engraved. The one thing it keeps is the lines: **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from.
+It doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't copy how the page was engraved: the music is drawn the way MSQ draws it. What it keeps is the lines, since **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from, and the proportions of the page: how wide a line is, how far apart the staves are, and how big the headings are, written as styles at the top of the MSQ ([see the API](/docs/omr/api)).
+
+Where the picture says less than MSQ needs, it writes what an engraver would:
+
+- each voice is filled with rests to the length of the measure, wherever it skips time, so the voices of a stave stay in line; on a stave with two voices, the rests of the first are drawn high and those of the second low;
+- the beams read on each note are made to agree with each other, a beam never runs past a measure, and the stems of a beamed group all point the same way;
+- staccatos, accents and tenutos go by the note head, away from the stem; with two voices, each voice keeps its marks on its own side.
 
 ## 2. What It Takes
 
@@ -77,6 +83,9 @@ flowchart LR
   e6@{ animation: fast }
   e7@{ animation: fast }
   e8@{ animation: fast }
+  %% the docs' primary colour, for every icon and arrow
+  classDef default stroke:#EE5253
+  linkStyle default stroke:#EE5253
 ```
 
 The networks and the decoder come from **[copisteria](https://github.com/kobimusic/copisteria)** and its **copista** models ([2m](https://huggingface.co/kobimusic/copista-2m), [28m](https://huggingface.co/kobimusic/copista-28m)) by [KobiMusic](https://kobi.music), through **[MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition)** by the MusicOCR authors, its port to JavaScript, whose ONNX exports of the models ([musicocr-models](https://huggingface.co/pauldubois98/musicocr-models)) are what we download. Thanks to both: the hard part, reading music, is their work. The words are read by **[Tesseract](https://github.com/tesseract-ocr/tesseract)**, in its WebAssembly build from **[tesseract.js](https://github.com/naptha/tesseract.js)**, with its English model from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best). Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
@@ -99,7 +108,7 @@ Each line says where, the way MSQ counts: the line, the measure in that line, th
 1. **Something it wasn't sure of**, with what (that the symbol is there, which symbol, its duration, its pitch, its voice, where it starts) and how sure it was, from **0** to **1**. Below **0.6** by default.
 2. **Something it repaired** so that the MSQ is correct: a voice that didn't fill its measure, a slur without an end, a clef MSQ has no name for. It says what it did.
 
-It's important to mention that recognition never stops on a page it can't make sense of: whatever it can't write is repaired where it is and listed there, so you always get MSQ that parses. To correct the page, open it in the editor next to the picture, go through the list, and delete the comment when you are done. On a web page, [`<template is="msq-omr">`](/docs/components/overview#7-template-ismsq-omr) does exactly that: it shows the picture and an editor with what was read, one at a time or side by side.
+It's important to mention that recognition never stops on a page it can't make sense of: whatever it can't write is repaired where it is and listed there, so you always get MSQ that parses. To correct the page, open it in the editor next to the picture, go through the list, and delete the comment when you are done. On a web page, [`<template is="msq-omr">`](/docs/omr/components#2-template-ismsq-omr) does exactly that: it shows the picture and an editor with what was read, one at a time or side by side.
 
 ## 5. Where to Start
 

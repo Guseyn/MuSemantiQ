@@ -150,8 +150,9 @@ td code { font-size: 12.5px; }
     } ] } ]
   } ] } ],
   spans: [ { kind, from, to, … } ],              // slurs, ties, hairpins, octave signs, pedals, …
+  layout: { staffSpace, staves: [ { system, x0, x1, y0, y1 } ] },  // only when read from a picture, in its pixels
   texts: {                                       // only when Tesseract ran; still version 1
-    title, subtitle, leftSubtitle, rightSubtitle,         // { text, confidence } or null
+    title, subtitle, leftSubtitle, rightSubtitle,         // { text, confidence, size } or null; lines joined by \n, size in staff spaces
     instruments: [ { measure, firstStave, lastStave, text, confidence } ],
     tempos: [ { measure, text, metronome?: { note, dotted, perMinute }, confidence } ],
     lyrics: [ { event, text, dashAfter, verse, confidence } ],   // verse from 1
@@ -169,16 +170,17 @@ td code { font-size: 12.5px; }
         <tr><th>page schema</th><th>how it is filled</th><th>file</th></tr>
         <tr><td>notes, rests, chords</td><td>a unit per event; <code>noteName</code> and <code>octaveNumber</code> from <code>step</code> and <code>octave</code>; a key only where an accidental is printed</td><td><code>createUnit</code>, <code>createRestUnit</code></td></tr>
         <tr><td>durations</td><td>the written value and dots; tuplets as <code>tupletMarks</code> over their units</td><td><code>unitDurationOfType</code>, <code>tupletValue</code></td></tr>
-        <tr><td>voices</td><td>in onset order; a gap the voice skips becomes rests, split into values MSQ has</td><td><code>calculateVoiceParams</code>, <code>splitIntoRestValues</code></td></tr>
-        <tr><td>stems</td><td>the stem the reader saw; otherwise, with several voices on the stave, the first up and the others down; with one, down when the notes sit on the middle line or above it on average</td><td><code>calculateStemDirection</code></td></tr>
-        <tr><td>beams</td><td>from the detected beams: a first-level <code>begin</code> or <code>continue</code> sets <code>beamedWithNext</code></td><td><code>createUnit</code></td></tr>
+        <tr><td>voices</td><td>in onset order; a gap the voice skips becomes rests, split into values MSQ has, or under a tuplet when only that makes the time (a third of a quarter); every voice is filled with rests to the length of the measure; with several voices, the first voice's rests are high (<code>positionNumber</code> 0.5) and the others' low (3.5)</td><td><code>calculateVoiceParams</code>, <code>splitIntoRestValues</code>, <code>splitIntoTupletRests</code></td></tr>
+        <tr><td>stems</td><td>the stem the reader saw; otherwise, with several voices on the stave, the first up and the others down; with one, the note farthest from the middle line decides (down above it or on it); a beamed group gets one direction, the one seen on most of its notes, or the one all its notes give together</td><td><code>calculateStemDirection</code>, <code>stemDirectionOfNotes</code>, <code>calculateGroupStemDirection</code></td></tr>
+        <tr><td>beams</td><td>from the first-level beam read on each note, made to agree: two neighbours are beamed when either says so (the first <code>begin</code>/<code>continue</code>, or the second <code>continue</code>/<code>end</code>), never with a grace or a quarter or longer, never past the voice's last unit; a short rest is under the beam when the notes on both sides say so. Every beamable unit gets <code>beamedWithNext</code> true or false, as MSQ's beaming is sticky</td><td><code>repairBeamGroups</code></td></tr>
+        <tr><td>articulation sides</td><td>with several voices, the first voice's above and the others' below; with one, staccato, spiccato, accent and tenuto by the head, away from the stem; only <code>down</code> is written, above being MSQ's default</td><td><code>articulationDirection</code></td></tr>
         <tr><td>lines</td><td>one MSQ page line per system, so the text lines up with the paper</td><td><code>buildPageSchemaFromReading</code></td></tr>
         <tr><td>instruments</td><td>staves grouped by braces and brackets into instrument lines</td><td><code>calculateInstrumentLines</code></td></tr>
         <tr><td>clef, key, time</td><td>per measure and stave; clefs MSQ has no name for are written as the nearest one with a comment</td><td><code>clefNames</code>, <code>keySignatureNameOfFifths</code></td></tr>
         <tr><td>spans and directions</td><td>slurs, ties, hairpins, octave signs, pedals, voltas, dynamics, articulations</td><td><code>applySpans</code>, <code>applyDirections</code>, <code>applyVoltas</code></td></tr>
         <tr><td>words</td><td>from the reading's optional <code>texts</code>: title and subtitles, <code>instrumentTitlesParams</code>, <code>tempoMark</code> (with a metronome mark, its note as MSQ names it: "Allegro (quarter = 132)"), <code>relatedLyrics</code> (one per verse; an empty syllable keeps a verse's place where it has none), and <code>noteLetter</code> text labels; a double quote becomes ” so it can't close the MSQ text, and a word read with less than 0.8 is listed with the places to check</td><td><code>applyTexts</code></td></tr>
       </table>
-      <p>The page schema then goes to <code>serialize</code> (see <a href="language.html">src/language</a>), with the comment of places to check first. <code>translateReadingToMsq</code> does both, and checks the schema with <code>validatePageSchema</code>.</p>
+      <p>The page schema then goes to <code>serialize</code> (see <a href="language.html">src/language</a>), with the comment of places to check first, and the sizes of the page as custom styles: <code>calculatePageStyles</code> measures, on the reading's <code>layout</code> (stave boxes and staff space, in pixels of the picture) and the <code>size</code> of its headings, the page line width (the widest stave, in staff spaces × 8.5), the median gaps between staves of a system and between systems, and the title and subtitle font sizes, all in staff spaces as MSQ's styles are; a value out of a page's range is left to MSQ's default. <code>translateReadingToMsq</code> does all of it, and checks the schema with <code>validatePageSchema</code>; <code>pageStyles: false</code> leaves the sizes out.</p>
     </div>
   </section>
 
@@ -190,7 +192,7 @@ td code { font-size: 12.5px; }
         <tr><th>kind</th><th>what was wrong, and what is written</th></tr>
         <tr><td><code>padded</code>, <code>short</code></td><td>a voice shorter than its measure: filled with rests where MSQ has the values, otherwise left short and said so</td></tr>
         <tr><td><code>overfull</code></td><td>a voice longer than its measure; written as it is (MSQ doesn't check measure lengths)</td></tr>
-        <tr><td><code>gap</code></td><td>a skip that no rests can fill; left out</td></tr>
+        <tr><td><code>gap</code></td><td>a skip filled with rests under a tuplet; or one that no rests can fill, left out</td></tr>
         <tr><td><code>shortestValue</code>, <code>unreadDuration</code></td><td>a 512th (written as a 256th); a value the reader didn't decode (the written one is kept)</td></tr>
         <tr><td><code>octaveRange</code></td><td>a note below octave 1 or above 9 (a page read with the wrong clef); moved to the nearest octave MSQ has</td></tr>
         <tr><td><code>clef</code></td><td>a clef MSQ has no name for, written as the nearest; the notes keep their pitch</td></tr>

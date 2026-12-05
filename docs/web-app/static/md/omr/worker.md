@@ -4,7 +4,7 @@
 
 A page takes seconds to read, so in the browser it runs in the [Worker](/docs/worker/overview), the same one that draws scores. It talks the same way: every message has a `name` and an `id`, and the worker replies with the same `id`.
 
-**Side note:** if you don't want to write this code, the [web components](/docs/components/overview#7-template-ismsq-omr) do it for you: `<template is="msq-omr">` reads a picture and shows the MSQ in an editor, to compare with the picture, and `<template is="msq-editor" data-omr-models>` gets a button that reads a picture into its text. They run recognition in a worker of their own, as recommended below.
+**Side note:** if you don't want to write this code, the [web components](/docs/omr/components) do it for you: `<template is="msq-omr">` reads a picture and shows the MSQ in an editor, to compare with the picture, and `<template is="msq-editor" data-omr-models>` gets a button that reads a picture into its text. They run recognition in a worker of their own, as recommended below.
 
 ## 1. Setup
 
@@ -101,4 +101,4 @@ While a job runs, the worker sends `{ id, status: 'progress', stage, ratio }` fo
 
 **Side note:** a running network can't be interrupted, so `omr.cancel` stops the job at its next step. The worker gives itself a turn between steps to take the message, so that takes a second or two at most.
 
-Read next: [How Well It Reads](/docs/omr/accuracy)
+Read next: [Web Components](/docs/omr/components)

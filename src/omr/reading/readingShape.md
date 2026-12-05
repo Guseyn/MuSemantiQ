@@ -36,7 +36,8 @@ be checked against them.
   source: {
     image: 'page-03.png',       // a name for diagnostics, or null
     width: 2480, height: 3508,  // of the image as given, in pixels
-    staffSpace: 22.4             // median distance between staff lines, in pixels
+    imgsz: 1920,                 // the size the detector saw it at
+    detector: '2m', fingeringFilter: true
   },
   models: {                      // from src/omr/model/onnx/manifest.json
     repository: 'pauldubois98/musicocr-models',
@@ -49,9 +50,20 @@ be checked against them.
   systems: [ { firstMeasure: 0, measureCount: 6 } ],
 
   measures: [ Measure ],                      // in page order
-  spans: [ Span ]                             // what runs between events
+  spans: [ Span ],                            // what runs between events
+
+  layout: {                                   // only when read from a picture
+    staffSpace: 22.4,                         // between staff lines, in pixels
+    staves: [ { system: 0, x0: 210, x1: 2290, y0: 610, y1: 700 } ]  // each stave's box, in pixels
+  }
 }
 ```
+
+`layout` is where the staves are on the picture, top to bottom, in its pixels:
+from it the mapper keeps the proportions of the page (`calculatePageStyles`):
+how wide a line is, and how far apart staves and lines are, all measured in
+staff spaces. A reading made from a decoded page alone, as the tests make
+them, has none, and its MSQ then has MSQ's sizes.
 
 ### Parts, groups and systems
 
@@ -225,9 +237,9 @@ places each line by where it is against the staves and events:
 
 ```js
 texts: {
-  title: { text: 'RONDO', confidence: 0.97 },      // or null; also:
+  title: { text: 'RONDO', confidence: 0.97, size: 4.1 },  // or null; also:
   subtitle: null, leftSubtitle: null,              // left and right: the poet,
-  rightSubtitle: { text: 'Muzio CLEMENTI', confidence: 0.92 },  // the composer
+  rightSubtitle: { text: 'Muzio CLEMENTI\\n(1752-1832)', confidence: 0.62, size: 2.1 },  // the composer
   instruments: [ { measure: 0, firstStave: 0, lastStave: 1, text: 'Piano', confidence: 0.94 } ],
   tempos: [ { measure: 0, text: 'Allegro', confidence: 0.96 },   // a metronome mark also has
             { measure: 4, text: 'Andante', metronome: { note: 'quarter', dotted: true, perMinute: 72 }, confidence: 0.95 } ],
@@ -240,7 +252,14 @@ texts: {
 an instrument title); `firstStave` and `lastStave` are indices into a
 measure's `staves` (the staves of the part); `event` is an event id. A
 confidence is tesseract's for the word, from 0 to 1 (the lowest of a line's
-words for a heading).
+words for a heading, and of its lines).
+
+A heading of several printed lines keeps them, top to bottom, joined by `\n`
+(a backslash and an `n`, as MSQ writes a line break in a title); a line of
+years, like `(1752-1832)`, is kept only with a name. Its `size` is the size of
+its font, in staff spaces: from the height of the lines' boxes and from their
+width for the letters read, the smaller, since a mark caught in a box or a
+letter OCR missed only make it bigger.
 
 ### Confidence
 

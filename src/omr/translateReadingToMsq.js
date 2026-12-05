@@ -8,12 +8,18 @@
  * written into the page as one comment at its top, a line for each place,
  * unless `options.confidenceCommentThreshold` is 0 and nothing was repaired.
  *
- * Returns `{ msqText, pageSchema, comments, diagnostics }`. `diagnostics` holds
+ * The sizes of the page (its line width, the space between staves and between
+ * lines, the font sizes of the headings) are written as styles at its top,
+ * measured on the picture (`calculatePageStyles`), unless `options.pageStyles`
+ * is false.
+ *
+ * Returns `{ msqText, pageSchema, customStyles, comments, diagnostics }`. `diagnostics` holds
  * the repairs, the models the reading came from and whether the page schema
  * is valid; an invalid one is a bug of the mapper, and is reported, not thrown.
  */
 
 import buildPageSchemaFromReading from '#msq/omr/pageSchema/buildPageSchemaFromReading.js'
+import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import serialize from '#msq/language/serializer/serialize.js'
 import validatePageSchema from '#msq/language/schema/validatePageSchema.js'
 
@@ -28,10 +34,12 @@ export default function translateReadingToMsq (reading, options = {}) {
         startLineNumber: 1,
         endLineNumber: lines.length + 3
       } ]
-  const msqText = serialize(pageSchema, {}, {}, comments)
+  const customStyles = options.pageStyles === false ? {} : calculatePageStyles(reading)
+  const msqText = serialize(pageSchema, customStyles, {}, comments)
   return {
     msqText,
     pageSchema,
+    customStyles,
     comments,
     diagnostics: {
       valid: validation.valid,
