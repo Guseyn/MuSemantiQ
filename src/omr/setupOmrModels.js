@@ -23,32 +23,46 @@
  *   - `numThreads`: the runtime's threads. One in Node.js, which makes results
  *     repeatable; in a browser the runtime's default, which uses more only when
  *     the page is cross-origin isolated;
- *   - `pdfjs`: false to not load pdf.js in a browser.
+ *   - `pdfjs`: false to not load pdf.js in a browser;
+ *   - `runtime`: `'onnxruntime'` (default), or `'purejs'` for the runtime
+ *     written in plain JavaScript (src/omr/purejs), which needs no
+ *     WebAssembly and no `onnxruntime-web/` folder, and is about 20 times
+ *     slower (a page takes minutes). Its results agree with onnxruntime's to
+ *     about 1e-5, not byte for byte, so a reading can differ in a detection or
+ *     two (scripts/omr-compare-inference.js).
  *
- * Returns `{ models, meta, size, pdfjs }`, `pdfjs` being the module or null.
+ * Returns `{ models, meta, size, runtime, pdfjs }`, `pdfjs` being the module
+ * or null.
  */
 
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import onnxRuntimeFiles from '#msq/omr/detector/onnxRuntimeFiles.js'
 import openOmrModels from '#msq/omr/detector/openOmrModels.js'
+import createPureJsRuntime from '#msq/omr/purejs/createPureJsRuntime.js'
 
 export default async function setupOmrModels (modelConfig = {}) {
-  const { size = '2m', numThreads = null } = modelConfig
+  const { size = '2m', numThreads = null, runtime = 'onnxruntime' } = modelConfig
+  if (runtime !== 'onnxruntime' && runtime !== 'purejs') {
+    throw new Error(`setupOmrModels: runtime is 'onnxruntime' or 'purejs', not '${runtime}'`)
+  }
   const isNode = typeof globalThis.process !== 'undefined' && Boolean(globalThis.process.versions?.node)
   if (isNode && !modelConfig.modelUrl) {
     const { default: openOmrModelsFromDisk } = await import('#msq/omr/node/openOmrModelsFromDisk.js')
-    const opened = await openOmrModelsFromDisk({ modelDir: modelConfig.modelDir ?? 'src/omr/model', size, numThreads })
-    return { ...opened, size, pdfjs: null }
+    const opened = await openOmrModelsFromDisk({ modelDir: modelConfig.modelDir ?? 'src/omr/model', size, numThreads, runtime })
+    return { ...opened, size, runtime, pdfjs: null }
   }
   if (!modelConfig.modelUrl) {
     throw new Error('setupOmrModels needs modelConfig.modelUrl in a browser: the URL src/omr/model is served at')
   }
   const base = new URL(modelConfig.modelUrl.endsWith('/') ? modelConfig.modelUrl : `${modelConfig.modelUrl}/`, globalThis.location?.href)
-  const { module, wasmPaths } = onnxRuntimeFiles(new URL(`${OMR_MODEL_SOURCES.runtime.folder}/`, base).href)
-  const ort = await import(module)
-  ort.env.wasm.wasmPaths = wasmPaths
-  if (numThreads) {
-    ort.env.wasm.numThreads = numThreads
+  let ort = createPureJsRuntime()
+  if (runtime === 'onnxruntime') {
+    const { module, wasmPaths } = onnxRuntimeFiles(new URL(`${OMR_MODEL_SOURCES.runtime.folder}/`, base).href)
+    ort = await import(module)
+    ort.env.wasm.wasmPaths = wasmPaths
+    if (numThreads) {
+      ort.env.wasm.numThreads = numThreads
+    }
   }
   const readModelFile = async (name) => {
     const url = new URL(`onnx/${name}`, base)
@@ -65,5 +79,5 @@ export default async function setupOmrModels (modelConfig = {}) {
     pdfjs = await import(pdfModule)
     pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker
   }
-  return { ...opened, size, pdfjs }
+  return { ...opened, size, runtime, pdfjs }
 }

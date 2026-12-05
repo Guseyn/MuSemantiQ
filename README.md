@@ -79,6 +79,8 @@ src/
     api.js                 setupOmrModels, translateImageToMsq, translateImagesToMsqPages
                            (re-exported, loaded on first call, from src/api.js)
     node/                  Node only: the models opened from disk, picture files → .msq files
+    purejs/                the networks run in plain JavaScript, without WebAssembly
+                           (an ONNX reader and the 44 ops they use; runtime: 'purejs')
     reading/               the contract between recognition and the page schema
     pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
     lib/                   vendored jpeg-js decoder
@@ -192,6 +194,8 @@ npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for yo
 npm run omr:fetch-models                    # the models, ONNX Runtime Web and pdf.js, into src/omr/model/ (2m detector, ~32 MB)
 npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
 npm run cli-app -- omr page-1.png page-2.png --out build   # pictures → build/page-1-page-01.msq, …
+npm run omr:benchmark                       # how well it reads: note error rates on photos, drawn pages and scans
+npm run omr:compare-inference               # the pure-JS runtime against ONNX Runtime, on one page
 
 # docs
 npm run docs:pipeline                       # redraws the "How it works" pictures on the landing page

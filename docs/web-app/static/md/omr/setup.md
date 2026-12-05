@@ -75,6 +75,7 @@ All the settings:
 | `size` | the detector, **2m** or **28m** | **2m** |
 | `numThreads` | how many threads ONNX Runtime uses | **1** in Node.js; in the browser, its own default |
 | `pdfjs` | `false` not to load pdf.js in the browser | `true` |
+| `runtime` | `'purejs'` to run the networks in plain JavaScript instead of ONNX Runtime (see below) | `'onnxruntime'` |
 
 You have to remember the following rules:
 
@@ -82,7 +83,17 @@ You have to remember the following rules:
 2. ONNX Runtime uses more than one thread in the browser only when the page is cross-origin isolated. One thread works everywhere, it's just slower.
 3. Node.js has no canvas to draw PDF pages on, so it doesn't read PDFs at the moment. Give it the pages as images.
 
-## 4. Licenses
+## 4. Without WebAssembly
+
+The networks can also run in plain JavaScript, with no WebAssembly and no `onnxruntime-web/` folder, for a place where WebAssembly isn't allowed:
+
+```js
+const omrModels = await setupOmrModels({ modelUrl: '/omr-model/', runtime: 'purejs' })
+```
+
+It's important to mention that it is about **20 times slower**: a page takes more than two minutes instead of 8 seconds, because plain JavaScript has no vector instructions to multiply with. It reads the same music. Its numbers agree with ONNX Runtime's to about a hundred-thousandth, not exactly, so a symbol the detector is equally sure of either way can come out the other way. And because a network that has started running can't be interrupted, stopping it waits until the network finishes, which here can be a minute.
+
+## 5. Licenses
 
 The models and recognition code are Apache-2.0, Copyright 2026 KobiMusic. The JavaScript port they come through, MusicOCR, is MIT. ONNX Runtime Web is MIT and pdf.js is Apache-2.0. Each downloaded folder has its LICENSE, and `src/omr/NOTICE` says what came from where. More about that you can read [here](/docs/reference/license).
 
