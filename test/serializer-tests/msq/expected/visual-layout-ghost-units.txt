@@ -4,10 +4,12 @@ A ghost note, whose head is an x rather than a body, in every value.
 measure
 stave
 treble clef
+voice
 4 a is ghost, with stem up
 
 measure
 stave
+voice
 1 a is ghost, with stem up
 1/4 b is ghost, with stem up
 1/8 c5 is ghost, with stem up
@@ -15,6 +17,7 @@ stave
 
 measure
 stave
+voice
 1/16 a is ghost, with stem up
 1/16 b is ghost, with stem up
 1/8 c5 is ghost, with stem up

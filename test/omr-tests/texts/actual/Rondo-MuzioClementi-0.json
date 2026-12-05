@@ -18,5 +18,12 @@
   "instruments": [],
   "tempos": [],
   "labels": [],
-  "lyrics": []
+  "lyrics": [],
+  "pedals": [],
+  "measureNumbers": {
+    "application": "first",
+    "direction": "up",
+    "first": 1,
+    "confidence": 0.89
+  }
 }

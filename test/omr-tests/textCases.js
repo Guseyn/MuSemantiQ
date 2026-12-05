@@ -14,6 +14,7 @@ import placeTextOfPage from '#msq/omr/text/placeTextOfPage.js'
 import prepareImageForText from '#msq/omr/text/prepareImageForText.js'
 import readMultiRestCounts from '#msq/omr/text/readMultiRestCounts.js'
 import readMetronomeMarks from '#msq/omr/text/readMetronomeMarks.js'
+import dropFingeredTuplets from '#msq/omr/pageSchema/dropFingeredTuplets.js'
 
 // one system: a part of two staves, four notes on each, one measure
 const LAYOUT = {
@@ -79,7 +80,7 @@ const TEXT_CASES = [
       [ word('1', [ 145, 350, 155, 362 ]), word('A', [ 245, 350, 255, 362 ]) ]
     ]
     const texts = placeTextOfPage(lines, LAYOUT, READING, PLACED)
-    assert.deepStrictEqual(texts, { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [] })
+    assert.deepStrictEqual(texts, { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [], pedals: [], measureNumbers: null })
   } ],
   [ 'words-the-music-is-erased-and-the-page-enlarged-for', () => {
     const image = { width: 40, height: 20, data: new Uint8Array(40 * 20).fill(0) }
@@ -169,6 +170,63 @@ const TEXT_CASES = [
       [ [ 'Lento', 'quarter', true, 72 ], [ '', 'half', false, 60 ], [ '', 'eighth', false, 152 ] ]
     )
     assert.deepStrictEqual(readMetronomeMarks(image, [ { text: 'dolce', confidence: 0.9, box: [ 10, 35, 70, 60 ] } ], 10, textReader), [], 'no "=" and no number: not a mark')
+  } ],
+  [ 'ped-read-as-a-word-is-a-pedal', () => {
+    // "Ped." under the lower stave at its second note, released after its fourth
+    const texts = placeTextOfPage([ [ word('Ped.', [ 240, 360, 280, 375 ]) ], [ word('*', [ 455, 360, 465, 375 ]) ] ], LAYOUT, READING, PLACED)
+    assert.deepStrictEqual(texts.pedals.map(({ from, to }) => [ from, to ]), [ [ 11, 13 ] ])
+    assert.deepStrictEqual(texts.labels, [], 'not a text label')
+    // without a release: to the last event of its measure
+    const alone = placeTextOfPage([ [ word('Ped.', [ 140, 360, 180, 375 ]) ] ], LAYOUT, READING, PLACED)
+    assert.deepStrictEqual(alone.pedals.map(({ from, to }) => [ from, to ]), [ [ 10, 13 ] ])
+  } ],
+  [ 'numbers-before-measures-are-measure-numbers', () => {
+    const layout = { ...LAYOUT, staves: [ { x0: 100, x1: 900, y0: 200, y1: 240, system: 0 }, { x0: 100, x1: 900, y0: 400, y1: 440, system: 1 } ] }
+    const reading = { measures: [ { system: 0 }, { system: 0 }, { system: 1 } ], systems: [ { firstMeasure: 0, measureCount: 2 }, { firstMeasure: 2, measureCount: 1 } ] }
+    const placed = {
+      events: [
+        ...[ 150, 250 ].map((x, index) => ({ id: index, measure: 0, stave: 0, staff: 0, x })),
+        ...[ 550, 650 ].map((x, index) => ({ id: 2 + index, measure: 1, stave: 0, staff: 0, x })),
+        ...[ 150, 250 ].map((x, index) => ({ id: 4 + index, measure: 2, stave: 0, staff: 1, x }))
+      ],
+      staveOfStaff: new Map([ [ 0, { stave: 0, part: 0 } ], [ 1, { stave: 0, part: 0 } ] ])
+    }
+    // the number of the second line's first measure, over its start
+    const first = placeTextOfPage([ [ word('3', [ 105, 375, 115, 390 ]) ] ], layout, reading, placed)
+    assert.deepStrictEqual(first.measureNumbers && [ first.measureNumbers.application, first.measureNumbers.direction, first.measureNumbers.first ], [ 'first', 'up', 1 ])
+    // over a measure inside a line too: all of them; a page that starts at 17
+    const all = placeTextOfPage([ [ word('18', [ 500, 175, 520, 190 ]) ], [ word('19', [ 105, 375, 125, 390 ]) ] ], layout, reading, placed)
+    assert.deepStrictEqual([ all.measureNumbers.application, all.measureNumbers.first ], [ 'all', 17 ])
+    // a digit over a note is not one: it is after the measure's first note
+    assert.strictEqual(placeTextOfPage([ [ word('2', [ 245, 175, 255, 190 ]) ] ], layout, reading, placed).measureNumbers, null)
+    // nor one on a fingering the detector found
+    assert.strictEqual(placeTextOfPage([ [ word('3', [ 105, 375, 115, 390 ]) ] ], layout, reading, placed, [], [ { xyxy: [ 100, 370, 120, 392 ] } ]).measureNumbers, null)
+  } ],
+  [ 'a-tuplet-of-fingered-notes-is-plain-notes', () => {
+    const tuplet = (bracket) => ({ actual: 3, normal: 2, bracket })
+    const reading = {
+      texts: { labels: [ 0, 1 ].map((event) => ({ event, text: `${event + 1}`, placement: 'above', fingering: true })) },
+      measures: [ {
+        staves: [ {
+          voices: [ {
+            events: [
+              { id: 0, kind: 'note', duration: '1/3', onset: '0', tuplet: tuplet('start') },
+              { id: 1, kind: 'note', duration: '1/3', onset: '1/3', tuplet: tuplet(null) },
+              { id: 2, kind: 'note', duration: '1/3', onset: '2/3', tuplet: tuplet('stop') },
+              { id: 3, kind: 'note', duration: '1/3', onset: '1', tuplet: tuplet('start') },
+              { id: 4, kind: 'note', duration: '1/3', onset: '4/3', tuplet: tuplet(null) },
+              { id: 5, kind: 'note', duration: '1/3', onset: '5/3', tuplet: tuplet('stop') }
+            ]
+          } ]
+        } ]
+      } ]
+    }
+    assert.strictEqual(dropFingeredTuplets(reading), 1)
+    const events = reading.measures[0].staves[0].voices[0].events
+    assert.deepStrictEqual(events.map((event) => [ event.duration, event.onset, Boolean(event.tuplet) ]), [
+      [ '1/2', '0', false ], [ '1/2', '1/2', false ], [ '1/2', '1', false ],
+      [ '1/3', '3/2', true ], [ '1/3', '11/6', true ], [ '1/3', '13/6', true ]
+    ], 'two of three fingered: plain eighths; the next triplet starts later')
   } ]
 ]
 

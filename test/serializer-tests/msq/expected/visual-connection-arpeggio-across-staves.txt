@@ -9,9 +9,11 @@ bass clef
 
 measure
 stave
+voice
 1/4 chord, is arpeggiated with chord below, with stem up
 c5, e5, g5
 
 stave
+voice
 1/4 chord, is arpeggiated, with stem up
 c3, g3, c

@@ -9,11 +9,13 @@ bass clef
 
 measure
 stave
+voice
 1/4 c5, with stem up
 1/4 e5, with stem up
 1/4 g5, with stem up
 1/4 e5, with stem up
 stave
+voice
 1/4 c3, with pedal, before, under stave 2, with stem up
 1/4 g3, with stem up
 1/4 c3, with stem up

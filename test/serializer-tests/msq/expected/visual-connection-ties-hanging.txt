@@ -5,11 +5,13 @@ another system, and can name the measure it reaches.
 measure
 stave
 treble clef
+voice
 1/2 a, is tied after up, with stem up
 1/2 b, with stem up
 
 measure
 stave
+voice
 1/2 a, is tied before up, with stem up
 1/2 b, with stem up
 
@@ -17,6 +19,7 @@ new line
 
 measure
 stave
+voice
 1/2 a, is tied after measure 2 up, with stem up
 1/2 b, with stem up
 voice
@@ -25,6 +28,7 @@ voice
 
 measure
 stave
+voice
 1/2 a, is tied before measure 2 up, with stem up
 1/2 b, with stem up
 voice

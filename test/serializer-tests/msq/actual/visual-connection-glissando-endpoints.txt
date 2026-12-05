@@ -12,8 +12,10 @@ bass clef
 
 measure
 stave
+voice
 1/4 c5, with glissando before up, with stem up
 1/4 rest
 stave
+voice
 1/4 rest, with glissando after down
 1/4 c3, with stem up

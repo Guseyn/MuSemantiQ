@@ -266,7 +266,8 @@ for (const name of pages) {
       const styles = `${JSON.stringify(calculatePageStyles(reading), null, 2)}\n`
       await fs.writeFile(`${ROOT}/msq/actual/${name}.styles.json`, styles)
       assert.strictEqual(msqText, await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'), 'the MSQ differs from msq/expected')
-      assert.ok(Object.keys(customStyles).length === 0)
+      // without the sizes, only the page's colour: white, as paper is
+      assert.deepStrictEqual(customStyles, { backgroundColor: 'white' })
       assert.strictEqual(styles, await fs.readFile(`${ROOT}/msq/expected/${name}.styles.json`, 'utf-8'), 'the page styles differ from msq/expected')
     })
   }

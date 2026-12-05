@@ -5,24 +5,29 @@ the two-hundred-fifty-sixth, halving at each step.
 measure
 stave
 treble clef
+voice
 4 a, with stem up
 
 measure
 stave
+voice
 2 a, with stem up
 
 measure
 stave
+voice
 1 a, with stem up
 
 measure
 stave
+voice
 1/2 a, with stem up
 
 new line
 
 measure
 stave
+voice
 1/4 a, with stem up
 1/8 a, with stem up
 1/16 a, with stem up

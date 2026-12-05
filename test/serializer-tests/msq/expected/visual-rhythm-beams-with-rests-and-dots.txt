@@ -4,20 +4,22 @@ Dotted values under a beam, and beamed groups on either side of a rest.
 measure
 stave
 treble clef
+voice
 1/8 c, dotted, beamed with next, with stem up
 1/16 d, beamed with next, with stem up
 1/8 e, dotted, beamed with next, with stem up
-1/16 f, not beamed, with stem up
+1/16 f, not beamed with next, with stem up
 1/4 rest
 1/8 g, dotted, beamed with next, with stem up
-1/16 a, not beamed, with stem up
+1/16 a, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/16 b, beamed with next, with stem up
 1/16 c5, beamed with next, with stem up
 1/8 d5, dotted, beamed with next, with stem up
 1/32 e5, beamed with next, with stem up
-1/32 f5, not beamed, with stem up
+1/32 f5, not beamed with next, with stem up
 1/4 rest
 1/4 g5, with stem up

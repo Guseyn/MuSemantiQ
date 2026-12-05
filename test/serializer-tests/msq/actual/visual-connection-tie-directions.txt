@@ -5,21 +5,25 @@ on single notes and inside chords.
 measure
 stave
 treble clef
+voice
 1/2 c, is tied with next up, with stem up
 1/2 c, with stem up
 
 measure
 stave
+voice
 1/2 c5, is tied with next down, with stem up
 1/2 c5, with stem up
 
 measure
 stave
+voice
 1/2 c, is tied with next down, with stem down
 1/2 c, with stem down
 
 measure
 stave
+voice
 1/2 c5, is tied with next up, with stem up
 1/2 c5, with stem up
 
@@ -27,6 +31,7 @@ new line
 
 measure
 stave
+voice
 1/2 g, is tied with next up, with stem up
 1/2 g, with stem up
 voice
@@ -35,6 +40,7 @@ voice
 
 measure
 stave
+voice
 1/2 chord, is tied with next up, with stem up
 c, e, g, c5
 

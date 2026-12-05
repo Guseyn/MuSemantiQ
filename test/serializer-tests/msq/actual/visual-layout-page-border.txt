@@ -7,6 +7,7 @@ page border color is #454545
 measure
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up

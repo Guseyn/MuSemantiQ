@@ -5,6 +5,7 @@ different reach give waves of different length.
 measure
 stave
 treble clef
+voice
 1/4 chord, is arpeggiated, with stem up
 c, e
 
@@ -20,6 +21,7 @@ c, e, g, c5, e5, g5
 
 measure
 stave
+voice
 1/4 chord, is arpeggiated with arrow up, with stem up
 c, e, g, c5, e5, g5, c
 

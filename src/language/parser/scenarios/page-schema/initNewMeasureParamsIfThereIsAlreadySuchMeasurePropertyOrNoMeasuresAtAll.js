@@ -20,17 +20,33 @@ export default function (pageSchema, componentName, parserState) {
       })
     }
   }
+  /*
+    A setting the line's first measure got from the lines above (a key or a
+    time signature for each line, say) is the line's, not the measure's own: a
+    command of that measure changes it rather than opening another measure, also
+    after a `measure` command or another setting. Once the music of the measure
+    starts, a setting opens a new measure as before.
+  */
+  const copiedByNewLine = parserState.settingsCopiedByNewLine || []
+  const changesCopy = copiedByNewLine.includes(componentName)
+  if (changesCopy || componentName === 'stavesParams') {
+    parserState.settingsCopiedByNewLine = componentName === 'stavesParams'
+      ? []
+      : copiedByNewLine.filter((name) => name !== componentName)
+  }
   if (componentName) {
     if (
       getLastMeasureParams(pageSchema)[componentName] &&
       !Array.isArray(getLastMeasureParams(pageSchema)[componentName]) &&
       componentNameIsNotBarLine &&
-      !parserState.newlineAlreadyIntroducedNewMeasure
+      !parserState.newlineAlreadyIntroducedNewMeasure &&
+      !changesCopy
     ) {
       pageSchema.measuresParams.push({
         closingBarLineName: 'barLine',
         pageLineNumber: parserState.numberOfPageLines
       })
+      parserState.settingsCopiedByNewLine = []
     }
   }
   parserState.newlineAlreadyIntroducedNewMeasure = false

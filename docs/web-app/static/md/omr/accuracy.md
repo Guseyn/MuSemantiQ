@@ -74,7 +74,7 @@ From the generated pages, measure by measure, these are the places to look first
 5. **64th and 128th notes** are read too long.
 6. **Three or four voices on a stave**: the third and the fourth are folded into the second.
 7. **Similes**, a chord repeated by a sign, and notes in parentheses, on the pages MSQ draws: their signs aren't found.
-8. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Fingerings and page numbers aren't read at all, on purpose.
+8. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Page numbers aren't read, on purpose, and neither are fingerings on a photo as small as the Rondo's: they're about 4 pixels tall there. Measure numbers are read, but MSQ numbers a page's measures from 1, so a page that starts at measure 37 is listed with the places to check.
 
 The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
 

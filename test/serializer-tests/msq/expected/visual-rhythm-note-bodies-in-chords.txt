@@ -4,12 +4,14 @@ Chords in every note value, so each body is drawn stacked as well as alone.
 measure
 stave
 treble clef
+voice
 4 chord, with stem up
 c, e, g
 
 
 measure
 stave
+voice
 2 chord, with stem up
 c, e, g
 
@@ -19,6 +21,7 @@ c, e, g
 
 measure
 stave
+voice
 1/2 chord, with stem up
 c, e, g
 
@@ -34,6 +37,7 @@ c, e, g
 
 measure
 stave
+voice
 1/16 chord, with stem up
 c, e, g
 

@@ -9,6 +9,7 @@ title is "Coloured"
 measure
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 e, with stem up
 1/4 g, with stem up

@@ -6,6 +6,7 @@ measure
 with repeat sign at the start
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up
@@ -14,6 +15,7 @@ treble clef
 measure
 with repeat sign at the end
 stave
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 b, with stem up
@@ -23,6 +25,7 @@ measure
 with repeat sign at the start
 with repeat sign at the end
 stave
+voice
 1/4 c5, with stem up
 1/4 b, with stem up
 1/4 a, with stem up
@@ -34,6 +37,7 @@ ends with double bold barline
 with repeat sign at the start
 with repeat sign at the end
 stave
+voice
 1/4 f, with stem up
 1/4 e, with stem up
 1/4 d, with stem up

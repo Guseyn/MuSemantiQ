@@ -13,5 +13,12 @@
       "confidence": 0.88
     }
   ],
-  "lyrics": []
+  "lyrics": [],
+  "pedals": [],
+  "measureNumbers": {
+    "application": "first",
+    "direction": "up",
+    "first": 75,
+    "confidence": 0.79
+  }
 }

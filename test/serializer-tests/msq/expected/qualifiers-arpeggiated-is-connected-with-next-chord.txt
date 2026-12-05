@@ -1,5 +1,6 @@
 measure
 stave
+voice
 1/4 chord, is arpeggiated with chord below, with stem up
 c, e, g
 

@@ -6,6 +6,7 @@ quavers — so the two voices meet at different moments in the bar.
 measure
 stave
 treble clef
+voice
 1/2 c5, with stem up
 1/2 d5, with stem up
 voice
@@ -24,10 +25,11 @@ voice
 1/16 e, beamed with next, with stem down
 1/16 d, beamed with next, with stem down
 1/16 c, beamed with next, with stem down
-1/16 b3, not beamed, with stem down
+1/16 b3, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/4 e5, dotted, with stem up
 1/8 d5, with stem up
 1/4 c5, dotted, with stem up
@@ -45,7 +47,7 @@ voice
 1/8 c5, beamed with next, with stem down
 1/8 b, beamed with next, with stem down
 1/8 a, beamed with next, with stem down
-1/8 g, not beamed, with stem down
+1/8 g, not beamed with next, with stem down
 voice
 1/4 e, with stem down
 1/4 e, with stem down

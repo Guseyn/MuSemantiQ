@@ -6,6 +6,7 @@ in the same bar.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 e, g, c5
 
@@ -22,6 +23,7 @@ d, f
 
 measure
 stave
+voice
 1/2 chord, with stem up
 g, b, d5
 
@@ -36,6 +38,7 @@ voice
 
 measure
 stave
+voice
 1/2 chord, with stem up
 c, c sharp, d, d sharp
 

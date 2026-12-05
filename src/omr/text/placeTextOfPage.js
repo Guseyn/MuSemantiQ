@@ -23,7 +23,22 @@
  *   - other words above or below a stave that are musical words (dolce, cresc.,
  *     poco a poco), or long words read with confidence: a text label on the
  *     unit nearest the line's start;
- *   - anything else (page and plate numbers, measure numbers, handwriting, what
+ *   - "Ped." above or below a stave, alone in its line or with its release
+ *     ("*"): a pedal mark the detector missed, MSQ's own symbol rather than
+ *     text (`pedals`, `{ from, to, confidence }`, events of the reading): from
+ *     the event nearest its start to the one nearest the release after it,
+ *     or else to the last before the next "Ped." of the staff, or else the
+ *     last of its measure;
+ *   - numbers alone above (or below) a stave, each before the first note of a
+ *     measure and after the last of the one before: measure numbers, which
+ *     MSQ draws itself (`measureNumbers`, `{ application, direction, first,
+ *     confidence }`): over the first measure of each line only ('first') or
+ *     over others too ('all'), above ('up') or below ('down'); `first` is the
+ *     number of the page's first measure, as the numbers read say, which MSQ
+ *     doesn't draw: it numbers from 1. Kept when at least one number agrees
+ *     with the place of its measure, the most of them; the digits over the
+ *     notes, fingerings (`fingerings`, the detections), are none;
+ *   - anything else (page and plate numbers, handwriting, what
  *     OCR made of a symbol): left out. A heading needs three letters or more,
  *     and an instrument title a word of two, so a line of numbers is never
  *     one; a syllable needs a letter; a line with "=" in it is not a heading.
@@ -35,7 +50,7 @@
  * the evidence model's; `placed` is `listPlacedEvents`'s.
  *
  * Returns `{ title, subtitle, leftSubtitle, rightSubtitle, instruments,
- * tempos, labels, lyrics }`, each title `{ text, confidence }` or null.
+ * tempos, labels, lyrics, pedals, measureNumbers }`, each title `{ text, confidence }` or null.
  */
 
 import MUSICAL_WORDS from '#msq/omr/text/musicalWords.js'
@@ -46,6 +61,9 @@ const MIN_FREE_WORD_CONFIDENCE = 0.85
 const HEADING_CLEARANCE = 4
 
 const bare = (word) => word.toLowerCase().replace(/[.,:;!?()]+/g, '')
+// "Ped.", as OCR reads it, and the star that releases it
+const isPedalWord = (text) => /^p[eé]d\.?$/i.test(text)
+const isReleaseWord = (text) => /^[*✱⁎]$/.test(text)
 const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length
 // a word, an initial (J.), a number, or a hyphen between syllables
 const isWord = (text) => /\p{L}.*\p{L}|^\p{L}\.?$|\d/u.test(text.replace(/^-|-$/g, '')) || text === '-'
@@ -94,8 +112,8 @@ function lineOf (words) {
   }
 }
 
-export default function placeTextOfPage (lines, layout, reading, placed, marks = []) {
-  const texts = { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [] }
+export default function placeTextOfPage (lines, layout, reading, placed, marks = [], fingerings = []) {
+  const texts = { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [], pedals: [], measureNumbers: null }
   const staves = layout.staves
   if (staves.length === 0) {
     return texts
@@ -111,7 +129,7 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
     ? []
     : words
       .map((word) => ({ ...word, text: word.text.replace(/^[[\]|{}]+|[[\]|{}]+$/g, '') }))
-      .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && isWord(word.text)))
+      .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && (isWord(word.text) || isReleaseWord(word.text))))
   const kept = mergeRows(cleaned.filter((words) => words.length > 0).map(lineOf), musicTop - sp * 0.5)
   // below the music, lines are kept while each is close under the one before:
   // verses of lyrics stack down; a page number far below is left out
@@ -173,6 +191,8 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
   }
 
   const header = []
+  const pedalWords = []
+  const numberWords = []
   const lyricRows = []
   const loneWords = []
   for (const line of kept) {
@@ -227,6 +247,14 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
       continue
     }
     const above = middle < stave.y0
+    if (line.words.every((word) => /^\d{1,3}$/.test(word.text))) {
+      numberWords.push(...line.words.map((word) => ({ staff, word, above: word.box[3] <= stave.y0 })))
+      continue
+    }
+    if (line.words.every((word) => isPedalWord(word.text) || isReleaseWord(word.text))) {
+      pedalWords.push(...line.words.map((word) => ({ staff, x: word.box[0], release: isReleaseWord(word.text), confidence: word.confidence })))
+      continue
+    }
     if (above && isTempoLine(line)) {
       const event = nearestEvent(staff, x0, sp * 8)
       if (event) {
@@ -286,6 +314,8 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
     }
   }
   texts.lyrics.push(...numberVerses(lyricRows, placed))
+  texts.pedals.push(...pedalsOfWords(pedalWords, eventsOnStaff, sp))
+  texts.measureNumbers = measureNumbersOfWords(numberWords, { eventsOnStaff, staves, sp, reading, fingerings })
 
   const sides = { middle: [], left: [], right: [] }
   const letters = (line) => (line.text.match(/\p{L}/gu) || []).length
@@ -326,6 +356,98 @@ export default function placeTextOfPage (lines, layout, reading, placed, marks =
 // it is nearest to, measured at the nearest note of the stave that has them
 // all, in order: rows of lyrics are not level across a page (MSQ itself moves
 // a verse down from a note on), so heights are compared only near the note.
+/*
+  Each "Ped." a pedal: from the event nearest it, to the event nearest the
+  release after it, or else the last before the next "Ped.", or else the last
+  of its measure. One with no event after its first is left out: a pedal needs
+  two events.
+*/
+function pedalsOfWords (words, eventsOnStaff, sp) {
+  const pedals = []
+  for (const [ staff, events ] of eventsOnStaff) {
+    const ordered = [ ...events ].sort((one, other) => one.x - other.x)
+    const own = words.filter((word) => word.staff === staff).sort((one, other) => one.x - other.x)
+    const nearest = (x) => ordered.reduce((best, event) => (!best || Math.abs(event.x - x) < Math.abs(best.x - x) ? event : best), null)
+    own.forEach((word, index) => {
+      if (word.release) {
+        return
+      }
+      const from = nearest(word.x)
+      if (!from || Math.abs(from.x - word.x) > sp * 4) {
+        return
+      }
+      const next = own.slice(index + 1)
+      const release = next.length > 0 && next[0].release ? next[0] : null
+      const nextPedal = next.find((other) => !other.release)
+      let to = null
+      if (release) {
+        to = [ ...ordered ].reverse().find((event) => event.x <= release.x + sp) || null
+      } else if (nextPedal) {
+        to = [ ...ordered ].reverse().find((event) => event.x < nearest(nextPedal.x).x) || null
+      } else {
+        to = [ ...ordered ].reverse().find((event) => event.measure === from.measure) || null
+      }
+      if (to && to.x > from.x) {
+        pedals.push({ from: from.id, to: to.id, confidence: word.confidence })
+      }
+    })
+  }
+  return pedals
+}
+
+/*
+  The measure numbers among the numbers read alone by the staves (see the
+  header). A number is a measure's when it is close over (or under) the stave,
+  before the first event of the measure and after the last of the measure
+  before on that staff, and not on a fingering. The page's first measure is
+  numbered as the most of them say; the numbers that disagree are left out.
+*/
+const NUMBER_REACH = 4 // staff spaces from the stave
+function measureNumbersOfWords (numberWords, { eventsOnStaff, staves, sp, reading, fingerings }) {
+  const onFingering = (box) => fingerings.some(({ xyxy }) => box[0] < xyxy[2] && box[2] > xyxy[0] && box[1] < xyxy[3] && box[3] > xyxy[1])
+  const found = []
+  for (const { staff, word, above } of numberWords) {
+    const stave = staves[staff]
+    const gap = above ? stave.y0 - word.box[3] : word.box[1] - stave.y1
+    if (gap < 0 || gap > NUMBER_REACH * sp || onFingering(word.box)) {
+      continue
+    }
+    const events = eventsOnStaff.get(staff) || []
+    const firstOf = new Map()
+    const lastOf = new Map()
+    for (const event of events) {
+      firstOf.set(event.measure, Math.min(firstOf.get(event.measure) ?? Infinity, event.x))
+      lastOf.set(event.measure, Math.max(lastOf.get(event.measure) ?? -Infinity, event.x))
+    }
+    // the measure the number is before the first event of
+    const measure = [ ...firstOf.keys() ].filter((index) => firstOf.get(index) >= word.box[2]).sort((one, other) => firstOf.get(one) - firstOf.get(other))[0]
+    if (measure === undefined || (lastOf.has(measure - 1) && lastOf.get(measure - 1) > word.box[0])) {
+      continue
+    }
+    found.push({ measure, number: Number(word.text), above, confidence: word.confidence })
+  }
+  if (found.length === 0) {
+    return null
+  }
+  // the first measure's number as each says it, and the one the most say
+  const votes = new Map()
+  for (const { measure, number } of found) {
+    votes.set(number - measure, (votes.get(number - measure) || 0) + 1)
+  }
+  const [ first ] = [ ...votes.entries() ].sort((one, other) => other[1] - one[1])[0]
+  const agreeing = found.filter(({ measure, number }) => number - measure === first)
+  if (first < 1) {
+    return null
+  }
+  const startsLine = (measure) => measure === 0 || (reading.systems || []).some((system) => system.firstMeasure === measure)
+  return {
+    application: agreeing.every(({ measure }) => startsLine(measure)) ? 'first' : 'all',
+    direction: agreeing.filter(({ above }) => above).length * 2 >= agreeing.length ? 'up' : 'down',
+    first,
+    confidence: Math.min(...agreeing.map(({ confidence }) => confidence))
+  }
+}
+
 function numberVerses (lyricRows, placed) {
   const xOfEvent = new Map(placed.events.map((event) => [ event.id, event.x ]))
   const byStaff = new Map()

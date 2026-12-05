@@ -4,6 +4,7 @@ Chords as units: beamed together, dotted, tied, and with the stem forced.
 measure
 stave
 treble clef
+voice
 1/8 chord, beamed with next, with stem up
 c, e, g
 
@@ -13,12 +14,13 @@ d, f, a
 1/8 chord, beamed with next, with stem up
 e, g, b
 
-1/8 chord, not beamed, with stem up
+1/8 chord, not beamed with next, with stem up
 f, a, c5
 
 
 measure
 stave
+voice
 1/4 chord, dotted, with stem up
 c, e, g
 

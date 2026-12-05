@@ -4,6 +4,7 @@ A dynamic sits below the stave by default; it can be put above, or nudged.
 measure
 stave
 treble clef
+voice
 1/4 a, with dynamic "p" up, with stem up
 1/4 b, with dynamic "f" down, with stem up
 1/4 c5, with dynamic "mf" up, with stem up

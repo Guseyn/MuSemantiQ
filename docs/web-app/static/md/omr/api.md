@@ -41,6 +41,8 @@ The options:
 | `preprocess` | `{ orientation, illumination }`: for photos, turn both on (see below) | both **false** |
 | `confidenceCommentThreshold` | places read with less confidence than this are listed in the comment; **0** lists only the repairs | **0.6** |
 | `pageStyles` | **false** to leave out the sizes measured on the picture (see below) | **true** |
+| `backgroundColor` | the page's colour, written at the top as `background color is …`; **null** leaves it out, for MSQ's own cream | **'white'** |
+| `fontSources` | what `setupFonts` returned: the page is drawn once, and `page line width` made as wide as its widest line (see below) | — |
 | `name` | what to call the picture in the reading | **null** |
 | `onProgress` | called with `{ stage, ratio }` as it goes, `ratio` from **0** to **1** | — |
 | `signal` | an `AbortSignal` to stop it | — |
@@ -68,6 +70,8 @@ right subtitle font size is 2.1
 ```
 
 A size that comes out far from what a page has is left out, and MSQ's own is used instead. Delete any of them to get MSQ's.
+
+MSQ spaces the notes its own way, often wider than the engraver did, and a line that doesn't fit in `page line width` is drawn past it, with a red dashed line where the width ends. Give `fontSources` (what `setupFonts` returned) and the page is drawn once, to measure it: when its widest line comes out wider than the width, the width is made as wide as that line. `msq omr` and `<template is="msq-omr">` do that for you.
 
 ## 2. Photos
 

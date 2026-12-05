@@ -6,6 +6,7 @@ a line or in a space, and on whether there is any stave left beyond it.
 measure
 stave
 treble clef
+voice
 1/8 chord, with stem up
 b, c5
 
@@ -21,6 +22,7 @@ f5, g5
 
 measure
 stave
+voice
 1/8 chord, with stem up
 c, d, e
 
@@ -36,6 +38,7 @@ g5, a5, b5
 
 measure
 stave
+voice
 1/8 chord, with stem down
 c, d
 

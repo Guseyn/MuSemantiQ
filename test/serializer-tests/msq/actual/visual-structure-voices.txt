@@ -5,6 +5,7 @@ the rests they need to stay out of each other's way.
 measure
 stave
 treble clef
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 b, with stem up
@@ -17,6 +18,7 @@ voice
 
 measure
 stave
+voice
 1/2 d5, with stem up
 1/4 c5, with stem up
 1/4 b, with stem up

@@ -3,9 +3,8 @@
 /**
  * One stave of a measure: its clef and its voices.
  *
- * The first voice of a stave is implied by its first unit; the rest are opened
- * explicitly. A first voice with no units has nothing to imply it, so it is
- * opened too, or the next voice's units would fill it.
+ * Every voice is opened with `voice`, the first too, though its first unit
+ * would open it: the structure is always written out whole.
  */
 
 import serializeClef from '#msq/language/serializer/measure/serializeClef.js'
@@ -17,11 +16,8 @@ export default function serializeStave (stave, spanGlissandoKeys) {
     lines.push(serializeClef(stave.clef))
   }
   const voices = stave.voicesParams || []
-  voices.forEach((units, index) => {
-    if (index > 0 || (units.length === 0 && voices.length > 1)) {
-      lines.push('voice')
-    }
-    lines.push(...serializeVoice(units, spanGlissandoKeys))
+  voices.forEach((units) => {
+    lines.push('voice', ...serializeVoice(units, spanGlissandoKeys))
   })
   return lines
 }

@@ -4,6 +4,7 @@ A chord takes the same modifiers a single note does.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 c is ghost, e is ghost, g is ghost
 
@@ -19,6 +20,7 @@ f is ghost, a is ghost, c5 is ghost
 
 measure
 stave
+voice
 1/8 chord, is grace, with stem up
 c is ghost, e is ghost, g is ghost
 

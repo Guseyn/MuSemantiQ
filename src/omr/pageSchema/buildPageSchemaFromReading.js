@@ -22,7 +22,9 @@
  * (`reading.splitChords`), is written as one (`joinSplitChords`). The notes of
  * a beamed group across two staves (`reading.crossStaveBeams`) follow each
  * other in time (`alignCrossStaveBeams`), and the group is written as one, in
- * the voice of its first note (`mergeCrossStaveBeams`).
+ * the voice of its first note (`mergeCrossStaveBeams`). A tuplet the reader
+ * made of notes with a fingering over most of them is plain notes
+ * (`dropFingeredTuplets`).
  *
  * It never throws on a reading: what does not fit is repaired where it is and
  * recorded. Returns `{ pageSchema, comments, repairs }`; `comments` are the
@@ -48,6 +50,7 @@ import dropGraceGaps from '#msq/omr/pageSchema/dropGraceGaps.js'
 import separateCentredNotes from '#msq/omr/pageSchema/separateCentredNotes.js'
 import alignCrossStaveBeams from '#msq/omr/pageSchema/alignCrossStaveBeams.js'
 import mergeCrossStaveBeams from '#msq/omr/pageSchema/mergeCrossStaveBeams.js'
+import dropFingeredTuplets from '#msq/omr/pageSchema/dropFingeredTuplets.js'
 
 // a count read by OCR with less confidence than this is listed to check
 const DOUBTFUL_COUNT = 0.8
@@ -58,6 +61,7 @@ export default function buildPageSchemaFromReading (givenReading, { confidenceCo
   // and so on: on a copy, so the reading given stays as it was read
   const reading = structuredClone(givenReading)
   joinSplitChords(reading)
+  dropFingeredTuplets(reading)
   separateCentredNotes(reading)
   dropGraceGaps(reading)
   alignCrossStaveBeams(reading)

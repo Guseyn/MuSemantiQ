@@ -6,6 +6,7 @@ the stem up and again with the stem down.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 e, g, b, d5
 
@@ -15,6 +16,7 @@ e, g, b, d5
 
 measure
 stave
+voice
 1/4 chord, with stem down
 f, a, c5, e5
 
@@ -24,6 +26,7 @@ f, a, c5, e5
 
 measure
 stave
+voice
 1/4 chord, with stem down
 e, f, a, b
 

@@ -6,6 +6,7 @@ there is no stave left to reach.
 measure
 stave
 treble clef
+voice
 1/8 g, with stem down
 1/8 e, with stem down
 1/8 d, with stem down
@@ -13,6 +14,7 @@ treble clef
 
 measure
 stave
+voice
 1/16 c5, with stem down
 1/16 a, with stem down
 1/16 f, with stem down

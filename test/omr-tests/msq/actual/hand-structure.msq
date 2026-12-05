@@ -2,12 +2,15 @@ comment: "
 omr: check these places
 line 2, measure 3: a rest of several measures: how many was not read, so it is written as one
 "
+background color is white
+
 measure
 with repeat sign at the start
 time signature is 4:4
 key signature is e flat major for each line
 stave
 treble clef
+voice
 1/4 c5, with stem up
 1/4 d5, with stem up
 1/4 e5, with stem up
@@ -16,6 +19,7 @@ treble clef
 measure
 with repeat sign at the end
 stave
+voice
 1/4 c5, with stem up
 1/4 d5, with stem up
 1/4 e5, with stem up
@@ -24,6 +28,7 @@ stave
 measure
 ends with double barline
 stave
+voice
 1/4 c5, with stem up
 1/4 d5, with stem up
 1/4 e5, with stem up
@@ -36,6 +41,7 @@ time signature is 3:4
 sign at the start of the measure
 stave
 treble clef
+voice
 1/4 g4, with stem up
 1/4 a4, with stem up
 1/4 b4, with stem up
@@ -44,10 +50,12 @@ measure
 with measure rest
 key signature is e flat major to c major
 stave
+voice
 
 measure
 with measure rest
 stave
+voice
 
 new line
 
@@ -55,6 +63,7 @@ measure
 key signature is a major for each line
 stave
 treble clef
+voice
 1/4 g4, with stem up
 1/4 a4, with stem up
 1/4 b4, with stem up
@@ -62,11 +71,13 @@ treble clef
 measure
 with simile of previous measure 1 times
 stave
+voice
 
 measure
 ends with double bold barline
 coda at the end of the measure
 stave
+voice
 1/4 g4, with stem up
 1/4 a4, with stem up
 1/4 b4, with stem up

@@ -27,437 +27,511 @@ line 5, measure 5, stave 1, voice 1, unit 6: the duration (0.51)
 line 5, measure 5, stave 1, voice 1, unit 7: rests of 1/12 of a quarter were added to fill the measure
 line 5, measure 5, stave 2, voice 1, unit 2: a diminuendo that could not be placed was left out
 "
+background color is white
+
 measure
 time signature is 3:8
 key signature is g major for each line
 brace from stave 1 to stave 2 for each line
 stave
 treble clef
+voice
 1/8 g4, with staccato down, beamed with next, with stem up
 1/8 g4, with staccato down, beamed with next, with stem up
-1/8 g4, with staccato down, not beamed, with stem up
+1/8 g4, with staccato down, not beamed with next, with stem up
 stave
 bass clef
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 a4, beamed with next, with stem down
 1/8 d5, beamed with next, with stem down
-1/8 c5, not beamed, with stem down
+1/8 c5, not beamed with next, with stem down
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 b4, with staccato down, beamed with next, with stem up
 1/16 g4, with staccato down, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
 1/16 b4, beamed with next, with stem up
-1/16 g4, not beamed, with stem up
+1/16 g4, not beamed with next, with stem up
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
-1/8 a4, with staccato down, with stem up
+voice
+1/8 a4, with staccato down, not beamed with next, with stem up
 1/8 rest
 1/8 rest
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 g5, with staccato, beamed with next, with stem down
 1/8 g5, with staccato, beamed with next, with stem down
-1/8 g5, with staccato, not beamed, with stem down
+1/8 g5, with staccato, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 a5, beamed with next, with stem down
 1/16 g5, beamed with next, with stem down
 1/16 f5, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
-1/16 c5, with accent, not beamed, with stem down
+1/16 c5, with accent, not beamed with next, with stem down
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 c4, not beamed, with stem down
+1/8 c4, not beamed with next, with stem down
 
 new line
 
 measure
 stave
 treble clef
+voice
 1/8 b4, with staccato down, beamed with next, with stem up
 1/16 g4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
-1/16 b4, not beamed, with stem up
-1/16 g4, with stem up
+1/16 b4, not beamed with next, with stem up
+1/16 g4, not beamed with next, with stem up
 stave
 bass clef
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
-1/8 a4, with staccato down, with stem up
+voice
+1/8 a4, with staccato down, not beamed with next, with stem up
 1/8 rest
 1/8 rest
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 rest
 1/16 e4, with staccato down, beamed with next, with stem up
 1/16 f4, beamed with next, with stem up
 1/16 g4, with sharp key, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
-1/16 b4, not beamed, with stem up
+1/16 b4, not beamed with next, with stem up
 1/64 rest
 stave
+voice
 1/4 c4, dotted, with stem down
 
 measure
 stave
+voice
 1/16 c5, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
 1/8 e5, with staccato, beamed with next, with stem down
-1/8 e5, with staccato, not beamed, with stem down
+1/8 e5, with staccato, not beamed with next, with stem down
 stave
+voice
 1/8 rest
 1/8 c4, with staccato, beamed with next, with stem down
-1/8 c4, with staccato, not beamed, with stem down
+1/8 c4, with staccato, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 rest
 1/16 d4, beamed with next, with stem up
 1/16 e4, beamed with next, with stem up
 1/16 f4, beamed with next, with stem up
 1/16 g4, with natural key, beamed with next, with stem up
-1/16 a4, not beamed, with stem up
+1/16 a4, not beamed with next, with stem up
 stave
+voice
 1/4 b3, dotted, with stem down
 
 measure
 stave
+voice
 1/16 b4, beamed with next, with stem down
 1/16 c5, beamed with next, with stem down
 1/8 d5, with staccato, beamed with next, with stem down
-1/8 d5, not beamed, with stem down
+1/8 d5, not beamed with next, with stem down
 stave
+voice
 1/8 rest
 1/8 b3, with staccato, beamed with next, with stem down
-1/8 b3, with staccato, not beamed, with stem down
+1/8 b3, with staccato, not beamed with next, with stem down
 
 new line
 
 measure
 stave
 treble clef
-1/16 c5, with dynamic "f" down, with stem up
+voice
+1/16 c5, with dynamic "f" down, not beamed with next, with stem up
 1/32 rest
 1/16 d4, beamed with next, with stem up
 1/16 b4, beamed with next, with stem up
 1/16 d4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
-1/16 d4, not beamed, with stem up
+1/16 d4, not beamed with next, with stem up
 stave
 bass clef
+voice
 1/8 a3, with spiccato, beamed with next, with stem down
 1/8 g3, beamed with next, with stem down
-1/8 f3, not beamed, with stem down
+1/8 f3, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 b4, with dynamic "fff" down, beamed with next, with stem up
 1/16 d4, beamed with next, with stem up
 1/16 rest, beamed with next
 1/16 a4, beamed with next, with stem up
 1/16 d4, beamed with next, with stem up
 1/16 rest, beamed with next
-1/16 d4, not beamed, with stem up
+1/16 d4, not beamed with next, with stem up
 1/16 rest
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 f3, beamed with next, with stem down
-1/8 e3, not beamed, with stem down
+1/8 e3, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 f4, with dynamic "p" down, beamed with next, with stem up
 1/16 e4, beamed with next, with stem up
 1/16 d4, beamed with next, with stem up
 1/16 e4, beamed with next, with stem up
 1/16 f4, beamed with next, with stem up
-1/16 g4, not beamed, with stem up
+1/16 g4, not beamed with next, with stem up
 stave
+voice
 1/4 d3, dotted, with stem down
 
 measure
 stave
+voice
 1/16 a4, beamed with next, with stem down
 1/16 b4, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
 1/16 c5, beamed with next, with stem down
 1/16 b4, beamed with next, with stem down
-1/16 a4, not beamed, with stem down
+1/16 a4, not beamed with next, with stem down
 stave
+voice
 1/4 rest, dotted, is centralized
 
 measure
 stave
+voice
 1/8 g4, with dynamic "p" down, beamed with next, with stem up
 1/8 g4, with staccato down, beamed with next, with stem up
-1/8 g4, with staccato down, not beamed, with stem up
+1/8 g4, with staccato down, not beamed with next, with stem up
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 a4, beamed with next, with stem down
 1/8 c5, beamed with next, with stem down
-1/8 b4, not beamed, with stem down
+1/8 b4, not beamed with next, with stem down
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 new line
 
 measure
 stave
 treble clef
+voice
 1/8 b4, with staccato down, beamed with next, with stem up
 1/16 g4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
 1/16 b4, beamed with next, with stem up
-1/16 g4, not beamed, with stem up
+1/16 g4, not beamed with next, with stem up
 stave
 bass clef
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
-1/8 a4, with staccato down, with stem up
+voice
+1/8 a4, with staccato down, not beamed with next, with stem up
 1/8 rest
 1/8 rest
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, with staccato, not beamed, with stem down
+1/8 d4, with staccato, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 g5, with staccato, beamed with next, with stem down
 1/8 g5, with staccato, beamed with next, with stem down
-1/8 g5, with staccato, not beamed, with stem down
+1/8 g5, with staccato, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 a5, beamed with next, with stem down
 1/16 g5, beamed with next, with stem down
 1/16 f5, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
-1/16 c5, not beamed, with stem down
+1/16 c5, not beamed with next, with stem down
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 b4, with staccato down, beamed with next, with stem up
 1/16 g4, beamed with next, with stem up
 1/16 a4, beamed with next, with stem up
 1/16 b4, beamed with next, with stem up
-1/16 g4, not beamed, with stem up
+1/16 g4, not beamed with next, with stem up
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
-1/8 a4, with staccato down, with stem up
+voice
+1/8 a4, with staccato down, not beamed with next, with stem up
 1/8 rest
 1/8 rest
 stave
+voice
 1/8 f3, beamed with next, with stem down
 1/8 a3, beamed with next, with stem down
-1/8 c4, not beamed, with stem down
+1/8 c4, not beamed with next, with stem down
 
 new line
 
 measure
 stave
 treble clef
+voice
 1/16 rest
 1/16 e4, beamed with next, with stem up
 1/16 f4, beamed with next, with stem up
 1/16 g4, with sharp key, beamed with next, with stem up
 1/16 a4, with spiccato down, beamed with next, with stem up
-1/16 b4, not beamed, with stem up
+1/16 b4, not beamed with next, with stem up
 stave
 bass clef
+voice
 1/4 c4, dotted, with stem down
 
 measure
 stave
+voice
 1/16 c5, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
 1/8 e5, with staccato, beamed with next, with stem down
-1/8 e5, with staccato, not beamed, with stem down
+1/8 e5, with staccato, not beamed with next, with stem down
 stave
+voice
 1/8 rest
 1/8 c4, beamed with next, with stem down
-1/8 c4, not beamed, with stem down
+1/8 c4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 rest
 1/16 d4, with staccato down, beamed with next, with stem up
 1/16 e4, beamed with next, with stem up
 1/16 rest, beamed with next
 1/16 f4, beamed with next, with stem up
 1/16 g4, with natural key, beamed with next, with stem up
-1/16 a4, not beamed, with stem up
+1/16 a4, not beamed with next, with stem up
 1/32 rest
 stave
+voice
 1/4 b3, dotted, with stem down
 1/4 rest, dotted, with dynamic "p" down
 
 measure
 stave
+voice
 1/16 b4, beamed with next, with stem down
 1/16 c5, with spiccato, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 f5, beamed with next, with stem down
-1/16 g5, not beamed, with stem down
+1/16 g5, not beamed with next, with stem down
 stave
+voice
 1/8 rest
 1/8 b3, with staccato, beamed with next, with stem down
-1/8 b3, with staccato, not beamed, with stem down
+1/8 b3, with staccato, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 f5, with spiccato, with dynamic "f" down, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 d5, beamed with next, with stem down
 1/16 c5, beamed with next, with stem down
 1/16 b4, beamed with next, with stem down
-1/16 a4, with accent, not beamed, with stem down
+1/16 a4, with accent, not beamed with next, with stem down
 1/32 rest
 stave
+voice
 1/8 c3, beamed with next, with stem down
 1/8 c4, beamed with next, with stem down
-1/8 c4, not beamed, with stem down
+1/8 c4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/4 g4, with stem up
 1/16 b4, beamed with next, with stem up
-1/16 a4, not beamed, with stem up
+1/16 a4, not beamed with next, with stem up
 stave
+voice
 1/8 d3, beamed with next, with stem down
 1/8 c4, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 new line
 
 measure
 stave
 treble clef
+voice
 1/4 g4, with stem up
 1/8 rest
 stave
 bass clef
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 d6, dotted, beamed with next, with stem down
 1/16 b5, beamed with next, with stem down
 1/16 d6, beamed with next, with stem down
-1/16 b5, not beamed, with stem down
+1/16 b5, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 g5, with staccato, beamed with next, with stem down
 1/8 g5, with staccato, beamed with next, with stem down
-1/8 g5, with staccato, with dynamic "p" up, not beamed, with stem down
+1/8 g5, with staccato, with dynamic "p" up, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 b5, dotted, with marcato, with dynamic "ff" down, beamed with next, with stem down
 1/16 g5, beamed with next, with stem down
 1/16 b5, beamed with next, with stem down
-1/16 g5, not beamed, with stem down
+1/16 g5, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 b3, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/8 e5, with staccato, beamed with next, with stem down
 1/8 e5, with staccato, beamed with next, with stem down
-1/8 e5, with staccato, with dynamic "p" up, not beamed, with stem down
+1/8 e5, with staccato, with dynamic "p" up, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 c4, with sharp key, beamed with next, with stem down
-1/8 e4, not beamed, with stem down
+1/8 e4, not beamed with next, with stem down
 
 measure
 stave
+voice
 1/16 f5, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 d5, with sharp key, with accent, beamed with next, with stem down
 1/16 e5, beamed with next, with stem down
 1/16 f5, with accent, beamed with next, with stem down
-1/16 g5, with accent, not beamed, with stem down
+1/16 g5, with accent, not beamed with next, with stem down
 stave
+voice
 1/8 g3, beamed with next, with stem down
 1/8 c4, with sharp key, beamed with next, with stem down
-1/8 d4, not beamed, with stem down
+1/8 d4, not beamed with next, with stem down
 
 tuplet 4 in line 2, in measure 3 from unit 6 to unit 6
 

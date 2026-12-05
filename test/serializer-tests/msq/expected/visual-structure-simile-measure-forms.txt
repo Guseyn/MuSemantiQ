@@ -11,11 +11,13 @@ bass clef
 
 measure
 stave
+voice
 1/4 c5, with stem up
 1/4 e5, with stem up
 1/4 g5, with stem up
 1/4 e5, with stem up
 stave
+voice
 1/4 c3, with stem up
 1/4 g3, with stem up
 1/4 c, with stem up
@@ -31,11 +33,13 @@ with simile of previous measure 1 times
 
 measure
 stave
+voice
 1/4 d5, with stem up
 1/4 f5, with stem up
 1/4 a5, with stem up
 1/4 f5, with stem up
 stave
+voice
 1/4 d3, with stem up
 1/4 a3, with stem up
 1/4 d, with stem up

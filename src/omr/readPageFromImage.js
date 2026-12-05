@@ -13,7 +13,8 @@
  *      the rest, up to where MusicOCR would write MusicXML.
  *   4. With a `textReader` (`openTextReader`), `readTextOfPage`: the printed
  *      words, placed as titles, instrument titles, tempo marks, lyrics and
- *      labels, in the reading's `texts`; and the count above each rest of
+ *      labels (fingerings among them, the digits `dropFingerings` took out),
+ *      in the reading's `texts`; and the count above each rest of
  *      several measures, in its staves' `multiRest`.
  *
  * `image` is `{ width, height, data }`, as `src/omr/input` decodes it;
@@ -39,6 +40,7 @@ import decodePageTree from '#msq/omr/reader/decodePageTree.js'
 import describeDecodedPage from '#msq/omr/reader/describeDecodedPage.js'
 import detectPage from '#msq/omr/detector/detectPage.js'
 import dropFingerings from '#msq/omr/detector/dropFingerings.js'
+import fingeringDigits from '#msq/omr/detector/fingeringDigits.js'
 import readRevised from '#msq/omr/evidence/readRevised.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import readTextOfPage from '#msq/omr/text/readTextOfPage.js'
@@ -53,6 +55,9 @@ export default async function readPageFromImage (image, { models, meta, textRead
   await checkpoint?.()
   const detected = await detectPage(image.data, image.width, image.height, models, meta, { onProgress })
   const detections = dropFingerings(detected.dets)
+  // the digits taken out, read later as fingerings, text over their notes
+  const fingeringIndexes = fingeringDigits(detected.dets)
+  const fingerings = detected.dets.filter((_, index) => fingeringIndexes.has(index))
   await checkpoint?.()
   onProgress?.({ stage: 'reading the page', ratio: 0.7 })
   const rd = await readRevised(detections, image.width, image.height, models, meta, { gray: image })
@@ -124,8 +129,14 @@ export default async function readPageFromImage (image, { models, meta, textRead
     await checkpoint?.()
     onProgress?.({ stage: 'reading the words', ratio: 0.95 })
     const started = Date.now()
-    const { texts, restCounts } = readTextOfPage(image, rd.layout, reading, decoded, textReader)
+    const { texts, restCounts } = readTextOfPage(image, rd.layout, reading, decoded, textReader, fingerings)
     reading.texts = texts
+    // a "Ped." the detector missed, read as a word: a pedal, unless one starts there already
+    for (const pedal of texts.pedals || []) {
+      if (!reading.spans.some((span) => span.kind === 'pedal' && span.from === pedal.from)) {
+        reading.spans.push({ kind: 'pedal', from: pedal.from, to: pedal.to })
+      }
+    }
     for (const { measure, count, confidence } of restCounts) {
       for (const stave of reading.measures[measure].staves) {
         if (stave && stave.multiRest) {

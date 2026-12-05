@@ -22,6 +22,11 @@
  *   - `pageStyles`: false to leave out the sizes measured on the picture (the
  *     page line width, the space between staves and lines, the font sizes of
  *     the headings), which are written as styles at the top otherwise;
+ *   - `backgroundColor`: the page's colour, written as a style at the top
+ *     ('white'; null leaves it out, for MSQ's own);
+ *   - `fontSources`: what `setupFonts` gives, to make `page line width` as wide
+ *     as the widest line MSQ draws (see `translateReadingToMsq`); without it,
+ *     a line MSQ spaces wider than the picture's is drawn past the width;
  *   - `onProgress({ stage, ratio })`: called as it goes, `ratio` from 0 to 1;
  *   - `signal`: an `AbortSignal`. A running network cannot be stopped, so it
  *     stops at the next step, throwing the signal's reason. With a signal, it
@@ -95,7 +100,9 @@ export default async function translateImageToMsq (picture, options = {}) {
   step('writing MSQ', 0.96)
   const { msqText, pageSchema, customStyles, comments, diagnostics } = translateReadingToMsq(reading, {
     ...(confidenceCommentThreshold === undefined ? {} : { confidenceCommentThreshold }),
-    ...(options.pageStyles === undefined ? {} : { pageStyles: options.pageStyles })
+    ...(options.pageStyles === undefined ? {} : { pageStyles: options.pageStyles }),
+    ...(options.fontSources ? { fontSources: options.fontSources } : {}),
+    ...(options.backgroundColor === undefined ? {} : { backgroundColor: options.backgroundColor })
   })
   took('msq')
   onProgress?.({ stage: 'done', ratio: 1 })

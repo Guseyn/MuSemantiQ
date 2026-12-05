@@ -224,7 +224,7 @@ class MuSemantiQOMR extends MSQTemplateElement {
         return
       }
       this.#say(view, readingSummary(reply, (performance.now() - startedAt) / 1000))
-      this.#showMsq(view, reply.msqText, fontSourcesReference)
+      this.#showMsq(view, await this.#fitted(reply.msqText, fontSourcesReference), fontSourcesReference)
     } catch (error) {
       this.#say(view, `It could not be read: ${error.message}`)
     } finally {
@@ -233,6 +233,20 @@ class MuSemantiQOMR extends MSQTemplateElement {
       }
       view.reading.hidden = true
       view.read.disabled = false
+    }
+  }
+
+  /*
+    The text with its line width made as wide as MSQ draws its widest line, so
+    that no line runs past it: the worker that draws has the fonts to measure
+    with. Should that fail, the text is shown as it was read.
+  */
+  async #fitted(msqText, fontSourcesReference) {
+    try {
+      const reply = await this.requestFromWorker({ name: 'omr.fit', inputText: msqText, fontSourcesReference }, { id: crypto.randomUUID() })
+      return typeof reply.msqText === 'string' ? reply.msqText : msqText
+    } catch {
+      return msqText
     }
   }
 

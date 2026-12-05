@@ -5,15 +5,12 @@
  * measures, or a simile of the one or two measures before.
  *
  * The `with …` forms are taken only among the first commands of a measure, so
- * they come right after its bar lines. With `standalone`, they are written in
- * the forms that can go anywhere in it; there `multi measure rest` alone says
- * that it is a measure rest too, and a second `measure rest` would open a new
- * measure.
+ * they come right after its bar lines.
  */
-export default function serializeMeasureRests (measure, { standalone = false } = {}) {
+export default function serializeMeasureRests (measure) {
   const lines = []
-  const prefix = standalone ? '' : 'with '
-  if (measure.isMeasureRest && !(standalone && measure.multiMeasureRestCount)) {
+  const prefix = 'with '
+  if (measure.isMeasureRest) {
     lines.push(`${prefix}measure rest`)
   }
   if (measure.multiMeasureRestCount) {

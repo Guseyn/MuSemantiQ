@@ -1,3 +1,4 @@
 measure
 stave
+voice
 1/4 a, is left by 1, with stem up

@@ -1,4 +1,5 @@
 measure
 stave
+voice
 1/4 chord, with stem up
 c with text "1" beside, e with text "2" beside, g with text "3" beside

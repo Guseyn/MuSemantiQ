@@ -18,7 +18,11 @@
  *     that has one in a later verse is given an empty one, `with lyrics ""`,
  *     so each verse stays on its own line;
  *   - a text label on its unit, above or below (a `noteLetter` articulation,
- *     what `with text "dolce" below` makes).
+ *     what `with text "dolce" below` makes), fingerings too;
+ *   - measure numbers (`measureNumbers`), as the page's own: `measure numbers`
+ *     for first or all measures, above or below; a page numbered from
+ *     another number than 1 is listed with the places to check, as MSQ
+ *     numbers from 1.
  *
  * A double quote read by OCR is written as ”: MSQ text is between double quotes.
  * Words are read with some doubt, so each read with less confidence than 0.8
@@ -46,6 +50,15 @@ export default function applyTexts (reading, pageSchema, measuresParams, context
     if (texts[field]) {
       pageSchema[field] = safe(texts[field].text)
       check({ line: 1 }, `the ${field.replace('S', ' s').toLowerCase()}`, texts[field])
+    }
+  }
+  // measure numbers MSQ draws itself, over the measures the page had them on
+  if (texts.measureNumbers) {
+    const { application, direction, first } = texts.measureNumbers
+    pageSchema.showMeasureNumbers = application
+    pageSchema.directionOfMeasureNumbers = direction
+    if (first !== 1) {
+      context.repairs.push({ line: 1, kind: 'measureNumbers', text: `the measures are numbered from ${first} on the page; MSQ numbers them from 1` })
     }
   }
   for (const instrument of texts.instruments) {

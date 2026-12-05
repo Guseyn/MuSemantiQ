@@ -20,6 +20,7 @@ import {
 } from '#msq/api.js'
 
 import { convertUint8ToBase64 } from '#msq/utils.js'
+import fitPageLineWidthsOfText from '#msq/omr/fitPageLineWidthsOfText.js'
 
 import generateUnicodePoints from '#msq/drawer/generateUnicodePoints.js'
 
@@ -649,6 +650,26 @@ Object.assign(eventHandlers, {
     const { msqText, pages } = await translateImagesToMsqPages(pictures, { ...options, names, ...(dpi ? { dpi } : {}) })
     return { msqText, pages: pages.map((page) => omrPageResult(page, withReading)) }
   }),
+  /*
+    The text recognition wrote, with each page's line width made as wide as
+    the widest line MSQ draws of it: { id, inputText, fontSourcesReference }
+    answers { id, status: 'ok', msqText }. It draws, so it goes to the worker
+    with the fonts, the one that draws, not the one that recognizes.
+  */
+  'omr.fit': (event) => {
+    const { id, inputText, fontSourcesReference } = event.data
+    const fontSources = (self['__UNILANG_FONT_SOURCES_STORAGE__'] || {})[fontSourcesReference]
+    if (!id || typeof inputText !== 'string' || !fontSources) {
+      self.postMessage({ id, error: 'omr.fit needs an id, an inputText and the fontSourcesReference of fonts set up in this worker' })
+      return
+    }
+    try {
+      const msqText = fitPageLineWidthsOfText(inputText, fontSources, supportedFontNamesFrom(fontSources))
+      self.postMessage({ id, status: 'ok', msqText })
+    } catch (error) {
+      self.postMessage({ id, error: error instanceof Error ? error.message : String(error) })
+    }
+  },
   'omr.cancel': (event) => {
     const { id, jobId } = event.data
     const controller = omrJobs.get(jobId)

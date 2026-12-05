@@ -61,6 +61,9 @@ import keepOctavesWritable from '#msq/omr/pageSchema/keepOctavesWritable.js'
 import editDistance from './benchmark/editDistance.js'
 import compareNotes from './benchmark/compareNotes.js'
 import notesOfPageSchema from './benchmark/notesOfPageSchema.js'
+import fitPageLineWidth from '#msq/omr/fitPageLineWidth.js'
+import fitPageLineWidthsOfText from '#msq/omr/fitPageLineWidthsOfText.js'
+import { setupFonts, supportedFontNamesFrom } from '#msq/api.js'
 
 const note = (step, octave) => ({ step, octave })
 const tupletEvent = (type, upstreamTuplet, upstreamTupletMark = '') => ({ kind: 'note', type, dots: 0, upstreamTuplet, upstreamTupletMark, tuplet: null })
@@ -652,6 +655,35 @@ const UNIT_CASES = [
       notesOf('measure\ntreble clef\n1/2 c5 d5\n\nmeasure with simile of previous measure 2 times\n\nmeasure\n\nmeasure\n1 e5'),
       [ '0:72@0', '0:74@2', '1:72@0', '1:74@2', '2:72@0', '2:74@2', '3:76@0' ]
     )
+  } ],
+  [ 'page-line-width-fits-the-widest-line-msq-draws', async () => {
+    const fontSources = await setupFonts()
+    const fontNames = supportedFontNamesFrom(fontSources)
+    const sixteenths = Array.from({ length: 4 }, () => '\nmeasure\nstave\nvoice\n1/16 c d e f g a b c5 d5 e5 f5 g5 a5 b5 c6 d6').join('\n')
+    const text = `page line width is 300\n${sixteenths}\n`
+    const { pageSchema, customStyles } = generateIntermediateStructuresForSinglePage({ pageText: text, supportedFontNames: fontNames })
+    const fitted = fitPageLineWidth(pageSchema, customStyles, fontSources)
+    assert.ok(Number(fitted.pageLineMaxWidth) > 300, `the line is wider than 300: ${fitted.pageLineMaxWidth}`)
+    // fitted once, it fits: the same styles back
+    assert.strictEqual(fitPageLineWidth(pageSchema, fitted, fontSources), fitted)
+    // a page that fits is left as it is
+    const wide = { ...customStyles, pageLineMaxWidth: '5000' }
+    assert.strictEqual(fitPageLineWidth(pageSchema, wide, fontSources), wide)
+    // the text, written again with the width only
+    const fittedText = fitPageLineWidthsOfText(text, fontSources, fontNames)
+    assert.ok(fittedText.includes(`page line width is ${fitted.pageLineMaxWidth}`), fittedText.slice(0, 80))
+    assert.strictEqual(fitPageLineWidthsOfText(fittedText, fontSources, fontNames), fittedText)
+  } ],
+  [ 'a-measure-after-new-line-keeps-the-line-settings-it-changes', () => {
+    const measures = (pageText) => generateIntermediateStructuresForSinglePage({ pageText }).pageSchema.measuresParams
+    const text = 'measure\nkey signature is c major for each line\ntime signature is 4:4 for each line\nstave\nvoice\n1 c\n\nnew line\n\nmeasure\ntime signature is 3:4\nkey signature is d major\nstave\nvoice\n1/2 d e'
+    const read = measures(text)
+    assert.strictEqual(read.length, 2, 'the second line has one measure, not an empty one before it')
+    assert.strictEqual(read[1].keySignatureName.split('|')[0], 'd major')
+    assert.strictEqual(read[1].timeSignatureParams.numerator, '3')
+    // once its music starts, a key opens a new measure, as before
+    const afterMusic = measures('measure\nkey signature is c major for each line\nstave\nvoice\n1 c\n\nnew line\nstave\nvoice\n1 d\nkey signature is d major\nstave\nvoice\n1 e')
+    assert.strictEqual(afterMusic.length, 3)
   } ],
   [ 'benchmark-note-error-rates', () => {
     const printed = [ { pitch: 60, measure: 0, onset: 0 }, { pitch: 62, measure: 0, onset: 1 }, { pitch: 64, measure: 1, onset: 0 } ]

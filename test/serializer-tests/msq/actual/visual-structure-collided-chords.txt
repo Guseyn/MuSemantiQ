@@ -5,6 +5,7 @@ either side of the stem, and chords in two voices that overlap.
 measure
 stave
 treble clef
+voice
 1/4 chord, with stem up
 c, d, e, f, g
 
@@ -14,6 +15,7 @@ c5, b, a, g, f
 
 measure
 stave
+voice
 1/4 chord, with stem up
 e, g, c5
 

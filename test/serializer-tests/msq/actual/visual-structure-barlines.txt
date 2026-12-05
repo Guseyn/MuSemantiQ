@@ -4,6 +4,7 @@ Every barline the language can draw, opening and closing a measure.
 measure
 stave
 treble clef
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up
@@ -12,6 +13,7 @@ treble clef
 measure
 ends with double barline
 stave
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 b, with stem up
@@ -20,6 +22,7 @@ stave
 measure
 ends with dotted barline
 stave
+voice
 1/4 b, with stem up
 1/4 a, with stem up
 1/4 g, with stem up
@@ -28,6 +31,7 @@ stave
 measure
 ends with double bold barline
 stave
+voice
 1/4 e, with stem up
 1/4 d, with stem up
 1/4 c, with stem up
@@ -37,6 +41,7 @@ new line
 measure
 without start barline
 stave
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up
@@ -44,6 +49,7 @@ stave
 measure
 starts with barline
 stave
+voice
 1/4 f, with stem up
 1/4 g, with stem up
 1/4 a, with stem up
@@ -51,6 +57,7 @@ stave
 measure
 starts with double bold barline
 stave
+voice
 1/4 b, with stem up
 1/4 c5, with stem up
 1/4 d5, with stem up

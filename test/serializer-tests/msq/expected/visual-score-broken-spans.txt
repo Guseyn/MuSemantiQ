@@ -8,6 +8,7 @@ page line width is 320
 measure
 stave
 treble clef
+voice
 1/8 c, beamed with next, with stem up
 1/8 d, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
@@ -15,10 +16,11 @@ treble clef
 1/8 g, beamed with next, with stem up
 1/8 a, beamed with next, with stem up
 1/8 b, beamed with next, with stem up
-1/8 c5, not beamed, with stem up
+1/8 c5, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/8 d5, beamed with next, with stem up
 1/8 e5, beamed with next, with stem up
 1/8 f5, beamed with next, with stem up
@@ -26,10 +28,11 @@ stave
 1/8 a5, beamed with next, with stem up
 1/8 b5, beamed with next, with stem up
 1/8 c5, beamed with next, with stem up
-1/8 d5, not beamed, with stem up
+1/8 d5, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/8 c5, beamed with next, with stem up
 1/8 b, beamed with next, with stem up
 1/8 a, beamed with next, with stem up
@@ -37,10 +40,11 @@ stave
 1/8 f, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
 1/8 d, beamed with next, with stem up
-1/8 c, not beamed, with stem up
+1/8 c, not beamed with next, with stem up
 
 measure
 stave
+voice
 1 c, with stem up
 
 slur in measure 1 from unit 1 to unit 8

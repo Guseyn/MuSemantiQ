@@ -5,6 +5,7 @@ range within it.
 measure
 stave
 treble clef
+voice
 1/4 chord, with parentheses, with stem up
 c, e, g
 

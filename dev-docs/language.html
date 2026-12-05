@@ -812,8 +812,6 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
   let pageLineNumber = null
   // The key in force at the end of the music so far, which a new line starts in.
   let keySignatureInForce
-  // Whether that key was declared for each line, so that a new line starts with it.
-  let keySignatureIsForEachLine = false
   for (const measure of measures) {
     // A new page line is its own command, not a property of the measure after it.
     const startsNewLine = pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber
@@ -823,22 +821,16 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
     pageLineNumber = measure.pageLineNumber
 
     /*
-      `new line` already opens the line's first measure, and when a key is
-      declared for each line that measure starts with it. A key signature written
-      there after another `measure`, or after any other command of the measure,
-      finds a key already in it and opens a second measure; so such a new key goes
-      straight after `new line`, first, and the measure's other commands after it
-      in the forms that can go anywhere in a measure.
+      Every measure is opened with `measure`, the first of a line too, though
+      `new line` opens it already: the structure is always written out whole,
+      line, measure, stave, voice. A key or a time signature the line's first
+      measure gets from the lines above can still be changed after it (the
+      parser takes it as the measure's own, not as a new measure).
     */
     const carriedKeySignatureName = startsNewLine ? keySignatureInForce : undefined
-    const keyChangesAtLineStart = startsNewLine && keySignatureIsForEachLine &&
-      serializeKeySignature(measure, new Set(writtenForEachLineIds), carriedKeySignatureName).length > 0
-    const commands = serializeMeasureCommands(measure, writtenForEachLineIds, carriedKeySignatureName, { keyFirst: keyChangesAtLineStart })
-    lines.push(...(keyChangesAtLineStart ? [] : [ '', 'measure' ]), ...commands)
+    const commands = serializeMeasureCommands(measure, writtenForEachLineIds, carriedKeySignatureName)
+    lines.push('', 'measure', ...commands)
     keySignatureInForce = findKeySignatureInForceAfter(measure, keySignatureInForce)
-    if (measure.keySignatureName) {
-      keySignatureIsForEachLine = measure.keySignatureNameForEachLineId !== undefined
-    }
     for (const stave of measure.stavesParams || []) {
       lines.push(...serializeStave(stave, spanGlissandoKeys))
     }
@@ -1786,7 +1778,7 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "And back to words",
-        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). A new key at the start of a line, where a key for each line is already in force, goes straight after new line and before the measure's other commands, or the parser would open a second measure. The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written. The recognizer in src/omr is the producer this was made for: its mapper builds a page schema from what it read on a picture and hands it here, with the places to check as comments (dev-docs/omr.html).",
+        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). The structure is always written whole: every measure opens with measure, the first of a line too, every stave with stave and every voice with voice. A key or time signature for each line, which the parser copies onto a line's first measure, can be changed by that measure's own command after measure: the parser takes it as the measure's, not as a new measure. A short note that isn't beamed with the next one says not beamed with next when the page says so, or when it ends a beamed group. The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written. The recognizer in src/omr is the producer this was made for: its mapper builds a page schema from what it read on a picture and hands it here, with the places to check as comments (dev-docs/omr.html).",
         "f": "SER",
         "l": [
           72,

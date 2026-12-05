@@ -1,4 +1,5 @@
 measure
 ends with dotted barline
 stave
+voice
 1/4 a, with stem up

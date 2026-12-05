@@ -1,20 +1,26 @@
+background color is white
+
 measure
 time signature is 2:4
 brace from stave 1 to stave 2 for each line
 stave
 treble clef
+voice
 1/4 chord, with stem up
 e4, g4, c5, c3 on next stave, g3 on next stave
 
 1/4 d5, with stem down
 stave
 bass clef
+voice
 1/4 rest
 1/4 rest
 
 measure
 stave
+voice
 stave
+voice
 1/4 chord, with stem up
 g4 on prev stave, b4 on prev stave, c3, e3
 

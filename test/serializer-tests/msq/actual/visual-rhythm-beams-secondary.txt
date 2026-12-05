@@ -5,6 +5,7 @@ that stop and start inside the group.
 measure
 stave
 treble clef
+voice
 1/8 c, beamed with next, with stem up
 1/16 d, beamed with next, with stem up
 1/16 e, beamed with next, with stem up
@@ -12,10 +13,11 @@ treble clef
 1/16 g, beamed with next, with stem up
 1/16 a, beamed with next, with stem up
 1/8 b, beamed with next, with stem up
-1/8 c5, not beamed, with stem up
+1/8 c5, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/16 c5, beamed with next, with stem up
 1/8 b, beamed with next, with stem up
 1/16 a, beamed with next, with stem up
@@ -23,10 +25,11 @@ stave
 1/32 f, beamed with next, with stem up
 1/16 e, beamed with next, with stem up
 1/8 d, beamed with next, with stem up
-1/16 c, not beamed, with stem up
+1/16 c, not beamed with next, with stem up
 
 measure
 stave
+voice
 1/8 c, beamed with next, with stem up
 1/16 d, beamed with next, with stem up
 1/32 e, beamed with next, with stem up
@@ -34,4 +37,4 @@ stave
 1/64 g, beamed with next, with stem up
 1/32 a, beamed with next, with stem up
 1/16 b, beamed with next, with stem up
-1/8 c5, not beamed, with stem up
+1/8 c5, not beamed with next, with stem up

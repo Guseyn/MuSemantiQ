@@ -10,6 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { setupOmrModels } from '#msq/api.js'
+import { loadFontSources } from './fonts.js'
 import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageFiles.js'
 import { UsageError, InputOutputError } from './lib/errors.js'
 import { accent, bold, heading, muted, success, warning } from './lib/colors.js'
@@ -109,6 +110,8 @@ export async function runOmr (argv) {
     throw new InputOutputError(`no models in ${options.modelDir}: run npm run omr:fetch-models`)
   }
   const omrModels = await setupOmrModels({ modelDir: options.modelDir, size: options.model, text: options.text })
+  // to draw each page once, so its line width fits what MSQ draws
+  const fontSources = await loadFontSources()
   let shownPage = 0
   const { pageFiles, allPagesPath } = await translateFilesToMsqPageFiles({
     inputPaths: options.pictures,
@@ -116,6 +119,7 @@ export async function runOmr (argv) {
     baseName: options.name,
     options: {
       omrModels,
+      fontSources,
       preprocess: { orientation: options.photo, illumination: options.photo },
       writeAllPages: options.allPages,
       writeDiagnostics: options.diagnostics,

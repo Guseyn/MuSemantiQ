@@ -5,6 +5,7 @@ measure
 key signature is f major
 stave
 treble clef
+voice
 1/4 f, with stem up
 1/4 g, with stem up
 1/4 a, with stem up
@@ -12,6 +13,7 @@ treble clef
 measure
 key signature is b flat major
 stave
+voice
 1/4 b, with stem up
 1/4 c5, with stem up
 1/4 d5, with stem up
@@ -19,6 +21,7 @@ stave
 measure
 key signature is e flat major
 stave
+voice
 1/4 e, with stem up
 1/4 f, with stem up
 1/4 g, with stem up
@@ -26,6 +29,7 @@ stave
 measure
 key signature is a flat major
 stave
+voice
 1/4 a, with stem up
 1/4 b, with stem up
 1/4 c5, with stem up
@@ -35,6 +39,7 @@ new line
 measure
 key signature is d flat major
 stave
+voice
 1/4 d, with stem up
 1/4 e, with stem up
 1/4 f, with stem up
@@ -42,6 +47,7 @@ stave
 measure
 key signature is g flat major
 stave
+voice
 1/4 g, with stem up
 1/4 a, with stem up
 1/4 b, with stem up
@@ -49,6 +55,7 @@ stave
 measure
 key signature is c flat major
 stave
+voice
 1/4 c, with stem up
 1/4 d, with stem up
 1/4 e, with stem up

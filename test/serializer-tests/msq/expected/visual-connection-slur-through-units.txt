@@ -5,6 +5,7 @@ each of them, which is how a long phrase mark is shaped.
 measure
 stave
 treble clef
+voice
 1/8 c, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
 1/8 g, beamed with next, with stem up
@@ -12,7 +13,7 @@ treble clef
 1/8 g, beamed with next, with stem up
 1/8 e, beamed with next, with stem up
 1/8 c, beamed with next, with stem up
-1/8 e, not beamed, with stem up
+1/8 e, not beamed with next, with stem up
 
 slur in measure 1
 starts below unit 1

@@ -5,24 +5,29 @@ rather than from a pitch.
 measure
 stave
 treble clef
+voice
 4 rest
 
 measure
 stave
+voice
 2 rest
 
 measure
 stave
+voice
 1 rest
 
 measure
 stave
+voice
 1/2 rest
 
 new line
 
 measure
 stave
+voice
 1/4 rest
 1/8 rest
 1/16 rest
