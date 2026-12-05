@@ -74,6 +74,7 @@ import { generateIntermediateStructuresForMultiplePages } from '#msq/language/ap
 import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
 import UNIT_CASES from '../test/omr-tests/unit-cases.js'
 import PURE_JS_CASES from '../test/omr-tests/purejsCases.js'
+import TEXT_CASES from '../test/omr-tests/textCases.js'
 import describePageLayout from '../test/omr-tests/describePageLayout.js'
 import compareJsonNumbersLoosely from '../test/omr-tests/compareJsonNumbersLoosely.js'
 
@@ -182,7 +183,7 @@ for (const fixture of fixtures.filter(({ name }) => matches(name))) {
   })
 }
 
-for (const [ name, run ] of [ ...UNIT_CASES, ...PURE_JS_CASES ].filter(([ name ]) => matches(name))) {
+for (const [ name, run ] of [ ...UNIT_CASES, ...PURE_JS_CASES, ...TEXT_CASES ].filter(([ name ]) => matches(name))) {
   await check(name, 'unit', run)
 }
 
@@ -206,7 +207,12 @@ const pages = await namesIn(`${ROOT}/pages`, '.png')
 const openedModels = modelsAreThere && pages.length > 0
   ? await (await import('#msq/omr/node/openOmrModelsFromDisk.js')).default({ modelDir: MODEL_DIR })
   : null
+const tesseractIsThere = existsSync(`${MODEL_DIR}/${OMR_MODEL_SOURCES.tesseract.folder}/${OMR_MODEL_SOURCES.tesseract.files[0].name}`)
+const textReader = openedModels && tesseractIsThere
+  ? await (await import('#msq/omr/node/openTextReaderFromDisk.js')).default({ modelDir: MODEL_DIR })
+  : null
 await fs.mkdir(`${ROOT}/layouts/actual`, { recursive: true })
+await fs.mkdir(`${ROOT}/texts/actual`, { recursive: true })
 for (const name of pages) {
   const image = await decodeImageToGrayscale(new Uint8Array(await fs.readFile(`${ROOT}/pages/${name}.png`)))
   const expected = JSON.parse(await fs.readFile(`${ROOT}/layouts/expected/${name}.json`, 'utf-8'))
@@ -248,6 +254,16 @@ for (const name of pages) {
       assert.strictEqual(msqText, await fs.readFile(`${ROOT}/msq/expected/${name}.msq`, 'utf-8'), 'the MSQ differs from msq/expected')
     })
   }
+  if (textReader) {
+    await check(name, 'words', async () => {
+      const { models, meta } = openedModels
+      const { reading } = await readPageFromImage(image, { models, meta, textReader })
+      // confidences to two places: what the words are, and where, is what is checked
+      const produced = JSON.stringify(reading.texts, (key, value) => key === 'confidence' ? Math.round(value * 100) / 100 : value, 2) + '\n'
+      await fs.writeFile(`${ROOT}/texts/actual/${name}.json`, produced)
+      assert.strictEqual(produced, await fs.readFile(`${ROOT}/texts/expected/${name}.json`, 'utf-8'), 'the words read differ from texts/expected')
+    })
+  }
 }
 if (openedModels && matches('files')) {
   await check('pages-to-files', 'files', async () => {
@@ -277,6 +293,10 @@ if (openedModels && matches('files')) {
     }
   })
 }
+if (modelsAreThere && !tesseractIsThere) {
+  process.stdout.write(yellow(`Word tests skipped: no tesseract in ${MODEL_DIR}; run npm run omr:fetch-models\n`))
+}
+textReader?.close()
 if (!modelsAreThere) {
   process.stdout.write(yellow(`Detector tests skipped: no models or runtime in ${MODEL_DIR}; run npm run omr:fetch-models\n`))
 }

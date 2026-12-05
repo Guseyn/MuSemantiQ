@@ -47,6 +47,8 @@ import translateImageToMsq from '#msq/omr/translateImageToMsq.js'
 import notesOfPageSchema from '../test/omr-tests/benchmark/notesOfPageSchema.js'
 import notesOfReferenceMidi from '../test/omr-tests/benchmark/notesOfReferenceMidi.js'
 import compareNotes from '../test/omr-tests/benchmark/compareNotes.js'
+import textsOfPageSchema, { normalizeWord } from '../test/omr-tests/benchmark/textsOfPageSchema.js'
+import compareTexts from '../test/omr-tests/benchmark/compareTexts.js'
 
 const ROOT = 'test/omr-tests/benchmark'
 const MODEL_DIR = 'src/omr/model'
@@ -60,32 +62,36 @@ const preprocess = { orientation: photo, illumination: photo }
 
 function notesOfMsq (msqText) {
   const { pageSchema, midiSettings, errors } = generateIntermediateStructuresForSinglePage({ pageText: msqText })
-  return { notes: notesOfPageSchema(pageSchema, midiSettings), errors }
+  return { notes: notesOfPageSchema(pageSchema, midiSettings), texts: textsOfPageSchema(pageSchema), errors }
 }
 
 async function rondoPages () {
   const reference = JSON.parse(await fs.readFile(`${ROOT}/rondo/manifest.json`, 'utf-8'))
   const midi = new Uint8Array(await fs.readFile(`${ROOT}/rondo/${reference.midi}`))
+  const { pages: texts } = JSON.parse(await fs.readFile(`${ROOT}/rondo/texts.json`, 'utf-8'))
   return reference.pages.map(({ name }) => ({
     name,
     picture: `test/omr-tests/pages/${name}.png`,
-    printed: () => notesOfReferenceMidi(midi, reference, name)
+    printed: () => notesOfReferenceMidi(midi, reference, name),
+    printedTexts: async () => (texts[name] || []).flatMap(({ kind, text }) => text.split(/\s+/).map(normalizeWord).filter(Boolean).map((word) => ({ kind, word })))
   }))
 }
 
-async function generatedPages (suffix) {
-  const { pages } = JSON.parse(await fs.readFile(`${ROOT}/generated/manifest.json`, 'utf-8'))
+async function generatedPages (suffix, folder = 'generated') {
+  const { pages } = JSON.parse(await fs.readFile(`${ROOT}/${folder}/manifest.json`, 'utf-8'))
   return pages.map(({ name }) => ({
     name,
-    picture: `${ROOT}/generated/${name}${suffix}`,
-    printed: async () => notesOfMsq(await fs.readFile(`${ROOT}/generated/${name}.msq`, 'utf-8')).notes
+    picture: `${ROOT}/${folder}/${name}${suffix}`,
+    printed: async () => notesOfMsq(await fs.readFile(`${ROOT}/${folder}/${name}.msq`, 'utf-8')).notes,
+    printedTexts: async () => notesOfMsq(await fs.readFile(`${ROOT}/${folder}/${name}.msq`, 'utf-8')).texts
   }))
 }
 
 const SETS = {
   'rondo': rondoPages,
   'generated': () => generatedPages('.png'),
-  'generated-scan': () => generatedPages('-scan.jpg')
+  'generated-scan': () => generatedPages('-scan.jpg'),
+  'generated-text': () => generatedPages('.png', 'generated-text')
 }
 
 function rates (pages) {
@@ -98,6 +104,9 @@ function rates (pages) {
     valid: pages.filter((page) => page.valid).length,
     parsedWithoutErrors: pages.filter((page) => page.parseErrors === 0).length,
     repairs: sum('repairs'),
+    printedWords: sum('printedWords'),
+    wordsFound: sum('foundWords') / Math.max(1, sum('printedWords')),
+    wordsRight: sum('foundWords') / Math.max(1, sum('readWords')),
     secondsPerPage: sum('milliseconds') / 1000 / Math.max(1, pages.length)
   }
 }
@@ -122,7 +131,7 @@ for (const [ setName, pagesOfSet ] of Object.entries(SETS)) {
     continue
   }
   console.log(`\n${setName}`)
-  console.log(`  ${'page'.padEnd(34)} ${'notes'.padStart(6)} ${'note err'.padStart(8)} ${'pitch err'.padStart(9)}  valid parses repairs  seconds`)
+  console.log(`  ${'page'.padEnd(34)} ${'notes'.padStart(6)} ${'note err'.padStart(8)} ${'pitch err'.padStart(9)}  valid parses repairs  seconds  words found  right`)
   const measured = []
   for (const page of pages) {
     const started = Date.now()
@@ -135,11 +144,13 @@ for (const [ setName, pagesOfSet ] of Object.entries(SETS)) {
     const read = notesOfMsq(msqText)
     const printed = await page.printed()
     const comparison = compareNotes(printed, read.notes)
+    const textComparison = compareTexts(await page.printedTexts(), read.texts)
     peakMemory = Math.max(peakMemory, process.memoryUsage().rss)
     modelsUsed = modelsUsed ?? diagnostics.models
     const result = {
       name: page.name,
       ...comparison,
+      ...textComparison,
       valid: diagnostics.valid,
       parseErrors: read.errors.length,
       repairs: diagnostics.repairs.length,
@@ -147,14 +158,20 @@ for (const [ setName, pagesOfSet ] of Object.entries(SETS)) {
       timings: diagnostics.timings
     }
     measured.push(result)
-    console.log(`  ${page.name.padEnd(34)} ${String(comparison.printedNotes).padStart(6)} ${percent(comparison.noteErrorRate).padStart(8)} ${percent(comparison.pitchErrorRate).padStart(9)}  ${(diagnostics.valid ? 'yes' : 'NO').padEnd(5)} ${(read.errors.length === 0 ? 'yes' : 'NO').padEnd(6)} ${String(result.repairs).padStart(7)} ${(milliseconds / 1000).toFixed(1).padStart(8)}`)
+    console.log(`  ${page.name.padEnd(34)} ${String(comparison.printedNotes).padStart(6)} ${percent(comparison.noteErrorRate).padStart(8)} ${percent(comparison.pitchErrorRate).padStart(9)}  ${(diagnostics.valid ? 'yes' : 'NO').padEnd(5)} ${(read.errors.length === 0 ? 'yes' : 'NO').padEnd(6)} ${String(result.repairs).padStart(7)} ${(milliseconds / 1000).toFixed(1).padStart(8)}  ${`${textComparison.foundWords}/${textComparison.printedWords}`.padStart(11)} ${`${textComparison.foundWords}/${textComparison.readWords}`.padStart(6)}`)
   }
   results[setName] = { total: rates(measured), pages: measured }
   const total = results[setName].total
-  console.log(`  ${'all pages'.padEnd(34)} ${String(total.printedNotes).padStart(6)} ${percent(total.noteErrorRate).padStart(8)} ${percent(total.pitchErrorRate).padStart(9)}  ${`${total.valid}/${total.pages}`.padEnd(5)} ${`${total.parsedWithoutErrors}/${total.pages}`.padEnd(6)} ${String(total.repairs).padStart(7)} ${total.secondsPerPage.toFixed(1).padStart(8)}`)
+  console.log(`  ${'all pages'.padEnd(34)} ${String(total.printedNotes).padStart(6)} ${percent(total.noteErrorRate).padStart(8)} ${percent(total.pitchErrorRate).padStart(9)}  ${`${total.valid}/${total.pages}`.padEnd(5)} ${`${total.parsedWithoutErrors}/${total.pages}`.padEnd(6)} ${String(total.repairs).padStart(7)} ${total.secondsPerPage.toFixed(1).padStart(8)}  ${percent(total.wordsFound).padStart(11)} ${percent(total.wordsRight).padStart(6)}`)
 }
 
+// a run of some sets or pages keeps the other sets' results, and is not merged into a set
 const resultsFile = `${ROOT}/${photo ? 'results-photo' : 'results'}.json`
+const earlier = existsSync(resultsFile) ? JSON.parse(await fs.readFile(resultsFile, 'utf-8')).sets : {}
+if (only) {
+  console.log(`\n--only: not written to ${resultsFile}`)
+  process.exit(0)
+}
 await fs.writeFile(resultsFile, JSON.stringify({
   measuredWith: {
     detector: size,
@@ -165,6 +182,6 @@ await fs.writeFile(resultsFile, JSON.stringify({
     threads: 1,
     peakMemoryMegabytes: Math.round(peakMemory / 1024 / 1024)
   },
-  sets: results
+  sets: { ...earlier, ...results }
 }, null, 2) + '\n')
 console.log(`\npeak memory ${Math.round(peakMemory / 1024 / 1024)} MB; written to ${resultsFile}`)

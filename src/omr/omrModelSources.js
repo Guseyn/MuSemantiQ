@@ -84,6 +84,21 @@ const OMR_MODEL_SOURCES = {
       { name: 'pdf.worker.min.js', url: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs', size: 1271915, sha256: '1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa' },
       { name: 'LICENSE', url: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/LICENSE', size: 10174, sha256: '0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594' }
     ]
+  },
+  // the OCR that reads printed words: tesseract 5, its SIMD + LSTM WebAssembly build,
+  // and its English model (tessdata_best, integer), both Apache-2.0
+  tesseract: {
+    name: 'tesseract.js-core',
+    version: '6.1.2',
+    license: 'Apache-2.0',
+    folder: 'tesseract',
+    files: [
+      { name: 'tesseract-core-simd-lstm.js', url: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2/tesseract-core-simd-lstm.js', size: 124752, sha256: 'be3504705d7111d1d1f3f7f9dff326c26d334031ede36e31c4d3cf883027e982' },
+      { name: 'tesseract-core-simd-lstm.wasm', url: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2/tesseract-core-simd-lstm.wasm', size: 2871377, sha256: '187d76742dfc0d8929f0b49a619f145bb6370730776c7bd0d3e20c6b2098808d' },
+      { name: 'eng.traineddata.gz', url: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz', size: 2952873, sha256: '45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91' },
+      { name: 'LICENSE', url: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2/LICENSE', size: 11358, sha256: 'c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08' },
+      { name: 'LICENSE-tessdata', url: 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@4.0.0/LICENSE', size: 10173, sha256: 'a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9' }
+    ]
   }
 }
 

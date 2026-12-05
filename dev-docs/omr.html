@@ -120,9 +120,10 @@ td code { font-size: 12.5px; }
         <tr><td><code>detector/</code>, <code>frontEnd/</code>, <code>evidence/</code>, <code>reader/</code>, <code>common/</code>, <code>vocabulary/</code></td><td>made by <code>tools/omr/port-musicocr.mjs</code>: one function a file, restyled, with a README per module. <code>reader/decodePageTree.js</code> is adapted by hand: MusicOCR's writer, stopped where MusicXML would start.</td></tr>
         <tr><td><code>reading/</code></td><td><code>createReading</code>; <code>readingShape.md</code> (the contract) and <code>classCoverage.md</code> (each detector class against what MSQ can write)</td></tr>
         <tr><td><code>pageSchema/</code></td><td><code>buildPageSchemaFromReading</code> and the rules it is made of</td></tr>
+        <tr><td><code>text/</code></td><td>the printed words: <code>prepareImageForText</code> erases the staves and the symbols the detector found and enlarges the page to a staff space of about 30 px; <code>openTextReader</code> runs Tesseract's WebAssembly build through its C++ API (<code>TessBaseAPI</code>), not the tesseract.js wrapper, the same in Node.js and the browser; <code>placeTextOfPage</code> places each line by where it is against the staves and events (headings above the music, instrument titles left of a system, tempo marks above it, lyrics in rows under a stave, text labels by the notes; numbers, lone letters and doubtful words left out)</td></tr>
         <tr><td><code>purejs/</code></td><td>the networks in plain JavaScript (see <a href="#runtimes">the two runtimes</a>)</td></tr>
         <tr><td><code>node/</code></td><td>Node only: the models opened from disk; <code>translateFilesToMsqPageFiles</code>, picture files → one <code>.msq</code> per page</td></tr>
-        <tr><td><code>model/</code></td><td>not tracked: the models, ONNX Runtime Web and pdf.js, from <code>npm run omr:fetch-models</code></td></tr>
+        <tr><td><code>model/</code></td><td>not tracked: the models, ONNX Runtime Web, pdf.js and Tesseract (with its English model), from <code>npm run omr:fetch-models</code></td></tr>
       </table>
     </div>
   </section>
@@ -148,7 +149,14 @@ td code { font-size: 12.5px; }
       confidence: { presence, symbol, duration, voice, onset }
     } ] } ]
   } ] } ],
-  spans: [ { kind, from, to, … } ]               // slurs, ties, hairpins, octave signs, pedals, …
+  spans: [ { kind, from, to, … } ],              // slurs, ties, hairpins, octave signs, pedals, …
+  texts: {                                       // only when Tesseract ran; still version 1
+    title, subtitle, leftSubtitle, rightSubtitle,         // { text, confidence } or null
+    instruments: [ { measure, firstStave, lastStave, text, confidence } ],
+    tempos: [ { measure, text, confidence } ],
+    lyrics: [ { event, text, dashAfter, confidence } ],   // the first verse
+    labels: [ { event, text, placement, confidence } ]
+  }
 }</pre>
       <p><code>length</code>, <code>duration</code> and <code>onset</code> are in quarter notes, written <code>'n/d'</code>. <code>step</code> and <code>octave</code> are as written on the staff; <code>alter</code> is the pitch as sounding, after the key and earlier accidentals; <code>accidental</code> is the sign printed. The mapper writes a key only where one is printed, because MSQ applies the key signature and the measure's accidentals itself. A stave missing from a system is <code>null</code>.</p>
     </div>
@@ -168,6 +176,7 @@ td code { font-size: 12.5px; }
         <tr><td>instruments</td><td>staves grouped by braces and brackets into instrument lines</td><td><code>calculateInstrumentLines</code></td></tr>
         <tr><td>clef, key, time</td><td>per measure and stave; clefs MSQ has no name for are written as the nearest one with a comment</td><td><code>clefNames</code>, <code>keySignatureNameOfFifths</code></td></tr>
         <tr><td>spans and directions</td><td>slurs, ties, hairpins, octave signs, pedals, voltas, dynamics, articulations</td><td><code>applySpans</code>, <code>applyDirections</code>, <code>applyVoltas</code></td></tr>
+        <tr><td>words</td><td>from the reading's optional <code>texts</code>: title and subtitles, <code>instrumentTitlesParams</code>, <code>tempoMark</code>, <code>relatedLyrics</code>, and <code>noteLetter</code> text labels; a double quote becomes ” so it can't close the MSQ text, and a word read with less than 0.8 is listed with the places to check</td><td><code>applyTexts</code></td></tr>
       </table>
       <p>The page schema then goes to <code>serialize</code> (see <a href="language.html">src/language</a>), with the comment of places to check first. <code>translateReadingToMsq</code> does both, and checks the schema with <code>validatePageSchema</code>.</p>
     </div>
@@ -223,7 +232,7 @@ line 3, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/
         <li>The detector comes in two sizes, <b>2m</b> (default) and <b>28m</b> (~123 MB): <code>npm run omr:fetch-models -- --detector 28m|both</code>, then <code>setupOmrModels({ size: '28m' })</code>.</li>
         <li><code>scripts/setup-symlinks.js</code> links <code>src/omr/model</code> into each app as <code>static/omr-model</code>, and each app's routes serve it. The copy scripts (<code>copy-msq-into-apps.js</code>, <code>create-msq-worker.js</code>) skip the folder: it isn't modules.</li>
         <li>onnxruntime's <code>.mjs</code> files are saved under <code>.js</code> names, because not every server knows <code>.mjs</code>; <code>detector/onnxRuntimeFiles</code> gives the runtime their URLs.</li>
-        <li>Licenses: <a href="https://github.com/kobimusic/copisteria">copisteria</a> and its weights (<a href="https://huggingface.co/kobimusic/copista-2m">copista-2m</a>, <a href="https://huggingface.co/kobimusic/copista-28m">copista-28m</a>) Apache-2.0 (KobiMusic), <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a> MIT, ONNX Runtime MIT, pdf.js Apache-2.0, jpeg-js BSD-3. <code>src/omr/NOTICE</code> says what came from where.</li>
+        <li>Licenses: <a href="https://github.com/kobimusic/copisteria">copisteria</a> and its weights (<a href="https://huggingface.co/kobimusic/copista-2m">copista-2m</a>, <a href="https://huggingface.co/kobimusic/copista-28m">copista-28m</a>) Apache-2.0 (KobiMusic), <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a> MIT, ONNX Runtime MIT, pdf.js Apache-2.0, jpeg-js BSD-3, <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>, <a href="https://github.com/naptha/tesseract.js-core">tesseract.js-core</a> and <a href="https://github.com/tesseract-ocr/tessdata_best">tessdata_best</a> Apache-2.0. <code>src/omr/NOTICE</code> says what came from where.</li>
       </ul>
     </div>
   </section>
@@ -233,7 +242,7 @@ line 3, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/
     <div class="bd">
       <table>
         <tr><th>command</th><th>what it does</th></tr>
-        <tr><td><code>npm run test:omr:all</code></td><td>the OMR suite (part of <code>test:all</code>): readings and MSQ from MusicOCR's dumps, pictures, small cases, the front end and decoder against MusicOCR byte for byte, and (with the models) the detector, image to MSQ, and files</td></tr>
+        <tr><td><code>npm run test:omr:all</code></td><td>the OMR suite (part of <code>test:all</code>): readings and MSQ from MusicOCR's dumps, pictures, small cases, the front end and decoder against MusicOCR byte for byte, and (with the models) the detector, image to MSQ, files, and (with Tesseract) the words read</td></tr>
         <tr><td><code>npm run omr:benchmark</code></td><td>how well it reads: note and pitch error rates on three sets, written to <code>test/omr-tests/benchmark/results.json</code>; <code>--photo</code>, <code>--set</code>, <code>--only</code>, <code>--size</code></td></tr>
         <tr><td><code>npm run omr:compare-inference</code></td><td>pure JS against onnxruntime on one page; <code>--whole</code> also reads the page in pure JS</td></tr>
         <tr><td><code>node tools/omr/list-onnx-ops.mjs</code></td><td>the op set of each network</td></tr>

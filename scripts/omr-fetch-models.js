@@ -3,7 +3,8 @@
 /**
  * Download the recognition models into src/omr/model/onnx/, the runtime that
  * runs them into src/omr/model/onnxruntime-web/, and pdf.js, which draws PDF
- * pages in the browser, into src/omr/model/pdfjs/.
+ * pages in the browser, into src/omr/model/pdfjs/, and tesseract, the OCR that
+ * reads printed words, with its English model, into src/omr/model/tesseract/.
  *
  *   npm run omr:fetch-models                      the 2m detector, the default
  *   npm run omr:fetch-models -- --detector 28m    the 28m detector
@@ -71,8 +72,8 @@ for (const file of wanted) {
   await fetchFile(file, OUT_DIR, huggingFaceUrl(file))
 }
 
-const { runtime, pdfjs } = OMR_MODEL_SOURCES
-for (const library of [ runtime, pdfjs ]) {
+const { runtime, pdfjs, tesseract } = OMR_MODEL_SOURCES
+for (const library of [ runtime, pdfjs, tesseract ]) {
   process.stdout.write(`${library.name} ${library.version} (${library.license})\n`)
   const libraryDir = path.join(MODEL_DIR, library.folder)
   await fsp.mkdir(libraryDir, { recursive: true })
@@ -96,6 +97,7 @@ const manifest = {
   detectors: present,
   runtime: { name: runtime.name, version: runtime.version, license: runtime.license },
   pdfjs: { name: pdfjs.name, version: pdfjs.version, license: pdfjs.license },
+  tesseract: { name: tesseract.name, version: tesseract.version, license: tesseract.license },
   files: [
     ...OMR_MODEL_SOURCES.files.shared,
     ...present.flatMap((size) => OMR_MODEL_SOURCES.files[size])

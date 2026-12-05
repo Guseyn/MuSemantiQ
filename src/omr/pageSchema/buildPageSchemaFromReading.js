@@ -30,6 +30,7 @@ import splitIntoRestValues from '#msq/omr/pageSchema/splitIntoRestValues.js'
 import applySpans from '#msq/omr/pageSchema/applySpans.js'
 import applyDirections from '#msq/omr/pageSchema/applyDirections.js'
 import applyVoltas from '#msq/omr/pageSchema/applyVoltas.js'
+import applyTexts from '#msq/omr/pageSchema/applyTexts.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import parseFraction from '#msq/omr/fraction/parseFraction.js'
 
@@ -177,9 +178,11 @@ export default function buildPageSchemaFromReading (reading, { confidenceComment
   })
   applySpans(reading, context)
   applyVoltas(reading, measuresParams, context.counters)
+  const pageSchema = { measuresParams }
+  applyTexts(reading, pageSchema, measuresParams, context, (measureIndex) => ({ line: lineOfMeasure[measureIndex] || 1, measure: measureOnLine[measureIndex] || measureIndex + 1 }))
 
   const comments = collectLowConfidenceComments(reading, context.unitOfEvent, context.repairs, confidenceCommentThreshold)
-  return { pageSchema: { measuresParams }, comments, repairs: context.repairs }
+  return { pageSchema, comments, repairs: context.repairs }
 }
 
 function lastClef (stave) {

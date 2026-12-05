@@ -445,10 +445,80 @@ touches.
 | M7 | Ground truth + benchmark | generated fixtures, IMSLP set, `omr-benchmark.js`; first correction-time measurement | §0 targets measured; gaps triaged |
 | M8 | Pure-JS runtime (A) | op-set gate, weight converter, forward passes, `omr-compare-inference.js` | agreement ≤ 1e-4; latency vs budget known |
 | M9 | Decide + docs | pick the runtime that stays, `dev-docs/omr.html` finished, `dev-docs/language.html` serializer section, docs `omr/overview` + `omr/accuracy`, README, NOTICE/licenses | runtime decision recorded with data |
+| M10 | **Printed text (OCR)** | tesseract (WASM) pinned and fetched; music erased, page enlarged, words read; words placed as title/subtitles/composer, instrument titles, tempo marks, lyrics, text labels; optional reading field `texts`; mapper; benchmark text recall; docs | titles and instrument names read on drawn pages and the Rondo photos; nothing read as text that is music; every output still parses |
 
 ## 8.1 Progress
 
 Everything is on the `feature/omr` branch, one commit per milestone.
+
+- **M10 done: printed text, with OCR.** The user chose to bundle an OCR (option 3 of the
+  text question): the detector's 270 classes have no text, so titles, tempo words, lyrics and
+  instrument names were lost.
+  - **Engine**: tesseract 5 through `tesseract.js-core` 6.1.2 (Apache-2.0), its SIMD + LSTM
+    build only: `tesseract-core-simd-lstm.js` (125 KB, Emscripten glue) and `.wasm` (2.9 MB),
+    with `eng.traineddata.gz` from tessdata_best, integer (3 MB, Apache-2.0). Not
+    `tesseract.js`: its wrapper runs its own workers and needs npm; we call the core's
+    `TessBaseAPI` (Init, SetImageFile, Recognize, the result iterator) directly.
+    - The glue is a classic script, not a module: its text is evaluated with `new Function`,
+      given Node's `require` in Node only, and handed the `.wasm` bytes, so it never fetches
+      anything itself. The same code runs in Node and the browser.
+    - The image goes in as a PGM file in tesseract's memory file system: no encoder.
+    - Fetched by `npm run omr:fetch-models` into `src/omr/model/tesseract/`, pinned by URL,
+      size and SHA-256 like ONNX Runtime; served the same way.
+  - **Prototype (scratch, before any code)**: Rondo page 0 and the drawn invention page.
+    - Raw page, sparse-text mode: the title and composer, plus junk from music
+      ("Red," for Ped., "J" for notes); "Piano" lost against the brace.
+    - **Music erased first** (stave bands and compact symbol boxes whitened, from the
+      detector's layout): "Piano" read (96).
+    - **Enlarged to a staff space of 30 px**: the Rondo photos are only 585×792 (staff space
+      4.8 px). Enlarged, page 0 gives RONDO, (Op.36, Finale), Muzio CLEMENTI; page 2 "dim".
+      "dolce" and "cresc." between the staves are still lost at that resolution. 0.3–1.8 s a
+      page.
+    - Filter: confidence ≥ 60 and two letters in a row still lets 2-letter fragments
+      through; placement and a word list must do the rest.
+  - **Pipeline**: after the evidence model, before the reading: erase music → enlarge →
+    tesseract (sparse text) → words with boxes in page pixels → `placeTextOfPage` →
+    `reading.texts`, an **optional field**: the reading stays version 1, and a reading
+    without it has no words.
+  - **Placement rules** (`src/omr/text/`), by where a word is against the layout:
+    - above the first system: lines by size and alignment → `title` (largest, centred),
+      `subtitle` (centred), `composer`/`leftSubtitle` (left or right);
+    - left of a system's first stave, between its top and bottom: instrument title;
+    - above a stave, starting within a measure: a tempo mark when it's a tempo word (or
+      starts with one) on the top stave of the system; otherwise a text label above the
+      nearest unit;
+    - below a stave, in rows level with each other: lyrics, each syllable to the unit
+      nearest its centre, `-` between syllables → `dashAfter`; other words below: text
+      labels below;
+    - anything else (page numbers, plate numbers, handwriting with low confidence): left
+      out.
+  - **Off switch**: `setupOmrModels({ text: false })` doesn't load tesseract; `text` is on
+    when the files are there.
+  - **Measured**: words found against words printed, on drawn pages with text (title,
+    instrument titles, tempo, lyrics) and the Rondo photos (their text written down by hand).
+  - **Results** (`npm run omr:benchmark`, 2m, one thread):
+
+    | Set | Words printed | Found | Right |
+    |---|---|---|---|
+    | rondo (photos) | 16 | 37.5 % | 100 % |
+    | generated (the invention page) | 7 | 85.7 % | 100 % |
+    | generated-text (6 new pages) | 32 | 84.4 % | 96.4 % |
+
+    - Note error rates unchanged: 7.6 % / 11.1 % / 27.5 %; generated-text 1.1 %.
+    - Rondo: RONDO, (Op.36 Finale), Muzio CLEMENTI and one "dim" are read; "N°2", "dolce",
+      "cresc." and most "dim." between the staves are lost at a staff space of ~5 px.
+    - Cost: 0.3–2 s a page (`diagnostics.timings.text`).
+  - **What the junk taught** (each rule has a case in `test/omr-tests/textCases.js`):
+    a heading needs 3 letters and a confidence of 0.7; an instrument title starts with a
+    capital ("fi" was one); a syllable needs a letter ("1", "A" under a notes page); a
+    label is a musical line or a confident word of 4+ letters; quotes in words become ”
+    (a `"` closed the MSQ comment).
+  - **Tests**: `textCases.js` (no models), `hand-texts` (reading → MSQ), and a **words**
+    check on the three pages when Tesseract is there (`texts/expected/`).
+  - **Browser**: checked in headless Chrome through the worker (`omr.setup` with
+    `/omr-model/`): title, instrument titles and lyrics read, as in Node.
+  - **Not done**: lyrics after verse 1, metronome marks, multi-rest counts, languages
+    other than English (only `eng.traineddata` is fetched).
 
 - **M9 done.**
   - **Runtime decision (§9 point 3), from M7 and M8:** **onnxruntime-web stays the default and

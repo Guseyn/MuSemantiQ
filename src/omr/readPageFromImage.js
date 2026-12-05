@@ -11,6 +11,9 @@
  *      model over every symbol; again with the bar lines it shows were missed.
  *   3. `decodePageTree`: meter, rhythm, accidentals, voices, ties, slurs and
  *      the rest, up to where MusicOCR would write MusicXML.
+ *   4. With a `textReader` (`openTextReader`), `readTextOfPage`: the printed
+ *      words, placed as titles, instrument titles, tempo marks, lyrics and
+ *      labels, in the reading's `texts`.
  *
  * `image` is `{ width, height, data }`, as `src/omr/input` decodes it;
  * `models` and `meta` come from `openOmrModels`; `source` is what to record
@@ -32,8 +35,9 @@ import detectPage from '#msq/omr/detector/detectPage.js'
 import dropFingerings from '#msq/omr/detector/dropFingerings.js'
 import readRevised from '#msq/omr/evidence/readRevised.js'
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
+import readTextOfPage from '#msq/omr/text/readTextOfPage.js'
 
-export default async function readPageFromImage (image, { models, meta, source = {}, onProgress, checkpoint } = {}) {
+export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint } = {}) {
   await checkpoint?.()
   const detected = await detectPage(image.data, image.width, image.height, models, meta, { onProgress })
   const detections = dropFingerings(detected.dets)
@@ -55,5 +59,13 @@ export default async function readPageFromImage (image, { models, meta, source =
     source: decoded.source,
     models: { repository: OMR_MODEL_SOURCES.repository, revision: OMR_MODEL_SOURCES.revision, detector: meta.size }
   })
-  return { decoded, reading }
+  let textMs = null
+  if (textReader) {
+    await checkpoint?.()
+    onProgress?.({ stage: 'reading the words', ratio: 0.95 })
+    const started = Date.now()
+    reading.texts = readTextOfPage(image, rd.layout, reading, decoded, textReader)
+    textMs = Date.now() - started
+  }
+  return { decoded, reading, textMs }
 }
