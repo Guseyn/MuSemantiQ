@@ -21,7 +21,8 @@ And it reads the printed words:
 - the instrument titles at the left of each system;
 - tempo marks, like *Allegro* or *Meno mosso*;
 - lyrics, the first verse, with the dashes between syllables;
-- words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels.
+- words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels;
+- the number over a rest of several measures.
 
 Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers, measure numbers, fingerings and pencil notes are left out on purpose.
 

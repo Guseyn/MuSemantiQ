@@ -12,6 +12,7 @@ import assert from 'assert'
 
 import placeTextOfPage from '#msq/omr/text/placeTextOfPage.js'
 import prepareImageForText from '#msq/omr/text/prepareImageForText.js'
+import readMultiRestCounts from '#msq/omr/text/readMultiRestCounts.js'
 
 // one system: a part of two staves, four notes on each, one measure
 const LAYOUT = {
@@ -86,6 +87,26 @@ const TEXT_CASES = [
     assert.strictEqual(at(1, 1), 255, 'a note is erased')
     assert.strictEqual(at(20, 9), 255, 'a stave band is erased')
     assert.strictEqual(at(35, 10), 0, 'a beam is not: words can be in its box')
+  } ],
+  [ 'words-count-of-a-rest-of-several-measures', () => {
+    // two staves, a rest of several measures on both in measure 0; ink above
+    // the first stave only, a little left of the rest
+    const image = { width: 300, height: 200, data: new Uint8Array(300 * 200).fill(240) }
+    for (let y = 20; y < 30; y++) {
+      image.data.fill(20, y * 300 + 95, y * 300 + 105)
+    }
+    const layout = { sp: 10, staves: [ { x0: 0, x1: 300, y0: 50, y1: 90 }, { x0: 0, x1: 300, y0: 130, y1: 170 } ], syms: [] }
+    const reading = { measures: [ { staves: [ { multiRest: { count: null } }, { multiRest: { count: null } } ] }, { staves: [ { multiRest: null }, null ] } ] }
+    const placed = { events: [ { id: 0, measure: 0, stave: 0, staff: 0, x: 100 }, { id: 1, measure: 0, stave: 1, staff: 1, x: 100 } ] }
+    const crops = []
+    const textReader = {
+      readWords: (prepared, options) => {
+        crops.push({ ...options, ink: prepared.data.includes(0), paper: prepared.data[prepared.width * 30 + 30] })
+        return [ [ { text: '12', confidence: 0.9, box: [ 0, 0, 1, 1 ] }, { text: '3', confidence: 0.6, box: [ 0, 0, 1, 1 ] } ] ]
+      }
+    }
+    assert.deepStrictEqual(readMultiRestCounts(image, layout, reading, placed, textReader), [ { measure: 0, count: 12, confidence: 0.9 } ], 'the surest number')
+    assert.deepStrictEqual(crops, [ { digits: true, ink: true, paper: 255 } ], 'only the crop with ink is read, as digits, its gray paper made white')
   } ]
 ]
 

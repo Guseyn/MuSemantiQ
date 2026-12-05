@@ -803,7 +803,8 @@
           "endings": [],
           "measureRest": false,
           "multiRest": {
-            "count": null
+            "count": 3,
+            "confidence": 0.66
           },
           "repeatsPrevious": false,
           "directions": [],

@@ -13,7 +13,8 @@
  *      the rest, up to where MusicOCR would write MusicXML.
  *   4. With a `textReader` (`openTextReader`), `readTextOfPage`: the printed
  *      words, placed as titles, instrument titles, tempo marks, lyrics and
- *      labels, in the reading's `texts`.
+ *      labels, in the reading's `texts`; and the count above each rest of
+ *      several measures, in its staves' `multiRest`.
  *
  * `image` is `{ width, height, data }`, as `src/omr/input` decodes it;
  * `models` and `meta` come from `openOmrModels`; `source` is what to record
@@ -64,7 +65,15 @@ export default async function readPageFromImage (image, { models, meta, textRead
     await checkpoint?.()
     onProgress?.({ stage: 'reading the words', ratio: 0.95 })
     const started = Date.now()
-    reading.texts = readTextOfPage(image, rd.layout, reading, decoded, textReader)
+    const { texts, restCounts } = readTextOfPage(image, rd.layout, reading, decoded, textReader)
+    reading.texts = texts
+    for (const { measure, count, confidence } of restCounts) {
+      for (const stave of reading.measures[measure].staves) {
+        if (stave && stave.multiRest) {
+          stave.multiRest = { count, confidence }
+        }
+      }
+    }
     textMs = Date.now() - started
   }
   return { decoded, reading, textMs }

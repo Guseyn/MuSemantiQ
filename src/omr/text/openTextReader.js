@@ -17,11 +17,16 @@
  * grayscale image and returns its lines of words, each word with its text,
  * confidence (0 to 1) and box `[ x0, y0, x1, y1 ]` in pixels of that image.
  * It reads in sparse text mode: as much text as it can find, in no particular
- * order, which is what a page of music is.
+ * order, which is what a page of music is. With `{ digits: true }` it reads
+ * the image as one line of digits instead: a small crop holding a number,
+ * like the count above a rest of several measures, which sparse mode often
+ * passes over when the number is a single digit.
  */
 
 const LSTM_ONLY = 1
 const SPARSE_TEXT = '11'
+const SINGLE_LINE = '7'
+const DIGITS = '0123456789'
 const LINE = 2 // RIL_TEXTLINE
 const WORD = 3 // RIL_WORD
 
@@ -38,7 +43,22 @@ export default async function openTextReader ({ coreScript, wasm, traineddata, r
   }
   api.SetVariable('tessedit_pageseg_mode', SPARSE_TEXT)
 
-  function readWords ({ data, width, height }) {
+  function readWords ({ data, width, height }, { digits = false } = {}) {
+    if (digits) {
+      api.SetVariable('tessedit_pageseg_mode', SINGLE_LINE)
+      api.SetVariable('tessedit_char_whitelist', DIGITS)
+    }
+    try {
+      return recognize(data, width, height)
+    } finally {
+      if (digits) {
+        api.SetVariable('tessedit_pageseg_mode', SPARSE_TEXT)
+        api.SetVariable('tessedit_char_whitelist', '')
+      }
+    }
+  }
+
+  function recognize (data, width, height) {
     const header = new TextEncoder().encode(`P5\n${width} ${height}\n255\n`)
     const pgm = new Uint8Array(header.length + width * height)
     pgm.set(header)

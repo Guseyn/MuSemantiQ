@@ -94,7 +94,8 @@ left out of a system to save room).
   barLines: { start: null, end: 'double' },
   endings: [ '1' ],             // volta labels over this measure: '1'…'9', or 'x'
   measureRest: false,           // a whole-measure rest
-  multiRest: null,              // a rest of several measures: { count }, count null if unread
+  multiRest: null,              // a rest of several measures: { count, confidence }, count null if
+                                // unread; read by OCR when it ran (src/omr/text/readMultiRestCounts.js)
   repeatsPrevious: false,       // a measure-repeat sign
   directions: [ Direction ],
   voices: [ { voice: 1, events: [ Event ] } ]
@@ -290,6 +291,6 @@ listed in `classCoverage.md`:
 - quarter-tone and arrow accidentals;
 - tablature, and percussion beyond unpitched notes;
 - lyrics after the first verse, metronome marks (their note is a symbol, not
-  a letter), the count of a multi-measure rest, page and measure numbers,
+  a letter), page and measure numbers,
   fingerings and handwriting. The rest of the printed words are in `texts`
   (above), when OCR ran.

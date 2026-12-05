@@ -8,7 +8,8 @@
  *     painted white, so tesseract doesn't read a note as a letter or merge a
  *     word into the brace beside it. Symbols that cover a large area (a whole
  *     measure, a beam, a slur, a brace or bracket) are not erased: their boxes
- *     can hold words.
+ *     can hold words. Nor is a rest of several measures: its box holds its
+ *     number, and the rest itself is in the stave band, erased anyway.
  *   - Enlarged: tesseract reads words best when they are about 30 px tall, and
  *     words in a score are about a staff space tall. A page whose staff space
  *     is under 30 px is enlarged by a whole factor (at most 6) with bilinear
@@ -18,7 +19,7 @@
  * cls) and `sp`, the staff space. Returns `{ data, width, height, scale }`.
  */
 
-const NOT_ERASED = new Set([ 'measure', 'beam', 'curve', 'grpSym_brace', 'grpSym_bracket', 'grpSym_line', 'hairpin_cres', 'hairpin_dim', 'hairpin_x' ])
+const NOT_ERASED = new Set([ 'measure', 'multiRest', 'beam', 'curve', 'grpSym_brace', 'grpSym_bracket', 'grpSym_line', 'hairpin_cres', 'hairpin_dim', 'hairpin_x' ])
 const WORD_HEIGHT = 30
 
 export default function prepareImageForText (image, layout) {

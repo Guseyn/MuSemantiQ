@@ -14,6 +14,7 @@ Anything that breaks existing documents or existing pages is marked **Breaking**
 
 ### 2026-12-05
 
+- Sheet music recognition reads the number over a rest of several measures, with OCR, so `with multi measure rest N times` comes out with its N instead of 1 and a comment to check it. A number read with doubt is listed with the places to check.
 - Sheet music recognition reads the printed words: the title, the subtitles at the sides, instrument titles, tempo marks, the first verse of lyrics and words by the notes, with [Tesseract](https://github.com/tesseract-ocr/tesseract) in WebAssembly, which `npm run omr:fetch-models` now also downloads (~6 MB). A word read with doubt is listed with the places to check. `setupOmrModels({ text: false })` and `msq omr --no-text` skip it. Without the Tesseract files, words are not read, with no error.
 - `serializeSinglePage`, `serializeMultiplePages` and `PAGE_DELIMITER` in the API: a parsed page, or a whole document, written back as MSQ.
 - The serializer suite also runs every visual test, all of them as one document, a long hand-written score, and page schemas written by hand: 413 tests instead of 227.

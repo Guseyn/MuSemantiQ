@@ -11,7 +11,7 @@ Recognition gives you a draft, not a finished score. This page says how good the
 1. **rondo**: three **phone photos** of a printed page of Clementi's Rondo, with pencil marks on them. The notes printed come from a MIDI of the piece.
 2. **generated**: 24 pages MSQ drew itself, from its visual tests, so the notes printed are exactly known. They are dense with rare notation on purpose: every clef, double accidentals, 128th notes, stacked chords.
 3. **generated-scan**: the same 24 pages as a scanner might give them: turned by 1°, a little blurred, grainy, saved as JPEG.
-4. **generated-text**: 6 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo marks, instrument titles.
+4. **generated-text**: 8 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo marks, instrument titles, and rests of several measures with their counts.
 
 The number that matters is the **note error rate**: how many notes (each a pitch at a place in its measure) and bar lines you would have to add, delete or change, out of all the ones printed. The **pitch error rate** is the same for the pitches alone, in order, without their rhythm.
 
@@ -27,7 +27,7 @@ With the 2m detector, on one thread of a laptop:
 | generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.4 |
 | generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
-| generated-text | 6 | **1.1 %** | 1.2 % | 6 of 6 | 3.5 |
+| generated-text | 8 | **0.7 %** | 0.9 % | 8 of 8 | 3.2 |
 
 The seconds include reading the words, except for the straightened row, which was measured before words were read.
 
@@ -40,6 +40,8 @@ And the printed words:
 | generated-text | 32 | **84.4 %** | 96.4 % |
 
 On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line and the composer are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
+
+The number over a rest of several measures is read too, on its own: the three on the drawn pages (4, 8 and 12) are all read, clean and scanned. A rest of N measures counts as N measures in the note error rate, so a count read wrong moves every note after it.
 
 As you can see, a real page of piano music reads well: about one note in thirteen needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
 

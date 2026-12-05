@@ -196,7 +196,7 @@ td code { font-size: 12.5px; }
         <tr><td><code>clef</code></td><td>a clef MSQ has no name for, written as the nearest; the notes keep their pitch</td></tr>
         <tr><td><code>missingStave</code></td><td>a stave of the part not read in a system; filled with rests</td></tr>
         <tr><td><code>spanEnd</code>, <code>hairpin</code>, <code>octave</code>, <code>pedal</code></td><td>a span without both ends, a hairpin or pedal mark that can't be placed, an octave sign over another; left out</td></tr>
-        <tr><td><code>groupLine</code>, <code>multiRestCount</code>, <code>breathAtEnd</code></td><td>a line joining staves (MSQ joins them with braces and brackets); a rest of several measures whose count wasn't read, written as one; a breath mark after the last unit; left out or simplified</td></tr>
+        <tr><td><code>groupLine</code>, <code>multiRestCount</code>, <code>breathAtEnd</code></td><td>a line joining staves (MSQ joins them with braces and brackets); a rest of several measures whose count wasn't read (no OCR, or nothing readable above it), written as one; a breath mark after the last unit; left out or simplified</td></tr>
       </table>
       <p>Below <code>confidenceCommentThreshold</code> (0.6 by default; 0 leaves these out, not the repairs), every unit the evidence model was unsure of is listed too, with what it was least sure of (that it is there, the symbol, the duration, the pitch, the voice, where it starts) and how sure. <code>collectLowConfidenceComments</code> writes both kinds, in the comment that opens the MSQ:</p>
 <pre>comment: "
