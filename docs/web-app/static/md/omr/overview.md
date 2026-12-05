@@ -99,7 +99,7 @@ Each line says where, the way MSQ counts: the line, the measure in that line, th
 1. **Something it wasn't sure of**, with what (that the symbol is there, which symbol, its duration, its pitch, its voice, where it starts) and how sure it was, from **0** to **1**. Below **0.6** by default.
 2. **Something it repaired** so that the MSQ is correct: a voice that didn't fill its measure, a slur without an end, a clef MSQ has no name for. It says what it did.
 
-It's important to mention that recognition never stops on a page it can't make sense of: whatever it can't write is repaired where it is and listed there, so you always get MSQ that parses. To correct the page, open it in the editor next to the picture, go through the list, and delete the comment when you are done. On a web page, [`<template is="msq-omr">`](/docs/components/overview#7-template-ismsq-omr) does exactly that: it shows the picture and, beside it, an editor with what was read.
+It's important to mention that recognition never stops on a page it can't make sense of: whatever it can't write is repaired where it is and listed there, so you always get MSQ that parses. To correct the page, open it in the editor next to the picture, go through the list, and delete the comment when you are done. On a web page, [`<template is="msq-omr">`](/docs/components/overview#7-template-ismsq-omr) does exactly that: it shows the picture and an editor with what was read, one at a time or side by side.
 
 ## 5. Where to Start
 
