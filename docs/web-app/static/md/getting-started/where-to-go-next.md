@@ -16,7 +16,7 @@ If you want the same API in the browser without blocking your page, read [Worker
 
 ## 4. Read printed music
 
-If you have a score on paper, read [Sheet Music Recognition](/docs/omr/setup). It reads a picture or a PDF of printed music and writes it as MSQ, with the places to check listed at the top, so you correct it instead of typing it.
+If you have a score on paper, read [Sheet Music Recognition](/docs/omr/overview). It reads a picture or a PDF of printed music and writes it as MSQ, with the places to check listed at the top, so you correct it instead of typing it.
 
 ## 5. Use the native web components
 

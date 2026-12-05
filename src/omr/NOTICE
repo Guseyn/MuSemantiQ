@@ -24,10 +24,21 @@ file of MusicOCR (write.js): it stops where writeTree starts writing MusicXML,
 and leaves out the MusicXML header. src/omr/reader/describeDecodedPage.js is
 MuSemantiQ's own.
 
+src/omr/purejs, which runs the models without ONNX Runtime, is MuSemantiQ's
+own, written from the ONNX operator specification (https://onnx.ai). Where the
+specification leaves a choice open, it does what ONNX Runtime does, so that the
+two agree: RoiAlign's sampling at the edges of the feature map follows ONNX
+Runtime's implementation (MIT, Copyright (c) Microsoft Corporation). No code was
+copied from it.
+
+src/omr/lib/jpeg-js is jpeg-js (BSD-3-Clause), whose decoder came from pdf.js
+(Apache-2.0); its LICENSE is beside it.
+
 The recognition models (kobimusic/copista-2m, kobimusic/copista-28m,
-Apache-2.0, Copyright 2026 KobiMusic) and ONNX Runtime Web (MIT, Copyright (c)
-Microsoft Corporation) are not part of the repository: npm run omr:fetch-models
-downloads them, with their own LICENSE and NOTICE files.
+Apache-2.0, Copyright 2026 KobiMusic), ONNX Runtime Web (MIT, Copyright (c)
+Microsoft Corporation) and pdf.js (Apache-2.0, Copyright Mozilla Foundation) are
+not part of the repository: npm run omr:fetch-models downloads them, with their
+own LICENSE and NOTICE files.
 
 MusicOCR's licence (MIT):
 

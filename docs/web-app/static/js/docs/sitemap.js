@@ -170,9 +170,11 @@ export const sitemap = [
     slug: 'omr',
     title: 'Sheet Music Recognition',
     pages: [
+      { slug: 'overview', title: 'Sheet Music Recognition' },
       { slug: 'setup', title: 'Setup' },
       { slug: 'api', title: 'API' },
-      { slug: 'worker', title: 'In a Worker' }
+      { slug: 'worker', title: 'In a Worker' },
+      { slug: 'accuracy', title: 'How Well It Reads' }
     ]
   },
   {

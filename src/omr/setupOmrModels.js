@@ -38,7 +38,6 @@
 import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import onnxRuntimeFiles from '#msq/omr/detector/onnxRuntimeFiles.js'
 import openOmrModels from '#msq/omr/detector/openOmrModels.js'
-import createPureJsRuntime from '#msq/omr/purejs/createPureJsRuntime.js'
 
 export default async function setupOmrModels (modelConfig = {}) {
   const { size = '2m', numThreads = null, runtime = 'onnxruntime' } = modelConfig
@@ -55,8 +54,11 @@ export default async function setupOmrModels (modelConfig = {}) {
     throw new Error('setupOmrModels needs modelConfig.modelUrl in a browser: the URL src/omr/model is served at')
   }
   const base = new URL(modelConfig.modelUrl.endsWith('/') ? modelConfig.modelUrl : `${modelConfig.modelUrl}/`, globalThis.location?.href)
-  let ort = createPureJsRuntime()
-  if (runtime === 'onnxruntime') {
+  let ort
+  if (runtime === 'purejs') {
+    const { default: createPureJsRuntime } = await import('#msq/omr/purejs/createPureJsRuntime.js')
+    ort = createPureJsRuntime()
+  } else {
     const { module, wasmPaths } = onnxRuntimeFiles(new URL(`${OMR_MODEL_SOURCES.runtime.folder}/`, base).href)
     ort = await import(module)
     ort.env.wasm.wasmPaths = wasmPaths

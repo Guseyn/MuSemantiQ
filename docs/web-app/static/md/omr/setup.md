@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-Sheet music recognition (OMR) reads a picture of **printed** music and writes it as MSQ, so a score you already have on paper doesn't have to be typed again. It reads the music: notes, rests, chords, clefs, keys and meters, bar lines, repeats and voltas, ties, slurs, tuplets, articulations, dynamics and hairpins. It doesn't read text (titles, lyrics, tempo words) at the moment, and it doesn't read handwriting, because the models it uses were trained on printed music only.
+Before a page can be read, recognition needs its models, and they are not in the repository. Here is how to get them and load them. What recognition reads, and how, is on the previous page: [Sheet Music Recognition](/docs/omr/overview).
 
 ## 1. What It Needs
 

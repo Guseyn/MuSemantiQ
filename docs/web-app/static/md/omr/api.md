@@ -39,7 +39,7 @@ The options:
 | --- | --- | --- |
 | `omrModels` | what `setupOmrModels` returned; required | — |
 | `preprocess` | `{ orientation, illumination }`: for photos, turn both on (see below) | both **false** |
-| `confidenceCommentThreshold` | places read with less confidence than this are listed in the comment; **0** lists none | **0.6** |
+| `confidenceCommentThreshold` | places read with less confidence than this are listed in the comment; **0** lists only the repairs | **0.6** |
 | `name` | what to call the picture in the reading | **null** |
 | `onProgress` | called with `{ stage, ratio }` as it goes, `ratio` from **0** to **1** | — |
 | `signal` | an `AbortSignal` to stop it | — |
@@ -56,16 +56,24 @@ It returns an object:
 
 ## 2. Photos
 
-A scan reads best as it is. A photo usually isn't straight, and its light isn't even. You just need to turn on both steps:
+A page that is straight reads best as it is. For a page that isn't, there are two steps, both off by default:
 
 ```js
-const { msqText } = await translateImageToMsq(photo, {
+const { msqText } = await translateImageToMsq(picture, {
   omrModels,
   preprocess: { orientation: true, illumination: true }
 })
 ```
 
-`orientation` straightens a page turned up to 5° and turns a page lying on its side. `illumination` evens out the light, so a shadow at the edge doesn't look like ink. It cannot flatten a page that is curved or photographed at an angle at the moment, so photograph it from straight above.
+`orientation` straightens a page turned up to 5° and turns a page lying on its side. `illumination` evens out the light, so a shadow at the edge doesn't look like ink.
+
+When to turn them on is something we measured (see [How Well It Reads](/docs/omr/accuracy)):
+
+1. **A scan that came out crooked**: turn on both. On scans turned by 1°, the notes to correct went from 28 % to 12 %. Use them together: `illumination` alone made those scans worse.
+2. **A photo from a phone**: try it without them first. The detector copes with a photo turned by a degree or two, and on our photos straightening helped one page and made another much worse, because a photo isn't turned evenly the way a scan is.
+3. **A page lying on its side**: turn on `orientation`.
+
+It cannot flatten a page that is curved or photographed at an angle at the moment, so photograph it from straight above.
 
 ## 3. Several Pages and PDFs
 

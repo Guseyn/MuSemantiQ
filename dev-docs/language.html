@@ -169,7 +169,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
       <div class="eyebrow">MuSemantiQ · dev docs · src/language</div>
       <h1>src/language: the words become a tree</h1>
     </div>
-    <span class="mrlinks"><a href="../docs/walkthrough.html">all three together</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
+    <span class="mrlinks"><a href="../docs/walkthrough.html">all three together</a> · <a href="omr.html">src/omr</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
   </header>
   <p class="intro">The parser, in the order it runs. One page of MSQ text becomes the seven structures everything else reads: the tree, the coloured source, the errors, the styles, the comments, the MIDI settings and the per-character progression. Each frame lights the part that runs and shows the real code that runs it.</p>
 
@@ -1786,7 +1786,7 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "And back to words",
-        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). A new key at the start of a line, where a key for each line is already in force, goes straight after new line and before the measure's other commands, or the parser would open a second measure. The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written.",
+        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). A new key at the start of a line, where a key for each line is already in force, goes straight after new line and before the measure's other commands, or the parser would open a second measure. The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written. The recognizer in src/omr is the producer this was made for: its mapper builds a page schema from what it read on a picture and hands it here, with the places to check as comments (dev-docs/omr.html).",
         "f": "SER",
         "l": [
           72,
