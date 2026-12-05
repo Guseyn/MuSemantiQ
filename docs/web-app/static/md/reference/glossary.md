@@ -22,7 +22,7 @@ The words these docs use, and what they mean in MSQ.
 
 **Span.** Something that connects units, like a slur, a crescendo or a volta. You write it after the music and say where it starts and finishes. See [Slurs](/docs/language/slurs).
 
-**Ref.** The link between a word in MSQ text, what it drew in the SVG and when it sounds in the MIDI. That's how the editor jumps between the text and the score, and how the score follows playback. See [`<msq-editor>`](/docs/components/overview#5-msq-editor).
+**Ref.** The link between a word in MSQ text, what it drew in the SVG and when it sounds in the MIDI. That's how the editor jumps between the text and the score, and how the score follows playback. See [`<msq-editor>`](/docs/components/overview#5-template-ismsq-editor).
 
 ## 2. Notation Terms
 

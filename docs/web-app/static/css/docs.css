@@ -642,6 +642,12 @@ than a heading, so it does not list itself.
   list-style: disc;
 }
 
+/* Entries that carry their own number ("1. …") get no marker, so it isn't written twice */
+[data-content] nav[is="docs-contents"] ol[data-numbered] {
+  list-style: none;
+  padding-left: var(--e-spacing-md);
+}
+
 /* ── Authoring notes ────────────────────────────────────────────────── */
 
 /*

@@ -323,4 +323,48 @@ export default /*css*/`
   .ref-rect-hover-not-visible {
     opacity: 0;
   }
+  /* The reading of a picture (data-omr-models): a bar across the top of the
+     score while it runs, and after, with what it read or why it could not.
+     Above the toolbar, which comes back when the bar is closed. */
+  div[data-omr-status] {
+    position: absolute;
+    top: 0.4em;
+    left: 0.4em;
+    right: 0.4em;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 0.75em;
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    background: var(--surface-bg);
+    color: var(--font-color);
+    font-family: sans-serif;
+    font-size: 0.85em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  div[data-omr-status] progress {
+    flex: 1 1 8em;
+  }
+  div[data-omr-status] span[data-omr-message] {
+    flex: 1 1 12em;
+  }
+  div[data-omr-status] button {
+    font: inherit;
+    padding: 0.3em 0.9em;
+    border: 1px solid var(--border-color);
+    border-radius: 2em;
+    background: var(--surface-bg);
+    color: var(--font-color);
+    cursor: pointer;
+  }
+  div[data-omr-status] button:hover {
+    background: var(--surface-bg-hovered);
+  }
+  div[data-omr-status] button:focus-visible {
+    outline: 2px solid var(--font-color);
+    outline-offset: 2px;
+  }
 `
