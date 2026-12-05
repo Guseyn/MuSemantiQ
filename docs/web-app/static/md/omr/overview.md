@@ -15,14 +15,24 @@ It reads the music:
 - articulations, dynamics, grace notes and arpeggios;
 - several voices on a stave, several staves of a part, and the braces and brackets that join them.
 
-It doesn't read text (titles, lyrics, tempo words, fingerings) at the moment, and it doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't keep how the page looks: the MSQ it writes uses the default styles, so the result is drawn the way MSQ draws, not the way the page was engraved. The one thing it keeps is the lines: **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from.
+And it reads the printed words:
+
+- the title, the subtitle, and the lines at the sides (the composer, the poet);
+- the instrument titles at the left of each system;
+- tempo marks, like *Allegro* or *Meno mosso*;
+- lyrics, the first verse, with the dashes between syllables;
+- words by the notes, like *dolce*, *cresc.* or *poco a poco*, as text labels.
+
+Words are read by a second program, an OCR (optical character recognition), which turns the letters on a picture into text. Then each word is placed by where it is on the page: the tallest line in the middle at the top is the title, words in a row under the notes are lyrics, and so on. Page numbers, measure numbers, fingerings and pencil notes are left out on purpose.
+
+It doesn't read handwriting, because the models it uses were trained on printed music only. It also doesn't keep how the page looks: the MSQ it writes uses the default styles, so the result is drawn the way MSQ draws, not the way the page was engraved. The one thing it keeps is the lines: **a system on the paper is a line in MSQ**, so the text lines up with the page you correct it from.
 
 ## 2. What It Takes
 
 | Input | Where |
 | --- | --- |
 | PNG, JPEG | Node.js and the browser |
-| a photo from a phone | the same, with `preprocess` turned on (see [API](/docs/omr/api)); it's turned upright by its EXIF data |
+| a photo from a phone | the same; it's turned upright by its EXIF data (see [API](/docs/omr/api) for when to straighten it) |
 | PDF | the browser, where pdf.js draws its pages; in Node.js, give the pages as pictures |
 | `ImageBitmap`, `Blob`, `File` | the browser |
 
@@ -37,7 +47,8 @@ Let's take a look at what happens to a page:
 3. The **front end** finds the staves, the systems and the bars from those symbols.
 4. An **evidence model**, a second network, reads every symbol again, this time with the whole system around it, and says how sure it is of each one.
 5. A **decoder** works out the meter, the rhythm of each voice, the accidentals, ties and slurs. The result is called a **reading**.
-6. The reading becomes a **page schema**, the same structure the MSQ parser builds, and the page schema is written as **MSQ text**.
+6. The music is erased from the page, and an **OCR** reads the words that are left. Each word is placed by where it is against the staves and the notes, into the reading too.
+7. The reading becomes a **page schema**, the same structure the MSQ parser builds, and the page schema is written as **MSQ text**.
 
 ```mermaid
 flowchart LR
@@ -45,6 +56,7 @@ flowchart LR
   symbols@{ icon: "material:center-focus-strong", label: "symbols", pos: "b", h: 36, w: 36 }
   staves@{ icon: "material:view-headline", label: "staves, systems, bars", pos: "b", h: 36, w: 36 }
   evidence@{ icon: "material:fact-check", label: "evidence", pos: "b", h: 36, w: 36 }
+  words@{ icon: "material:text-fields", label: "words", pos: "b", h: 36, w: 36 }
   reading@{ icon: "material:data-object", label: "reading", pos: "b", h: 36, w: 36 }
   pageSchema@{ icon: "material:account-tree", label: "pageSchema", pos: "b", h: 36, w: 36 }
   msq@{ icon: "material:description", label: "MSQ text", pos: "b", h: 36, w: 36 }
@@ -52,6 +64,8 @@ flowchart LR
   symbols e2@--> staves
   staves e3@--> evidence
   evidence e4@--> reading
+  staves e7@--> words
+  words e8@--> reading
   reading e5@--> pageSchema
   pageSchema e6@--> msq
   e1@{ animation: fast }
@@ -60,9 +74,11 @@ flowchart LR
   e4@{ animation: fast }
   e5@{ animation: fast }
   e6@{ animation: fast }
+  e7@{ animation: fast }
+  e8@{ animation: fast }
 ```
 
-The networks and the decoder come from **[copisteria](https://github.com/kobimusic/copisteria)** and its **copista** models ([2m](https://huggingface.co/kobimusic/copista-2m), [28m](https://huggingface.co/kobimusic/copista-28m)) by [KobiMusic](https://kobi.music), through **[MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition)** by the MusicOCR authors, its port to JavaScript, whose ONNX exports of the models ([musicocr-models](https://huggingface.co/pauldubois98/musicocr-models)) are what we download. Thanks to both: the hard part, reading music, is their work. Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
+The networks and the decoder come from **[copisteria](https://github.com/kobimusic/copisteria)** and its **copista** models ([2m](https://huggingface.co/kobimusic/copista-2m), [28m](https://huggingface.co/kobimusic/copista-28m)) by [KobiMusic](https://kobi.music), through **[MusicOCR](https://github.com/pauldubois98/OpticalMusicRecognition)** by the MusicOCR authors, its port to JavaScript, whose ONNX exports of the models ([musicocr-models](https://huggingface.co/pauldubois98/musicocr-models)) are what we download. Thanks to both: the hard part, reading music, is their work. The words are read by **[Tesseract](https://github.com/tesseract-ocr/tesseract)**, in its WebAssembly build from **[tesseract.js](https://github.com/naptha/tesseract.js)**, with its English model from [tessdata_best](https://github.com/tesseract-ocr/tessdata_best). Everything runs on your machine, in Node.js or in the browser: no page is sent anywhere.
 
 ## 4. The Places to Check
 

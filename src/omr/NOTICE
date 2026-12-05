@@ -36,9 +36,16 @@ src/omr/lib/jpeg-js is jpeg-js (BSD-3-Clause), whose decoder came from pdf.js
 
 The recognition models (kobimusic/copista-2m, kobimusic/copista-28m,
 Apache-2.0, Copyright 2026 KobiMusic), ONNX Runtime Web (MIT, Copyright (c)
-Microsoft Corporation) and pdf.js (Apache-2.0, Copyright Mozilla Foundation) are
-not part of the repository: npm run omr:fetch-models downloads them, with their
-own LICENSE and NOTICE files.
+Microsoft Corporation), pdf.js (Apache-2.0, Copyright Mozilla Foundation), and
+Tesseract (https://github.com/tesseract-ocr/tesseract, Apache-2.0), in the
+WebAssembly build of tesseract.js-core (https://github.com/naptha/tesseract.js-core,
+Apache-2.0) with its English model from tessdata_best (Apache-2.0), are not
+part of the repository: npm run omr:fetch-models downloads them, with their own
+LICENSE files.
+
+src/omr/text, which reads the printed words with Tesseract, is MuSemantiQ's
+own: it calls Tesseract's C++ API (TessBaseAPI) through the WebAssembly build
+directly, without the tesseract.js wrapper.
 
 MusicOCR's licence (MIT):
 

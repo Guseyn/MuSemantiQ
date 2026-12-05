@@ -50,9 +50,9 @@ It returns an object:
 | --- | --- |
 | `msqText` | the page as MSQ |
 | `pageSchema` | the same page as a page schema, which you can draw directly |
-| `reading` | everything recognition found, with how sure it was of each thing |
+| `reading` | everything recognition found, with how sure it was of each thing; the printed words are in its `texts` |
 | `comments` | the comment at the top, as the serializer takes it |
-| `diagnostics` | `valid` (the page schema passes its check), `repairs`, the `models` and picture it came from, `preprocessing`, and `timings` of each step in milliseconds |
+| `diagnostics` | `valid` (the page schema passes its check), `repairs`, the `models` and picture it came from, `preprocessing`, and `timings` of each step in milliseconds (`text` is the time spent reading the words) |
 
 ## 2. Photos
 
@@ -136,6 +136,6 @@ It's important to mention that a network that has started running can't be stopp
 
 ## 6. How Long It Takes
 
-A page takes about **7–8 seconds** with the 2m detector on one thread, in Node.js and in Chrome alike. The detector reads the page twice, and the evidence model reads it twice, once more after it finds bar lines it missed. In the browser, run it in a worker, so the page doesn't freeze: that's the next page.
+A page takes about **7–8 seconds** with the 2m detector on one thread, in Node.js and in Chrome alike. The detector reads the page twice, and the evidence model reads it twice, once more after it finds bar lines it missed. Reading the printed words adds about **0.3–2 seconds**, more for a page with a lot of text; `setupOmrModels({ text: false })` skips it. In the browser, run it in a worker, so the page doesn't freeze: that's the next page.
 
 Read next: [In a Worker](/docs/omr/worker)

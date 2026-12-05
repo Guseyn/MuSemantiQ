@@ -1,0 +1,19 @@
+{
+  "title": {
+    "text": "RONDO",
+    "confidence": 0.97
+  },
+  "subtitle": {
+    "text": "(Op.36 Finale)",
+    "confidence": 0.78
+  },
+  "leftSubtitle": null,
+  "rightSubtitle": {
+    "text": "Muzio CLEMENTI",
+    "confidence": 0.92
+  },
+  "instruments": [],
+  "tempos": [],
+  "labels": [],
+  "lyrics": []
+}

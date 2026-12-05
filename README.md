@@ -35,7 +35,8 @@ rendered as:
 - **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal, and with
   `msq omr`, MSQ files from pictures of printed music.
 - **Sheet music recognition** (`src/omr/`): pictures and PDFs of printed music as MSQ,
-  through the API, the worker or the CLI, with the places to check listed at the top. The
+  with their titles, tempo marks and lyrics, through the API, the worker or the CLI, with
+  the places to check listed at the top. The
   models come from `npm run omr:fetch-models`. About 8 % of notes need correcting on a
   phone photo of a printed page (see the docs, *How Well It Reads*).
 
@@ -67,7 +68,7 @@ src/
   omr/                     sheet music recognition, image → MSQ (how it is built: omr-plan.md,
                            dev-docs/omr.html)
     omrModelSources.js     the models it uses, pinned by revision and SHA-256
-    model/                 the models, ONNX Runtime Web and pdf.js, not tracked:
+    model/                 the models, ONNX Runtime Web, pdf.js and Tesseract, not tracked:
                            npm run omr:fetch-models; the apps serve it at /omr-model/
     input/                 PNG, JPEG (with EXIF orientation) and PDF pages → grayscale
     vision/                a page straightened, turned upright and evenly lit
@@ -84,6 +85,7 @@ src/
     node/                  Node only: the models opened from disk, picture files → .msq files
     purejs/                the networks run in plain JavaScript, without WebAssembly
                            (an ONNX reader and the 44 ops they use; runtime: 'purejs')
+    text/                  the printed words, read with Tesseract (OCR) and placed on the page
     reading/               the contract between recognition and the page schema
     pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
     lib/                   vendored jpeg-js decoder
@@ -195,7 +197,7 @@ npm run watch:web-components                # keeps copying web-components/ whil
 npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for your own app
 
 # sheet music recognition
-npm run omr:fetch-models                    # the models, ONNX Runtime Web and pdf.js, into src/omr/model/ (2m detector, ~32 MB)
+npm run omr:fetch-models                    # the models, ONNX Runtime Web, pdf.js and Tesseract, into src/omr/model/ (2m detector, ~38 MB)
 npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
 npm run cli-app -- omr page-1.png page-2.png --out build   # pictures → build/page-1-page-01.msq, …
 npm run omr:benchmark                       # how well it reads: note error rates on photos, drawn pages and scans

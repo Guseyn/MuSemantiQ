@@ -13,7 +13,7 @@
     "node": "v24.19.0",
     "cpu": "Apple M2",
     "threads": 1,
-    "peakMemoryMegabytes": 1090
+    "peakMemoryMegabytes": 996
   },
   "sets": {
     "rondo": {
@@ -24,8 +24,11 @@
         "pitchErrorRate": 0.05678670360110803,
         "valid": 3,
         "parsedWithoutErrors": 3,
-        "repairs": 28,
-        "secondsPerPage": 7.488333333333333
+        "repairs": 29,
+        "printedWords": 16,
+        "wordsFound": 0.375,
+        "wordsRight": 1,
+        "secondsPerPage": 9.475
       },
       "pages": [
         {
@@ -37,14 +40,17 @@
           "noteErrors": 21,
           "pitchErrorRate": 0.05485232067510549,
           "noteErrorRate": 0.07720588235294118,
+          "printedWords": 10,
+          "readWords": 5,
+          "foundWords": 5,
           "valid": true,
           "parseErrors": 0,
-          "repairs": 10,
-          "milliseconds": 7814,
+          "repairs": 11,
+          "milliseconds": 10053,
           "timings": {
-            "decode": 37,
+            "decode": 36,
             "preprocess": 0,
-            "recognize": 7737,
+            "recognize": 9978,
             "msq": 39
           }
         },
@@ -57,14 +63,17 @@
           "noteErrors": 36,
           "pitchErrorRate": 0.1,
           "noteErrorRate": 0.13043478260869565,
+          "printedWords": 2,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 13,
-          "milliseconds": 7414,
+          "milliseconds": 9358,
           "timings": {
-            "decode": 28,
+            "decode": 25,
             "preprocess": 0,
-            "recognize": 7358,
+            "recognize": 9305,
             "msq": 27
           }
         },
@@ -77,15 +86,18 @@
           "noteErrors": 6,
           "pitchErrorRate": 0.0163265306122449,
           "noteErrorRate": 0.021352313167259787,
+          "printedWords": 4,
+          "readWords": 1,
+          "foundWords": 1,
           "valid": true,
           "parseErrors": 0,
           "repairs": 5,
-          "milliseconds": 7237,
+          "milliseconds": 9014,
           "timings": {
-            "decode": 23,
+            "decode": 26,
             "preprocess": 0,
-            "recognize": 7188,
-            "msq": 25
+            "recognize": 8961,
+            "msq": 26
           }
         }
       ]
@@ -99,7 +111,10 @@
         "valid": 24,
         "parsedWithoutErrors": 24,
         "repairs": 14,
-        "secondsPerPage": 2.1511666666666667
+        "printedWords": 7,
+        "wordsFound": 0.8571428571428571,
+        "wordsRight": 1,
+        "secondsPerPage": 2.44125
       },
       "pages": [
         {
@@ -111,14 +126,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 7,
+          "readWords": 6,
+          "foundWords": 6,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 5740,
+          "milliseconds": 6237,
           "timings": {
-            "decode": 76,
+            "decode": 84,
             "preprocess": 0,
-            "recognize": 5659,
+            "recognize": 6148,
             "msq": 5
           }
         },
@@ -131,15 +149,18 @@
           "noteErrors": 8,
           "pitchErrorRate": 0.32,
           "noteErrorRate": 0.2857142857142857,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1313,
+          "milliseconds": 1503,
           "timings": {
             "decode": 25,
             "preprocess": 0,
-            "recognize": 1285,
-            "msq": 3
+            "recognize": 1473,
+            "msq": 4
           }
         },
         {
@@ -151,15 +172,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1445,
+          "milliseconds": 1546,
           "timings": {
-            "decode": 22,
+            "decode": 27,
             "preprocess": 0,
-            "recognize": 1421,
-            "msq": 2
+            "recognize": 1515,
+            "msq": 4
           }
         },
         {
@@ -171,15 +195,18 @@
           "noteErrors": 6,
           "pitchErrorRate": 0.3157894736842105,
           "noteErrorRate": 0.2857142857142857,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1465,
+          "milliseconds": 1538,
           "timings": {
             "decode": 25,
             "preprocess": 0,
-            "recognize": 1437,
-            "msq": 2
+            "recognize": 1510,
+            "msq": 3
           }
         },
         {
@@ -191,14 +218,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2289,
+          "milliseconds": 2590,
           "timings": {
-            "decode": 40,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2246,
+            "recognize": 2557,
             "msq": 3
           }
         },
@@ -211,15 +241,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2235,
+          "milliseconds": 2530,
           "timings": {
             "decode": 31,
             "preprocess": 0,
-            "recognize": 2200,
-            "msq": 3
+            "recognize": 2494,
+            "msq": 4
           }
         },
         {
@@ -231,15 +264,18 @@
           "noteErrors": 1,
           "pitchErrorRate": 0.2,
           "noteErrorRate": 0.14285714285714285,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1438,
+          "milliseconds": 1568,
           "timings": {
-            "decode": 17,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1420,
-            "msq": 1
+            "recognize": 1544,
+            "msq": 4
           }
         },
         {
@@ -251,15 +287,18 @@
           "noteErrors": 4,
           "pitchErrorRate": 0.3333333333333333,
           "noteErrorRate": 0.3333333333333333,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1434,
+          "milliseconds": 1830,
           "timings": {
-            "decode": 18,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1413,
-            "msq": 3
+            "recognize": 1801,
+            "msq": 8
           }
         },
         {
@@ -271,15 +310,18 @@
           "noteErrors": 9,
           "pitchErrorRate": 0.42857142857142855,
           "noteErrorRate": 0.42857142857142855,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 7055,
+          "milliseconds": 7892,
           "timings": {
-            "decode": 88,
+            "decode": 89,
             "preprocess": 0,
-            "recognize": 6963,
-            "msq": 3
+            "recognize": 7797,
+            "msq": 6
           }
         },
         {
@@ -291,15 +333,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2231,
+          "milliseconds": 2564,
           "timings": {
-            "decode": 28,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2199,
-            "msq": 3
+            "recognize": 2528,
+            "msq": 6
           }
         },
         {
@@ -311,15 +356,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2232,
+          "milliseconds": 3030,
           "timings": {
-            "decode": 32,
+            "decode": 34,
             "preprocess": 0,
-            "recognize": 2197,
-            "msq": 3
+            "recognize": 2991,
+            "msq": 4
           }
         },
         {
@@ -331,15 +379,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1421,
+          "milliseconds": 2151,
           "timings": {
-            "decode": 18,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 1401,
-            "msq": 2
+            "recognize": 2118,
+            "msq": 3
           }
         },
         {
@@ -351,14 +402,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1472,
+          "milliseconds": 1569,
           "timings": {
-            "decode": 19,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1449,
+            "recognize": 1545,
             "msq": 3
           }
         },
@@ -371,15 +425,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1427,
+          "milliseconds": 1597,
           "timings": {
             "decode": 20,
             "preprocess": 0,
-            "recognize": 1405,
-            "msq": 2
+            "recognize": 1573,
+            "msq": 3
           }
         },
         {
@@ -391,15 +448,18 @@
           "noteErrors": 4,
           "pitchErrorRate": 0,
           "noteErrorRate": 0.26666666666666666,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2224,
+          "milliseconds": 2410,
           "timings": {
-            "decode": 28,
+            "decode": 31,
             "preprocess": 0,
-            "recognize": 2193,
-            "msq": 2
+            "recognize": 2375,
+            "msq": 4
           }
         },
         {
@@ -411,14 +471,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2204,
+          "milliseconds": 2570,
           "timings": {
-            "decode": 27,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2174,
+            "recognize": 2537,
             "msq": 3
           }
         },
@@ -431,15 +494,18 @@
           "noteErrors": 5,
           "pitchErrorRate": 0.08333333333333333,
           "noteErrorRate": 0.38461538461538464,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1462,
+          "milliseconds": 1678,
           "timings": {
-            "decode": 20,
+            "decode": 23,
             "preprocess": 0,
-            "recognize": 1439,
-            "msq": 3
+            "recognize": 1649,
+            "msq": 6
           }
         },
         {
@@ -451,15 +517,18 @@
           "noteErrors": 4,
           "pitchErrorRate": 0.06666666666666667,
           "noteErrorRate": 0.2222222222222222,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1449,
+          "milliseconds": 1695,
           "timings": {
-            "decode": 17,
+            "decode": 20,
             "preprocess": 0,
-            "recognize": 1430,
-            "msq": 2
+            "recognize": 1671,
+            "msq": 3
           }
         },
         {
@@ -471,14 +540,17 @@
           "noteErrors": 3,
           "pitchErrorRate": 0.5,
           "noteErrorRate": 1.5,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1434,
+          "milliseconds": 1593,
           "timings": {
-            "decode": 19,
+            "decode": 21,
             "preprocess": 0,
-            "recognize": 1413,
+            "recognize": 1570,
             "msq": 1
           }
         },
@@ -491,14 +563,17 @@
           "noteErrors": 3,
           "pitchErrorRate": 0.14285714285714285,
           "noteErrorRate": 0.2,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1443,
+          "milliseconds": 1575,
           "timings": {
-            "decode": 19,
+            "decode": 25,
             "preprocess": 0,
-            "recognize": 1421,
+            "recognize": 1547,
             "msq": 3
           }
         },
@@ -511,15 +586,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1433,
+          "milliseconds": 1547,
           "timings": {
-            "decode": 19,
+            "decode": 18,
             "preprocess": 0,
-            "recognize": 1410,
-            "msq": 3
+            "recognize": 1527,
+            "msq": 2
           }
         },
         {
@@ -531,15 +609,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2277,
+          "milliseconds": 2412,
           "timings": {
-            "decode": 29,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2245,
-            "msq": 3
+            "recognize": 2378,
+            "msq": 4
           }
         },
         {
@@ -551,14 +632,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2260,
+          "milliseconds": 2469,
           "timings": {
-            "decode": 32,
+            "decode": 33,
             "preprocess": 0,
-            "recognize": 2224,
+            "recognize": 2433,
             "msq": 3
           }
         },
@@ -571,15 +655,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 2245,
+          "milliseconds": 2496,
           "timings": {
-            "decode": 29,
+            "decode": 30,
             "preprocess": 0,
-            "recognize": 2212,
-            "msq": 4
+            "recognize": 2460,
+            "msq": 5
           }
         }
       ]
@@ -593,7 +680,10 @@
         "valid": 24,
         "parsedWithoutErrors": 24,
         "repairs": 17,
-        "secondsPerPage": 2.1192083333333334
+        "printedWords": 7,
+        "wordsFound": 0.8571428571428571,
+        "wordsRight": 1,
+        "secondsPerPage": 2.5673749999999997
       },
       "pages": [
         {
@@ -605,14 +695,17 @@
           "noteErrors": 5,
           "pitchErrorRate": 0.15384615384615385,
           "noteErrorRate": 0.1724137931034483,
+          "printedWords": 7,
+          "readWords": 6,
+          "foundWords": 6,
           "valid": true,
           "parseErrors": 0,
           "repairs": 3,
-          "milliseconds": 5893,
+          "milliseconds": 6338,
           "timings": {
-            "decode": 161,
+            "decode": 172,
             "preprocess": 0,
-            "recognize": 5726,
+            "recognize": 6161,
             "msq": 4
           }
         },
@@ -625,15 +718,18 @@
           "noteErrors": 8,
           "pitchErrorRate": 0.32,
           "noteErrorRate": 0.2857142857142857,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1398,
+          "milliseconds": 1529,
           "timings": {
-            "decode": 52,
+            "decode": 63,
             "preprocess": 0,
-            "recognize": 1342,
-            "msq": 3
+            "recognize": 1460,
+            "msq": 6
           }
         },
         {
@@ -645,14 +741,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1200,
+          "milliseconds": 1198,
           "timings": {
-            "decode": 49,
+            "decode": 50,
             "preprocess": 0,
-            "recognize": 1148,
+            "recognize": 1145,
             "msq": 2
           }
         },
@@ -665,14 +764,17 @@
           "noteErrors": 18,
           "pitchErrorRate": 0.5263157894736842,
           "noteErrorRate": 0.8571428571428571,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1486,
+          "milliseconds": 1849,
           "timings": {
             "decode": 52,
             "preprocess": 0,
-            "recognize": 1432,
+            "recognize": 1795,
             "msq": 2
           }
         },
@@ -685,14 +787,17 @@
           "noteErrors": 7,
           "pitchErrorRate": 0.08333333333333333,
           "noteErrorRate": 0.4666666666666667,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2385,
+          "milliseconds": 2674,
           "timings": {
-            "decode": 71,
+            "decode": 77,
             "preprocess": 0,
-            "recognize": 2310,
+            "recognize": 2593,
             "msq": 3
           }
         },
@@ -705,15 +810,18 @@
           "noteErrors": 21,
           "pitchErrorRate": 0.6666666666666666,
           "noteErrorRate": 0.7777777777777778,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1846,
+          "milliseconds": 2274,
           "timings": {
             "decode": 73,
             "preprocess": 0,
-            "recognize": 1770,
-            "msq": 3
+            "recognize": 2198,
+            "msq": 2
           }
         },
         {
@@ -725,14 +833,17 @@
           "noteErrors": 1,
           "pitchErrorRate": 0.2,
           "noteErrorRate": 0.14285714285714285,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1488,
+          "milliseconds": 1622,
           "timings": {
-            "decode": 56,
+            "decode": 52,
             "preprocess": 0,
-            "recognize": 1430,
+            "recognize": 1567,
             "msq": 2
           }
         },
@@ -745,14 +856,17 @@
           "noteErrors": 6,
           "pitchErrorRate": 0.5555555555555556,
           "noteErrorRate": 0.5,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1555,
+          "milliseconds": 1884,
           "timings": {
-            "decode": 53,
+            "decode": 52,
             "preprocess": 0,
-            "recognize": 1500,
+            "recognize": 1829,
             "msq": 2
           }
         },
@@ -765,15 +879,18 @@
           "noteErrors": 13,
           "pitchErrorRate": 0.5714285714285714,
           "noteErrorRate": 0.6190476190476191,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 7216,
+          "milliseconds": 8117,
           "timings": {
-            "decode": 211,
+            "decode": 205,
             "preprocess": 0,
-            "recognize": 7002,
-            "msq": 2
+            "recognize": 7908,
+            "msq": 3
           }
         },
         {
@@ -785,15 +902,18 @@
           "noteErrors": 11,
           "pitchErrorRate": 0.42857142857142855,
           "noteErrorRate": 0.4074074074074074,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2362,
+          "milliseconds": 2728,
           "timings": {
-            "decode": 74,
+            "decode": 82,
             "preprocess": 0,
-            "recognize": 2284,
-            "msq": 3
+            "recognize": 2641,
+            "msq": 4
           }
         },
         {
@@ -805,14 +925,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2377,
+          "milliseconds": 2618,
           "timings": {
-            "decode": 75,
+            "decode": 74,
             "preprocess": 0,
-            "recognize": 2298,
+            "recognize": 2541,
             "msq": 3
           }
         },
@@ -825,15 +948,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1189,
+          "milliseconds": 1679,
           "timings": {
-            "decode": 55,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1132,
-            "msq": 2
+            "recognize": 1623,
+            "msq": 3
           }
         },
         {
@@ -845,15 +971,18 @@
           "noteErrors": 6,
           "pitchErrorRate": 0,
           "noteErrorRate": 0.35294117647058826,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1211,
+          "milliseconds": 1492,
           "timings": {
             "decode": 52,
             "preprocess": 0,
-            "recognize": 1154,
-            "msq": 4
+            "recognize": 1436,
+            "msq": 3
           }
         },
         {
@@ -865,14 +994,17 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1477,
+          "milliseconds": 4021,
           "timings": {
-            "decode": 50,
+            "decode": 56,
             "preprocess": 0,
-            "recognize": 1424,
+            "recognize": 3962,
             "msq": 2
           }
         },
@@ -885,15 +1017,18 @@
           "noteErrors": 8,
           "pitchErrorRate": 0.6363636363636364,
           "noteErrorRate": 0.5333333333333333,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2285,
+          "milliseconds": 2772,
           "timings": {
-            "decode": 75,
+            "decode": 74,
             "preprocess": 0,
-            "recognize": 2207,
-            "msq": 2
+            "recognize": 2695,
+            "msq": 3
           }
         },
         {
@@ -905,15 +1040,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 2394,
+          "milliseconds": 2754,
           "timings": {
             "decode": 74,
             "preprocess": 0,
-            "recognize": 2315,
-            "msq": 4
+            "recognize": 2678,
+            "msq": 2
           }
         },
         {
@@ -925,15 +1063,18 @@
           "noteErrors": 2,
           "pitchErrorRate": 0.08333333333333333,
           "noteErrorRate": 0.15384615384615385,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1206,
+          "milliseconds": 1633,
           "timings": {
-            "decode": 50,
+            "decode": 49,
             "preprocess": 0,
-            "recognize": 1154,
-            "msq": 2
+            "recognize": 1578,
+            "msq": 3
           }
         },
         {
@@ -945,15 +1086,18 @@
           "noteErrors": 0,
           "pitchErrorRate": 0,
           "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1450,
+          "milliseconds": 1461,
           "timings": {
-            "decode": 48,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1398,
-            "msq": 3
+            "recognize": 1408,
+            "msq": 2
           }
         },
         {
@@ -965,15 +1109,18 @@
           "noteErrors": 2,
           "pitchErrorRate": 1,
           "noteErrorRate": 1,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 0,
-          "milliseconds": 1185,
+          "milliseconds": 1652,
           "timings": {
-            "decode": 50,
+            "decode": 53,
             "preprocess": 0,
-            "recognize": 1132,
-            "msq": 2
+            "recognize": 1596,
+            "msq": 1
           }
         },
         {
@@ -985,15 +1132,18 @@
           "noteErrors": 2,
           "pitchErrorRate": 0.14285714285714285,
           "noteErrorRate": 0.13333333333333333,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1200,
+          "milliseconds": 1554,
           "timings": {
-            "decode": 49,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1146,
-            "msq": 3
+            "recognize": 1501,
+            "msq": 2
           }
         },
         {
@@ -1005,14 +1155,17 @@
           "noteErrors": 1,
           "pitchErrorRate": 0.08333333333333333,
           "noteErrorRate": 0.07142857142857142,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 1485,
+          "milliseconds": 1641,
           "timings": {
-            "decode": 49,
+            "decode": 51,
             "preprocess": 0,
-            "recognize": 1432,
+            "recognize": 1586,
             "msq": 3
           }
         },
@@ -1025,15 +1178,18 @@
           "noteErrors": 1,
           "pitchErrorRate": 0.041666666666666664,
           "noteErrorRate": 0.034482758620689655,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2376,
+          "milliseconds": 2674,
           "timings": {
-            "decode": 70,
+            "decode": 71,
             "preprocess": 0,
-            "recognize": 2301,
-            "msq": 4
+            "recognize": 2599,
+            "msq": 3
           }
         },
         {
@@ -1045,14 +1201,17 @@
           "noteErrors": 1,
           "pitchErrorRate": 0.06666666666666667,
           "noteErrorRate": 0.05555555555555555,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 1,
-          "milliseconds": 2328,
+          "milliseconds": 2744,
           "timings": {
             "decode": 72,
             "preprocess": 0,
-            "recognize": 2252,
+            "recognize": 2668,
             "msq": 3
           }
         },
@@ -1065,15 +1224,173 @@
           "noteErrors": 3,
           "pitchErrorRate": 0.09090909090909091,
           "noteErrorRate": 0.12,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
           "valid": true,
           "parseErrors": 0,
           "repairs": 2,
-          "milliseconds": 1869,
+          "milliseconds": 2709,
           "timings": {
-            "decode": 69,
+            "decode": 72,
             "preprocess": 0,
-            "recognize": 1795,
+            "recognize": 2632,
             "msq": 4
+          }
+        }
+      ]
+    },
+    "generated-text": {
+      "total": {
+        "pages": 6,
+        "printedNotes": 83,
+        "noteErrorRate": 0.01098901098901099,
+        "pitchErrorRate": 0.012048192771084338,
+        "valid": 6,
+        "parsedWithoutErrors": 6,
+        "repairs": 4,
+        "printedWords": 32,
+        "wordsFound": 0.84375,
+        "wordsRight": 0.9642857142857143,
+        "secondsPerPage": 3.455666666666667
+      },
+      "pages": [
+        {
+          "name": "score-song-with-lyrics",
+          "printedNotes": 28,
+          "printedTokens": 30,
+          "readNotes": 27,
+          "pitchErrors": 1,
+          "noteErrors": 1,
+          "pitchErrorRate": 0.03571428571428571,
+          "noteErrorRate": 0.03333333333333333,
+          "printedWords": 14,
+          "readWords": 11,
+          "foundWords": 10,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 7617,
+          "timings": {
+            "decode": 100,
+            "preprocess": 0,
+            "recognize": 7512,
+            "msq": 4
+          }
+        },
+        {
+          "name": "layout-lyrics",
+          "printedNotes": 8,
+          "printedTokens": 10,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 7,
+          "readWords": 6,
+          "foundWords": 6,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 2,
+          "milliseconds": 1528,
+          "timings": {
+            "decode": 18,
+            "preprocess": 0,
+            "recognize": 1507,
+            "msq": 3
+          }
+        },
+        {
+          "name": "layout-lyrics-verses",
+          "printedNotes": 7,
+          "printedTokens": 8,
+          "readNotes": 7,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 6,
+          "readWords": 6,
+          "foundWords": 6,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1558,
+          "timings": {
+            "decode": 21,
+            "preprocess": 0,
+            "recognize": 1535,
+            "msq": 2
+          }
+        },
+        {
+          "name": "expression-tempo",
+          "printedNotes": 8,
+          "printedTokens": 9,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 3,
+          "readWords": 3,
+          "foundWords": 3,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1531,
+          "timings": {
+            "decode": 18,
+            "preprocess": 0,
+            "recognize": 1509,
+            "msq": 3
+          }
+        },
+        {
+          "name": "layout-instrument-titles",
+          "printedNotes": 24,
+          "printedTokens": 25,
+          "readNotes": 24,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 2,
+          "readWords": 2,
+          "foundWords": 2,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 6986,
+          "timings": {
+            "decode": 73,
+            "preprocess": 0,
+            "recognize": 6908,
+            "msq": 4
+          }
+        },
+        {
+          "name": "expression-pedal-text-and-corrections",
+          "printedNotes": 8,
+          "printedTokens": 9,
+          "readNotes": 8,
+          "pitchErrors": 0,
+          "noteErrors": 0,
+          "pitchErrorRate": 0,
+          "noteErrorRate": 0,
+          "printedWords": 0,
+          "readWords": 0,
+          "foundWords": 0,
+          "valid": true,
+          "parseErrors": 0,
+          "repairs": 0,
+          "milliseconds": 1514,
+          "timings": {
+            "decode": 18,
+            "preprocess": 0,
+            "recognize": 1493,
+            "msq": 3
           }
         }
       ]

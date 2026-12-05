@@ -214,6 +214,32 @@ same stave, so the mapper never deals in pixels.
   from one page to the next cannot be in a reading: a reading is one page.
   `translateImagesToMsqPages` carries open ties and slurs over a page break.
 
+### Texts (the printed words, when OCR ran)
+
+`texts` is there only when the page was read with tesseract (`setupOmrModels`
+loads it when `src/omr/model/tesseract/` is there); a reading without it is
+still version 1 and has no words. It is made by `src/omr/text/`, which erases
+the music, enlarges the page to a staff space of about 30 px, reads it, and
+places each line by where it is against the staves and events:
+
+```js
+texts: {
+  title: { text: 'RONDO', confidence: 0.97 },      // or null; also:
+  subtitle: null, leftSubtitle: null,              // left and right: the poet,
+  rightSubtitle: { text: 'Muzio CLEMENTI', confidence: 0.92 },  // the composer
+  instruments: [ { measure: 0, firstStave: 0, lastStave: 1, text: 'Piano', confidence: 0.94 } ],
+  tempos: [ { measure: 0, text: 'Allegro', confidence: 0.96 } ],
+  lyrics: [ { event: 3, text: 'Glo', dashAfter: true, confidence: 0.95 } ],  // the first verse
+  labels: [ { event: 202, text: 'dim', placement: 'below', confidence: 0.88 } ]
+}
+```
+
+`measure` is an index into `measures` (the first measure of the system, for
+an instrument title); `firstStave` and `lastStave` are indices into a
+measure's `staves` (the staves of the part); `event` is an event id. A
+confidence is tesseract's for the word, from 0 to 1 (the lowest of a line's
+words for a heading).
+
 ### Confidence
 
 ```js
@@ -263,5 +289,7 @@ listed in `classCoverage.md`:
 - glissandos, single-note and two-note tremolos;
 - quarter-tone and arrow accidentals;
 - tablature, and percussion beyond unpitched notes;
-- any text: tempo, words, lyrics, titles, instrument names, and the count of
-  a multi-measure rest. These come with OCR (`textBlocks`), later.
+- lyrics after the first verse, metronome marks (their note is a symbol, not
+  a letter), the count of a multi-measure rest, page and measure numbers,
+  fingerings and handwriting. The rest of the printed words are in `texts`
+  (above), when OCR ran.

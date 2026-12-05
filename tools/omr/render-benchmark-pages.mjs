@@ -17,7 +17,11 @@
  * test/omr-tests/benchmark/generated/ and are committed, so the benchmark
  * itself needs no browser.
  *
- *   node tools/omr/render-benchmark-pages.mjs [--chrome <path to Chrome>]
+ *   node tools/omr/render-benchmark-pages.mjs [--chrome <path to Chrome>] [--set=text]
+ *
+ * With --set=text it draws the pages with printed words instead (titles,
+ * instrument titles, tempo marks, lyrics, text labels), the benchmark of the
+ * OCR, into test/omr-tests/benchmark/generated-text/.
  *
  * Run it again only when the list changes or the engine draws differently.
  * Chrome is found at its usual place on macOS unless --chrome says otherwise.
@@ -37,7 +41,8 @@ import {
 } from '#msq/api.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
-const OUT_DIR = path.join(ROOT, 'test', 'omr-tests', 'benchmark', 'generated')
+const TEXT_SET = process.argv.includes('--set=text')
+const OUT_DIR = path.join(ROOT, 'test', 'omr-tests', 'benchmark', TEXT_SET ? 'generated-text' : 'generated')
 const PORT = 9334
 
 // Printed music of the kinds recognition reads; tests about text, colour,
@@ -67,6 +72,16 @@ const TESTS = [
   'structure-voltas',
   'expression-dynamics',
   'articulation-marks'
+]
+
+// Printed words, for the OCR: titles, instrument titles, tempo marks, lyrics, labels.
+const TEXT_TESTS = [
+  'score-song-with-lyrics',
+  'layout-lyrics',
+  'layout-lyrics-verses',
+  'expression-tempo',
+  'layout-instrument-titles',
+  'expression-pedal-text-and-corrections'
 ]
 
 function chromePathFromArgs (args) {
@@ -182,7 +197,7 @@ const chrome = await openChrome(chromePathFromArgs(process.argv.slice(2)), profi
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const pages = []
 try {
-  for (const name of TESTS) {
+  for (const name of TEXT_SET ? TEXT_TESTS : TESTS) {
     const pageText = fs.readFileSync(path.join(ROOT, 'test', 'visual-tests', 'bravura', 'msq', `${name}.txt`), 'utf-8')
     const { pageSchema, customStyles, errors } = generateIntermediateStructuresForSinglePage({ pageText, supportedFontNames })
     if (errors.length > 0) {

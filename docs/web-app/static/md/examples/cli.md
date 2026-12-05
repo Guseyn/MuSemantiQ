@@ -141,6 +141,7 @@ And as a result you get `build/sonata-page-01.msq` to `build/sonata-page-03.msq`
 | `--name <basename>` | the files are `<basename>-page-01.msq`…; the first picture's name by default |
 | `--all-pages` | also `<basename>.msq`, every page in one text |
 | `--diagnostics` | also `<basename>-page-01.omr.json`…, what was read on each page and how sure it was |
+| `--no-text` | don't read the printed words (titles, tempo marks, lyrics), which saves about a second a page |
 | `--photo` | straighten the page and even out the light first: for a crooked scan, or a page on its side (a photo usually reads better without it, see [How Well It Reads](/docs/omr/accuracy)) |
 | `--model <2m\|28m>` | the detector; **2m** by default |
 | `--models <folder>` | where the models are; `src/omr/model` by default |

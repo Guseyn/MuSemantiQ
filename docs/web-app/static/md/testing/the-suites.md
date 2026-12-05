@@ -39,7 +39,7 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
    - the text must parse with no errors;
    - the page it parses to, written and parsed once more, must come back the same.
 3. **Pictures.** Every PNG and JPEG in `test/omr-tests/input/` is decoded and compared with the image it must give: exactly for a PNG, within a small average difference for a JPEG, which is lossy. They cover every kind of PNG (each colour type and bit depth, interlaced, transparent) and JPEG (baseline, progressive, gray, colour) and every EXIF orientation a phone can write. `input/fixtures.json` says what each one tests; `tools/omr/make-input-fixtures.mjs` makes them.
-4. **Small cases** in `test/omr-tests/unit-cases.js` and `purejsCases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, straightening and evening out the light of a page drawn at an angle, the flags of `msq omr`, the benchmark's metric, and each op of the pure-JS runtime (the convolution against a plain loop that follows its definition).
+4. **Small cases** in `test/omr-tests/unit-cases.js`, `purejsCases.js` and `textCases.js`, one rule each: durations, tuplets, keys, stems, the braces and brackets of a score, the comments for places to check, damaged files, PDF pages, straightening and evening out the light of a page drawn at an angle, the flags of `msq omr`, the benchmark's metric, each op of the pure-JS runtime (the convolution against a plain loop that follows its definition), and where printed words go: on a page made up for it, the title, the subtitles, an instrument title across its part, a tempo mark, lyrics split at hyphens with only the first verse kept, a text label, and the junk (a lone letter, measure numbers, pencil) left out.
 5. **Layouts.** The detector and the front end are ported from MusicOCR, so they are checked against it. `layouts/expected/<page>.json` is what MusicOCR's own code found on the three pages in `pages/`: every symbol the detector saw, and the staves, systems and bars the front end made of them. The port must find exactly the same:
    - **front end**: from those symbols and the page, the same staves, systems and bars. This one runs everywhere.
    - **detector**: from the page, the same symbols. This one needs the models, and is skipped with a notice until `npm run omr:fetch-models` has been run.
@@ -48,6 +48,7 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
 6. **Decoder.** From those symbols and what the evidence model made of each (`upstream/<page>.tokens.json`, recorded with the rest), the decoder has to give the page MusicOCR decoded, `upstream/<page>.tap.json`, byte for byte. It needs no models.
 7. **Image to MSQ.** Each page in `pages/` is read from start to end, image to MSQ. The decoded page has to equal `upstream/<page>.tap.json`, and the MSQ `msq/expected/<page>.msq`. This one needs the models, and takes about 8 seconds a page.
 8. **Files.** Two of the pages go through `translateFilesToMsqPageFiles`, as `msq omr` runs it: the page files must be named in order and equal the expected MSQ, and the file of all pages must parse back without errors. This one needs the models too.
+9. **Words.** Each page in `pages/` is read with Tesseract as well, and the words it found, and where they went, must equal `texts/expected/<page>.json`. This one needs Tesseract, from the same command, and is skipped with a notice without it. The `hand-texts` reading checks the other half: words in a reading, written as MSQ, with a double quote that must not break the text.
 
 ## How Well Recognition Reads
 
@@ -59,17 +60,20 @@ npm run omr:benchmark -- --set=rondo
 npm run omr:benchmark -- --only=pitch --size=28m
 ```
 
-It reads every page of three sets, in `test/omr-tests/benchmark/`:
+It reads every page of four sets, in `test/omr-tests/benchmark/`:
 
 | Set | Pages | What is printed on them comes from |
 | --- | --- | --- |
 | `rondo` | three phone photos of a printed Clementi Rondo, with pencil marks on it | a MIDI of the piece, by measure (`rondo/manifest.json`) |
 | `generated` | 24 visual tests, drawn by MSQ itself | their MSQ |
 | `generated-scan` | the same pages, turned by 1°, blurred, grainy and saved as JPEG | their MSQ |
+| `generated-text` | 6 visual tests with printed words: titles, instrument titles, tempo marks, lyrics | their MSQ |
 
 Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
 
-The results go to `benchmark/results.json`, with the machine and the models they were measured with.
+The printed words are measured too: **words found** is how many of the printed words were read as the same word, in the same role (a title, a lyric, a tempo mark, an instrument title or a label), and **words right** is how many of the words read are such words. For the Rondo photos, the words printed are written down by hand in `rondo/texts.json`.
+
+The results go to `benchmark/results.json`, with the machine and the models they were measured with. Running one set, with `--set`, keeps the other sets' results; a run with `--only` writes nothing.
 
 **Side note:** the generated pages are made by `tools/omr/render-benchmark-pages.mjs`, which draws them in headless Chrome, because Node has no canvas. You run it again only when the list of pages changes.
 
@@ -148,8 +152,9 @@ test/
     input/                  pictures, with expected/<name>.pgm, what each must decode to
     pages/                  the three pages read from start to end
     layouts/expected/       what MusicOCR found on them, the port must find the same
+    texts/expected/         the words read on those pages, and where they went
     benchmark/              the pages the benchmark reads, what is printed on them, and its results
-    unit-cases.js           the small cases
+    unit-cases.js           the small cases (also purejsCases.js, textCases.js)
 ```
 
 - The visual runner runs one suite per folder in `test/visual-tests/`, so a new font is a new folder.

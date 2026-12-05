@@ -79,10 +79,12 @@ attributes too, and map to `with stem up/down` and to MSQ voices.
 
 ## What the detector does not see at all
 
-None of the 270 classes is text. Titles, tempo words, lyrics, instrument names,
-fingerings and the count of a multi-measure rest all need OCR, which is not in
-the first version (`textBlocks`, later). Fingering digits read as tuplet numbers
-are dropped before the reader (MusicOCR's fingering filter).
+None of the 270 classes is text. Titles, tempo words, lyrics, instrument names
+and words by the notes are read by OCR instead, tesseract, in `src/omr/text/`,
+into the reading's `texts` (see `readingShape.md`). Still not read: lyrics after
+the first verse, metronome marks, the count of a multi-measure rest. Fingering
+digits read as tuplet numbers are dropped before the reader (MusicOCR's
+fingering filter), and OCR leaves out digits on purpose.
 
 ## Where to change this
 

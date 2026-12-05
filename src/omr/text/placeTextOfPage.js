@@ -1,0 +1,283 @@
+'use strict'
+
+/**
+ * What each line of printed words is, from where it is on the page against
+ * the staves, and the reading's `texts`:
+ *
+ *   - above the first system, away from it: the title (the tallest line in the
+ *     middle), the subtitle (other lines in the middle), and the left and
+ *     right subtitles (lines at either side, usually the poet and the
+ *     composer);
+ *   - left of a system, level with a part, starting with a capital: the part's
+ *     instrument title, on the first measure of that system;
+ *   - above a stave, starting with a tempo word: a tempo mark on the measure it
+ *     starts over;
+ *   - below a stave, words each under a note: lyrics, one syllable to the note
+ *     nearest its middle; a hyphen between two syllables, or at the end of
+ *     one, joins it to the next; a word read as "Glo-ri" is two syllables. One
+ *     word alone is a lyric only when it was read with confidence, close under
+ *     the stave. Under a note with syllables of several verses, the highest is
+ *     kept: MSQ is given the first verse;
+ *   - other words above or below a stave that are musical words (dolce, cresc.,
+ *     poco a poco), or long words read with confidence: a text label on the
+ *     unit nearest the line's start;
+ *   - anything else (page and plate numbers, measure numbers, handwriting, what
+ *     OCR made of a symbol): left out. A heading needs three letters or more,
+ *     and an instrument title a word of two, so a line of numbers is never
+ *     one; a syllable needs a letter.
+ *
+ * `lines` are tesseract's, in page pixels; words read with less confidence
+ * than 0.55, or without two letters or a digit, are dropped first, and lines
+ * level with each other are joined into one row (tesseract cuts a row of
+ * lyrics where the gaps are wide). `layout` is
+ * the evidence model's; `placed` is `listPlacedEvents`'s.
+ *
+ * Returns `{ title, subtitle, leftSubtitle, rightSubtitle, instruments,
+ * tempos, labels, lyrics }`, each title `{ text, confidence }` or null.
+ */
+
+import MUSICAL_WORDS from '#msq/omr/text/musicalWords.js'
+
+const MIN_WORD_CONFIDENCE = 0.55
+const MIN_HEADER_CONFIDENCE = 0.7
+const MIN_FREE_WORD_CONFIDENCE = 0.85
+
+const bare = (word) => word.toLowerCase().replace(/[.,:;!?()]+/g, '')
+const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length
+// a word, an initial (J.), a number, or a hyphen between syllables
+const isWord = (text) => /\p{L}.*\p{L}|^\p{L}\.?$|\d/u.test(text.replace(/^-|-$/g, '')) || text === '-'
+const hasName = (line) => line.words.some((word) => /\p{L}{2}/u.test(word.text))
+
+function lineOf (words) {
+  return {
+    words,
+    text: words.map((word) => word.text).join(' '),
+    confidence: mean(words.map((word) => word.confidence)),
+    box: [
+      Math.min(...words.map((word) => word.box[0])),
+      Math.min(...words.map((word) => word.box[1])),
+      Math.max(...words.map((word) => word.box[2])),
+      Math.max(...words.map((word) => word.box[3]))
+    ]
+  }
+}
+
+export default function placeTextOfPage (lines, layout, reading, placed) {
+  const texts = { title: null, subtitle: null, leftSubtitle: null, rightSubtitle: null, instruments: [], tempos: [], labels: [], lyrics: [] }
+  const staves = layout.staves
+  if (staves.length === 0) {
+    return texts
+  }
+  const sp = layout.sp || 10
+  const width = layout.width
+  const musicTop = Math.min(...staves.map((stave) => stave.y0))
+  const musicBottom = Math.max(...staves.map((stave) => stave.y1))
+
+  // a bar line or a stem beside a word comes back as [ or |
+  const cleaned = lines.map((words) => words
+    .map((word) => ({ ...word, text: word.text.replace(/^[[\]|{}]+|[[\]|{}]+$/g, '') }))
+    .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && isWord(word.text)))
+  const kept = mergeRows(cleaned.filter((words) => words.length > 0).map(lineOf), musicTop - sp * 0.5)
+
+  const eventsOnStaff = new Map()
+  for (const event of placed.events) {
+    if (!eventsOnStaff.has(event.staff)) {
+      eventsOnStaff.set(event.staff, [])
+    }
+    eventsOnStaff.get(event.staff).push(event)
+  }
+  const nearestEvent = (staff, x, within = Infinity) => {
+    let best = null
+    for (const event of eventsOnStaff.get(staff) || []) {
+      if (Math.abs(event.x - x) <= within && (!best || Math.abs(event.x - x) < Math.abs(best.x - x))) {
+        best = event
+      }
+    }
+    return best
+  }
+  const nearestStaff = (y) => {
+    let best = 0
+    let bestDistance = Infinity
+    staves.forEach((stave, index) => {
+      const distance = y < stave.y0 ? stave.y0 - y : (y > stave.y1 ? y - stave.y1 : 0)
+      if (distance < bestDistance) {
+        best = index
+        bestDistance = distance
+      }
+    })
+    return best
+  }
+  const isMusical = (word) => MUSICAL_WORDS.expression.has(bare(word.text)) || MUSICAL_WORDS.tempo.has(bare(word.text))
+  const isMusicalLine = (line) => line.words.every(isMusical) && line.words.some((word) => bare(word.text).length >= 3)
+  // Allegro, Meno mosso, a tempo, Andante con moto: musical words, one of them a tempo word
+  const isTempoLine = (line) => isMusicalLine(line) && line.words.some((word) => MUSICAL_WORDS.tempo.has(bare(word.text)))
+
+  const header = []
+  const lyricRows = []
+  for (const line of kept) {
+    const [ x0, y0, x1, y1 ] = line.box
+    const middle = (y0 + y1) / 2
+    if (y1 < musicTop - sp * 0.5) {
+      if (isTempoLine(line) && musicTop - y1 < sp * 6) {
+        const event = nearestEvent(nearestStaff(middle), x0)
+        if (event) {
+          texts.tempos.push({ measure: event.measure, text: line.text, confidence: line.confidence })
+          continue
+        }
+      }
+      header.push(line)
+      continue
+    }
+    if (y0 > musicBottom + sp * 4) {
+      continue
+    }
+    const staff = nearestStaff(middle)
+    const stave = staves[staff]
+    const systemStaves = staves.filter((other) => other.system === stave.system)
+    const systemTop = Math.min(...systemStaves.map((other) => other.y0))
+    const systemBottom = Math.max(...systemStaves.map((other) => other.y1))
+    if (x1 <= stave.x0 + sp && middle > systemTop - sp * 2 && middle < systemBottom + sp * 2) {
+      // an instrument's name, full or short (Voice, Fl., Pno.), starts with a capital
+      if (!hasName(line) || !/^\p{Lu}/u.test(line.text)) {
+        continue
+      }
+      const where = placed.staveOfStaff.get(staff)
+      const system = reading.measures.findIndex((measure) => measure.system === stave.system)
+      if (where && system >= 0) {
+        // the part is the one whose staves, in this system, are around the name
+        const inSystem = [ ...placed.staveOfStaff.entries() ].filter(([ index ]) => staves[index].system === stave.system)
+        const spanOf = (part) => {
+          const own = inSystem.filter(([ , other ]) => other.part === part).map(([ index ]) => staves[index])
+          return [ Math.min(...own.map((other) => other.y0)) - sp, Math.max(...own.map((other) => other.y1)) + sp ]
+        }
+        const around = inSystem.map(([ , other ]) => other.part).find((part) => middle >= spanOf(part)[0] && middle <= spanOf(part)[1])
+        const part = around === undefined ? where.part : around
+        const partStaves = [ ...placed.staveOfStaff.values() ].filter((other) => other.part === part).map((other) => other.stave)
+        texts.instruments.push({
+          measure: system,
+          firstStave: Math.min(...partStaves),
+          lastStave: Math.max(...partStaves),
+          text: line.text,
+          confidence: line.confidence
+        })
+      }
+      continue
+    }
+    const above = middle < stave.y0
+    if (above && isTempoLine(line)) {
+      const event = nearestEvent(staff, x0, sp * 8)
+      if (event) {
+        texts.tempos.push({ measure: event.measure, text: line.text, confidence: line.confidence })
+        continue
+      }
+    }
+    if (!above && !isMusicalLine(line)) {
+      const syllables = []
+      // a syllable has a letter: digits under the notes are fingerings or numbers
+      for (const syllable of line.words.flatMap(splitSyllables).filter((syllable) => syllable.text === '' || /\p{L}/u.test(syllable.text))) {
+        if (syllable.text === '') {
+          if (syllables.length > 0) {
+            syllables[syllables.length - 1].dashAfter = true
+          }
+          continue
+        }
+        const event = nearestEvent(staff, syllable.x, sp * 3)
+        if (event) {
+          syllables.push({ event: event.id, text: syllable.text, dashAfter: syllable.dashAfter, confidence: syllable.confidence })
+        }
+      }
+      const distinct = new Set(syllables.map((syllable) => syllable.event))
+      const oneWord = syllables.length === 1 && /\p{L}{2}/u.test(syllables[0].text) && syllables[0].confidence >= MIN_FREE_WORD_CONFIDENCE - 0.05 && line.box[1] - stave.y1 < sp * 4
+      if ((syllables.length >= 2 || oneWord) && distinct.size === syllables.length) {
+        lyricRows.push({ staff, top: line.box[1], height: line.box[3] - line.box[1], syllables })
+        continue
+      }
+    }
+    if (isMusicalLine(line) || (line.confidence >= MIN_FREE_WORD_CONFIDENCE && line.words.some((word) => /\p{L}{4,}/u.test(word.text)))) {
+      const event = nearestEvent(staff, x0, sp * 8)
+      if (event) {
+        texts.labels.push({ event: event.id, text: line.text, placement: above ? 'above' : 'below', confidence: line.confidence })
+      }
+    }
+  }
+
+  // the highest syllable under a note is its first verse; those below it, later verses, are left out
+  const firstVerse = new Map()
+  for (const row of lyricRows) {
+    for (const syllable of row.syllables) {
+      const other = firstVerse.get(syllable.event)
+      if (!other || row.top < other.top) {
+        firstVerse.set(syllable.event, { top: row.top, syllable })
+      }
+    }
+  }
+  texts.lyrics.push(...[ ...firstVerse.values() ].map(({ syllable }) => syllable))
+
+  const sides = { middle: [], left: [], right: [] }
+  const letters = (line) => (line.text.match(/\p{L}/gu) || []).length
+  for (const line of header.filter((line) => line.confidence >= MIN_HEADER_CONFIDENCE && hasName(line) && letters(line) >= 3)) {
+    const centre = (line.box[0] + line.box[2]) / 2
+    sides[centre < width * 0.4 ? 'left' : (centre > width * 0.6 ? 'right' : 'middle')].push(line)
+  }
+  const joined = (group) => group.length === 0
+    ? null
+    : { text: group.map((line) => line.text).join(' '), confidence: Math.min(...group.map((line) => line.confidence)) }
+  const byHeight = [ ...sides.middle ].sort((one, other) => (other.box[3] - other.box[1]) - (one.box[3] - one.box[1]))
+  if (byHeight.length > 0) {
+    texts.title = joined([ byHeight[0] ])
+    texts.subtitle = joined(sides.middle.filter((line) => line !== byHeight[0]))
+  }
+  texts.leftSubtitle = joined(sides.left)
+  texts.rightSubtitle = joined(sides.right)
+  return texts
+}
+
+// lines level with each other, at least half of the shorter's height, are one row;
+// lines above the music (titles) are left as they are
+function mergeRows (lines, musicTop) {
+  const rows = []
+  for (const line of [ ...lines ].sort((one, other) => one.box[0] - other.box[0])) {
+    const row = line.box[3] < musicTop
+      ? null
+      : rows.find((other) => {
+        if (other.box[3] < musicTop) {
+          return false
+        }
+        const overlap = Math.min(other.box[3], line.box[3]) - Math.max(other.box[1], line.box[1])
+        return overlap >= 0.5 * Math.min(other.box[3] - other.box[1], line.box[3] - line.box[1])
+      })
+    if (row) {
+      const merged = lineOf([ ...row.words, ...line.words ].sort((one, other) => one.box[0] - other.box[0]))
+      Object.assign(row, merged)
+    } else {
+      rows.push(line)
+    }
+  }
+  return rows
+}
+
+// "Glo-ri" is two syllables, the first with a dash after; each gets its share of
+// the word's width, by letters. A hyphen alone, or at the start, joins the
+// syllable before (an empty text says so).
+function splitSyllables (word) {
+  const parts = word.text.split('-')
+  const letters = word.text.length || 1
+  const width = word.box[2] - word.box[0]
+  const syllables = []
+  let at = 0
+  parts.forEach((part, index) => {
+    const start = word.box[0] + width * at / letters
+    at += part.length + 1
+    const end = word.box[0] + width * Math.min(at - 1, letters) / letters
+    if (part === '') {
+      if (index < parts.length - 1) {
+        syllables.push({ text: '' })
+      } else if (syllables.length > 0) {
+        syllables[syllables.length - 1].dashAfter = true
+      }
+      return
+    }
+    syllables.push({ text: part, x: (start + end) / 2, dashAfter: index < parts.length - 1 && parts[index + 1] !== '', confidence: word.confidence })
+  })
+  return syllables
+}

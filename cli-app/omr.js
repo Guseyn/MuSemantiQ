@@ -17,7 +17,7 @@ import { write } from './report.js'
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..')
 const FLAGS_WITH_VALUES = new Set([ '--out', '-o', '--name', '--model', '--models' ])
-const BOOLEAN_FLAGS = new Set([ '--photo', '--all-pages', '--diagnostics', '--quiet', '-q', '--no-color', '--help', '-h' ])
+const BOOLEAN_FLAGS = new Set([ '--photo', '--no-text', '--all-pages', '--diagnostics', '--quiet', '-q', '--no-color', '--help', '-h' ])
 
 export function omrHelpText () {
   const option = (flags, description) => `  ${accent(flags.padEnd(26))}${description}`
@@ -34,6 +34,7 @@ export function omrHelpText () {
     option('--all-pages', 'also <basename>.msq, every page in one text'),
     option('--diagnostics', 'also <basename>-page-01.omr.json…: what was read, how sure, what was repaired'),
     option('--photo', 'straighten the page and even out the light first (for a crooked scan; a phone photo usually reads better without it)'),
+    option('--no-text', 'don\'t read the printed words (titles, tempo marks, lyrics): a little faster'),
     option('--model <2m|28m>', 'the detector (default: 2m)'),
     option('--models <folder>', 'where the models are (default: src/omr/model)'),
     option('-q, --quiet', 'only report problems'),
@@ -86,6 +87,7 @@ export function parseOmrArgs (argv) {
     model,
     modelDir: values['--models'] ?? path.join(REPO_ROOT, 'src/omr/model'),
     photo: Boolean(values['--photo']),
+    text: !values['--no-text'],
     allPages: Boolean(values['--all-pages']),
     diagnostics: Boolean(values['--diagnostics']),
     quiet: Boolean(values['--quiet'] || values['-q'])
@@ -106,7 +108,7 @@ export async function runOmr (argv) {
   if (!fs.existsSync(path.join(options.modelDir, 'onnx', 'manifest.json'))) {
     throw new InputOutputError(`no models in ${options.modelDir}: run npm run omr:fetch-models`)
   }
-  const omrModels = await setupOmrModels({ modelDir: options.modelDir, size: options.model })
+  const omrModels = await setupOmrModels({ modelDir: options.modelDir, size: options.model, text: options.text })
   let shownPage = 0
   const { pageFiles, allPagesPath } = await translateFilesToMsqPageFiles({
     inputPaths: options.pictures,

@@ -71,9 +71,10 @@ export default async function translateImageToMsq (picture, options = {}) {
   }
   took('preprocess')
 
-  const { reading } = await readPageFromImage(image, {
+  const { reading, textMs } = await readPageFromImage(image, {
     models: omrModels.models,
     meta: omrModels.meta,
+    textReader: omrModels.textReader || null,
     source: { image: name },
     onProgress: ({ stage, ratio }) => step(stage, 0.05 + 0.9 * ratio),
     checkpoint: signal
@@ -84,6 +85,10 @@ export default async function translateImageToMsq (picture, options = {}) {
       : null
   })
   took('recognize')
+  if (textMs !== null) {
+    timings.recognize -= textMs
+    timings.text = textMs
+  }
   step('writing MSQ', 0.96)
   const { msqText, pageSchema, comments, diagnostics } = translateReadingToMsq(reading, {
     ...(confidenceCommentThreshold === undefined ? {} : { confidenceCommentThreshold })

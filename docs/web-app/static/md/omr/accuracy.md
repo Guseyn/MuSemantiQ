@@ -6,13 +6,16 @@ Recognition gives you a draft, not a finished score. This page says how good the
 
 ## 1. How It Is Measured
 
-`npm run omr:benchmark` reads every page of three sets, turns the MSQ it wrote into the notes it plays, and compares them with the notes printed:
+`npm run omr:benchmark` reads every page of four sets, turns the MSQ it wrote into the notes it plays, and compares them with the notes printed:
 
 1. **rondo**: three **phone photos** of a printed page of Clementi's Rondo, with pencil marks on them. The notes printed come from a MIDI of the piece.
 2. **generated**: 24 pages MSQ drew itself, from its visual tests, so the notes printed are exactly known. They are dense with rare notation on purpose: every clef, double accidentals, 128th notes, stacked chords.
 3. **generated-scan**: the same 24 pages as a scanner might give them: turned by 1°, a little blurred, grainy, saved as JPEG.
+4. **generated-text**: 6 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo marks, instrument titles.
 
 The number that matters is the **note error rate**: how many notes (each a pitch at a place in its measure) and bar lines you would have to add, delete or change, out of all the ones printed. The **pitch error rate** is the same for the pitches alone, in order, without their rhythm.
+
+For the printed words, **words found** is how many of the words printed were read as the same word in the same role (title, instrument title, tempo mark, lyric or text label), and **words right** is how many of the words read are such words, so the rest is junk it made up. The words on the Rondo photos are written down by hand.
 
 ## 2. The Results
 
@@ -20,10 +23,23 @@ With the 2m detector, on one thread of a laptop:
 
 | Set | Pages | Note error | Pitch error | MSQ that parses | Seconds a page |
 | --- | --- | --- | --- | --- | --- |
-| rondo (photos) | 3 | **7.6 %** | 5.7 % | 3 of 3 | 7.5 |
-| generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.2 |
-| generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.1 |
+| rondo (photos) | 3 | **7.6 %** | 5.7 % | 3 of 3 | 9.5 |
+| generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.4 |
+| generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
+| generated-text | 6 | **1.1 %** | 1.2 % | 6 of 6 | 3.5 |
+
+The seconds include reading the words, except for the straightened row, which was measured before words were read.
+
+And the printed words:
+
+| Set | Words printed | Words found | Words right |
+| --- | --- | --- | --- |
+| rondo (photos) | 16 | **37.5 %** | 100 % |
+| generated (the one page with words) | 7 | **85.7 %** | 100 % |
+| generated-text | 32 | **84.4 %** | 96.4 % |
+
+On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line and the composer are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
 
 As you can see, a real page of piano music reads well: about one note in thirteen needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
 
@@ -48,7 +64,7 @@ From the generated pages, measure by measure, these are the places to look first
 4. **Accidentals stacked beside a dense chord** are given to the wrong notes.
 5. **64th and 128th notes** are read too long.
 6. **Grace notes on a sparse page** can be read as ordinary notes.
-7. **Text** isn't read at the moment: titles, lyrics, tempo words and fingerings are left out.
+7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Lyrics after the first verse, metronome marks, fingerings and page numbers aren't read at all.
 
 The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
 

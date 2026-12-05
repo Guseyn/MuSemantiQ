@@ -286,6 +286,7 @@ const UNIT_CASES = [
       [ options.pictures, options.out, options.name, options.model, options.photo, options.allPages, options.diagnostics ],
       [ [ 'scans/page-1.png', 'scans/page-2.jpg' ], 'build', 'page-1', '2m', true, true, false ]
     )
+    assert.deepStrictEqual([ options.text, parseOmrArgs([ 'a.png', '--no-text' ]).text ], [ true, false ], 'words are read unless --no-text')
     assert.strictEqual(parseOmrArgs([ '--help' ]).mode, 'help')
     assert.throws(() => parseOmrArgs([]), /at least one picture/)
     assert.throws(() => parseOmrArgs([ 'a.png', '--model', '5m' ]), /2m or 28m/)
