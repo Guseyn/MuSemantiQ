@@ -154,7 +154,7 @@ td code { font-size: 12.5px; }
     title, subtitle, leftSubtitle, rightSubtitle,         // { text, confidence } or null
     instruments: [ { measure, firstStave, lastStave, text, confidence } ],
     tempos: [ { measure, text, confidence } ],
-    lyrics: [ { event, text, dashAfter, confidence } ],   // the first verse
+    lyrics: [ { event, text, dashAfter, verse, confidence } ],   // verse from 1
     labels: [ { event, text, placement, confidence } ]
   }
 }</pre>
@@ -176,7 +176,7 @@ td code { font-size: 12.5px; }
         <tr><td>instruments</td><td>staves grouped by braces and brackets into instrument lines</td><td><code>calculateInstrumentLines</code></td></tr>
         <tr><td>clef, key, time</td><td>per measure and stave; clefs MSQ has no name for are written as the nearest one with a comment</td><td><code>clefNames</code>, <code>keySignatureNameOfFifths</code></td></tr>
         <tr><td>spans and directions</td><td>slurs, ties, hairpins, octave signs, pedals, voltas, dynamics, articulations</td><td><code>applySpans</code>, <code>applyDirections</code>, <code>applyVoltas</code></td></tr>
-        <tr><td>words</td><td>from the reading's optional <code>texts</code>: title and subtitles, <code>instrumentTitlesParams</code>, <code>tempoMark</code>, <code>relatedLyrics</code>, and <code>noteLetter</code> text labels; a double quote becomes ” so it can't close the MSQ text, and a word read with less than 0.8 is listed with the places to check</td><td><code>applyTexts</code></td></tr>
+        <tr><td>words</td><td>from the reading's optional <code>texts</code>: title and subtitles, <code>instrumentTitlesParams</code>, <code>tempoMark</code>, <code>relatedLyrics</code> (one per verse; an empty syllable keeps a verse's place where it has none), and <code>noteLetter</code> text labels; a double quote becomes ” so it can't close the MSQ text, and a word read with less than 0.8 is listed with the places to check</td><td><code>applyTexts</code></td></tr>
       </table>
       <p>The page schema then goes to <code>serialize</code> (see <a href="language.html">src/language</a>), with the comment of places to check first. <code>translateReadingToMsq</code> does both, and checks the schema with <code>validatePageSchema</code>.</p>
     </div>

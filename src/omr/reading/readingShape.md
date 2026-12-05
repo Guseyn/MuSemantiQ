@@ -230,7 +230,7 @@ texts: {
   rightSubtitle: { text: 'Muzio CLEMENTI', confidence: 0.92 },  // the composer
   instruments: [ { measure: 0, firstStave: 0, lastStave: 1, text: 'Piano', confidence: 0.94 } ],
   tempos: [ { measure: 0, text: 'Allegro', confidence: 0.96 } ],
-  lyrics: [ { event: 3, text: 'Glo', dashAfter: true, confidence: 0.95 } ],  // the first verse
+  lyrics: [ { event: 3, text: 'Glo', dashAfter: true, verse: 1, confidence: 0.95 } ],  // verse from 1; missing means 1
   labels: [ { event: 202, text: 'dim', placement: 'below', confidence: 0.88 } ]
 }
 ```
@@ -290,7 +290,7 @@ listed in `classCoverage.md`:
 - glissandos, single-note and two-note tremolos;
 - quarter-tone and arrow accidentals;
 - tablature, and percussion beyond unpitched notes;
-- lyrics after the first verse, metronome marks (their note is a symbol, not
-  a letter), page and measure numbers,
+- metronome marks (their note is a symbol, not a letter), page and measure
+  numbers,
   fingerings and handwriting. The rest of the printed words are in `texts`
   (above), when OCR ran.

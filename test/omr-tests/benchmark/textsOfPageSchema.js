@@ -3,8 +3,9 @@
 /**
  * The printed words of a page schema, as `{ kind, word }`, for comparing what
  * OCR read with what was printed: `heading` (title and subtitles),
- * `instrument`, `tempo`, `lyric` (the first verse) and `label` (text by a
- * unit). Words are compared in lower case without punctuation around them,
+ * `instrument`, `tempo`, `lyric` (the first verse; `lyric 2` the second, and
+ * so on, so a syllable put in the wrong verse is a word wrong) and `label`
+ * (text by a unit). Words are compared in lower case without punctuation around them,
  * so "dim." and "dim" are the same word.
  */
 
@@ -29,9 +30,10 @@ export default function textsOfPageSchema (pageSchema) {
     for (const stave of measure.stavesParams || []) {
       for (const voice of stave.voicesParams || []) {
         for (const unit of voice) {
-          const lyric = (unit.relatedLyrics || [])[0]
-          if (lyric && lyric.textValue) {
-            texts.push(...wordsOf('lyric', lyric.textValue))
+          for (const [ verse, lyric ] of (unit.relatedLyrics || []).entries()) {
+            if (lyric.textValue) {
+              texts.push(...wordsOf(verse === 0 ? 'lyric' : `lyric ${verse + 1}`, lyric.textValue))
+            }
           }
           for (const articulation of unit.articulationParams || []) {
             if (articulation.name === 'noteLetter' && articulation.textValue) {

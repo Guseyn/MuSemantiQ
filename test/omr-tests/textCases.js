@@ -48,6 +48,8 @@ const TEXT_CASES = [
       [ word('Glo-ri', [ 130, 350, 270, 362 ]) ],
       [ word('-a', [ 335, 350, 365, 362 ]) ],
       [ word('Sing', [ 135, 370, 175, 382 ]) ],
+      [ word('now', [ 330, 376, 370, 388 ]) ],
+      [ word('yes', [ 430, 378, 470, 390 ]) ],
       [ word('12', [ 480, 900, 500, 915 ]) ]
     ]
     const texts = placeTextOfPage(lines, LAYOUT, READING, PLACED)
@@ -60,9 +62,9 @@ const TEXT_CASES = [
     assert.deepStrictEqual(texts.tempos.map(({ measure, text }) => [ measure, text ]), [ [ 0, 'Allegro' ] ])
     assert.deepStrictEqual(texts.labels.map(({ event, text, placement }) => [ event, text, placement ]), [ [ 3, 'dolce', 'below' ] ])
     assert.deepStrictEqual(
-      texts.lyrics.map(({ event, text, dashAfter }) => [ event, text, dashAfter ]).sort((one, other) => one[0] - other[0]),
-      [ [ 10, 'Glo', true ], [ 11, 'ri', true ], [ 12, 'a', false ] ],
-      '"Glo-ri" is two syllables, "-a" continues them, and "Sing" below "Glo" is a second verse'
+      texts.lyrics.map(({ event, text, dashAfter, verse }) => [ event, verse, text, dashAfter ]).sort((one, other) => one[0] - other[0] || one[1] - other[1]),
+      [ [ 10, 1, 'Glo', true ], [ 10, 2, 'Sing', false ], [ 11, 1, 'ri', true ], [ 12, 1, 'a', false ], [ 12, 2, 'now', false ], [ 13, 2, 'yes', false ] ],
+      '"Glo-ri" is two syllables and "-a" continues them; the row below is a second verse, and "yes", alone under its note, is in it by its height'
     )
   } ],
   // each on its own: a lone letter, what OCR made of a pedal mark, measure numbers, pencil

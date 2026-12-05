@@ -10,8 +10,10 @@
  *     the paper;
  *   - a tempo mark on its measure (`tempoMark`), the first one of a measure
  *     kept;
- *   - lyrics on their units (`relatedLyrics`), with a dash after when the
- *     syllable continues;
+ *   - lyrics on their units (`relatedLyrics`), one for each verse, with a dash
+ *     after when the syllable continues; a verse with no syllable on a unit
+ *     that has one in a later verse is given an empty one, `with lyrics ""`,
+ *     so each verse stays on its own line;
  *   - a text label on its unit, above or below (a `noteLetter` articulation,
  *     what `with text "dolce" below` makes).
  *
@@ -64,12 +66,22 @@ export default function applyTexts (reading, pageSchema, measuresParams, context
       check(whereOfMeasure(tempo.measure), 'the tempo mark', tempo)
     }
   }
+  const versesOfUnit = new Map()
   for (const lyric of texts.lyrics) {
     const placed = context.unitOfEvent.get(lyric.event)
-    if (placed && !placed.unit.relatedLyrics) {
-      placed.unit.relatedLyrics = [ { textValue: safe(lyric.text), ...(lyric.dashAfter ? { dashAfter: true } : {}) } ]
-      check(placed.where, 'the syllable', lyric)
+    if (!placed || placed.unit.relatedLyrics) {
+      continue
     }
+    const verses = versesOfUnit.get(placed) || []
+    versesOfUnit.set(placed, verses)
+    const verse = (lyric.verse || 1) - 1
+    if (!verses[verse]) {
+      verses[verse] = { textValue: safe(lyric.text), ...(lyric.dashAfter ? { dashAfter: true } : {}) }
+      check(placed.where, verse === 0 ? 'the syllable' : `the syllable of verse ${verse + 1}`, lyric)
+    }
+  }
+  for (const [ placed, verses ] of versesOfUnit) {
+    placed.unit.relatedLyrics = Array.from(verses, (syllable) => syllable || { textValue: '' })
   }
   for (const label of texts.labels) {
     const placed = context.unitOfEvent.get(label.event)

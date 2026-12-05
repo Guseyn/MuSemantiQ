@@ -16,8 +16,8 @@
  *     nearest its middle; a hyphen between two syllables, or at the end of
  *     one, joins it to the next; a word read as "Glo-ri" is two syllables. One
  *     word alone is a lyric only when it was read with confidence, close under
- *     the stave. Under a note with syllables of several verses, the highest is
- *     kept: MSQ is given the first verse;
+ *     the stave. Syllables under one note are verses, top to bottom
+ *     (`numberVerses`);
  *   - other words above or below a stave that are musical words (dolce, cresc.,
  *     poco a poco), or long words read with confidence: a text label on the
  *     unit nearest the line's start;
@@ -78,6 +78,17 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
     .map((word) => ({ ...word, text: word.text.replace(/^[[\]|{}]+|[[\]|{}]+$/g, '') }))
     .filter((word) => word.text && word.confidence >= MIN_WORD_CONFIDENCE && isWord(word.text)))
   const kept = mergeRows(cleaned.filter((words) => words.length > 0).map(lineOf), musicTop - sp * 0.5)
+  // below the music, lines are kept while each is close under the one before:
+  // verses of lyrics stack down; a page number far below is left out
+  let reach = musicBottom
+  const belowReach = new Set()
+  for (const line of kept.filter((line) => line.box[1] > musicBottom).sort((one, other) => one.box[1] - other.box[1])) {
+    if (line.box[1] > reach + sp * 4) {
+      belowReach.add(line)
+    } else {
+      reach = Math.max(reach, line.box[3])
+    }
+  }
 
   const eventsOnStaff = new Map()
   for (const event of placed.events) {
@@ -114,6 +125,7 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
 
   const header = []
   const lyricRows = []
+  const loneWords = []
   for (const line of kept) {
     const [ x0, y0, x1, y1 ] = line.box
     const middle = (y0 + y1) / 2
@@ -128,7 +140,7 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
       header.push(line)
       continue
     }
-    if (y0 > musicBottom + sp * 4) {
+    if (belowReach.has(line)) {
       continue
     }
     const staff = nearestStaff(middle)
@@ -187,9 +199,15 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
         }
       }
       const distinct = new Set(syllables.map((syllable) => syllable.event))
-      const oneWord = syllables.length === 1 && /\p{L}{2}/u.test(syllables[0].text) && syllables[0].confidence >= MIN_FREE_WORD_CONFIDENCE - 0.05 && line.box[1] - stave.y1 < sp * 4
-      if ((syllables.length >= 2 || oneWord) && distinct.size === syllables.length) {
-        lyricRows.push({ staff, top: line.box[1], height: line.box[3] - line.box[1], syllables })
+      const confidentWord = syllables.length === 1 && /\p{L}{2}/u.test(syllables[0].text) && syllables[0].confidence >= MIN_FREE_WORD_CONFIDENCE - 0.05
+      const row = { staff, top: line.box[1], height: line.box[3] - line.box[1], syllables }
+      if ((syllables.length >= 2 || (confidentWord && line.box[1] - stave.y1 < sp * 4)) && distinct.size === syllables.length) {
+        lyricRows.push(row)
+        continue
+      }
+      if (confidentWord) {
+        // further down: a lyric only under a syllable of the same note (below)
+        loneWords.push({ row, line, above, staff })
         continue
       }
     }
@@ -201,17 +219,22 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
     }
   }
 
-  // the highest syllable under a note is its first verse; those below it, later verses, are left out
-  const firstVerse = new Map()
-  for (const row of lyricRows) {
-    for (const syllable of row.syllables) {
-      const other = firstVerse.get(syllable.event)
-      if (!other || row.top < other.top) {
-        firstVerse.set(syllable.event, { top: row.top, syllable })
+  // a lone word is the next verse of a note when it is close under one of its
+  // syllables; otherwise, a text label when it is long enough to be one
+  for (const { row, line, above, staff } of loneWords.sort((one, other) => one.row.top - other.row.top)) {
+    const { event } = row.syllables[0]
+    const over = lyricRows.some((other) => other.staff === staff && other.top < row.top && row.top - other.top < sp * 4 &&
+      other.syllables.some((syllable) => syllable.event === event))
+    if (over) {
+      lyricRows.push(row)
+    } else if (line.confidence >= MIN_FREE_WORD_CONFIDENCE && line.words.some((word) => /\p{L}{4,}/u.test(word.text))) {
+      const nearest = nearestEvent(staff, line.box[0], sp * 8)
+      if (nearest) {
+        texts.labels.push({ event: nearest.id, text: line.text, placement: above ? 'above' : 'below', confidence: line.confidence })
       }
     }
   }
-  texts.lyrics.push(...[ ...firstVerse.values() ].map(({ syllable }) => syllable))
+  texts.lyrics.push(...numberVerses(lyricRows, placed))
 
   const sides = { middle: [], left: [], right: [] }
   const letters = (line) => (line.text.match(/\p{L}/gu) || []).length
@@ -233,6 +256,48 @@ export default function placeTextOfPage (lines, layout, reading, placed) {
 }
 
 // lines level with each other, at least half of the shorter's height, are one row;
+// The verse of each syllable, from 1. Under a note with a syllable in every
+// verse, they are numbered top to bottom. Under a note with fewer (a note
+// held in one verse and sung in another), each goes to the verse whose height
+// it is nearest to, measured at the nearest note of the stave that has them
+// all, in order: rows of lyrics are not level across a page (MSQ itself moves
+// a verse down from a note on), so heights are compared only near the note.
+function numberVerses (lyricRows, placed) {
+  const xOfEvent = new Map(placed.events.map((event) => [ event.id, event.x ]))
+  const byStaff = new Map()
+  for (const row of lyricRows) {
+    for (const syllable of row.syllables) {
+      const underNote = byStaff.get(row.staff) || new Map()
+      byStaff.set(row.staff, underNote)
+      const column = underNote.get(syllable.event) || []
+      underNote.set(syllable.event, column)
+      column.push({ top: row.top, syllable })
+    }
+  }
+  const lyrics = []
+  for (const underNote of byStaff.values()) {
+    const columns = [ ...underNote.entries() ].map(([ event, column ]) => ({ x: xOfEvent.get(event) ?? 0, column: column.sort((one, other) => one.top - other.top) }))
+    const verseCount = Math.max(...columns.map(({ column }) => column.length))
+    const full = columns.filter(({ column }) => column.length === verseCount)
+    for (const { x, column } of columns) {
+      const reference = full.reduce((best, other) => Math.abs(other.x - x) < Math.abs(best.x - x) ? other : best).column
+      let verse = -1
+      column.forEach(({ top, syllable }, rank) => {
+        // the nearest verse after the one before, leaving room for those after
+        let chosen = verse + 1
+        for (let candidate = verse + 1; candidate <= verseCount - (column.length - rank); candidate++) {
+          if (Math.abs(reference[candidate].top - top) < Math.abs(reference[chosen].top - top)) {
+            chosen = candidate
+          }
+        }
+        verse = chosen
+        lyrics.push({ ...syllable, verse: verse + 1 })
+      })
+    }
+  }
+  return lyrics
+}
+
 // lines above the music (titles) are left as they are
 function mergeRows (lines, musicTop) {
   const rows = []

@@ -530,7 +530,20 @@ Everything is on the `feature/omr` branch, one commit per milestone.
       two staves) added to generated-text; all three counts read, also on the scans; the
       benchmark now counts a rest of N measures as N bars, so a wrong count costs every
       note after it (a "3" for "8" costs 28 %).
-  - **Not done**: lyrics after verse 1, metronome marks, languages
+  - **Every verse of lyrics (after M10)**: `numberVerses` in `placeTextOfPage`. Rows of
+    syllables aren't level across a page (MSQ moves a verse down from a note on, and a verse
+    with a held note has a gap), so verses aren't rows: under a note with a syllable in every
+    verse, they are ranked top to bottom; under one with fewer, each goes, in order, to the
+    verse whose height it is nearest at the nearest full note. Also:
+    - lines below the music were cut at 4 sp under the lowest stave, which cut verse 2: now
+      a line is kept while it is within 4 sp of the line before it;
+    - a lone word further down is a lyric when it's close under a syllable of the same note
+      (the next verse there);
+    - the mapper writes `relatedLyrics[verse - 1]`, an empty `with lyrics ""` for a verse
+      with nothing at that note; the benchmark counts every verse (`lyric 2`, …).
+    - layout-lyrics-verses: 6 of 10 words to 8 of 10; the two missing, "how" and "they",
+      are drawn touching by MSQ and read as one word. Rondo words unchanged.
+  - **Not done**: metronome marks, languages
     other than English (only `eng.traineddata` is fetched).
 
 - **M9 done.**

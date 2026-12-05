@@ -23,11 +23,11 @@ With the 2m detector, on one thread of a laptop:
 
 | Set | Pages | Note error | Pitch error | MSQ that parses | Seconds a page |
 | --- | --- | --- | --- | --- | --- |
-| rondo (photos) | 3 | **7.6 %** | 5.7 % | 3 of 3 | 9.5 |
-| generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.4 |
+| rondo (photos) | 3 | **7.6 %** | 5.7 % | 3 of 3 | 9.3 |
+| generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.3 |
 | generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
-| generated-text | 8 | **0.7 %** | 0.9 % | 8 of 8 | 3.2 |
+| generated-text | 8 | **0.7 %** | 0.9 % | 8 of 8 | 3.1 |
 
 The seconds include reading the words, except for the straightened row, which was measured before words were read.
 
@@ -37,7 +37,7 @@ And the printed words:
 | --- | --- | --- | --- |
 | rondo (photos) | 16 | **37.5 %** | 100 % |
 | generated (the one page with words) | 7 | **85.7 %** | 100 % |
-| generated-text | 32 | **84.4 %** | 96.4 % |
+| generated-text | 36 | **80.6 %** | 93.5 % |
 
 On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line and the composer are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
 
@@ -66,7 +66,7 @@ From the generated pages, measure by measure, these are the places to look first
 4. **Accidentals stacked beside a dense chord** are given to the wrong notes.
 5. **64th and 128th notes** are read too long.
 6. **Grace notes on a sparse page** can be read as ordinary notes.
-7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Lyrics after the first verse, metronome marks, fingerings and page numbers aren't read at all.
+7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Metronome marks, fingerings and page numbers aren't read at all.
 
 The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
 
