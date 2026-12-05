@@ -6,12 +6,13 @@ Recognition gives you a draft, not a finished score. This page says how good the
 
 ## 1. How It Is Measured
 
-`npm run omr:benchmark` reads every page of four sets, turns the MSQ it wrote into the notes it plays, and compares them with the notes printed:
+`npm run omr:benchmark` reads every page of five sets, turns the MSQ it wrote into the notes it plays, and compares them with the notes printed:
 
 1. **rondo**: three **phone photos** of a printed page of Clementi's Rondo, with pencil marks on them. The notes printed come from a MIDI of the piece.
 2. **generated**: 24 pages MSQ drew itself, from its visual tests, so the notes printed are exactly known. They are dense with rare notation on purpose: every clef, double accidentals, 128th notes, stacked chords.
 3. **generated-scan**: the same 24 pages as a scanner might give them: turned by 1°, a little blurred, grainy, saved as JPEG.
-4. **generated-text**: 10 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo and metronome marks, instrument titles, and rests of several measures with their counts.
+4. **visual**: every visual test MSQ has, 176 pages, drawn by MSQ. Most are about one thing MSQ draws, and many about things recognition doesn't read (similes, ghost notes, glissandos, notes moved between staves), so it reads them worse than the pages above: it's the set to find what to fix, not the one that says how well a score reads. `npm run omr:benchmark:draw-visual` draws them first.
+5. **generated-text**: 10 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo and metronome marks, instrument titles, and rests of several measures with their counts.
 
 The number that matters is the **note error rate**: how many notes (each a pitch at a place in its measure) and bar lines you would have to add, delete or change, out of all the ones printed. The **pitch error rate** is the same for the pitches alone, in order, without their rhythm.
 
@@ -28,6 +29,7 @@ With the 2m detector, on one thread of a laptop:
 | generated-scan | 24 | **27.3 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
 | generated-text | 10 | **2.5 %** | 1.9 % | 10 of 10 | 2.7 |
+| visual (every visual test) | 176 | **22.3 %** | 14.0 % | 176 of 176 | 2.7 |
 
 The seconds include reading the words, except for the straightened row, which was measured before words were read.
 
@@ -38,6 +40,7 @@ And the printed words:
 | rondo (photos) | 16 | **43.8 %** | 100 % |
 | generated (the one page with words) | 7 | **85.7 %** | 100 % |
 | generated-text | 76 | **71.1 %** | 88.5 % |
+| visual | 98 | **67.3 %** | 82.5 % |
 
 On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line, the composer and his years are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
 
@@ -46,6 +49,8 @@ Metronome marks are read whole: on a page of six, with a quarter, a half, a dott
 The number over a rest of several measures is read too, on its own: the three on the drawn pages (4, 8 and 12) are all read, clean and scanned. A rest of N measures counts as N measures in the note error rate, so a count read wrong moves every note after it.
 
 As you can see, a real page of piano music reads well: about one note in twenty needs correcting. And every page, however badly it is read, gives MSQ that parses and draws.
+
+The visual set reads worse than the others because it has the rarest notation in it, one thing per page. Most of its error comes from what isn't read at all: similes and chord repeats, three voices or more on a stave, ghost notes, glissandos, whole notes centred in their measure, a key changing inside a measure, and grace notes on a page with few other notes. What it does read, it mostly reads right: chords with a second, beamed groups across two staves and chords across two staves each read exactly on their pages.
 
 ## 3. Straightening and Light
 

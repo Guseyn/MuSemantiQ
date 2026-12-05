@@ -17,7 +17,11 @@
  *
  * A chord printed across two staves (`reading.crossStaveChords`) is written as
  * one, on one of them, with the notes of the other `on next stave` or `on
- * previous stave` (`joinCrossStaveChords`).
+ * previous stave` (`joinCrossStaveChords`). A chord with a second, whose heads
+ * on each side of the stem were read as two notes one after the other
+ * (`reading.splitChords`), is written as one (`joinSplitChords`). The notes of
+ * a beamed group across two staves (`reading.crossStaveBeams`) follow each
+ * other in time (`alignCrossStaveBeams`).
  *
  * It never throws on a reading: what does not fit is repaired where it is and
  * recorded. Returns `{ pageSchema, comments, repairs }`; `comments` are the
@@ -38,17 +42,22 @@ import applyTexts from '#msq/omr/pageSchema/applyTexts.js'
 import collectLowConfidenceComments from '#msq/omr/pageSchema/collectLowConfidenceComments.js'
 import parseFraction from '#msq/omr/fraction/parseFraction.js'
 import joinCrossStaveChords from '#msq/omr/pageSchema/joinCrossStaveChords.js'
+import joinSplitChords from '#msq/omr/pageSchema/joinSplitChords.js'
+import alignCrossStaveBeams from '#msq/omr/pageSchema/alignCrossStaveBeams.js'
 
 // a count read by OCR with less confidence than this is listed to check
 const DOUBTFUL_COUNT = 0.8
 const CLOSING_BAR_LINE_NAMES = { double: 'doubleBarLine', final: 'boldDoubleBarLine', dashed: 'dottedBarLine', dotted: 'dottedBarLine' }
 
 export default function buildPageSchemaFromReading (givenReading, { confidenceCommentThreshold = 0.6 } = {}) {
-  // a chord read as two, one on each stave, is joined into one; on a copy, so
-  // the reading given stays as it was read
-  const reading = givenReading.crossStaveChords && givenReading.crossStaveChords.length > 0
+  // a chord read as two, one on each stave or one after the other, is joined
+  // into one; on a copy, so the reading given stays as it was read
+  const changes = [ 'splitChords', 'crossStaveChords', 'crossStaveBeams' ].some((field) => givenReading[field] && givenReading[field].length > 0)
+  const reading = changes
     ? structuredClone(givenReading)
     : givenReading
+  joinSplitChords(reading)
+  alignCrossStaveBeams(reading)
   const joinedChords = joinCrossStaveChords(reading)
   const context = {
     unitOfEvent: new Map(),

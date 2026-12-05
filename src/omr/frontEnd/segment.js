@@ -3,6 +3,9 @@
 /**
  * Ported by tools/omr/port-musicocr.mjs from MusicOCR's front.js,
  * part of its port of copisteria (Apache-2.0); see src/omr/NOTICE.
+ *
+ * Changed for MSQ, so keep it when porting again: a line through the system
+ * that runs past it is a stem, not a bar line (`runsPastSystem`).
  */
 
 import argmax from '#msq/omr/common/argmax.js'
@@ -10,6 +13,7 @@ import cmpTuple from '#msq/omr/common/cmpTuple.js'
 import columnMeans from '#msq/omr/frontEnd/columnMeans.js'
 import EMPTY_BAR_MAX_SP from '#msq/omr/frontEnd/constants/emptyBarMaxSp.js'
 import inkRun from '#msq/omr/frontEnd/inkRun.js'
+import runsPastSystem from '#msq/omr/frontEnd/runsPastSystem.js'
 import maxBy from '#msq/omr/common/maxBy.js'
 import MEASURE_MIN_W from '#msq/omr/frontEnd/constants/measureMinW.js'
 import syntheticBar from '#msq/omr/frontEnd/syntheticBar.js'
@@ -118,6 +122,10 @@ export default function segment (syms, staves, sy, mask, forced) {
     } else {
       const edges = cl.filter((c) => c[2] === 'edge')
       ok = (ink[0] && (firm >= 0.5 || edges.length >= 2)) || firm >= 0.85
+    }
+    // MSQ: a stem of a beamed group across the staves is not a bar line
+    if (ok && n >= 2 && mask && runsPastSystem(mask, S, from, to, sp)) {
+      ok = false
     }
     if (ok) {
       cuts.push(x)

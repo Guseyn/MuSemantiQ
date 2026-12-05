@@ -14,13 +14,22 @@
  *   order it is printed, as in a reference MIDI;
  * - grace units, which take their time from the units around them (a
  *   `clefBefore` or `keySignatureBefore` on one moves to the next unit);
- * - articulations and fermatas, which change when the next unit starts.
+ * - articulations and fermatas, which change when the next unit starts;
+ * - breath marks, which the engine plays as a pause before their unit;
+ * - arpeggios, glissandos and tremolos, which it plays as a roll, a run of
+ *   notes and repeated notes that aren't printed: the notes printed are
+ *   counted, and a tremolo not read costs nothing.
  *
  * The engine starts a measure where the shortest voice of the one before it
  * ended, so a voice read a little short would move every later note of the
  * page. In the copy, a voice shorter than the longest one in its measure ends
  * with a rest that makes up the difference, and each measure starts where its
  * longest voice ends. Measures with similes keep their voices as they are.
+ *
+ * A measure with nothing in it (no units, no rest of a whole measure, no
+ * simile), as the visual tests start with to declare the staves, takes no
+ * time in the engine's MIDI and isn't counted: recognition finds no measure
+ * there, and the measures after it keep their numbers.
  *
  * Rests sound as notes of almost no velocity in the engine's MIDI; they are
  * not counted. Durations are not returned: the engine shortens staccato notes,
@@ -62,6 +71,13 @@ function withoutGraceUnits (voice) {
     }
     const plain = { ...carried, ...unit }
     delete plain.articulationParams
+    delete plain.breathMarkBefore
+    delete plain.arpeggiated
+    delete plain.glissandoMarks
+    delete plain.tremoloParams
+    if (plain.notes) {
+      plain.notes = plain.notes.map(({ glissandoMarks, ...note }) => note)
+    }
     units.push(plain)
     carried = {}
   }
@@ -123,7 +139,8 @@ export default function notesOfPageSchema (pageSchema, midiSettings = {}) {
     }
     // a rest of several measures is that many measures: a count read wrong
     // moves every note after it
-    const count = measure.isMeasureRest ? Math.max(1, Number(measure.multiMeasureRestCount) || 1) : 1
+    const nothingIn = voices.every((voice) => voice.length === 0) && !measure.isMeasureRest && !measure.similePreviousMeasureCount
+    const count = nothingIn ? 0 : (measure.isMeasureRest ? Math.max(1, Number(measure.multiMeasureRestCount) || 1) : 1)
     for (let bar = 0; bar < count; bar++) {
       measureStarts.push(start)
       start += longest * 4

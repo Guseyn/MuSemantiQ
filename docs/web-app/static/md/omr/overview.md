@@ -14,7 +14,8 @@ It reads the music:
 - ties, slurs, hairpins, octave signs and pedal marks;
 - articulations, dynamics, grace notes and arpeggios;
 - several voices on a stave, several staves of a part, and the braces and brackets that join them;
-- chords printed across two staves with one stem, written as one chord with the notes of the other stave `on next stave` or `on previous stave`. A beamed group that crosses to the other stave is not read well yet: its long stems can be taken for bar lines.
+- chords printed across two staves with one stem, written as one chord with the notes of the other stave `on next stave` or `on previous stave`, and chords with a second in them, whose heads sit on both sides of the stem;
+- beamed groups that cross to the other stave, each note on the stave it's printed on, with its value and in its time. The group is written as two, one on each stave, and a very long beam (a whole measure of sixteenths, say) isn't found at all.
 
 And it reads the printed words:
 

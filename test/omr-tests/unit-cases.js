@@ -24,6 +24,9 @@ import repairBeamGroups from '#msq/omr/pageSchema/repairBeamGroups.js'
 import splitIntoTupletRests from '#msq/omr/pageSchema/splitIntoTupletRests.js'
 import calculatePageStyles from '#msq/omr/pageSchema/calculatePageStyles.js'
 import calculateVoiceParams from '#msq/omr/pageSchema/calculateVoiceParams.js'
+import alignCrossStaveBeams from '#msq/omr/pageSchema/alignCrossStaveBeams.js'
+import joinSplitChords from '#msq/omr/pageSchema/joinSplitChords.js'
+import findSplitChords from '#msq/omr/reading/findSplitChords.js'
 import findCrossStaveChords from '#msq/omr/reading/findCrossStaveChords.js'
 import createGrayscaleImage from '#msq/omr/input/createGrayscaleImage.js'
 import calculateInstrumentLines from '#msq/omr/pageSchema/calculateInstrumentLines.js'
@@ -445,6 +448,59 @@ const UNIT_CASES = [
       notesOf('measure\ntreble clef\ntime signature is 2:4\n1/4 c5\n1/8 d5\n\nmeasure\n1/2 e5'),
       [ '0:72@0', '0:74@1', '1:76@0' ]
     )
+  } ],
+  [ 'benchmark-notes-printed-not-played', () => {
+    const notesOf = (pageText) => notesOfPageSchema(generateIntermediateStructuresForSinglePage({ pageText }).pageSchema)
+      .map(({ pitch, measure, onset }) => `${measure}:${pitch}@${onset}`)
+    // a measure that only declares the staves isn't counted
+    assert.deepStrictEqual(notesOf('measure\ntreble clef\n\nmeasure\n1/4 c5 d5'), [ '0:72@0', '0:74@1' ])
+    // a breath mark doesn't move what comes after, an arpeggio doesn't roll, a tremolo is one note
+    assert.deepStrictEqual(notesOf('measure\ntreble clef\n1/4 c5\n1/4 d5 with breath comma before'), [ '0:72@0', '0:74@1' ])
+    assert.deepStrictEqual(notesOf('measure\ntreble clef\n1/4 chord is arpeggiated\nc e g'), [ '0:60@0', '0:64@0', '0:67@0' ])
+    assert.deepStrictEqual(notesOf('measure\ntreble clef\n1/2 c5 with tremolo'), [ '0:72@0' ])
+  } ],
+  [ 'chords-with-a-second-read-as-two-notes', () => {
+    const event = (id, x, notes, onset = null, type = 'quarter') => ({ id, kind: 'note', type, dots: 0, tuplet: null, grace: null, copied: false, x, onset, notes: notes.map(([ step, octave, alter = 0 ]) => ({ step, octave, alter })), marks: [] })
+    const gap = (id) => ({ id, kind: 'gap', notes: [], marks: [] })
+    // the join: the second event's notes go into the first, the gaps between them go
+    const reading = { splitChords: [ [ 1, 2 ] ], measures: [ { staves: [ { voices: [ { events: [ event(1, 100, [ [ 'C', 4 ], [ 'E', 4 ] ]), gap(9), event(2, 112, [ [ 'D', 4 ], [ 'E', 4 ] ]), event(3, 140, [ [ 'A', 4 ] ]) ] } ] } ] } ] }
+    assert.strictEqual(joinSplitChords(reading), 1)
+    assert.deepStrictEqual(reading.measures[0].staves[0].voices[0].events.map((one) => [ one.id, one.notes.map((note) => note.step).join('') ]), [ [ 1, 'CED' ], [ 3, 'A' ] ])
+    assert.strictEqual(joinSplitChords({ measures: [] }), 0)
+    // the finder: heads a head's width apart with a second between them, and
+    // one stem by them (x 100) or two (x 200)
+    const image = createGrayscaleImage(300, 200)
+    image.data.fill(255)
+    for (let y = 40; y <= 120; y++) {
+      image.data[y * 300 + 106] = 0
+      image.data[y * 300 + 196] = 0
+      image.data[y * 300 + 208] = 0
+    }
+    const rd = { layout: { sp: 10, staves: [ { system: 0, x0: 20, x1: 280, y0: 80, y1: 120 } ] } }
+    const page = { measures: [ { staves: [ { voices: [ { events: [ event(1, 100, [ [ 'C', 5 ] ]), event(2, 112, [ [ 'D', 5 ] ]), event(3, 190, [ [ 'C', 5 ] ]), event(4, 202, [ [ 'D', 5 ] ]) ] } ] } ] } ] }
+    const placed = { events: [ 1, 2, 3, 4 ].map((id) => ({ id, measure: 0, stave: 0, staff: 0 })) }
+    assert.deepStrictEqual(findSplitChords(image, rd, page, placed), [ [ 1, 2 ] ])
+  } ],
+  [ 'beamed-groups-across-staves-follow-each-other', () => {
+    const note = (id, duration = '1/4') => ({ id, kind: 'note', duration, notes: [], beams: [], marks: [] })
+    const gap = (id, duration) => ({ id, kind: 'gap', duration, notes: [], beams: [], marks: [] })
+    // four sixteenths above, then four below, which the reader started an eighth early
+    const reading = {
+      crossStaveBeams: [ [ 1, 2, 3, 4, 5, 6, 7, 8 ] ],
+      measures: [ {
+        staves: [
+          { voices: [ { events: [ note(1), note(2), note(3), note(4), gap(20, '1') ] } ] },
+          { voices: [ { events: [ gap(21, '1/2'), note(5), note(6), note(7), note(8) ] } ] }
+        ]
+      } ]
+    }
+    assert.strictEqual(alignCrossStaveBeams(reading), 1)
+    assert.deepStrictEqual(reading.measures[0].staves[1].voices[0].events.map((event) => `${event.id}:${event.duration}`), [ '21:1', '5:1/4', '6:1/4', '7:1/4', '8:1/4' ])
+    // no gap before it: one is added
+    const noGap = { crossStaveBeams: [ [ 1, 5 ] ], measures: [ { staves: [ { voices: [ { events: [ note(1) ] } ] }, { voices: [ { events: [ note(5) ] } ] } ] } ] }
+    assert.strictEqual(alignCrossStaveBeams(noGap), 1)
+    assert.deepStrictEqual(noGap.measures[0].staves[1].voices[0].events.map((event) => `${event.kind}:${event.duration}`), [ 'gap:1/4', 'note:1/4' ])
+    assert.strictEqual(alignCrossStaveBeams({ measures: [] }), 0)
   } ],
   [ 'benchmark-note-error-rates', () => {
     const printed = [ { pitch: 60, measure: 0, onset: 0 }, { pitch: 62, measure: 0, onset: 1 }, { pitch: 64, measure: 1, onset: 0 } ]

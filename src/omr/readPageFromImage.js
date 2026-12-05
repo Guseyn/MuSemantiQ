@@ -27,7 +27,9 @@
  * (a request to cancel, for one) between the steps.
  *
  * The reading also gets what only the picture has: `layout`, where its staves
- * are, and `crossStaveChords` (`findCrossStaveChords`), when there are any.
+ * are, and `crossStaveChords` (`findCrossStaveChords`), `splitChords`
+ * (`findSplitChords`) and `crossStaveBeams` (the beamed groups `attach` found
+ * on two staves), when there are any.
  *
  * Returns `{ decoded, reading }`: the decoded page as JSON, and the reading.
  */
@@ -42,6 +44,8 @@ import OMR_MODEL_SOURCES from '#msq/omr/omrModelSources.js'
 import readTextOfPage from '#msq/omr/text/readTextOfPage.js'
 import listPlacedEvents from '#msq/omr/text/listPlacedEvents.js'
 import findCrossStaveChords from '#msq/omr/reading/findCrossStaveChords.js'
+import findSplitChords from '#msq/omr/reading/findSplitChords.js'
+import findNotesUnderFarBeams from '#msq/omr/reader/findNotesUnderFarBeams.js'
 
 export default async function readPageFromImage (image, { models, meta, textReader = null, source = {}, onProgress, checkpoint } = {}) {
   await checkpoint?.()
@@ -52,6 +56,11 @@ export default async function readPageFromImage (image, { models, meta, textRead
   const rd = await readRevised(detections, image.width, image.height, models, meta, { gray: image })
   await checkpoint?.()
   onProgress?.({ stage: 'decoding the music', ratio: 0.9 })
+  // notes of a beamed group that crosses to the other stave, read as quarters
+  const notesUnderFarBeams = findNotesUnderFarBeams(rd, image)
+  if (notesUnderFarBeams.size > 0) {
+    rd.notesUnderFarBeams = notesUnderFarBeams
+  }
   const decoded = describeDecodedPage(rd, decodePageTree(rd), {
     image: null,
     ...source,
@@ -73,9 +82,36 @@ export default async function readPageFromImage (image, { models, meta, textRead
       .map(({ system, x0, x1, y0, y1 }) => ({ system, x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1) }))
   }
   // chords across two staves, which the reader reads as one on each
-  const crossStaveChords = findCrossStaveChords(image, rd, reading, listPlacedEvents(reading, decoded))
+  const placed = listPlacedEvents(reading, decoded)
+  const crossStaveChords = findCrossStaveChords(image, rd, reading, placed)
   if (crossStaveChords.length > 0) {
     reading.crossStaveChords = crossStaveChords
+  }
+  // beamed groups whose notes are on two staves, as event ids, left to right
+  if (rd.crossStaffBeamGroups) {
+    const eventOfSymbol = new Map()
+    for (const measure of reading.measures) {
+      for (const stave of measure.staves) {
+        for (const voice of (stave ? stave.voices : [])) {
+          for (const event of voice.events) {
+            if (event.symbol !== null && event.symbol !== undefined) {
+              eventOfSymbol.set(event.symbol, event.id)
+            }
+          }
+        }
+      }
+    }
+    const groups = rd.crossStaffBeamGroups
+      .map((group) => group.map((symbol) => eventOfSymbol.get(symbol)).filter((id) => id !== undefined))
+      .filter((group) => group.length > 1)
+    if (groups.length > 0) {
+      reading.crossStaveBeams = groups
+    }
+  }
+  // chords with a second, read as two notes one after the other
+  const splitChords = findSplitChords(image, rd, reading, placed)
+  if (splitChords.length > 0) {
+    reading.splitChords = splitChords
   }
   let textMs = null
   if (textReader) {

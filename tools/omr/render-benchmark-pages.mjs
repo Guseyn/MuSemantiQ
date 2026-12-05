@@ -25,6 +25,12 @@
  * or, when there is one of that name, a page written for the benchmark in
  * test/omr-tests/benchmark/sources/.
  *
+ * With --set=visual it draws every visual test (test/visual-tests/bravura/msq/),
+ * all of them, as PNG only, into test/omr-tests/benchmark/visual/, which git
+ * ignores: they are many, and quick to draw again. Those whose MSQ has errors
+ * on purpose (`error-*`) are left out. The benchmark measures them as the set
+ * `visual` when they are there.
+ *
  * Run it again only when the list changes or the engine draws differently.
  * Chrome is found at its usual place on macOS unless --chrome says otherwise.
  */
@@ -44,7 +50,9 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const TEXT_SET = process.argv.includes('--set=text')
-const OUT_DIR = path.join(ROOT, 'test', 'omr-tests', 'benchmark', TEXT_SET ? 'generated-text' : 'generated')
+const VISUAL_SET = process.argv.includes('--set=visual')
+const VISUAL_DIR = path.join(ROOT, 'test', 'visual-tests', 'bravura', 'msq')
+const OUT_DIR = path.join(ROOT, 'test', 'omr-tests', 'benchmark', TEXT_SET ? 'generated-text' : (VISUAL_SET ? 'visual' : 'generated'))
 const PORT = 9334
 
 // Printed music of the kinds recognition reads; tests about text, colour,
@@ -203,12 +211,19 @@ const chrome = await openChrome(chromePathFromArgs(process.argv.slice(2)), profi
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const pages = []
 try {
-  for (const name of TEXT_SET ? TEXT_TESTS : TESTS) {
+  const names = VISUAL_SET
+    ? fs.readdirSync(VISUAL_DIR).filter((file) => file.endsWith('.txt') && !file.startsWith('error-')).map((file) => file.slice(0, -4)).sort()
+    : (TEXT_SET ? TEXT_TESTS : TESTS)
+  for (const name of names) {
     // a page written for the benchmark, or else a visual test
     const own = path.join(ROOT, 'test', 'omr-tests', 'benchmark', 'sources', `${name}.txt`)
     const pageText = fs.readFileSync(fs.existsSync(own) ? own : path.join(ROOT, 'test', 'visual-tests', 'bravura', 'msq', `${name}.txt`), 'utf-8')
     const { pageSchema, customStyles, errors } = generateIntermediateStructuresForSinglePage({ pageText, supportedFontNames })
     if (errors.length > 0) {
+      if (VISUAL_SET) {
+        console.log(`[render-benchmark-pages] ${name}: left out, its MSQ has errors`)
+        continue
+      }
       throw new Error(`${name} has errors: ${errors.join('; ')}`)
     }
     const svg = generateSvgForSinglePage({
@@ -226,7 +241,9 @@ try {
     }
     fs.writeFileSync(path.join(OUT_DIR, `${name}.msq`), pageText)
     fs.writeFileSync(path.join(OUT_DIR, `${name}.png`), Buffer.from(result.png, 'base64'))
-    fs.writeFileSync(path.join(OUT_DIR, `${name}-scan.jpg`), Buffer.from(result.jpg, 'base64'))
+    if (!VISUAL_SET) {
+      fs.writeFileSync(path.join(OUT_DIR, `${name}-scan.jpg`), Buffer.from(result.jpg, 'base64'))
+    }
     pages.push({ name, width: result.width, height: result.height })
     console.log(`[render-benchmark-pages] ${name}: ${result.width}×${result.height}`)
   }
