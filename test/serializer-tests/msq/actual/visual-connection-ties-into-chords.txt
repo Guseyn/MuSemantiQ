@@ -1,0 +1,27 @@
+comment: "
+A note tied into a chord: the tie ends on the matching note of the chord,
+whichever one it is, and the chord's other notes have none.
+"
+measure
+stave
+treble clef
+1/4 e4, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+1/4 g4, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+
+measure
+stave
+1/4 c5, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+1/4 chord, is tied with next, with stem up
+e4, c5
+
+1/4 chord, with stem up
+e4, g4, c5
