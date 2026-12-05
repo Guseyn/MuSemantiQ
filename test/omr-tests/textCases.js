@@ -13,6 +13,7 @@ import assert from 'assert'
 import placeTextOfPage from '#msq/omr/text/placeTextOfPage.js'
 import prepareImageForText from '#msq/omr/text/prepareImageForText.js'
 import readMultiRestCounts from '#msq/omr/text/readMultiRestCounts.js'
+import readMetronomeMarks from '#msq/omr/text/readMetronomeMarks.js'
 
 // one system: a part of two staves, four notes on each, one measure
 const LAYOUT = {
@@ -109,6 +110,65 @@ const TEXT_CASES = [
     }
     assert.deepStrictEqual(readMultiRestCounts(image, layout, reading, placed, textReader), [ { measure: 0, count: 12, confidence: 0.9 } ], 'the surest number')
     assert.deepStrictEqual(crops, [ { digits: true, ink: true, paper: 255 } ], 'only the crop with ink is read, as digits, its gray paper made white')
+  } ],
+  [ 'words-metronome-marks-read-from-the-page', () => {
+    // one line, as OCR joins marks over measures: "Lento (♩. = 72)", "𝅗𝅥 = 60", "♪ = 152"
+    const width = 700
+    const image = { width, height: 90, data: new Uint8Array(width * 90).fill(240) }
+    const ink = (x0, y0, x1, y1) => {
+      for (let y = y0; y < y1; y++) {
+        image.data.fill(20, y * width + x0, y * width + x1)
+      }
+    }
+    const head = (cx, cy, open) => {
+      for (let y = cy - 5; y <= cy + 5; y++) {
+        for (let x = cx - 7; x <= cx + 7; x++) {
+          const inside = ((x - cx) / 7) ** 2 + ((y - cy) / 5) ** 2
+          if (inside <= 1 && (!open || inside >= 0.35)) {
+            image.data[y * width + x] = 20
+          }
+        }
+      }
+    }
+    const note = (at, { open = false, flag = false, dot = false } = {}) => {
+      head(at + 7, 62, open)
+      ink(at + 12, 25, at + 15, 62) // the stem, up from the head's right side
+      if (flag) {
+        for (let i = 0; i < 12; i++) {
+          ink(at + 15 + Math.floor(i * 0.7), 25 + i, at + 17 + Math.floor(i * 0.7), 26 + i)
+        }
+      }
+      if (dot) {
+        ink(at + 20, 60, at + 23, 63)
+      }
+    }
+    const equalsAndDigits = (at) => {
+      ink(at, 48, at + 18, 50)
+      ink(at, 55, at + 18, 57)
+      ink(at + 28, 40, at + 40, 62)
+      ink(at + 44, 40, at + 56, 62)
+    }
+    ink(10, 35, 70, 60) // "Lento", a word OCR is sure of: not looked at
+    note(88, { dot: true })
+    equalsAndDigits(120)
+    note(300, { open: true })
+    equalsAndDigits(330)
+    note(500, { flag: true })
+    equalsAndDigits(540)
+    const words = [
+      { text: 'Lento', confidence: 0.95, box: [ 10, 35, 70, 60 ] },
+      { text: '(J.', confidence: 0.3, box: [ 88, 25, 115, 67 ] },
+      { text: '=72', confidence: 0.5, box: [ 120, 40, 176, 62 ] },
+      { text: '60', confidence: 0.9, box: [ 358, 40, 386, 62 ] },
+      { text: '152', confidence: 0.9, box: [ 568, 40, 596, 62 ] }
+    ]
+    const numbers = [ '72', '60', '152' ]
+    const textReader = { readWords: (prepared, options) => options && options.digits ? [ [ { text: numbers.shift(), confidence: 0.9, box: [ 0, 0, 1, 1 ] } ] ] : [] }
+    assert.deepStrictEqual(
+      readMetronomeMarks(image, words, 10, textReader).map(({ text, note, dotted, perMinute }) => [ text, note, dotted, perMinute ]),
+      [ [ 'Lento', 'quarter', true, 72 ], [ '', 'half', false, 60 ], [ '', 'eighth', false, 152 ] ]
+    )
+    assert.deepStrictEqual(readMetronomeMarks(image, [ { text: 'dolce', confidence: 0.9, box: [ 10, 35, 70, 60 ] } ], 10, textReader), [], 'no "=" and no number: not a mark')
   } ]
 ]
 

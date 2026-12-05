@@ -1,0 +1,31 @@
+comment: "
+  Metronome marks as a page prints them: a tempo word with a mark in
+  brackets, a mark alone, a dotted one in 6:8, and an eighth, a whole and a
+  sixteenth.
+"
+
+measure
+tempo is "Allegro (1/4 = 132)"
+treble clef
+1/4 c d e f
+measure
+1/4 g a b c5
+measure
+tempo is "1/2 = 60"
+1/2 c5 g
+measure
+time signature is 6:8
+tempo is "Andante (1/4 dotted = 72)"
+1/8 c d e f g a
+measure
+time signature is 2:4
+tempo is "Vivace (1/8 = 152)"
+1/8 g a b c5
+measure
+tempo is "Largo (1 = 40)"
+1/8 c5 b a g
+measure
+1/8 f e d c
+measure
+tempo is "1/16 = 88"
+1/16 c d e f g a b c5

@@ -11,7 +11,7 @@ Recognition gives you a draft, not a finished score. This page says how good the
 1. **rondo**: three **phone photos** of a printed page of Clementi's Rondo, with pencil marks on them. The notes printed come from a MIDI of the piece.
 2. **generated**: 24 pages MSQ drew itself, from its visual tests, so the notes printed are exactly known. They are dense with rare notation on purpose: every clef, double accidentals, 128th notes, stacked chords.
 3. **generated-scan**: the same 24 pages as a scanner might give them: turned by 1°, a little blurred, grainy, saved as JPEG.
-4. **generated-text**: 8 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo marks, instrument titles, and rests of several measures with their counts.
+4. **generated-text**: 10 more pages MSQ drew, with printed words: a song with lyrics, verses, tempo and metronome marks, instrument titles, and rests of several measures with their counts.
 
 The number that matters is the **note error rate**: how many notes (each a pitch at a place in its measure) and bar lines you would have to add, delete or change, out of all the ones printed. The **pitch error rate** is the same for the pitches alone, in order, without their rhythm.
 
@@ -27,7 +27,7 @@ With the 2m detector, on one thread of a laptop:
 | generated | 24 | **11.1 %** | 8.8 % | 24 of 24 | 2.3 |
 | generated-scan | 24 | **27.5 %** | 22.8 % | 24 of 24 | 2.6 |
 | generated-scan, straightened | 24 | **12.1 %** | 10.2 % | 24 of 24 | 2.4 |
-| generated-text | 8 | **0.7 %** | 0.9 % | 8 of 8 | 3.1 |
+| generated-text | 10 | **2.5 %** | 1.9 % | 10 of 10 | 2.7 |
 
 The seconds include reading the words, except for the straightened row, which was measured before words were read.
 
@@ -37,9 +37,11 @@ And the printed words:
 | --- | --- | --- | --- |
 | rondo (photos) | 16 | **37.5 %** | 100 % |
 | generated (the one page with words) | 7 | **85.7 %** | 100 % |
-| generated-text | 36 | **80.6 %** | 93.5 % |
+| generated-text | 76 | **71.1 %** | 88.5 % |
 
 On drawn pages most words are read: titles, instrument titles, tempo marks and lyrics. On the Rondo photos, the title, the opus line and the composer are read, but the small italic words between the staves (*dolce*, *dim.*, *cresc.*) mostly aren't: the photos are small (a staff space of about 5 pixels), and enlarging them doesn't bring back letters that aren't there. What is read is nearly always right, because a word it isn't sure of is left out rather than guessed.
+
+Metronome marks are read whole: on a page of six, with a quarter, a half, a dotted quarter, an eighth, a whole and a sixteenth, with a tempo word and without, all 22 words and notes are read, in their measures, clean and scanned. One page of the set reads badly on purpose, and pulls its numbers down: `expression-metronome-mark`, MSQ's showcase of every note symbol a tempo mark can draw, in lists like *1 dotted, 1/2 with dot, …* with no "=". It is not a mark a score prints, so only 3 of its 18 words are read, and 5 bits of its lists are read as text labels. Without it, the set reads 51 of 58 printed words, 88 %.
 
 The number over a rest of several measures is read too, on its own: the three on the drawn pages (4, 8 and 12) are all read, clean and scanned. A rest of N measures counts as N measures in the note error rate, so a count read wrong moves every note after it.
 
@@ -66,7 +68,7 @@ From the generated pages, measure by measure, these are the places to look first
 4. **Accidentals stacked beside a dense chord** are given to the wrong notes.
 5. **64th and 128th notes** are read too long.
 6. **Grace notes on a sparse page** can be read as ordinary notes.
-7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Metronome marks, fingerings and page numbers aren't read at all.
+7. **Small words on a photo**, like *dolce* or *cresc.* between the staves, are often missed. Two words that touch are read as one. Fingerings and page numbers aren't read at all, on purpose.
 
 The larger detector, **28m** (see [Setup](/docs/omr/setup)), is meant to read small and crowded notation better, and it is a network 14 times larger, so it is slower. It hasn't been measured here yet: `npm run omr:benchmark -- --size=28m` measures it on your machine.
 

@@ -81,9 +81,10 @@ attributes too, and map to `with stem up/down` and to MSQ voices.
 
 None of the 270 classes is text. Titles, tempo words, lyrics, instrument names
 and words by the notes are read by OCR instead, tesseract, in `src/omr/text/`,
-into the reading's `texts` (see `readingShape.md`). Still not read: metronome
-marks. The count of a multi-measure rest is read by
-OCR too, apart: digits only, in the area above each rest. Fingering
+into the reading's `texts` (see `readingShape.md`). The count of a multi-measure rest
+is read by OCR too, apart: digits only, in the area above each rest. So is a
+metronome mark's number; its note, which the detector doesn't find above the
+staves, is read from the pixels (`src/omr/text/readMetronomeMarks.js`). Fingering
 digits read as tuplet numbers are dropped before the reader (MusicOCR's
 fingering filter), and OCR leaves out digits anywhere else on purpose.
 

@@ -49,6 +49,7 @@ Recognition turns a picture into a *reading*: every note, rest and mark it found
 7. **Image to MSQ.** Each page in `pages/` is read from start to end, image to MSQ. The decoded page has to equal `upstream/<page>.tap.json`, and the MSQ `msq/expected/<page>.msq`. This one needs the models, and takes about 8 seconds a page.
 8. **Files.** Two of the pages go through `translateFilesToMsqPageFiles`, as `msq omr` runs it: the page files must be named in order and equal the expected MSQ, and the file of all pages must parse back without errors. This one needs the models too.
 9. **Words.** Each page in `pages/` is read with Tesseract as well, and the words it found, and where they went, must equal `texts/expected/<page>.json`. This one needs Tesseract, from the same command, and is skipped with a notice without it. The `hand-texts` reading checks the other half: words in a reading, written as MSQ, with a double quote that must not break the text.
+10. **Metronome.** A page of metronome marks MSQ drew (`benchmark/generated-text/omr-metronome-marks`) is read from start to end, and each measure must have the tempo mark printed on it: the word, the note and the number. It needs the models and Tesseract.
 
 ## How Well Recognition Reads
 
@@ -67,7 +68,7 @@ It reads every page of four sets, in `test/omr-tests/benchmark/`:
 | `rondo` | three phone photos of a printed Clementi Rondo, with pencil marks on it | a MIDI of the piece, by measure (`rondo/manifest.json`) |
 | `generated` | 24 visual tests, drawn by MSQ itself | their MSQ |
 | `generated-scan` | the same pages, turned by 1°, blurred, grainy and saved as JPEG | their MSQ |
-| `generated-text` | 8 visual tests with printed words: titles, instrument titles, tempo marks, lyrics, and the counts of rests of several measures | their MSQ; every verse of lyrics counts, and a syllable in the wrong verse is a word wrong |
+| `generated-text` | 9 visual tests with printed words (titles, instrument titles, tempo and metronome marks, lyrics, the counts of rests of several measures), and a page of metronome marks written for the benchmark, in `benchmark/sources/` | their MSQ; every verse of lyrics counts, and a syllable in the wrong verse is a word wrong |
 
 Each page is read to MSQ, the MSQ is parsed back, and the notes it sounds are compared with the notes printed on the page. The **note error rate** is how many notes (and bar lines) a person has to add, remove or change, over how many there are. A note at the right pitch but the wrong time counts. The **pitch error rate** is the same for the pitches alone. A rest of several measures counts as that many measures. Repeats, grace notes and articulations are left out on both sides, because they change how the music is played, not what is written.
 
@@ -75,7 +76,7 @@ The printed words are measured too: **words found** is how many of the printed w
 
 The results go to `benchmark/results.json`, with the machine and the models they were measured with. Running one set, with `--set`, keeps the other sets' results; a run with `--only` writes nothing.
 
-**Side note:** the generated pages are made by `tools/omr/render-benchmark-pages.mjs`, which draws them in headless Chrome, because Node has no canvas. You run it again only when the list of pages changes.
+**Side note:** the generated pages are made by `tools/omr/render-benchmark-pages.mjs` (from the visual tests, or from `benchmark/sources/` for a page written for the benchmark), which draws them in headless Chrome, because Node has no canvas. You run it again only when the list of pages changes.
 
 ## What Each Test Makes
 

@@ -21,7 +21,9 @@
  *
  * With --set=text it draws the pages with printed words instead (titles,
  * instrument titles, tempo marks, lyrics, text labels), the benchmark of the
- * OCR, into test/omr-tests/benchmark/generated-text/.
+ * OCR, into test/omr-tests/benchmark/generated-text/. A page is a visual test,
+ * or, when there is one of that name, a page written for the benchmark in
+ * test/omr-tests/benchmark/sources/.
  *
  * Run it again only when the list changes or the engine draws differently.
  * Chrome is found at its usual place on macOS unless --chrome says otherwise.
@@ -83,7 +85,9 @@ const TEXT_TESTS = [
   'layout-instrument-titles',
   'expression-pedal-text-and-corrections',
   'structure-measure-rests',
-  'structure-measure-rest-forms'
+  'structure-measure-rest-forms',
+  'expression-metronome-mark',
+  'omr-metronome-marks'
 ]
 
 function chromePathFromArgs (args) {
@@ -200,7 +204,9 @@ fs.mkdirSync(OUT_DIR, { recursive: true })
 const pages = []
 try {
   for (const name of TEXT_SET ? TEXT_TESTS : TESTS) {
-    const pageText = fs.readFileSync(path.join(ROOT, 'test', 'visual-tests', 'bravura', 'msq', `${name}.txt`), 'utf-8')
+    // a page written for the benchmark, or else a visual test
+    const own = path.join(ROOT, 'test', 'omr-tests', 'benchmark', 'sources', `${name}.txt`)
+    const pageText = fs.readFileSync(fs.existsSync(own) ? own : path.join(ROOT, 'test', 'visual-tests', 'bravura', 'msq', `${name}.txt`), 'utf-8')
     const { pageSchema, customStyles, errors } = generateIntermediateStructuresForSinglePage({ pageText, supportedFontNames })
     if (errors.length > 0) {
       throw new Error(`${name} has errors: ${errors.join('; ')}`)
