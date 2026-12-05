@@ -450,6 +450,61 @@ touches.
 
 Everything is on the `feature/omr` branch, one commit per milestone.
 
+- **M8 done.**
+  - **The op-set gate** (`tools/omr/list-onnx-ops.mjs`, which reads the protobuf itself):
+    - three graphs at opset 17, 44 standard ops, no custom domain, no subgraphs;
+    - the detector trunk (1.67M weights) needs only Conv (3×3 and 1×1, depthwise, stride 2,
+      dilation 2), Sigmoid, Mul, Add, nearest Resize and shape plumbing;
+    - the verifier (0.24M) and the evidence model (2.03M) are small transformers: MatMul, Einsum,
+      LayerNormalization, Softmax, Erf, RoiAlign, GatherElements, ScatterElements and others.
+  - **The cost**: the trunk is 4.24 GMAC at 512×384, so about **128 GMAC for a page** (two
+    runs, at 2048×1536 and 1920×1440). That's 6.5 of the 7.8 s; the verifier and the evidence
+    model take 0.4 s each.
+  - **Change from §5**: no weight converter, and no `purejs/` folder of converted weights. The
+    runtime reads the same `.onnx` files, so `tools/omr/convert-onnx-weights.js` isn't needed.
+  - **The runtime**, `src/omr/purejs/` (one function per file):
+    - a protobuf and ONNX reader;
+    - `Tensor`;
+    - `runOnnxGraph`, which lets each value go after its last use;
+    - the 44 ops (`operators.js`);
+    - `createPureJsRuntime()`, shaped like the part of onnxruntime the recognizer uses
+      (`Tensor`, `InferenceSession.create`, `run`). So `openOmrModels` takes it unchanged.
+    - `setupOmrModels({ runtime: 'purejs' })` selects it, in Node and in the browser; in the
+      browser it then needs no `onnxruntime-web/`.
+  - **Agreement** (`npm run omr:compare-inference`, Rondo page 0: every call onnxruntime made,
+    given again to pure JS):
+    - the largest difference is **9e-6 of each output's largest magnitude**, so they agree;
+    - change from §7: the 1e-4 is relative, not absolute. The verifier's logits reach 25,
+      where float32 sums taken in another order differ by 2e-4 absolute; no class decision
+      changed in 1986 boxes;
+    - a whole page in pure JS reads **the same music**: 0 of 271 notes and bar lines differ.
+      The reading isn't byte-identical (confidences differ in their last digits), and on other
+      pages a detection the detector is equally sure of either way could flip. As in M4,
+      onnxruntime-node and -web already differ that way.
+  - **Latency against §3's budget (pure JS, 2m, ≤ 15 s per page): not met by far.**
+
+    | Network | onnxruntime (WASM SIMD, 1 thread) | pure JS | Ratio |
+    |---|---|---|---|
+    | trunk ×2 | 6.4 s | 143.5 s | 22× |
+    | verifier ×2 | 0.4 s | 8.1 s | 20× |
+    | evidence ×6 | 0.4 s | 8.8 s | 24× |
+    | whole page | 7.8 s | **160 s** | 20× |
+
+    Its 3×3 convolutions, blocked by four output channels, run at about 1 GMAC/s. ONNX
+    Runtime's SIMD kernels run at about 20. Scalar JavaScript has no vector instructions, and
+    tiling only gained a few percent past the blocking. Meeting 15 s would take 8–9 GMAC/s, out
+    of reach without SIMD. Per §2.1 the runtime is already 2m-only (28m would be 14× more).
+  - **Tests**: `test/omr-tests/purejsCases.js`, 7 cases, all without models:
+    - varints, including negative int64;
+    - Conv against a loop that follows its definition: blocked channels with a remainder,
+      dilation, stride, depthwise, two groups, pointwise;
+    - MatMul with a batch, Einsum, Softmax, LayerNormalization, ReduceSum and Erf;
+    - the indexing ops, and Div on integers;
+    - Resize and RoiAlign;
+    - a graph, an ONNX file encoded by hand, and a session with int64 inputs and outputs.
+  - **For M9 to decide**: keep pure JS as an opt-in fallback for places without WebAssembly,
+    which costs nothing when unused, or remove it. Either way, onnxruntime stays the default.
+
 - **M7 done.**
   - **Benchmark**: `npm run omr:benchmark` (`scripts/omr-benchmark.js`, with `--set`, `--only`,
     `--size` and `--photo`) reads every page, parses its MSQ back and compares the notes it sounds

@@ -18,6 +18,7 @@
     "test:omr:all": "node scripts/omr-tests.js",
     "omr:fetch-models": "node scripts/omr-fetch-models.js",
     "omr:benchmark": "node scripts/omr-benchmark.js",
+    "omr:compare-inference": "node scripts/omr-compare-inference.js",
     "test:all": "npm run test:visual:all && npm run test:audio:all && npm run test:serializer:all && npm run test:omr:all",
     "lint": "eslint src",
     "coverage": "c8 npm run test:all",

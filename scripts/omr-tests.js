@@ -73,6 +73,7 @@ import translateFilesToMsqPageFiles from '#msq/omr/node/translateFilesToMsqPageF
 import { generateIntermediateStructuresForMultiplePages } from '#msq/language/api.js'
 import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
 import UNIT_CASES from '../test/omr-tests/unit-cases.js'
+import PURE_JS_CASES from '../test/omr-tests/purejsCases.js'
 import describePageLayout from '../test/omr-tests/describePageLayout.js'
 import compareJsonNumbersLoosely from '../test/omr-tests/compareJsonNumbersLoosely.js'
 
@@ -181,7 +182,7 @@ for (const fixture of fixtures.filter(({ name }) => matches(name))) {
   })
 }
 
-for (const [ name, run ] of UNIT_CASES.filter(([ name ]) => matches(name))) {
+for (const [ name, run ] of [ ...UNIT_CASES, ...PURE_JS_CASES ].filter(([ name ]) => matches(name))) {
   await check(name, 'unit', run)
 }
 
