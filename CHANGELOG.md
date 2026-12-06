@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-06)
+
+OMR implemented
+
 ## 1.0.12 (2026-11-01)
 
 Fixed highlighting issues
