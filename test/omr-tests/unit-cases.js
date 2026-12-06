@@ -591,7 +591,7 @@ const UNIT_CASES = [
     applyDirections({ clef: 'G2', key: 1, directions }, {}, { unitOfEvent: new Map([ [ 2, { unit: same, voiceUnits: [ same ] } ] ]) })
     assert.strictEqual(same.keySignatureBefore, undefined)
   } ],
-  [ 'digits-over-every-other-note-are-fingerings', () => {
+  [ 'digits-over-neighbouring-or-every-other-note-are-fingerings', () => {
     // staff space 10; six sixteenths, unbeamed as the detector may see them
     const box = (cls, x, y, w, h) => ({ cls, conf: 0.9, xyxy: [ x - w / 2, y - h / 2, x + w / 2, y + h / 2 ] })
     const notes = [ 100, 120, 140, 160, 180, 200 ].map((x, index) => box('note_16th', x, 150 + (index % 2) * 15, 10, 8))
@@ -602,8 +602,11 @@ const UNIT_CASES = [
     // a "3" over the second and the fifth, two triplets: tuplet numbers
     const triplets = [ ...notes, measure, box('tupletNum', 120, 110, 5, 7), box('tupletNum', 180, 110, 5, 7) ]
     assert.deepStrictEqual([ ...fingeringRows(triplets) ], [])
-    // two digits a note apart are not yet a row
+    // two digits a note apart are not a row
     assert.deepStrictEqual([ ...fingeringRows(fingered.slice(0, 9)) ], [])
+    // two over neighbouring notes are: 2 · 1 over the first and the second
+    const pair = [ ...notes, measure, box('tupletNum', 100, 110, 5, 7), box('tupletNum', 120, 112, 5, 7) ]
+    assert.deepStrictEqual([ ...fingeringRows(pair) ].sort(), [ 7, 8 ])
   } ],
   [ 'a-dynamic-goes-on-the-nearest-note-that-has-none', () => {
     const stave = { voices: [ { events: [ { id: 0, kind: 'note', x: 10 }, { id: 1, kind: 'note', x: 50 }, { id: 2, kind: 'rest', x: 90 } ] } ] }
