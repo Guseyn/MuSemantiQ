@@ -3,13 +3,15 @@
 /**
  * Indices of tuplet-number detections that are fingerings because they come
  * in a row, which `fingeringDigits` (MusicOCR's rule, kept as it is) doesn't
- * catch: three or more digits, each centred over a note head of its own, each
- * with at most one note between its note and the next one's, and each at most
+ * catch: two or more digits, each centred over a note head of its own, each
+ * with at most one note between its note and the next one's (none, when there
+ * are only two), and each at most
  * `ROW_STEP_SP` staff spaces above or below the one before (fingerings follow
  * their notes up and down). Digits over the notes of a sequence one by one,
  * or over every other one, as fingerings go: 5 · 4 · 3 over six sixteenths.
  * A tuplet's number stands once over its group, so two of them are a group
- * apart, two notes or more, and never make such a row.
+ * apart, two notes or more, and never make such a row: not even two of them,
+ * which must stand over neighbouring notes.
  *
  * `dets` are the detector's detections, in page pixels. Returns a Set of
  * their indices.
@@ -24,7 +26,7 @@ import centreY from '#msq/omr/detector/centreY.js'
 import medianStaffSpace from '#msq/omr/detector/medianStaffSpace.js'
 
 const ROW_STEP_SP = 2.5
-const SHORTEST_ROW = 3
+const SHORTEST_ROW = 2
 
 export default function fingeringRows (dets) {
   const sp = medianStaffSpace(dets)
@@ -73,7 +75,9 @@ export default function fingeringRows (dets) {
         row.push(next)
       }
     }
-    if (row.length >= SHORTEST_ROW) {
+    // a pair only over neighbouring notes, a longer row may skip one note
+    const isRow = row.length > SHORTEST_ROW || (row.length === SHORTEST_ROW && notesBetween(row[0], row[1]) === 0)
+    if (isRow) {
       for (const one of row) {
         inRow.add(one)
         out.add(one.i)
