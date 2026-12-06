@@ -1,0 +1,44 @@
+comment: "
+Every articulation the language knows, once above the note and once below,
+so both placements are drawn.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with staccato up, with stem down
+1/4 a, with spiccato up, with stem down
+1/4 a, with accent up, with stem down
+1/4 a, with tenuto up, with stem down
+1/4 a, with marcato up, with stem down
+1/4 a, with fermata up, with stem down
+
+measure
+stave
+voice
+1/4 a, with left hand pizzicato up, with stem down
+1/4 a, with snap pizzicato up, with stem down
+1/4 a, with natural harmonic up, with stem down
+1/4 a, with up bow up, with stem down
+1/4 a, with down bow up, with stem down
+
+new line
+
+measure
+stave
+voice
+1/4 a, with staccato down, with stem up
+1/4 a, with spiccato down, with stem up
+1/4 a, with accent down, with stem up
+1/4 a, with tenuto down, with stem up
+1/4 a, with marcato down, with stem up
+1/4 a, with fermata down, with stem up
+
+measure
+stave
+voice
+1/4 a, with left hand pizzicato down, with stem up
+1/4 a, with snap pizzicato down, with stem up
+1/4 a, with natural harmonic down, with stem up
+1/4 a, with up bow down, with stem up
+1/4 a, with down bow down, with stem up

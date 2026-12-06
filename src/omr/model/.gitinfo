@@ -1,0 +1,16 @@
+This directory holds the recognition models. It is expected to exist; its
+contents are not tracked.
+
+  onnx/                 the ONNX exports, LICENSE, NOTICE and copista-meta.json
+  onnx/manifest.json    what was downloaded: repository, revision, every file's
+                        SHA-256, and the detector sizes present
+
+Fill it with:
+
+  npm run omr:fetch-models                      the 2m detector (~16 MB), the default
+  npm run omr:fetch-models -- --detector 28m    the 28m detector (~123 MB)
+  npm run omr:fetch-models -- --detector both
+
+What is downloaded, from where and at which revision is pinned in
+src/omr/omrModelSources.js. Not tracked because the 28m detector alone is over
+GitHub's 100 MB blob limit, and because the files are reproducible from that pin.

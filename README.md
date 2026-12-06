@@ -32,7 +32,13 @@ rendered as:
   - **Font viewer**: shows every glyph of a music font.
   - **Font generator**: makes JavaScript font tables from a SMuFL font.
   - **Magenta sound font generator**: makes a sound font for the player.
-- **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal.
+- **CLI** (`cli-app/`): makes SVG and MIDI files from MSQ text in the terminal, and with
+  `msq omr`, MSQ files from pictures of printed music.
+- **Sheet music recognition** (`src/omr/`): pictures and PDFs of printed music as MSQ,
+  with their titles, tempo marks and lyrics, through the API, the worker or the CLI, with
+  the places to check listed at the top. The
+  models come from `npm run omr:fetch-models`. About 8 % of notes need correcting on a
+  phone photo of a printed page (see the docs, *How Well It Reads*).
 
 ## Where things are
 
@@ -59,15 +65,40 @@ src/
     font/                  the music fonts as JavaScript tables
     lib/                   vendored opentype.js and svgpath
   midi/                    the page schema as MIDI; vendored @tonejs/midi and midi-file in lib/
+  omr/                     sheet music recognition, image → MSQ (how it is built: omr-plan.md,
+                           dev-docs/omr.html)
+    omrModelSources.js     the models it uses, pinned by revision and SHA-256
+    model/                 the models, ONNX Runtime Web, pdf.js and Tesseract, not tracked:
+                           npm run omr:fetch-models; the apps serve it at /omr-model/
+    input/                 PNG, JPEG (with EXIF orientation) and PDF pages → grayscale
+    vision/                a page straightened, turned upright and evenly lit
+    detector/              the copista symbol detector around its ONNX networks
+    frontEnd/              detections → staves, systems and bars (readPageLayout.js)
+    evidence/              the evidence model over every symbol of a page
+    reader/                meter, rhythm, accidentals, voices, spans (decodePageTree.js)
+    common/, vocabulary/   helpers and class tables they share
+                           (these six are ported from MusicOCR by tools/omr/port-musicocr.mjs;
+                           see src/omr/NOTICE)
+    readPageFromImage.js   a page's image → its reading, all of the above in turn
+    api.js                 setupOmrModels, translateImageToMsq, translateImagesToMsqPages
+                           (re-exported, loaded on first call, from src/api.js)
+    node/                  Node only: the models opened from disk, picture files → .msq files
+    purejs/                the networks run in plain JavaScript, without WebAssembly
+                           (an ONNX reader and the 44 ops they use; runtime: 'purejs')
+    text/                  the printed words, read with Tesseract (OCR) and placed on the page
+    reading/               the contract between recognition and the page schema
+    pageSchema/            a reading → a page schema (translateReadingToMsq.js → MSQ)
+    lib/                   vendored jpeg-js decoder
 web-components/            the msq-* elements and the editor
 showdown-extensions/       msq-… fenced blocks in markdown
 tools/                     the font and sound font generators
 scripts/                   tests, copying, setup and docs scripts (run them with npm)
-test/                      visual-tests/, audio-tests/, serializer-tests/
+test/                      visual-tests/, audio-tests/, serializer-tests/, omr-tests/
 browser-app/               the example app in the browser
 cli-app/                   the example app in the terminal
 dev-tools/                 the app for working on MSQ itself
 docs/                      the landing page and the documentation site
+dev-docs/                  how src/ works inside: language, drawer, midi, omr
 ```
 
 `src/` and `web-components/` are copied into every app (`static/js/msq/`). The copies are
@@ -145,8 +176,8 @@ test viewer in dev-tools.
 
 ```bash
 # tests
-npm run test:all                            # visual, audio and serializer tests
-npm run test:visual:all                     # also test:audio:all, test:serializer:all
+npm run test:all                            # visual, audio, serializer and omr tests
+npm run test:visual:all                     # also test:audio:all, test:serializer:all, test:omr:all
 node scripts/visual-tests.js --only=chord   # only the tests with "chord" in the name
 npm run coverage                            # the tests with coverage
 npm run coverage:check                      # fails below the coverage thresholds
@@ -164,6 +195,13 @@ npm run web-components:update               # copies web-components/ into every 
 npm run watch:src                           # keeps copying src/ while you work
 npm run watch:web-components                # keeps copying web-components/ while you work
 npm run create:msq:worker -- -o static/js/msq/worker   # only the worker, for your own app
+
+# sheet music recognition
+npm run omr:fetch-models                    # the models, ONNX Runtime Web, pdf.js and Tesseract, into src/omr/model/ (2m detector, ~38 MB)
+npm run omr:fetch-models -- --detector 28m  # the larger detector (~123 MB); --detector both for both
+npm run cli-app -- omr page-1.png page-2.png --out build   # pictures → build/page-1-page-01.msq, …
+npm run omr:benchmark                       # how well it reads: note error rates on photos, drawn pages and scans
+npm run omr:compare-inference               # the pure-JS runtime against ONNX Runtime, on one page
 
 # docs
 npm run docs:pipeline                       # redraws the "How it works" pictures on the landing page

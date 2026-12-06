@@ -1,0 +1,32 @@
+comment: "
+An arpeggiated chord, with and without an arrow, and one whose wave runs
+on into the chord below it.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, is arpeggiated, with stem up
+c, e, g, b
+
+1/4 chord, is arpeggiated with arrow up, with stem up
+c, e, g, b
+
+1/4 chord, is arpeggiated with arrow down, with stem up
+c, e, g, b
+
+stave
+voice
+1/4 chord, with stem up
+c3, e3, g3
+
+1/4 chord, with stem up
+c3, e3, g3
+
+1/4 chord, with stem up
+c3, e3, g3

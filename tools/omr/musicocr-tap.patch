@@ -1,0 +1,19 @@
+--- a/src/pipeline/copisteria/write.js
++++ b/src/pipeline/copisteria/write.js
+@@ -1889,6 +1889,7 @@
+ 		spans = null,
+ 		hairpins = null,
+ 		dynamics = null,
++		tap = null,
+ 	} = {},
+ ) {
+ 	const ids = noteIds ? idPrefix : null; // to name hairpins and dynamics
+@@ -2196,6 +2197,8 @@
+ 			}
+ 		});
+ 	}
++	// MuSemantiQ tap: the decoded page, just before it becomes MusicXML
++	tap?.({ rd, built, drawn, plans, groups, barEnds });
+ 	for (const n of barEnds) {
+ 		if (n && !n.isZero()) {
+ 			allDurs.set(n.key(), n);

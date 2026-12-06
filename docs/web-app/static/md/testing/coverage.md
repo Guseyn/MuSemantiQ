@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-Coverage is measured with **c8**, the only dev dependency in `package.json`. It runs the three suites and shows which lines of `src/` they reached.
+Coverage is measured with **c8**, the only dev dependency in `package.json`. It runs the four suites and shows which lines of `src/` they reached.
 
 ## 1. Running It
 

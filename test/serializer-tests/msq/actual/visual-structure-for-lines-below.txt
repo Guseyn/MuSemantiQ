@@ -1,0 +1,55 @@
+comment: "
+A setting can apply to the line it is written on and every line after it,
+rather than to all of them.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+time signature is 3:4 for each line
+key signature is d major for each line
+brace from stave 1 to stave 2 for each line
+instrument title is "Piano" for stave 1 for each line
+stave
+voice
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 g5, with stem up
+1/4 a5, with stem up
+1/4 b5, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up

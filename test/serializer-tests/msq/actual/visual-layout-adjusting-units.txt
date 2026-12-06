@@ -1,0 +1,11 @@
+comment: "
+A unit nudged left or right of where the spacing would put it.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, is right by 4, with stem up
+1/4 e, with stem up
+1/4 f, is left by 2, with stem up

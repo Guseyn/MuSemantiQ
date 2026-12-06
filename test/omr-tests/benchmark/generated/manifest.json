@@ -1,0 +1,127 @@
+{
+  "drawnWith": "Bravura, at twice the size of the SVG",
+  "scan": "turned by 1°, blur 0.6 px, grain from seed 12345, JPEG quality 0.8",
+  "chrome": "Chrome/158.0.8127.108",
+  "pages": [
+    {
+      "name": "score-two-part-invention",
+      "width": 1960,
+      "height": 1554
+    },
+    {
+      "name": "score-broken-spans",
+      "width": 1870,
+      "height": 374
+    },
+    {
+      "name": "chords-basics",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "chords-accidentals-stacking",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "chords-with-ties",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "connection-slurs",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "connection-ties",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "pitch-accidentals",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "pitch-clefs",
+      "width": 1960,
+      "height": 2108
+    },
+    {
+      "name": "pitch-key-signatures-flats",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "pitch-key-signatures-sharps",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "pitch-mid-measure-clef",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "rhythm-beams",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "rhythm-dots",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "rhythm-durations",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "rhythm-rests",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "rhythm-tuplets",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "rhythm-time-signatures",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "rhythm-grace-units",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "structure-voices",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "structure-repeat-signs",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "structure-voltas",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "expression-dynamics",
+      "width": 1960,
+      "height": 612
+    },
+    {
+      "name": "articulation-marks",
+      "width": 1960,
+      "height": 612
+    }
+  ]
+}

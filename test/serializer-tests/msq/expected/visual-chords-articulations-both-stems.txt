@@ -1,0 +1,32 @@
+comment: "
+Articulations on chords: above and below the notes, with the stem pointing
+each way, and several stacked on one chord.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with staccato up, with stem up
+c, e, g
+
+1/4 chord, with staccato down, with stem up
+c, e, g
+
+1/4 chord, with accent up, with staccato up, with stem up
+d, f, a
+
+1/4 chord, with accent down, with staccato down, with stem up
+d, f, a
+
+
+measure
+stave
+voice
+1/4 chord, with tenuto up, with stem down
+e, g, b
+
+1/4 chord, with marcato down, with stem down
+e, g, b
+
+1/2 chord, with fermata up, with stem down
+c, e, g, c5

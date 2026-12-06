@@ -1,0 +1,29 @@
+comment: "
+Numbered on every measure, written under the stave.
+"
+measure numbers for all measures below measures
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up

@@ -1,0 +1,18 @@
+comment: "a comment that opens and closes on one line"
+measure
+comment: "
+A side note reads the same way but is meant for the reader rather than
+for the author, and can carry 'words in quotes' inside it.
+"
+stave
+comment: "
+A comment spanning several lines keeps its own line breaks, and can sit
+between commands as well as before them.
+"
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+comment: "and one at the end, after all the music"
+1/4 f, with stem up

@@ -323,4 +323,75 @@ export default /*css*/`
   .ref-rect-hover-not-visible {
     opacity: 0;
   }
+  /* The reading of a picture (data-omr-models). While it runs, the score is
+     dimmed and a card in the middle of it says how far along it is; after, a
+     bar across the top says what it read or why it could not, until closed. */
+  div[data-omr-status] {
+    position: absolute;
+    z-index: 2;
+    font-family: sans-serif;
+    color: var(--font-color);
+  }
+  /* Near the top rather than in the middle: the score can be taller than the
+     window, and the wrapper clips, so the card can't follow the page down; the
+     top is where the button that started it is. */
+  div[data-omr-status][data-state="reading"] {
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: clamp(2em, 12%, 8em);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(2px);
+  }
+  div[data-omr-status][data-state="done"] {
+    top: 0.4em;
+    left: 0.4em;
+    right: 0.4em;
+  }
+  div[data-omr-card] {
+    display: flex;
+    align-items: center;
+    gap: 0.4em 0.75em;
+    border: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    font-size: 0.85em;
+  }
+  div[data-omr-status][data-state="reading"] div[data-omr-card] {
+    flex-direction: column;
+    width: min(22em, 80%);
+    padding: 1.25em 1.5em;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    font-size: 0.95em;
+    text-align: center;
+  }
+  div[data-omr-status][data-state="done"] div[data-omr-card] {
+    flex-wrap: wrap;
+    padding: 0.5em 0.75em;
+    border-radius: calc(var(--border-radius) / 2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  div[data-omr-status][data-state="done"] span[data-omr-message] {
+    flex: 1 1 12em;
+  }
+  div[data-omr-status] progress {
+    width: 100%;
+  }
+  div[data-omr-status] button {
+    font: inherit;
+    padding: 0.3em 0.9em;
+    border: 1px solid var(--border-color);
+    border-radius: 2em;
+    background: var(--surface-bg);
+    color: var(--font-color);
+    cursor: pointer;
+  }
+  div[data-omr-status] button:hover {
+    background: var(--surface-bg-hovered);
+  }
+  div[data-omr-status] button:focus-visible {
+    outline: 2px solid var(--font-color);
+    outline-offset: 2px;
+  }
 `

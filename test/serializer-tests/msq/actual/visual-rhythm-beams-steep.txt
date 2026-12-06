@@ -1,0 +1,40 @@
+comment: "
+Beams over wide leaps, which slope steeply and have to keep their stems
+long enough to reach.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 f5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 g5, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 a5, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 c, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c3, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 c3, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 g3, beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 g3, not beamed with next, with stem up

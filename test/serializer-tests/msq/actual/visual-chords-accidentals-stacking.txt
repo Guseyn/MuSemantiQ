@@ -1,0 +1,31 @@
+comment: "
+Several accidentals in one chord. They cannot all sit in the same column, so
+they step left in turn — once with plain sharps and flats, once with the
+doubles, and once with the quarter-tone signs.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c sharp, e flat, g sharp, b flat
+
+1/4 chord, with stem up
+c flat, e natural, g sharp, b
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c double sharp, e double flat, g double sharp
+
+1/4 chord, with stem up
+d double flat, f sharp, a double sharp, c5
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c demisharp, e demiflat, g sesquisharp, b sesquiflat

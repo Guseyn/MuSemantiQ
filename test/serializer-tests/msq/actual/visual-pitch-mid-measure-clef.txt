@@ -1,0 +1,20 @@
+comment: "
+A clef change part way through a measure, so a line that runs low can be
+read without ledger lines.
+"
+measure
+stave
+treble clef
+voice
+1/4 g5, with stem up
+1/4 e5, with stem up
+1/4 c5, with stem up
+1/4 a3, with bass clef before, with stem up
+
+measure
+stave
+voice
+1/4 f3, with stem up
+1/4 d3, with stem up
+1/4 b3, with treble clef before, with stem up
+1/4 d5, with stem up

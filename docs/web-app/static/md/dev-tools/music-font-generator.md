@@ -22,6 +22,6 @@ The `.otf` is saved to `src/drawer/font/music/`, and the table is written to `sr
 
 - A table that already exists is never replaced silently. The page asks you first, because a table is usually tuned by hand.
 - What you get is a starting point, not a finished font. Where each glyph sits starts from the middle of Bravura and Leland. Open the font in the [Font viewer](/docs/dev-tools/font-viewer) and tune the glyphs by eye.
-- The dev tools find a new font on their own. Everywhere else you add it to the font config: [setupFonts](/docs/api/overview#1-setupfonts) in Node.js, and [`<msq-font-loader>`](/docs/components/overview#1-msq-font-loader) in the browser.
+- The dev tools find a new font on their own. Everywhere else you add it to the font config: [setupFonts](/docs/api/overview#1-setupfonts) in Node.js, and [`<msq-font-loader>`](/docs/components/overview#1-template-ismsq-font-loader) in the browser.
 
 Read next: [Magenta soundfont generator](/docs/dev-tools/soundfont-generator)

@@ -1,0 +1,24 @@
+{
+  "title": null,
+  "subtitle": null,
+  "leftSubtitle": null,
+  "rightSubtitle": null,
+  "instruments": [],
+  "tempos": [],
+  "labels": [
+    {
+      "event": 202,
+      "text": "dim",
+      "placement": "below",
+      "confidence": 0.88
+    }
+  ],
+  "lyrics": [],
+  "pedals": [],
+  "measureNumbers": {
+    "application": "first",
+    "direction": "up",
+    "first": 75,
+    "confidence": 0.79
+  }
+}

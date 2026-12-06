@@ -1,0 +1,30 @@
+comment: "
+Chords that reach past the stave, where the notes need ledger lines of their
+own: above, below, and one chord that does both at once.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+g5, a5, b5, c6
+
+1/4 chord, with stem down
+a5, c6, e6
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+a3, b3, c, d
+
+1/4 chord, with stem down
+f3, a3, c, e
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+a3, c, e, g, b, d5, f5, a5

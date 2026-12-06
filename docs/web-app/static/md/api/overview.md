@@ -586,7 +586,7 @@ The same parse, once per page, plus `pageIndex` and `measureIndexOnPage` written
 <details is="e-details">
 <summary>Arguments</summary>
 
-`multiplePagesText`: the text of each page, in order; MSQ has no page break, so you split the text yourself, usually at `====next page====`.
+`multiplePagesText`: the text of each page, in order; MSQ has no page break, so you split the text yourself, usually at `====next page====`, which is exported as `PAGE_DELIMITER` (see [below](#15-page_delimiter)).
 
 ```js
 [ 'measure\nc d e f', 'measure\ng a b c5' ]
@@ -953,5 +953,98 @@ A boolean:
 - **true** when every page schema is valid, **false** as soon as one is not.
 
 </details>
+
+### 13. serializeSinglePage
+
+```js
+// also in '#msq/language/api.js'
+function serializeSinglePage({
+  pageSchema,
+  customStyles,
+  midiSettings,
+  comments
+})
+```
+
+<details is="e-details">
+<summary>Purpose</summary>
+
+The reverse of [generateIntermediateStructuresForSinglePage](#3-generateintermediatestructuresforsinglepage): a parsed page written back as MSQ text. Parsing that text gives the same page schema, custom styles, MIDI settings and comments.
+
+The text is normalised, not a copy of what you typed: one spelling for each command, stem directions always stated, one unit per line. So it will rarely give you back your original characters, and it is not meant to.
+
+It's also how you get MSQ from a page schema that did not come from the parser, for example one built by an importer. It's important to mention that such a schema has to pass [isPageSchemaValid](#11-ispageschemavalid) first. What is written for things the parser never makes, like a missing stem direction or a slur that crosses a line break, is listed in the header of `src/language/serializer/serialize.js`.
+
+</details>
+
+<details is="e-details">
+<summary>Arguments</summary>
+
+The four structures `generateIntermediateStructuresForSinglePage` returns under the same names, so a parse result can be handed back as it is. Only `pageSchema` is required.
+
+```js
+const { pageSchema, customStyles, midiSettings, comments } = generateIntermediateStructuresForSinglePage({ pageText })
+const msqText = serializeSinglePage({ pageSchema, customStyles, midiSettings, comments })
+```
+
+</details>
+
+<details is="e-details">
+<summary>Returns</summary>
+
+A string: the MSQ text of the page, ending with a new line.
+
+</details>
+
+### 14. serializeMultiplePages
+
+```js
+// also in '#msq/language/api.js'
+function serializeMultiplePages({
+  pageSchemaForEachPage,
+  customStylesForEachPage,
+  midiSettingsForEachPage,
+  commentsForEachPage
+})
+```
+
+<details is="e-details">
+<summary>Purpose</summary>
+
+The reverse of [generateIntermediateStructuresForMultiplePages](#4-generateintermediatestructuresformultiplepages): every page is written as `serializeSinglePage` writes it, and the pages are joined with `PAGE_DELIMITER`. Splitting the result at `PAGE_DELIMITER` and parsing each part gives the pages back.
+
+</details>
+
+<details is="e-details">
+<summary>Arguments</summary>
+
+The arrays `generateIntermediateStructuresForMultiplePages` returns under the same names, one entry per page. Only `pageSchemaForEachPage` is required.
+
+```js
+const parsed = generateIntermediateStructuresForMultiplePages({
+  multiplePagesText: text.split(PAGE_DELIMITER)
+})
+const msqText = serializeMultiplePages(parsed)
+```
+
+</details>
+
+<details is="e-details">
+<summary>Returns</summary>
+
+A string: the MSQ text of every page, separated by `PAGE_DELIMITER`. Every page after the first starts on the line after the delimiter, so the comments of each page keep their line numbers.
+
+</details>
+
+### 15. PAGE_DELIMITER
+
+```js
+// also in '#msq/language/api.js'
+const PAGE_DELIMITER = '====next page===='
+```
+
+The line that separates pages in an MSQ document. The parser does not split pages itself, so this is what you split the text at before calling `generateIntermediateStructuresForMultiplePages`, and what `serializeMultiplePages` joins the pages with. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.
+
+The same API reads pictures of printed music as MSQ, with `setupOmrModels`, `translateImageToMsq` and `translateImagesToMsqPages`. More about that you can read in [Sheet Music Recognition](/docs/omr/api).
 
 Read next: [Worker](/docs/worker/overview)

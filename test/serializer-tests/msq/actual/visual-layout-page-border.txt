@@ -1,0 +1,14 @@
+comment: "
+A border drawn around the page.
+"
+page border width is 1.1
+page border color is #454545
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up

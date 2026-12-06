@@ -1,0 +1,9 @@
+measure
+stave
+treble clef
+voice
+comment: "a comment can interrupt a voice without ending it"
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up

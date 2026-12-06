@@ -1,0 +1,653 @@
+{
+  "readingVersion": 1,
+  "source": {
+    "image": "hand-repairs.png"
+  },
+  "models": null,
+  "parts": [
+    {
+      "staveCount": 1
+    },
+    {
+      "staveCount": 1
+    }
+  ],
+  "groups": [
+    {
+      "firstPart": 0,
+      "lastPart": 1,
+      "symbol": "line"
+    }
+  ],
+  "systems": [
+    {
+      "firstMeasure": 0,
+      "measureCount": 3
+    }
+  ],
+  "measures": [
+    {
+      "system": 0,
+      "length": "4",
+      "staves": [
+        {
+          "part": 0,
+          "staveInPart": 0,
+          "clef": "G2",
+          "clefAtEnd": null,
+          "key": 0,
+          "time": "4/4",
+          "timeShown": true,
+          "barLines": {
+            "start": null,
+            "end": null
+          },
+          "endings": [],
+          "measureRest": false,
+          "multiRest": null,
+          "repeatsPrevious": false,
+          "directions": [],
+          "voices": [
+            {
+              "voice": 1,
+              "events": [
+                {
+                  "id": 0,
+                  "kind": "note",
+                  "type": "quarter",
+                  "dots": 0,
+                  "duration": "1",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 0,
+                      "step": "C",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 10,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.31,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 1,
+                  "kind": "note",
+                  "type": "quarter",
+                  "dots": 0,
+                  "duration": "1",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 1,
+                      "step": "D",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.42
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 20,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": 1,
+          "staveInPart": 0,
+          "clef": "F4_8b",
+          "clefAtEnd": null,
+          "key": 0,
+          "time": "4/4",
+          "timeShown": false,
+          "barLines": {
+            "start": null,
+            "end": null
+          },
+          "endings": [],
+          "measureRest": false,
+          "multiRest": null,
+          "repeatsPrevious": false,
+          "directions": [],
+          "voices": [
+            {
+              "voice": 1,
+              "events": [
+                {
+                  "id": 11,
+                  "kind": "note",
+                  "type": "whole",
+                  "dots": 0,
+                  "duration": "4",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 11,
+                      "step": "C",
+                      "octave": 3,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 120,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "system": 0,
+      "length": "4",
+      "staves": [
+        {
+          "part": 0,
+          "staveInPart": 0,
+          "clef": "G2",
+          "clefAtEnd": null,
+          "key": 0,
+          "time": "4/4",
+          "timeShown": false,
+          "barLines": {
+            "start": null,
+            "end": null
+          },
+          "endings": [],
+          "measureRest": false,
+          "multiRest": null,
+          "repeatsPrevious": false,
+          "directions": [],
+          "voices": [
+            {
+              "voice": 1,
+              "events": [
+                {
+                  "id": 2,
+                  "kind": "note",
+                  "type": "half",
+                  "dots": 0,
+                  "duration": "2",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 2,
+                      "step": "E",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 30,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 3,
+                  "kind": "note",
+                  "type": "half",
+                  "dots": 0,
+                  "duration": "2",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 3,
+                      "step": "F",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 40,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 4,
+                  "kind": "note",
+                  "type": "quarter",
+                  "dots": 0,
+                  "duration": "1",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 4,
+                      "step": "G",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 50,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.2,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "system": 0,
+      "length": "4",
+      "staves": [
+        {
+          "part": 0,
+          "staveInPart": 0,
+          "clef": "G2",
+          "clefAtEnd": null,
+          "key": 0,
+          "time": "4/4",
+          "timeShown": false,
+          "barLines": {
+            "start": null,
+            "end": null
+          },
+          "endings": [],
+          "measureRest": false,
+          "multiRest": null,
+          "repeatsPrevious": false,
+          "directions": [],
+          "voices": [
+            {
+              "voice": 1,
+              "events": [
+                {
+                  "id": 5,
+                  "kind": "note",
+                  "type": "16th",
+                  "dots": 0,
+                  "duration": "0",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 5,
+                      "step": "C",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 60,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 6,
+                  "kind": "note",
+                  "type": "512th",
+                  "dots": 0,
+                  "duration": "1/128",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 6,
+                      "step": "D",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 70,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 7,
+                  "kind": "gap",
+                  "type": null,
+                  "dots": 0,
+                  "duration": "-1/4",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": null,
+                  "beams": [],
+                  "notes": [],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 80,
+                  "symbol": null,
+                  "confidence": null
+                },
+                {
+                  "id": 8,
+                  "kind": "gap",
+                  "type": null,
+                  "dots": 0,
+                  "duration": "1/3",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": null,
+                  "beams": [],
+                  "notes": [],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 90,
+                  "symbol": null,
+                  "confidence": null
+                },
+                {
+                  "id": 9,
+                  "kind": "note",
+                  "type": "quarter",
+                  "dots": 0,
+                  "duration": "2/3",
+                  "onset": null,
+                  "tuplet": {
+                    "actual": 3,
+                    "normal": 2,
+                    "bracket": "start"
+                  },
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 9,
+                      "step": "E",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 100,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                },
+                {
+                  "id": 10,
+                  "kind": "note",
+                  "type": "half",
+                  "dots": 0,
+                  "duration": "2",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 10,
+                      "step": "F",
+                      "octave": 5,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 110,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": 1,
+          "staveInPart": 0,
+          "clef": "F4_8b",
+          "clefAtEnd": null,
+          "key": 0,
+          "time": "4/4",
+          "timeShown": false,
+          "barLines": {
+            "start": null,
+            "end": null
+          },
+          "endings": [],
+          "measureRest": false,
+          "multiRest": null,
+          "repeatsPrevious": false,
+          "directions": [],
+          "voices": [
+            {
+              "voice": 1,
+              "events": [
+                {
+                  "id": 12,
+                  "kind": "note",
+                  "type": "whole",
+                  "dots": 0,
+                  "duration": "4",
+                  "onset": null,
+                  "tuplet": null,
+                  "grace": null,
+                  "stem": "up",
+                  "beams": [],
+                  "notes": [
+                    {
+                      "id": 12,
+                      "step": "D",
+                      "octave": 3,
+                      "alter": 0,
+                      "accidental": null,
+                      "unpitched": false,
+                      "confidence": {
+                        "presence": 0.99,
+                        "pitch": 0.99
+                      }
+                    }
+                  ],
+                  "marks": [],
+                  "arpeggiate": false,
+                  "copied": false,
+                  "x": 130,
+                  "symbol": null,
+                  "confidence": {
+                    "presence": 0.99,
+                    "symbol": 0.99,
+                    "duration": 0.99,
+                    "voice": 1,
+                    "onset": 0.99
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "kind": "tie",
+      "from": 1,
+      "to": 999
+    },
+    {
+      "kind": "hairpin",
+      "type": "crescendo",
+      "below": true,
+      "from": 2,
+      "to": 2
+    },
+    {
+      "kind": "slur",
+      "from": 4,
+      "to": 4
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+comment: "
+The arpeggio wave is drawn as tall as the chord it spans, so chords of
+different reach give waves of different length.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, is arpeggiated, with stem up
+c, e
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g, c5
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g, c5, e5, g5
+
+
+measure
+stave
+voice
+1/4 chord, is arpeggiated with arrow up, with stem up
+c, e, g, c5, e5, g5, c
+
+1/4 chord, is arpeggiated with arrow down, with stem up
+c3, g3, e, g, c5, e5

@@ -58,6 +58,7 @@ const createParserState = (fonts) => ({
   lastMentionedUnitsStretchingWasForAllLines: false,
   numberOfChordsBeforeFinishingDeclaringNewOne: 0,
   newlineAlreadyIntroducedNewMeasure: false,
+  settingsCopiedByNewLine: [],
   customStyles: { },
   midiSettings: { },
   errors: [],

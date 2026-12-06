@@ -1,0 +1,37 @@
+comment: "
+A line that crosses from one hand to the other, with its beam spanning
+both staves. A note says which stave it belongs to; the setting holds
+until another one is given.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c on next stave, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, not beamed with next, with stem up
+stave
+
+measure
+stave
+voice
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 c on current stave, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 e5, not beamed with next, with stem up
+stave

@@ -1,0 +1,26 @@
+comment: "
+A slur that opens before the unit it names and closes after another, which
+is what a phrase mark reaching past its notes needs.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+slur in measure 1 starts before unit 1 finishes after unit 4
+
+slur in measure 2
+starts above unit 1
+finishes above unit 4

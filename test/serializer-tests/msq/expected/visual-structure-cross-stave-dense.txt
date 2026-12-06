@@ -1,0 +1,46 @@
+comment: "
+A keyboard texture where both hands share a beamed group, chords cross the
+brace, and the stems have to reach between the staves.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 g3 on next stave, beamed with next, with stem up
+1/16 e3 on next stave, beamed with next, with stem up
+1/16 c3 on next stave, beamed with next, with stem up
+1/16 g3 on next stave, beamed with next, with stem up
+1/16 c on current stave, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 e5, beamed with next, with stem up
+1/16 g5, beamed with next, with stem up
+1/16 e5, beamed with next, with stem up
+1/16 c5, not beamed with next, with stem up
+stave
+
+measure
+stave
+voice
+1/16 chord, with stem up
+c3 on next stave, g3 on next stave, c, e, g, c5
+
+stave
+
+measure
+stave
+stave
+voice
+1/4 chord, with stem up
+c3, e3, g3, c on prev stave, e on prev stave

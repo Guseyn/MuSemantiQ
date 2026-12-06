@@ -59,6 +59,8 @@ export default function (measuresParams, pageLineMaxWidth) {
     let measureIndexOnPageLine = 0
     let pageLineNumber = 0
     let atLeastOnePageLineInGreaterThanItShouldBe = false
+    // the widest page line as drawn, which can be wider than pageLineMaxWidth
+    let widestPageLine = 0
     let currentPageLineWidth = 0
 
     measuresParams.forEach(
@@ -158,6 +160,9 @@ export default function (measuresParams, pageLineMaxWidth) {
           if (measureParams.isLastMeasureOnPageLine || isLastMeasureInGeneral) {
             if (measure.pageLineInGreaterThanItShouldBe) {
               atLeastOnePageLineInGreaterThanItShouldBe = true
+            }
+            if (measure.pageLineWidth > widestPageLine) {
+              widestPageLine = measure.pageLineWidth
             }
 
             elementsOnPageLineToCompleteMeasuresContent.push(
@@ -261,7 +266,8 @@ export default function (measuresParams, pageLineMaxWidth) {
       ),
       {
         topOfFirstStave,
-        bottomOfLastPageLineConsideringOnlyStaves
+        bottomOfLastPageLineConsideringOnlyStaves,
+        widestPageLine
       }
     )
   }

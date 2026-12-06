@@ -169,7 +169,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
       <div class="eyebrow">MuSemantiQ · dev docs · src/language</div>
       <h1>src/language: the words become a tree</h1>
     </div>
-    <span class="mrlinks"><a href="../docs/walkthrough.html">all three together</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
+    <span class="mrlinks"><a href="../docs/walkthrough.html">all three together</a> · <a href="omr.html">src/omr</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
   </header>
   <p class="intro">The parser, in the order it runs. One page of MSQ text becomes the seven structures everything else reads: the tree, the coloured source, the errors, the styles, the comments, the MIDI settings and the per-character progression. Each frame lights the part that runs and shows the real code that runs it.</p>
 
@@ -797,45 +797,52 @@ export default function (schemaOnInput) {
   // TODO:// USER READABLE MESSAGE IN JSON FORMAT
 }
 </script>
-<script type="text/plain" id="src-SER" data-path="src/language/serializer/serialize.js" data-start="314">
-export default function serialize (pageSchema, customStyles, midiSettings, comments) {
+<script type="text/plain" id="src-SER" data-path="src/language/serializer/serialize.js" data-start="72">
+export default function serialize (pageSchema, customStyles, midiSettings, comments, options = {}) {
   const schema = pageSchema || {}
+  const measures = schema.measuresParams || []
   const lines = [
     ...serializeSettings(customStyles, STYLE_COMMANDS),
     ...serializeSettings(midiSettings, MIDI_SETTING_COMMANDS),
     ...serializePageMeta(schema)
   ]
 
+  const spanGlissandoKeys = findSpanGlissandoKeys(measures)
+  const writtenForEachLineIds = new Set()
   let pageLineNumber = null
-  for (const measure of schema.measuresParams || []) {
+  // The key in force at the end of the music so far, which a new line starts in.
+  let keySignatureInForce
+  for (const measure of measures) {
     // A new page line is its own command, not a property of the measure after it.
-    if (pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber) {
+    const startsNewLine = pageLineNumber !== null && measure.pageLineNumber !== pageLineNumber
+    if (startsNewLine) {
       lines.push('', 'new line')
     }
     pageLineNumber = measure.pageLineNumber
 
-    lines.push('', 'measure')
-    lines.push(...serializeMeasureCommands(measure))
-
+    /*
+      Every measure is opened with `measure`, the first of a line too, though
+      `new line` opens it already: the structure is always written out whole,
+      line, measure, stave, voice. A key or a time signature the line's first
+      measure gets from the lines above can still be changed after it (the
+      parser takes it as the measure's own, not as a new measure).
+    */
+    const carriedKeySignatureName = startsNewLine ? keySignatureInForce : undefined
+    const commands = serializeMeasureCommands(measure, writtenForEachLineIds, carriedKeySignatureName)
+    lines.push('', 'measure', ...commands)
+    keySignatureInForce = findKeySignatureInForceAfter(measure, keySignatureInForce)
     for (const stave of measure.stavesParams || []) {
-      lines.push('stave')
-      if (stave.clef) {
-        lines.push(`${serializeClef(stave.clef)} clef`)
-      }
-      const voices = stave.voicesParams || []
-      voices.forEach((units, index) => {
-        // The first voice of a stave is implied; the rest are opened explicitly.
-        if (index > 0) {
-          lines.push('voice')
-        }
-        lines.push(...serializeVoice(units))
-      })
+      lines.push(...serializeStave(stave, spanGlissandoKeys))
     }
   }
 
-  lines.push(...serializeVoltas(schema.measuresParams || []))
+  lines.push(...serializeSpans(measures))
+  lines.push(...serializeVoltas(measures))
 
   const body = lines.join('\n').trim().split('\n')
+  if (options.followsPageDelimiter) {
+    body.unshift('')
+  }
   return `${addComments(body, comments).join('\n')}\n`
 }
 </script>
@@ -1285,11 +1292,11 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "The way back",
-        "x": "serializer/ writes a parsed page out as MSQ again. It is the parser in reverse.",
+        "x": "serializer/ writes a parsed page out as MSQ again. It is the parser in reverse, and it is laid out by what it writes: page/ for the settings, the page-wide commands, voltas and comments; measure/ for a measure's own commands, staves and voices; unit/ for one unit and everything on it; spans/ for slurs, tuplets, hairpins and the other marks that run across units, written as their own commands after the music; common/ for what they share. One function per file. serializeMultiplePages.js writes each page the same way and joins them with PAGE_DELIMITER, the one page break the parser, the CLI and the test suites all agree on.",
         "f": "SER",
         "l": [
-          314,
-          330
+          72,
+          116
         ],
         "on": [
           "SER"
@@ -1771,11 +1778,11 @@ export default function serialize (pageSchema, customStyles, midiSettings, comme
       },
       {
         "t": "And back to words",
-        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser.",
+        "x": "The serializer walks the tree and prints MSQ again, which is how the round-trip tests read the parser. Spans and voltas come last, because they name their own units and can leave their measure; comments are put back on the lines they came from. It also has to take page schemas the parser never makes, the kind an importer or a recognizer builds: no stems (the parser picks them), no line numbers (one line), span keys with gaps (numbered again from one), a span across a line break (cut into one per line), a rest between the named heights (the nearest one). The structure is always written whole: every measure opens with measure, the first of a line too, every stave with stave and every voice with voice. A key or time signature for each line, which the parser copies onto a line's first measure, can be changed by that measure's own command after measure: the parser takes it as the measure's, not as a new measure. A short note that isn't beamed with the next one says not beamed with next when the page says so, or when it ends a beamed group. The full list is the header of serialize.js, and the schema-only-* serializer tests hold it in place. A schema has to pass validatePageSchema before it is written. The recognizer in src/omr is the producer this was made for: its mapper builds a page schema from what it read on a picture and hands it here, with the places to check as comments (dev-docs/omr.html).",
         "f": "SER",
         "l": [
-          314,
-          353
+          72,
+          126
         ],
         "on": [
           "SER"

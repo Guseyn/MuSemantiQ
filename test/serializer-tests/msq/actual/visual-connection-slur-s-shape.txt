@@ -1,0 +1,27 @@
+comment: "
+A slur over a line that rises and falls doubles back on itself, and can be
+told which notes to pass through on the way.
+"
+measure
+stave
+treble clef
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+
+slur in measure 1
+starts below unit 1
+goes through unit 5
+goes through unit 9
+finishes at unit 12
+with s-shape with roundness 9

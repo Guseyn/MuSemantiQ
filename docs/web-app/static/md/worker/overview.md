@@ -499,4 +499,6 @@ Traces characters of a loaded music font into path points. The font viewer in th
 
 </details>
 
+It can also read pictures of printed music as MSQ: [Sheet Music Recognition in a Worker](/docs/omr/worker).
+
 Read next: [Web Components](/docs/components/overview)

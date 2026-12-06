@@ -1,0 +1,31 @@
+comment: "
+Ties inside chords, above and below, and across a barline.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, is tied with next up, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next down, with stem down
+c5, e5, g5
+
+1/2 chord, with stem down
+c5, e5, g5
+
+
+measure
+stave
+voice
+1/4 c, is tied with next up, with stem down
+1/4 c, is tied with next up, with stem down
+1/4 c, is tied with next up, with stem down
+1/4 c, with stem down

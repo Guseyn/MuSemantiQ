@@ -14,6 +14,7 @@ import { sourceFromPath, sourceFromText, DEFAULT_PAGE_DELIMITER } from './input.
 import { loadFontConfig } from './fonts.js'
 import { pasteBlock } from './lib/paste.js'
 import { formatErrors, formatPlan, formatWrittenFiles, write } from './report.js'
+import { runOmr } from './omr.js'
 import {
   isAbort, exitCodeFor, EXIT_PARSE_ERRORS, NotInteractiveError
 } from './lib/errors.js'
@@ -59,6 +60,12 @@ async function main() {
     return
   }
 
+  /* `msq omr …` reads pictures of music; everything else makes scores. */
+  if (process.argv[2] === 'omr') {
+    await runOmr(process.argv.slice(3))
+    return
+  }
+
   const options = parseArgs(process.argv.slice(2))
 
   if (options.mode === 'help') {
@@ -73,6 +80,12 @@ async function main() {
   const plan = options.mode === 'interactive'
     ? await askForPlan()
     : await planFromOptions(options)
+
+  /* Reading pictures was chosen among the questions: its own questions follow. */
+  if (plan.omr) {
+    await runOmr([], { greet: false })
+    return
+  }
 
   if (!plan.quiet) {
     write(formatPlan({

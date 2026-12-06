@@ -1,0 +1,13 @@
+comment: "
+A named paper size instead of an explicit height.
+"
+page format is a4
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up

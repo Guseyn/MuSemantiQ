@@ -477,17 +477,52 @@ export function supportedFontNamesFrom (supportedFontSources) {
  * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
  *               3. generateIntermediateStructuresForSinglePage
  *               7. generateIntermediateStructuresForMultiplePages
+ *              13. serializeSinglePage
+ *              14. serializeMultiplePages
+ *              15. PAGE_DELIMITER
  * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
  *
- * These two only parse, so they live in #msq/language/api.js and are
+ * These only parse or serialize, so they live in #msq/language/api.js and are
  * re-exported here. A page that only highlights text imports them from there
  * and loads the language alone, without the drawer, the fonts or the MIDI
  * engine that the rest of this file pulls in.
+ *
+ * The two serializers are the parsers' reverse: they take what the parsers
+ * return and give back MSQ text, one page or a document of pages joined at
+ * PAGE_DELIMITER (`====next page====`).
  */
 export {
   generateIntermediateStructuresForSinglePage,
-  generateIntermediateStructuresForMultiplePages
+  generateIntermediateStructuresForMultiplePages,
+  serializeSinglePage,
+  serializeMultiplePages,
+  PAGE_DELIMITER
 } from '#msq/language/api.js'
+
+/**
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ *        Sheet music recognition
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ *
+ * Pictures of printed music as MSQ text: `setupOmrModels` once, then
+ * `translateImageToMsq` for a page or `translateImagesToMsqPages` for several.
+ * They live in #msq/omr/api.js (see there, and each one's own file for its
+ * options). Recognition is a few hundred modules that drawing never needs, so
+ * these import them the first time one is called, not when this file loads.
+ */
+const omrApi = () => import('#msq/omr/api.js')
+
+export async function setupOmrModels (modelConfig) {
+  return (await omrApi()).setupOmrModels(modelConfig)
+}
+
+export async function translateImageToMsq (picture, options) {
+  return (await omrApi()).translateImageToMsq(picture, options)
+}
+
+export async function translateImagesToMsqPages (pictures, options) {
+  return (await omrApi()).translateImagesToMsqPages(pictures, options)
+}
 
 /**
  * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆

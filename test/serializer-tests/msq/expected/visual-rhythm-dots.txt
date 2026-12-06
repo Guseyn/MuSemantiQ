@@ -1,0 +1,26 @@
+comment: "
+A dot adds half the value again; a second dot adds half of that. Written
+here as a dotted rhythm that fills each measure.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, dotted, with stem up
+1/8 b, with stem up
+1/4 c5, dotted, with stem up
+1/8 b, with stem up
+
+measure
+stave
+voice
+1/2 a, with two dots, with stem up
+1/16 b, with stem up
+1/16 c5, with stem up
+
+measure
+stave
+voice
+1/4 rest, dotted
+1/8 a, with stem up
+1/2 b, with stem up

@@ -1,0 +1,41 @@
+comment: "
+A beamed run in the second voice, which points its stems down without being
+told to, under held notes in the first.
+"
+measure
+stave
+treble clef
+voice
+1/2 c5, with stem up
+1/2 d5, with stem up
+voice
+1/8 c, beamed with next, with stem down
+1/8 d, beamed with next, with stem down
+1/8 e, beamed with next, with stem down
+1/8 f, beamed with next, with stem down
+1/8 g, beamed with next, with stem down
+1/8 a, beamed with next, with stem down
+1/8 b, beamed with next, with stem down
+1/8 c5, not beamed with next, with stem down
+
+measure
+stave
+voice
+1 e5, with stem up
+voice
+1/16 e, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 e5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 e, beamed with next, with stem down
+1/16 d, not beamed with next, with stem down

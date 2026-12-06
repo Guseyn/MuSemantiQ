@@ -1,0 +1,48 @@
+comment: "
+A ghost note in every value and in both stem directions, so each note body
+is drawn as a cross.
+"
+measure
+stave
+treble clef
+voice
+4 a is ghost, with stem up
+
+measure
+stave
+voice
+2 a is ghost, with stem up
+2 c5 is ghost, with stem up
+
+measure
+stave
+voice
+1 a is ghost, with stem up
+1 c5 is ghost, with stem up
+
+measure
+stave
+voice
+1/2 a is ghost, with stem up
+1/2 c5 is ghost, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 a is ghost, with stem up
+1/8 a is ghost, with stem up
+1/16 a is ghost, with stem up
+1/32 a is ghost, with stem up
+1/64 a is ghost, with stem up
+1/128 a is ghost, with stem up
+1/256 a is ghost, with stem up
+
+measure
+stave
+voice
+1/4 c5 is ghost, with stem down
+1/8 c5 is ghost, with stem down
+1/16 c5 is ghost, with stem down
+1/4 rest

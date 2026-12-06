@@ -1,0 +1,21 @@
+comment: "
+A glissando that begins before the unit it names and ends after another,
+each end naming the stave it belongs to. This is how a slide between the
+hands is written.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with glissando before up, with stem up
+1/4 rest
+stave
+voice
+1/4 rest, with glissando after down
+1/4 c3, with stem up

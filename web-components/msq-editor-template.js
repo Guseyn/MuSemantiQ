@@ -9,6 +9,7 @@ import loadFontFace from '#msq/web-components/utils/loadFontFace.js'
 import initializeEditor from '#msq/web-components/editor/initializeEditor.js'
 import refreshDivUnderneathTextareaWithNewHtml from '#msq/web-components/editor/refreshDivUnderneathTextareaWithNewHtml.js'
 import parsedHighlights from '#msq/web-components/editor/parsedHighlights.js'
+import readMusicFromPicture, { cancelReadingMusic, readingSummary } from '#msq/web-components/utils/readMusicFromPicture.js'
 import '#msq/web-components/lib/html-midi-player/player.js'
 
 import utilsPanel from '#msq/web-components/css/utilsPanel.js'
@@ -22,6 +23,7 @@ import downloadIcon from '#msq/web-components/icons/downloadIcon.js'
 import copyIcon from '#msq/web-components/icons/copyIcon.js'
 import settingsIcon from '#msq/web-components/icons/settingsIcon.js'
 import doneIcon from '#msq/web-components/icons/doneIcon.js'
+import pictureIcon from '#msq/web-components/icons/pictureIcon.js'
 
 const layout = /*css*/`
   div[data-inner-wrapper] {
@@ -41,12 +43,20 @@ const layout = /*css*/`
  *
  * previewIcon means something different here than in msq-svg-midi, where it
  * opens the SVG in a new tab.
+ *
+ * With data-omr-models, the name a msq-omr-models-loader registered its models
+ * under, the toolbar has one more button, pictureIcon: it reads a photo or a
+ * PDF of printed music into MSQ, which replaces the text, and shows its score.
+ * While it reads, a card in the middle says how far along it is, and can stop
+ * it; after, a bar at the top says what came of it.
  */
 class MuSemantiQEditor extends MSQTemplateElement {
   // Which view the settings were opened from, so closing them goes back to it.
   #wasShowing = 'score'
   // The room the score takes, measured while it is showing.
   #viewSize = null
+  // The reading of a picture under way, if there is one.
+  #readingJobId = null
 
   async render() {
     this.fontSourcesReference = this.requiredFontSourcesReference()
@@ -74,8 +84,21 @@ class MuSemantiQEditor extends MSQTemplateElement {
             <button type="button" data-read-msq aria-label="Edit the MuSemantiQ source">${readIcon}</button>
             <button type="button" data-view-preview hidden aria-label="Render the score">${previewIcon}</button>
             <button type="button" data-copy-msq aria-label="Copy the MuSemantiQ source">${copyIcon}</button>
+            ${this.hasAttribute('data-omr-models') ? /*html*/`
+              <button type="button" data-read-picture aria-label="Read music from a photo or a PDF">${pictureIcon}</button>
+            ` : ''}
             <button type="button" data-settings aria-label="Settings">${settingsIcon}</button>
           </div>
+          ${this.hasAttribute('data-omr-models') ? /*html*/`
+            <input type="file" accept="image/*,application/pdf" data-picture-file hidden>
+            <div data-omr-status role="status" hidden>
+              <div data-omr-card>
+                <span data-omr-message></span>
+                <progress max="1"></progress>
+                <button type="button" data-omr-stop>Cancel</button>
+              </div>
+            </div>
+          ` : ''}
           <div data-svg-container data-scroll tabindex="0" role="group" aria-label="Score"></div>
           <div data-text-container hidden></div>
           <div data-settings-container hidden role="group" aria-label="Settings">
@@ -134,6 +157,7 @@ class MuSemantiQEditor extends MSQTemplateElement {
         onCopyInnerHTML: doneIcon
       })
     })
+    this.#wireReadingPictures()
     this.readButton.addEventListener('click', () => this.#showTextView())
     this.previewButton.addEventListener('click', () => this.#showPreviewView())
     this.settingsButton.addEventListener('click', () => this.#toggleSettingsView())
@@ -534,6 +558,86 @@ class MuSemantiQEditor extends MSQTemplateElement {
 
     if (focusWasInside) {
       this.readButton.focus()
+    }
+  }
+
+  #wireReadingPictures() {
+    const button = this.host.shadowRoot.querySelector('button[data-read-picture]')
+    if (!button) {
+      return
+    }
+    const input = this.host.shadowRoot.querySelector('input[data-picture-file]')
+    const status = this.host.shadowRoot.querySelector('div[data-omr-status]')
+    const stop = status.querySelector('button[data-omr-stop]')
+    button.addEventListener('click', () => input.click())
+    input.addEventListener('change', () => {
+      const file = input.files[0]
+      // the same file can be chosen again, after it was corrected
+      input.value = ''
+      if (file) {
+        this.#readPicture(file, { button, status, stop })
+      }
+    })
+    stop.addEventListener('click', () => {
+      if (this.#readingJobId) {
+        cancelReadingMusic(this, this.#readingJobId)
+      } else {
+        status.hidden = true
+      }
+    })
+  }
+
+  /*
+    The text it reads replaces the editor's, the way typing would: through an
+    input event, so the highlights, the line numbers and the hint that the score
+    is out of date follow. Then the score of it is shown.
+  */
+  async #readPicture(file, { button, status, stop }) {
+    if (this.#readingJobId) {
+      return
+    }
+    const startedAt = performance.now()
+    const progress = status.querySelector('progress')
+    const message = status.querySelector('span[data-omr-message]')
+    const jobId = crypto.randomUUID()
+    this.#readingJobId = jobId
+    button.disabled = true
+    progress.hidden = false
+    progress.removeAttribute('value')
+    stop.textContent = 'Cancel'
+    status.setAttribute('data-state', 'reading')
+    status.hidden = false
+    try {
+      const reply = await readMusicFromPicture({
+        element: this,
+        omrModelsReference: this.getAttribute('data-omr-models'),
+        picture: file,
+        name: file.name,
+        jobId,
+        onStatus: (text) => {
+          message.textContent = text
+        },
+        onProgress: (ratio) => {
+          progress.value = ratio
+        }
+      })
+      if (reply.status === 'cancelled') {
+        message.textContent = 'Cancelled.'
+        return
+      }
+      message.textContent = readingSummary(reply, (performance.now() - startedAt) / 1000)
+      this.editor.textarea.value = reply.msqText
+      this.editor.textarea.dispatchEvent(new Event('input'))
+      this.editor.textarea.isRenderedWithLatestInputText = false
+      await this.#showPreviewView()
+    } catch (error) {
+      message.textContent = `It could not be read: ${error.message}`
+    } finally {
+      this.#readingJobId = null
+      button.disabled = false
+      progress.hidden = true
+      stop.textContent = 'Close'
+      status.setAttribute('data-state', 'done')
     }
   }
 }

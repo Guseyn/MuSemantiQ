@@ -1,0 +1,33 @@
+comment: "
+A brace joins the two hands of a keyboard part; a bracket joins a family
+of instruments.
+"
+measure
+brace from stave 1 to stave 2
+bracket from stave 3 to stave 4
+stave
+treble clef
+stave
+bass clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+stave
+voice
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 e3, with stem up
+1/4 f3, with stem up

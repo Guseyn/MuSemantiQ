@@ -1,0 +1,16 @@
+comment: "
+Where a group of sixteenths is beamed in pairs, the join between the pairs
+carries only the primary line.
+"
+measure
+stave
+treble clef
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with only primary line, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up

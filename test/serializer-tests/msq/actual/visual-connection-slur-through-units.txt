@@ -1,0 +1,22 @@
+comment: "
+A slur can be told which units to pass over on its way, above or below
+each of them, which is how a long phrase mark is shaped.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 e, not beamed with next, with stem up
+
+slur in measure 1
+starts below unit 1
+goes through above unit 4
+goes through below unit 6
+finishes at unit 8

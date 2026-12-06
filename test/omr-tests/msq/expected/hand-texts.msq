@@ -1,0 +1,98 @@
+comment: "
+omr: check these places
+line 1: the right subtitle “A. ”Anon” Composer” was read with some doubt (0.71)
+line 1, measure 1, stave 1, voice 1, unit 3: the syllable “a” was read with some doubt (0.70)
+line 1, measure 1, stave 1, voice 1, unit 4: the syllable of verse 2 “Deo” was read with some doubt (0.75)
+line 1, measure 2, stave 1, voice 1, unit 2: the text “cresc.” was read with some doubt (0.75)
+line 2, measure 3: a rest of 3 measures: the number was read with some doubt (0.66)
+"
+background color is white
+title is "Sonatina"
+subtitle is "in C"
+right subtitle is "A. ”Anon” Composer"
+
+measure
+with repeat sign at the start
+time signature is 4:4
+key signature is e flat major for each line
+instrument title is "Flute" for stave 1
+tempo is "Allegro"
+stave
+treble clef
+voice
+1/4 c5, with lyrics "Glo" followed by dash, with lyrics "Sing", with stem up
+1/4 d5, with lyrics "ri" followed by dash, with stem up
+1/4 e5, with lyrics "a", with stem up
+1/4 f5, with lyrics "", with lyrics "Deo", with stem up
+
+measure
+with repeat sign at the end
+stave
+voice
+1/4 c5, with text "dolce" down, with stem up
+1/4 d5, with text "cresc." up, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+
+measure
+ends with double barline
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+
+new line
+
+measure
+time signature is 3:4
+instrument title is "Fl." for stave 1
+sign at the start of the measure
+stave
+treble clef
+voice
+1/4 g4, with stem up
+1/4 a4, with stem up
+1/4 b4, with stem up
+
+measure
+with measure rest
+key signature is e flat major to c major
+stave
+voice
+
+measure
+with measure rest
+with multi measure rest 3 times
+stave
+voice
+
+new line
+
+measure
+key signature is a major for each line
+stave
+treble clef
+voice
+1/4 g4, with stem up
+1/4 a4, with stem up
+1/4 b4, with stem up
+
+measure
+with simile of previous measure 1 times
+stave
+voice
+
+measure
+ends with double bold barline
+coda at the end of the measure
+stave
+voice
+1/4 g4, with stem up
+1/4 a4, with stem up
+1/4 b4, with stem up
+
+volta in line 1 with text "1." from measure 2 to measure 2
+
+volta in line 1 with text "2." from measure 3 to measure 3

@@ -1,0 +1,288 @@
+<title>MuSemantiQ — src/omr</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* The same palette and frame as the other dev docs; this one is a reference, read top to bottom */
+:root {
+  --bg: #f4f6f6;
+  --panel: #ffffff;
+  --code-bg: #f8faf9;
+  --fg: #142024;
+  --muted: #5a6a6e;
+  --line: #d3dcdd;
+  --accent: #0d6b6b;
+  --accent-soft: #dcefed;
+  --hot: #e0a100;
+  --err: #c43c3c;
+  --ok: #2c8a4a;
+  --m-a: #8a5cf6;
+  --m-b: #0f9d9a;
+  --m-c: #d9861c;
+  --m-d: #2f7fd8;
+  --font-body: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1416; --panel: #152023; --code-bg: #10181b; --fg: #e3ecec; --muted: #93a6a8; --line: #2a3a3e;
+    --accent: #5cc7bd; --accent-soft: #163536; --hot: #f2c14e; --err: #ff7b7b; --ok: #6fd28f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1416; --panel: #152023; --code-bg: #10181b; --fg: #e3ecec; --muted: #93a6a8; --line: #2a3a3e;
+  --accent: #5cc7bd; --accent-soft: #163536; --hot: #f2c14e; --err: #ff7b7b; --ok: #6fd28f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 22px 48px; display: grid; gap: 14px;
+}
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+header.top h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; font-weight: 700; }
+header.top a, nav.toc a { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.intro { margin: 0; color: var(--muted); max-width: 88ch; }
+code { font-family: var(--font-mono); font-size: 13px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.card > .hd { display: flex; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); font: 500 12px var(--font-mono); color: var(--muted); }
+.card > .hd b { color: var(--accent); font-weight: 500; }
+.card > .bd { padding: 6px 18px 14px; }
+.card h2 { margin: 12px 0 6px; font-size: 19px; }
+.card h3 { margin: 14px 0 4px; font-size: 15px; }
+.card p, .card li { max-width: 92ch; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font: 12.5px/1.5 var(--font-mono); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0 10px; }
+th, td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+th { font: 600 12px var(--font-mono); color: var(--muted); }
+td code { font-size: 12.5px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.good { color: var(--ok); font-weight: 600; }
+.bad { color: var(--err); font-weight: 600; }
+
+/* The pipeline, as a row of steps */
+.pipeline { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 10px 0 4px; }
+.step { flex: 1 1 120px; border: 1px solid var(--line); border-top: 3px solid var(--c, var(--accent)); border-radius: 6px; padding: 7px 9px; background: var(--code-bg); }
+.step b { display: block; font: 600 12.5px var(--font-mono); }
+.step span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.arrow { align-self: center; color: var(--muted); font-family: var(--font-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">MuSemantiQ · dev docs · src/omr</div>
+      <h1>src/omr: the picture becomes a page</h1>
+    </div>
+    <span><a href="midi.html">src/midi</a> · <a href="language.html">src/language</a> · <a href="https://github.com/Guseyn/MuSemantiQ">github.com/Guseyn/MuSemantiQ</a></span>
+  </header>
+  <p class="intro">Sheet music recognition: a picture or a PDF of printed music becomes MSQ. Two halves meet at one JSON contract, the <em>reading</em>. Recognition (ported from <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a>'s JavaScript port of <a href="https://github.com/kobimusic/copisteria">copisteria</a> by <a href="https://kobi.music">KobiMusic</a>) makes it from the picture; the mapper makes a page schema of it, which the serializer writes as MSQ. The plan, the milestones and every number measured on the way are in <code>omr-plan.md</code>.</p>
+  <nav class="toc">
+    <a href="#tree">the tree</a><a href="#reading">the reading</a><a href="#mapper">the mapper</a><a href="#repairs">repairs and confidence</a>
+    <a href="#runtimes">the two runtimes</a><a href="#models">models and serving</a><a href="#tests">tests and scripts</a><a href="#numbers">numbers</a>
+  </nav>
+
+  <section class="card" id="tree">
+    <div class="hd"><span>1</span><b>the tree, in the order a page goes through it</b></div>
+    <div class="bd">
+      <div class="pipeline">
+        <div class="step" style="--c: var(--m-a)"><b>input/</b><span>PNG, JPEG (EXIF turned), PDF pages → grayscale</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-a)"><b>vision/</b><span>straightened, evenly lit (opt-in, for photos)</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-b)"><b>detector/</b><span>symbols, twice: at 2048 px, then at the size the staff space asks for</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-b)"><b>frontEnd/</b><span>staves, systems, bars</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-b)"><b>evidence/</b><span>every symbol read again in context; missed bar lines added</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-b)"><b>reader/</b><span>meter, rhythm, accidentals, voices, spans</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-c)"><b>reading/</b><span>the contract, as plain JSON</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-d)"><b>pageSchema/</b><span>the page schema, repaired, with comments</span></div>
+        <div class="arrow">→</div>
+        <div class="step" style="--c: var(--m-d)"><b>serializer</b><span>MSQ text (src/language)</span></div>
+      </div>
+      <div class="legend"><span><i style="background: var(--m-a)"></i>ours</span><span><i style="background: var(--m-b)"></i>ported from MusicOCR</span><span><i style="background: var(--m-c)"></i>the contract</span><span><i style="background: var(--m-d)"></i>the mapper and MSQ</span></div>
+      <table>
+        <tr><th>path</th><th>what it holds</th></tr>
+        <tr><td><code>api.js</code></td><td><code>setupOmrModels</code>, <code>translateImageToMsq</code>, <code>translateImagesToMsqPages</code>, <code>decodeImageToGrayscale</code>, <code>translateReadingToMsq</code>. <code>src/api.js</code> re-exports the first three, loading this tree on the first call.</td></tr>
+        <tr><td><code>readPageFromImage.js</code></td><td>a grayscale image → <code>{ decoded, reading }</code>: every network and decoding step in turn, with a <code>checkpoint</code> between them where a job can be cancelled</td></tr>
+        <tr><td><code>input/</code>, <code>vision/</code></td><td>pictures as grayscale (<code>lib/</code> has the vendored jpeg-js); orientation and illumination</td></tr>
+        <tr><td><code>detector/</code>, <code>frontEnd/</code>, <code>evidence/</code>, <code>reader/</code>, <code>common/</code>, <code>vocabulary/</code></td><td>made by <code>tools/omr/port-musicocr.mjs</code>: one function a file, restyled, with a README per module. <code>reader/decodePageTree.js</code> is adapted by hand: MusicOCR's writer, stopped where MusicXML would start. Changes of our own, each a no-op on a page without what it is for, so the Rondo pages still read byte for byte as MusicOCR reads them (and marked in their headers, to keep when porting again): <code>frontEnd/segment.js</code> takes a line through a whole system for a stem, not a bar line, when it runs past the system's outer lines (<code>runsPastSystem</code>); <code>reader/findNotesUnderFarBeams</code> gives a note whose stem reaches a beam over the other stave the value of the beams by its stem, before the rhythm is decoded; <code>reader/attach.js</code> puts such a note under that beam, and records the group (<code>rd.crossStaffBeamGroups</code>), which becomes the reading's <code>crossStaveBeams</code>; <code>reader/findClefOctaves</code> finds the 8 or 15 of a treble clef by how far the clef reaches past the stave (staff spaces of 10 pixels or more); <code>reader/findGraceHeads</code> makes the heads clearly smaller than the others on their stave grace notes; <code>reader/voices.js</code> joins a grace chord's heads to it; and <code>reader/events.js</code> keeps a key signature inside a measure in force for the notes after it, carried on by <code>decodePageTree.js</code>, and gives it as a <code>key</code> direction. One is not a no-op on the Rondo, and so is skipped with <code>asUpstream</code>, which the tests that compare with MusicOCR set: <code>detector/fingeringRows</code> takes a row of digits as fingerings, each over a note of its own: two over neighbouring notes, or three or more with at most one note between each and the next (over the notes of a sequence one by one, or every other one), besides those MusicOCR's <code>fingeringDigits</code> takes; a tuplet's number stands once over its group, so two are two notes or more apart.</td></tr>
+        <tr><td><code>reading/</code></td><td><code>createReading</code>; <code>readingShape.md</code> (the contract) and <code>classCoverage.md</code> (each detector class against what MSQ can write)</td></tr>
+        <tr><td><code>pageSchema/</code></td><td><code>buildPageSchemaFromReading</code> and the rules it is made of</td></tr>
+        <tr><td><code>text/</code></td><td>the printed words: <code>prepareImageForText</code> erases the staves and the symbols the detector found and enlarges the page to a staff space of about 30 px; <code>openTextReader</code> runs Tesseract's WebAssembly build through its C++ API (<code>TessBaseAPI</code>), not the tesseract.js wrapper, the same in Node.js and the browser; <code>placeTextOfPage</code> places each line by where it is against the staves and events (headings above the music, instrument titles left of a system, tempo marks above it, lyrics in rows under a stave, text labels by the notes, numbers alone before a measure's first note as measure numbers, a "Ped." as a pedal; other numbers, lone letters and doubtful words left out); <code>readFingerings</code> reads the digits <code>fingeringDigits</code> took out of the detections one by one, on pages with a staff space of 8 px or more, as text labels marked <code>fingering</code>; <code>cropForDigits</code> cuts the piece of page a number is read on, for them and for <code>readMultiRestCounts</code></td></tr>
+        <tr><td><code>purejs/</code></td><td>the networks in plain JavaScript (see <a href="#runtimes">the two runtimes</a>)</td></tr>
+        <tr><td><code>node/</code></td><td>Node only: the models opened from disk; <code>translateFilesToMsqPageFiles</code>, picture files → one <code>.msq</code> per page</td></tr>
+        <tr><td><code>model/</code></td><td>not tracked: the models, ONNX Runtime Web, pdf.js and Tesseract (with its English model), from <code>npm run omr:fetch-models</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="reading">
+    <div class="hd"><span>2</span><b>the reading: src/omr/reading/readingShape.md</b></div>
+    <div class="bd">
+      <p>Plain JSON, versioned (<code>readingVersion: 1</code>). It is taken from MusicOCR's decoded tree at the point its writer would start MusicXML, so everything the reader decided is in it and nothing MusicXML-specific is. Every decision carries the evidence model's confidence, from 0 to 1.</p>
+<pre>{
+  readingVersion: 1,
+  source: { image, width, height, staffSpace },
+  models: { repository, revision, detector },
+  parts: [ { staveCount } ],                     // instruments, top to bottom
+  groups: [ { firstPart, lastPart, symbol } ],   // braces and brackets
+  systems: [ { firstMeasure, measureCount } ],   // kept as MSQ page lines
+  measures: [ { system, length: '3/2', staves: [ {
+    part, staveInPart, clef: 'F4', clefAtEnd, key: 1, time: '3/8', timeShown,
+    barLines, endings, measureRest, multiRest, repeatsPrevious, directions,
+    voices: [ { voice: 1, events: [ {
+      id, kind: 'note' | 'rest' | 'measureRest' | 'gap', type: 'eighth', dots,
+      duration: '1/2', onset: '1/2', tuplet, grace, stem, beams, marks, arpeggiate, copied, x, symbol,
+      notes: [ { id, step: 'F', octave: 3, alter: 1, accidental, unpitched, confidence: { presence, pitch } } ],
+      confidence: { presence, symbol, duration, voice, onset }
+    } ] } ]
+  } ] } ],
+  spans: [ { kind, from, to, … } ],              // slurs, ties, hairpins, octave signs, pedals, …
+  layout: { staffSpace, staves: [ { system, x0, x1, y0, y1 } ] },  // only when read from a picture, in its pixels
+  crossStaveChords: [ { upper, lower } ],        // event ids of the two halves of a chord across staves, found on the picture
+  splitChords: [ [ first, second ] ],            // event ids of a chord with a second read as two notes, found on the picture
+  crossStaveBeams: [ [ id, … ] ],                // event ids of a beamed group across two staves, left to right
+  texts: {                                       // only when Tesseract ran; still version 1
+    title, subtitle, leftSubtitle, rightSubtitle,         // { text, confidence, size } or null; lines joined by \n, size in staff spaces
+    instruments: [ { measure, firstStave, lastStave, text, confidence } ],
+    tempos: [ { measure, text, metronome?: { note, dotted, perMinute }, confidence } ],
+    lyrics: [ { event, text, dashAfter, verse, confidence } ],   // verse from 1
+    labels: [ { event, text, placement, confidence, fingering? } ],
+    pedals: [ { from, to, confidence } ],                  // a "Ped." read as a word, also put in spans
+    measureNumbers: { application, direction, first, confidence }   // or null; first: the page's first measure number
+  }
+}</pre>
+      <p><code>length</code>, <code>duration</code> and <code>onset</code> are in quarter notes, written <code>'n/d'</code>. <code>step</code> and <code>octave</code> are as written on the staff; <code>alter</code> is the pitch as sounding, after the key and earlier accidentals; <code>accidental</code> is the sign printed. The mapper writes a key only where one is printed, because MSQ applies the key signature and the measure's accidentals itself. A stave missing from a system is <code>null</code>.</p>
+    </div>
+  </section>
+
+  <section class="card" id="mapper">
+    <div class="hd"><span>3</span><b>the mapper: src/omr/pageSchema/buildPageSchemaFromReading.js</b></div>
+    <div class="bd">
+      <table>
+        <tr><th>page schema</th><th>how it is filled</th><th>file</th></tr>
+        <tr><td>notes, rests, chords</td><td>a unit per event; <code>noteName</code> and <code>octaveNumber</code> from <code>step</code> and <code>octave</code>; a key only where an accidental is printed</td><td><code>createUnit</code>, <code>createRestUnit</code></td></tr>
+        <tr><td>durations</td><td>the written value and dots; tuplets as <code>tupletMarks</code> over their units</td><td><code>unitDurationOfType</code>, <code>tupletValue</code></td></tr>
+        <tr><td>voices</td><td>in onset order; a gap the voice skips becomes rests, split into values MSQ has, or under a tuplet when only that makes the time (a third of a quarter); every voice is filled with rests to the length of the measure; with several voices, the first voice's rests are high (<code>positionNumber</code> 0.5) and the others' low (3.5)</td><td><code>calculateVoiceParams</code>, <code>splitIntoRestValues</code>, <code>splitIntoTupletRests</code></td></tr>
+        <tr><td>stems</td><td>the stem the reader saw; otherwise, with several voices on the stave, the first up and the others down; with one, the note farthest from the middle line decides (down above it or on it); a beamed group gets one direction, the one seen on most of its notes, or the one all its notes give together</td><td><code>calculateStemDirection</code>, <code>stemDirectionOfNotes</code>, <code>calculateGroupStemDirection</code></td></tr>
+        <tr><td>beams</td><td>from the first-level beam read on each note, made to agree: two neighbours are beamed when either says so (the first <code>begin</code>/<code>continue</code>, or the second <code>continue</code>/<code>end</code>), never with a grace or a quarter or longer, never past the voice's last unit; a short rest is under the beam when the notes on both sides say so. Every beamable unit gets <code>beamedWithNext</code> true or false, as MSQ's beaming is sticky</td><td><code>repairBeamGroups</code></td></tr>
+        <tr><td>articulation sides</td><td>with several voices, the first voice's above and the others' below; with one, staccato, spiccato, accent and tenuto by the head, away from the stem; only <code>down</code> is written, above being MSQ's default</td><td><code>articulationDirection</code></td></tr>
+        <tr><td>chords across staves</td><td>the two halves the reader read, one on each stave, joined into one chord: written on the stave where it is all its voice has in the measure (the upper one otherwise), the other half's notes with <code>stave: 'next'</code> or <code>'prev'</code>, and that half a gap, so the rest of its stave keeps its time; a span on it moves to the chord</td><td><code>findCrossStaveChords</code>, <code>joinCrossStaveChords</code></td></tr>
+        <tr><td>chords with a second</td><td>the two notes the reader read where a chord has a head on each side of its stem, joined: the second's notes into the first, the second and the gaps before it dropped</td><td><code>findSplitChords</code>, <code>joinSplitChords</code></td></tr>
+        <tr><td>beamed groups across staves</td><td>each note of the group starts where the one before it ends, on whichever stave: the gap before it in its voice is changed, or one added; then the group goes into the voice of its first note, the other stave's notes <code>on next stave</code> or <code>on previous stave</code>, gaps left in their place, its beams one run</td><td><code>alignCrossStaveBeams</code>, <code>mergeCrossStaveBeams</code></td></tr>
+        <tr><td>centred notes</td><td>a note read inside a voice that lasts as long as the rest of it and takes no room of its own: a voice of its own, <code>is centralized</code>; the measure as long as it, and the meter with it when none is printed</td><td><code>separateCentredNotes</code>, <code>meterOfLength</code></td></tr>
+        <tr><td>fingered tuplets</td><td>a tuplet group the reader made where more than half of the notes have a fingering on them: plain notes, each its written value again, and the voice's later onsets moved</td><td><code>dropFingeredTuplets</code></td></tr>
+        <tr><td>grace notes</td><td>time a voice skips right after a grace note taken out; the measure shortened to its music when no meter is printed</td><td><code>dropGraceGaps</code></td></tr>
+        <tr><td>key inside a measure</td><td>a <code>key</code> direction, written <code>with key signature … before</code> its unit, and the key the next measure starts in</td><td><code>applyDirections</code></td></tr>
+        <tr><td>lines</td><td>one MSQ page line per system, so the text lines up with the paper</td><td><code>buildPageSchemaFromReading</code></td></tr>
+        <tr><td>instruments</td><td>staves grouped by braces and brackets into instrument lines</td><td><code>calculateInstrumentLines</code></td></tr>
+        <tr><td>clef, key, time</td><td>per measure and stave; clefs MSQ has no name for are written as the nearest one with a comment</td><td><code>clefNames</code>, <code>keySignatureNameOfFifths</code></td></tr>
+        <tr><td>spans and directions</td><td>slurs, ties, hairpins, octave signs, pedals, voltas, dynamics, articulations</td><td><code>applySpans</code>, <code>applyDirections</code>, <code>applyVoltas</code></td></tr>
+        <tr><td>words</td><td>from the reading's optional <code>texts</code>: title and subtitles, <code>instrumentTitlesParams</code>, <code>tempoMark</code> (with a metronome mark, its note as MSQ names it: "Allegro (quarter = 132)"), <code>relatedLyrics</code> (one per verse; an empty syllable keeps a verse's place where it has none), and <code>noteLetter</code> text labels (fingerings among them); measure numbers as the page's <code>showMeasureNumbers</code> and <code>directionOfMeasureNumbers</code>, listed with the places to check when the page doesn't start at measure 1; a double quote becomes ” so it can't close the MSQ text, and a word read with less than 0.8 is listed with the places to check</td><td><code>applyTexts</code></td></tr>
+      </table>
+      <p>The page schema then goes to <code>serialize</code> (see <a href="language.html">src/language</a>), with the comment of places to check first, and the sizes of the page as custom styles: <code>calculatePageStyles</code> measures, on the reading's <code>layout</code> (stave boxes and staff space, in pixels of the picture) and the <code>size</code> of its headings, the page line width (the widest stave, in staff spaces × 8.5), the median gaps between staves of a system and between systems, and the title and subtitle font sizes, all in staff spaces as MSQ's styles are; a value out of a page's range is left to MSQ's default. <code>translateReadingToMsq</code> does all of it, and checks the schema with <code>validatePageSchema</code>; <code>pageStyles: false</code> leaves the sizes out. With <code>fontSources</code>, <code>fitPageLineWidth</code> draws the page once (the drawer reports its <code>widestPageLine</code>) and widens the page line width to the widest line when MSQ's spacing needs more room than the picture's line had, so no line is drawn past it with the red dashed line. Recognition in a worker of its own has no fonts: <code>fitPageLineWidthsOfText</code> fits the text afterwards in the worker that draws (the <code>omr.fit</code> event), parsing it and serializing it again only when a width changed.</p>
+    </div>
+  </section>
+
+  <section class="card" id="repairs">
+    <div class="hd"><span>4</span><b>repairs and confidence</b></div>
+    <div class="bd">
+      <p>The mapper never throws on a reading. Whatever MSQ can't write is repaired where it is, recorded in <code>diagnostics.repairs</code> as <code>{ line, measure, stave, voice, unit, kind, text }</code>, and listed in the comment at the top of the MSQ.</p>
+      <table>
+        <tr><th>kind</th><th>what was wrong, and what is written</th></tr>
+        <tr><td><code>padded</code>, <code>short</code></td><td>a voice shorter than its measure: filled with rests where MSQ has the values, otherwise left short and said so</td></tr>
+        <tr><td><code>overfull</code></td><td>a voice longer than its measure; written as it is (MSQ doesn't check measure lengths)</td></tr>
+        <tr><td><code>gap</code></td><td>a skip filled with rests under a tuplet; or one that no rests can fill, left out</td></tr>
+        <tr><td><code>shortestValue</code>, <code>unreadDuration</code></td><td>a 512th (written as a 256th); a value the reader didn't decode (the written one is kept)</td></tr>
+        <tr><td><code>octaveRange</code></td><td>a note below octave 1 or above 9 (a page read with the wrong clef); moved to the nearest octave MSQ has</td></tr>
+        <tr><td><code>clef</code></td><td>a clef MSQ has no name for, written as the nearest; the notes keep their pitch</td></tr>
+        <tr><td><code>missingStave</code></td><td>a stave of the part not read in a system; filled with rests</td></tr>
+        <tr><td><code>spanEnd</code>, <code>hairpin</code>, <code>octave</code>, <code>pedal</code></td><td>a span without both ends, a hairpin or pedal mark that can't be placed, an octave sign over another; left out</td></tr>
+        <tr><td><code>groupLine</code>, <code>multiRestCount</code>, <code>breathAtEnd</code></td><td>a line joining staves (MSQ joins them with braces and brackets); a rest of several measures whose count wasn't read (no OCR, or nothing readable above it), written as one; a breath mark after the last unit; left out or simplified</td></tr>
+      </table>
+      <p>Below <code>confidenceCommentThreshold</code> (0.6 by default; 0 leaves these out, not the repairs), every unit the evidence model was unsure of is listed too, with what it was least sure of (that it is there, the symbol, the duration, the pitch, the voice, where it starts) and how sure. <code>collectLowConfidenceComments</code> writes both kinds, in the comment that opens the MSQ:</p>
+<pre>comment: "
+omr: check these places
+line 2, measure 3, stave 1, voice 1, unit 5: the duration (0.39)
+line 2, measure 3, stave 1, voice 1, unit 7: rests of 1/16 of a quarter were added to fill the measure
+line 3, measure 1, stave 1, voice 1: the voice is shorter than the measure by 1/12 of a quarter
+…</pre>
+    </div>
+  </section>
+
+  <section class="card" id="runtimes">
+    <div class="hd"><span>5</span><b>the two runtimes</b></div>
+    <div class="bd">
+      <p>Three ONNX networks run per page: the detector's trunk (twice), its verifier (twice) and the evidence model (once per system). <code>detector/createModels</code> wraps them as three async functions, and all it needs of a runtime is <code>Tensor</code> and <code>InferenceSession.create(bytes)</code>. Two runtimes give it that:</p>
+      <table>
+        <tr><th></th><th>onnxruntime (default)</th><th>pure JS (<code>runtime: 'purejs'</code>)</th></tr>
+        <tr><td>what</td><td>ONNX Runtime Web 1.31.1, its WebAssembly build, in Node and the browser alike</td><td><code>src/omr/purejs</code>: a protobuf and ONNX reader, a graph runner, the 44 ops the networks use</td></tr>
+        <tr><td>needs</td><td><code>model/onnxruntime-web/</code>, served as JavaScript and <code>application/wasm</code></td><td>nothing but the <code>.onnx</code> files</td></tr>
+        <tr><td>a page</td><td class="good">7.8 s (one thread)</td><td class="bad">160 s</td></tr>
+        <tr><td>agreement</td><td colspan="2">9e-6 of each output's largest magnitude; the same notes on the page compared (<code>npm run omr:compare-inference</code>). Not byte for byte: a symbol the detector is equally sure of either way can flip, as it does between onnxruntime-node and -web.</td></tr>
+      </table>
+      <p>Why pure JS is that slow: the trunk is about 128 GMAC a page. Its 3×3 convolutions, blocked four output channels at a time, run at about 1 GMAC/s in scalar JavaScript; ONNX Runtime's SIMD kernels run at about 20. So onnxruntime stays the default, and pure JS is the fallback where WebAssembly isn't allowed.</p>
+      <p>The pure-JS runtime blocks its thread for a whole network run (up to a minute for the trunk), so a cancel waits until it ends. Run it in a worker.</p>
+    </div>
+  </section>
+
+  <section class="card" id="models">
+    <div class="hd"><span>6</span><b>models and serving</b></div>
+    <div class="bd">
+      <ul>
+        <li><code>src/omr/omrModelSources.js</code> pins every file by its Hugging Face revision (or npm version), SHA-256 and size. <code>scripts/omr-fetch-models.js</code> downloads them into <code>src/omr/model/</code> (gitignored), resumes cut downloads, and refuses a file that doesn't match. <code>manifest.json</code> records what came from where, and <code>diagnostics.models</code> reports it back with every page.</li>
+        <li>The detector comes in two sizes, <b>2m</b> (default) and <b>28m</b> (~123 MB): <code>npm run omr:fetch-models -- --detector 28m|both</code>, then <code>setupOmrModels({ size: '28m' })</code>.</li>
+        <li><code>scripts/setup-symlinks.js</code> links <code>src/omr/model</code> into each app as <code>static/omr-model</code>, and each app's routes serve it. The copy scripts (<code>copy-msq-into-apps.js</code>, <code>create-msq-worker.js</code>) skip the folder: it isn't modules.</li>
+        <li>onnxruntime's <code>.mjs</code> files are saved under <code>.js</code> names, because not every server knows <code>.mjs</code>; <code>detector/onnxRuntimeFiles</code> gives the runtime their URLs.</li>
+        <li>Licenses: <a href="https://github.com/kobimusic/copisteria">copisteria</a> and its weights (<a href="https://huggingface.co/kobimusic/copista-2m">copista-2m</a>, <a href="https://huggingface.co/kobimusic/copista-28m">copista-28m</a>) Apache-2.0 (KobiMusic), <a href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a> MIT, ONNX Runtime MIT, pdf.js Apache-2.0, jpeg-js BSD-3, <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>, <a href="https://github.com/naptha/tesseract.js-core">tesseract.js-core</a> and <a href="https://github.com/tesseract-ocr/tessdata_best">tessdata_best</a> Apache-2.0. <code>src/omr/NOTICE</code> says what came from where.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="tests">
+    <div class="hd"><span>7</span><b>tests and scripts</b></div>
+    <div class="bd">
+      <table>
+        <tr><th>command</th><th>what it does</th></tr>
+        <tr><td><code>npm run test:omr:all</code></td><td>the OMR suite (part of <code>test:all</code>): readings and MSQ from MusicOCR's dumps, pictures, small cases, the front end and decoder against MusicOCR byte for byte, and (with the models) the detector, image to MSQ, files, and (with Tesseract) the words read</td></tr>
+        <tr><td><code>npm run omr:benchmark</code></td><td>how well it reads: note and pitch error rates on three sets, written to <code>test/omr-tests/benchmark/results.json</code>; <code>--photo</code>, <code>--set</code>, <code>--only</code>, <code>--size</code></td></tr>
+        <tr><td><code>npm run omr:compare-inference</code></td><td>pure JS against onnxruntime on one page; <code>--whole</code> also reads the page in pure JS</td></tr>
+        <tr><td><code>node tools/omr/list-onnx-ops.mjs</code></td><td>the op set of each network</td></tr>
+        <tr><td><code>node tools/omr/render-benchmark-pages.mjs</code></td><td>draws the generated benchmark pages in headless Chrome</td></tr>
+        <tr><td><code>tools/omr/dump-musicocr-*.mjs</code></td><td>remake the upstream references, inside a checkout of MusicOCR at the pinned commit (only when a pin changes)</td></tr>
+      </table>
+      <h3>Adding a fixture</h3>
+      <ul>
+        <li>A <b>reading</b> the mapper must handle: write it by hand as <code>test/omr-tests/readings/expected/hand-&lt;name&gt;.json</code>, run the suite, read <code>msq/actual/hand-&lt;name&gt;.msq</code>, and copy it to <code>msq/expected/</code> when it is right.</li>
+        <li>A <b>picture</b> the input layer must decode: <code>tools/omr/make-input-fixtures.mjs</code> and <code>input/fixtures.json</code>.</li>
+        <li>A <b>benchmark page</b>: add a visual test's name to <code>render-benchmark-pages.mjs</code>, run it, and commit the pictures with the new results.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="numbers">
+    <div class="hd"><span>8</span><b>numbers (2m detector, one thread)</b></div>
+    <div class="bd">
+      <table>
+        <tr><th>set</th><th class="num">pages</th><th class="num">note error</th><th class="num">pitch error</th><th class="num">valid</th><th class="num">s / page</th></tr>
+        <tr><td>Rondo, phone photos with pencil marks</td><td class="num">3</td><td class="num">7.6 %</td><td class="num">5.7 %</td><td class="num">3/3</td><td class="num">7.5</td></tr>
+        <tr><td>generated, drawn by MSQ</td><td class="num">24</td><td class="num">11.1 %</td><td class="num">8.8 %</td><td class="num">24/24</td><td class="num">2.2</td></tr>
+        <tr><td>generated, as scans</td><td class="num">24</td><td class="num">27.5 %</td><td class="num">22.8 %</td><td class="num">24/24</td><td class="num">2.1</td></tr>
+        <tr><td>generated, as scans, straightened (<code>--photo</code>)</td><td class="num">24</td><td class="num">12.1 %</td><td class="num">10.2 %</td><td class="num">24/24</td><td class="num">2.4</td></tr>
+      </table>
+      <p>The weak spots, from the generated pages: an 8va that isn't detected, rare C clefs, double accidentals, accidentals stacked in dense chords, 64th and 128th notes, and grace notes on a sparse page. <code>omr-plan.md</code> (M7) has each one with its page.</p>
+    </div>
+  </section>
+</div>

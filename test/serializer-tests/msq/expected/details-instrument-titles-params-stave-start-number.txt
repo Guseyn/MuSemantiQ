@@ -1,6 +1,8 @@
 measure
 instrument title is "Piano" for stave 1
 stave
+voice
 1/4 a, with stem up
 stave
+voice
 1/4 a, with stem up

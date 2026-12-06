@@ -1,0 +1,34 @@
+comment: "
+A chord takes the same modifiers a single note does.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with staccato up, with accent up, with stem up
+d is ghost, f is ghost, a is ghost
+
+1/4 chord, with mordent, with stem up
+e is ghost, g is ghost, b is ghost
+
+1/4 chord, with dynamic "mf" down, with stem up
+f is ghost, a is ghost, c5 is ghost
+
+
+measure
+stave
+voice
+1/8 chord, is grace, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, is right by 3, with stem up
+d is ghost, f is ghost, a is ghost
+
+1/4 chord, is rest
+e is ghost, g is ghost, b is ghost
+
+1/4 chord, with bass clef before, with stem up
+c3 is ghost, e3 is ghost, g3 is ghost

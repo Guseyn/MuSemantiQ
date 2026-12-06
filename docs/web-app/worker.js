@@ -63,7 +63,7 @@ server(
         cacheControl: 'no-cache',
         fileNotFound: path.join(baseFolder, 'md', 'not-written-yet.md')
       }),
-      src(/^\/(css|js|images|font|magenta-sound-font)/, {
+      src(/^\/(css|js|images|font|magenta-sound-font|omr-model)/, {
         baseFolder,
         useGzip: true,
         cacheControl: 'no-cache',

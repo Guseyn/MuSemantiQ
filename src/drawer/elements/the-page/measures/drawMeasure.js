@@ -97,6 +97,8 @@ export default function ({
     let finishRepeatDots
     let stavesPieceWidthOfLastMeasureToCompletePageLine = 0
     let pageLineInGreaterThanItShouldBe = false
+    // how wide the page line is, as drawn, on its last measure
+    let pageLineWidth
     let positionThatCanBeConsideredAsStartOfStaves
     let voicesOnMultipleStavesWithStavesPiece
     const noSpaceNeededForBarLine = !currentMeasureContainsBreakingConnectionsThatFinishAfter && (repeatDotsMarkAtTheEnd || isMeasureRest !== undefined || similePreviousMeasureCount !== undefined)
@@ -311,6 +313,7 @@ export default function ({
         })
       }
       const finalPageLineWidth = currentPageLineWidth + nextLeftOffset - leftOffset
+      pageLineWidth = finalPageLineWidth
       const epsilon = 0.001
       if (finalPageLineWidth > pageLineMaxWidth + epsilon) {
         pageLineInGreaterThanItShouldBe = true
@@ -392,6 +395,7 @@ export default function ({
         isLastMeasureOnPageLine,
         isLastMeasureInGeneral,
         pageLineInGreaterThanItShouldBe,
+        pageLineWidth,
         voicesOnMultipleStavesWithStavesPiece,
         voltaMark,
         repetitionNote,

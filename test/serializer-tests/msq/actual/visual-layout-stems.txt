@@ -1,0 +1,20 @@
+comment: "
+Stems follow the pitch by default, and can be forced either way.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 c5, with stem up
+1/4 c, with stem down
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 chord, with stem down
+c, e, g
+
+1/4 chord, with stem up
+c5, e5, g5

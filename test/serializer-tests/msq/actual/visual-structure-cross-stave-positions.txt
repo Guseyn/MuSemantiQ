@@ -1,0 +1,55 @@
+comment: "
+A note can belong to the stave above, the stave it is written on, or the
+one below, and the setting holds until it is changed.
+"
+measure
+brace from stave 1 to stave 3
+stave
+treble clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 e5, with stem up
+1/4 g5, with stem up
+1/4 e5, with stem up
+stave
+voice
+1/4 c on prev stave, with stem up
+1/4 e, with stem up
+1/4 g on next stave, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+1/4 e3, with stem up
+
+measure
+stave
+stave
+voice
+1/4 chord, with stem up
+c3 on next stave, g3 on next stave, e, g, c5 on prev stave
+
+stave
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, not beamed with next, with stem up
+stave
+stave

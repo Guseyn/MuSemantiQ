@@ -1,0 +1,53 @@
+comment: "
+An octave sign on a single unit, and as a bracket over a passage, one and
+two octaves, up and down.
+"
+measure
+stave
+treble clef
+voice
+1/4 c5, is octave up, with stem up
+1/4 d5, is two octaves up, with stem up
+1/4 c, is octave down, with stem up
+1/4 c, is two octaves down, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+
+measure
+stave
+voice
+1/4 f5, with stem up
+1/4 g5, with stem up
+1/4 a5, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+
+octave up in line 2
+starts at unit 1 in measure 1
+finishes at unit 3 in measure 2
+
+two octaves down in line 3
+starts at unit 1 in measure 1
+finishes at unit 3 in measure 2
+1 down
