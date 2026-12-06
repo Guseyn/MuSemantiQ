@@ -1,0 +1,30 @@
+comment: "
+Chords built of seconds, which have to displace their note bodies to
+either side of the stem, and chords in two voices that overlap.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c, d, e, f, g
+
+1/4 chord, with stem up
+c5, b, a, g, f
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+e, g, c5
+
+1/4 chord, with stem up
+f, a, d5
+
+voice
+1/4 chord, with stem down
+c, e
+
+1/4 chord, with stem down
+d, f

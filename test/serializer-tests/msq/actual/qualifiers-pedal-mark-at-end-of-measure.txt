@@ -1,4 +1,5 @@
 measure
 stave
+voice
 1/4 a, with pedal, before, with stem up
 1/4 a, with release, at the end of measure, with stem up

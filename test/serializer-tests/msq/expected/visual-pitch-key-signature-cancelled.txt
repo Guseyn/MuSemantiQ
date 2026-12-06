@@ -1,0 +1,36 @@
+comment: "
+Moving from one key to another cancels the signs the old key carried,
+which is written as a transition rather than as a plain key signature.
+"
+measure
+key signature is e flat major
+stave
+treble clef
+voice
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+measure
+key signature is e flat major to c major
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+key signature is a major
+stave
+voice
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+key signature is a major to c major
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up

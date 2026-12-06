@@ -1,0 +1,29 @@
+comment: "
+Marks can be placed with `above` and `below` as well as with `up` and
+`down`, and a trill or a dynamic can take a direction of its own.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with accent up, with stem down
+1/4 b, with tenuto down, with stem up
+1/2 c5, with trill up, with stem up
+1/4 d5, with trill down, with stem up
+
+measure
+stave
+voice
+1/4 e5, with dynamic "p" up, with stem up
+1/4 f5, with dynamic "f" down, with stem up
+1/4 g5, with dynamic "mf" up, with stem up
+1/4 a5, with dynamic "mp" down, with stem up
+
+measure
+stave
+voice
+1/4 chord, with accent up, with stem up
+c, e, g
+
+1/4 chord, with dynamic "ff" down, with stem up
+d, f, a

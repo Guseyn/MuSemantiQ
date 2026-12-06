@@ -1,0 +1,17 @@
+{
+  "title": null,
+  "subtitle": null,
+  "leftSubtitle": null,
+  "rightSubtitle": null,
+  "instruments": [],
+  "tempos": [],
+  "labels": [],
+  "lyrics": [],
+  "pedals": [],
+  "measureNumbers": {
+    "application": "first",
+    "direction": "up",
+    "first": 37,
+    "confidence": 0.69
+  }
+}

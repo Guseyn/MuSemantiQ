@@ -1,6 +1,8 @@
 measure
 stave
+voice
 1/8 a, with stem up
 1/8 a, with stem up
 1/8 a, with stem up
-tuplet 3 from unit 1 to unit 3
+
+tuplet 3 in measure 1 from unit 1 to unit 3

@@ -1,0 +1,11 @@
+comment: "
+A crushed grace can be written as such, or as a grace carrying a crush line.
+"
+measure
+stave
+treble clef
+voice
+1/8 g, is crushed grace, with stem up
+1/4 a, with stem up
+1/8 b, is crushed grace, with stem up
+1/4 c5, with stem up

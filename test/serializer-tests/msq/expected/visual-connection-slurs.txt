@@ -1,0 +1,55 @@
+comment: "
+A slur over a phrase, drawn above and below, and one that carries its own
+roundness. Measures are numbered within their page line, so a slur on a
+later line names that line too.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 c, not beamed with next, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+
+slur in line 1, in measure 1 from unit 1 to unit 8
+
+slur down in line 1, in measure 2 from unit 1 to unit 8
+
+slur in line 2, in measure 1 from unit 1 to unit 4 with roundness 10
+
+slur in line 2, in measure 2 from unit 1 to unit 4 with left point 1 up with right point 1 up

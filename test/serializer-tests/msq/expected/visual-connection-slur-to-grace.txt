@@ -1,0 +1,15 @@
+comment: "
+A slur onto a grace note attaches to the note body rather than the stem.
+"
+measure
+stave
+treble clef
+voice
+1/8 g5, is crushed grace, with stem up
+1/4 a5, with stem up
+1/8 f5, is grace, with stem up
+1/4 g5, with stem up
+
+slur in measure 1 from unit 1 to unit 2 with right point attached to note body
+
+slur up in measure 1 from unit 3 to unit 4 with right point attached to middle of stem

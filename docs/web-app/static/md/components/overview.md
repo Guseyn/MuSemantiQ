@@ -8,7 +8,8 @@
 2. All elements on the page use one worker. All the heavy work happens there, so the page doesn't freeze, even if it has a lot of scores.
 3. `<template is="msq-font-loader">` loads fonts once, under a name, and only then shows what is inside of it. This way, elements inside of it wait for the fonts, and you don't need to write any code for that.
 4. Each element is rendered only once, when it appears on the page. It replaces itself with `<div data-rendered-by="msq-...">` and puts the result into its shadow root, so the styles of your page don't affect it.
-5. If you make a mistake in the music, you'll see it in a panel inside of the element. If you make a mistake in the setup, for example you forget a font name, the element stays invisible, and you'll see the error in the console.
+5. Reading a picture of sheet music, with `<template is="msq-omr">` or the editor's picture button, runs in a second worker, so a page that takes seconds to read doesn't hold back the scores being drawn. `<template is="msq-omr-models-loader">` names the recognition models, and they're loaded the first time a picture is read. Both are described with [sheet music recognition](/docs/omr/components).
+6. If you make a mistake in the music, you'll see it in a panel inside of the element. If you make a mistake in the setup, for example you forget a font name, the element stays invisible, and you'll see the error in the console.
 
 Below is a diagram of how the elements, the page and the worker work together:
 
@@ -152,6 +153,9 @@ Finally, add an import map to your page, because the components import each othe
     <script type="module">
       import '#msq/web-components/msq-font-loader-template.js'
       import '#msq/web-components/msq-editor-template.js'
+      // only for reading pictures of sheet music:
+      // import '#msq/web-components/msq-omr-models-loader-template.js'
+      // import '#msq/web-components/msq-omr-template.js'
     </script>
   </head>
   <body>
@@ -440,6 +444,7 @@ c d e f
   data-editor-font-size
   data-editor-font-src
   data-navigation-highlight-color
+  data-omr-models
 >
   …MSQ…
 </template>
@@ -515,6 +520,12 @@ data-editor-font-src="/font/JetBrainsMono-Regular.ttf"
 data-navigation-highlight-color="#f5cd79"
 ```
 
+`data-omr-models` attribute: the name a `<template is="msq-omr-models-loader">` registered the recognition models under. With it, the toolbar has one more button, which reads a photo or a PDF of printed music into the editor (see [Sheet Music Recognition: Web Components](/docs/omr/components)).
+
+```html
+data-omr-models="myOmrModels"
+```
+
 </details>
 
 <details is="e-details">
@@ -524,6 +535,7 @@ data-navigation-highlight-color="#f5cd79"
 - the source view, with line numbers, colours and suggestions as you type.
 - a toolbar: download the SVG, edit or render, copy the MSQ, and the settings of this one element.
 - the links between the two views: hold **⌘** or **Ctrl** and click a word to see what it drew, or click a glyph to see the words that drew it.
+- with the `data-omr-models` attribute, a button that reads a photo or a PDF of printed music: the MSQ it reads replaces the text, the way typing would, and its score is shown. While it reads, the score is dimmed under a card that says how far along it is and lets you cancel; after, a bar across the top says how many places to check it listed at the top of the text, until you close it.
 
 For example:
 

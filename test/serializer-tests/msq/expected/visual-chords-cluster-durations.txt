@@ -1,0 +1,34 @@
+comment: "
+The same cluster at each of the long durations, where the offset a displaced
+note takes depends on how wide its head is, and once more as ghost notes.
+"
+measure
+stave
+treble clef
+voice
+1 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+2 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+4 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c is ghost, d is ghost, e is ghost
+
+1/4 chord, with stem up
+c, d, e

@@ -51,10 +51,31 @@ const calculateEndingVelocityInDiminuendoIfItIsNotSpeicified = (startVelocity) =
 
 const DEFAULT_MIN_DYNAMIC_LETTER = 'p'
 
+// A hairpin still open in a voice when another one starts there (two that
+// overlap) ends where the new one starts: its units get their velocities, from
+// its start velocity to its end velocity, as if it had finished on the unit
+// before. Without that they would keep no velocity, and their notes would not
+// sound.
+const finishOpenHairpinEarly = (currentDynamicsAuraObjectsForEachVoiceOnEachStave, lastMentionedDynamicsForEachVoiceOnEachStave, staveVoiceKey) => {
+  const openAuraObjects = currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey]
+  const { startVelocity, endVelocity, type } = openAuraObjects[0]
+  const dynamicChangeStep = Math.abs(endVelocity - startVelocity) / openAuraObjects.length
+  for (let dynamicIndex = 0; dynamicIndex < openAuraObjects.length; dynamicIndex++) {
+    openAuraObjects[dynamicIndex].velocity = type === 'crescendo'
+      ? startVelocity + (dynamicIndex + 1) * dynamicChangeStep
+      : startVelocity - (dynamicIndex + 1) * dynamicChangeStep
+  }
+  lastMentionedDynamicsForEachVoiceOnEachStave[staveVoiceKey] = openAuraObjects[openAuraObjects.length - 1].velocity
+  delete currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey]
+}
+
 export default function (articulationParams, dynamicChangeMark, dynamicsAuraForEachVoiceOnEachStaveSplittedInTimeFrames, currentDynamicsAuraObjectsForEachVoiceOnEachStave, lastMentionedDynamicsForEachVoiceOnEachStave, unitIsGrace, graceCountersForEachVoiceInEachStaveSplittedInTimeFrames, time, staveVoiceKey, isLastSingleUnitInVoiceOnPageLine) {
   if (dynamicChangeMark) {
     const thisIsStartDynamicChangeMark = !dynamicChangeMark.finish
     if (thisIsStartDynamicChangeMark) {
+      if (currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey]) {
+        finishOpenHairpinEarly(currentDynamicsAuraObjectsForEachVoiceOnEachStave, lastMentionedDynamicsForEachVoiceOnEachStave, staveVoiceKey)
+      }
       const newDynamicAuraObject = {}
       newDynamicAuraObject.startVelocity = DYNAMICS_MAPPED_WITH_MIDI_VELOCITIES[dynamicChangeMark.valueBefore] || lastMentionedDynamicsForEachVoiceOnEachStave[staveVoiceKey] || DYNAMICS_MAPPED_WITH_MIDI_VELOCITIES[DEFAULT_MIN_DYNAMIC_LETTER]
       newDynamicAuraObject.count = 1
@@ -77,7 +98,9 @@ export default function (articulationParams, dynamicChangeMark, dynamicsAuraForE
       dynamicsAuraForEachVoiceOnEachStaveSplittedInTimeFrames[time][staveVoiceKey] = dynamicsAuraForEachVoiceOnEachStaveSplittedInTimeFrames[time][staveVoiceKey] || []
       dynamicsAuraForEachVoiceOnEachStaveSplittedInTimeFrames[time][staveVoiceKey].push(newDynamicAuraObject)
       currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey] = [ newDynamicAuraObject ]
-    } else {
+    } else if (currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey]) {
+      // The end of the hairpin open in this voice. The end of one that was
+      // already finished early, by another starting inside it, is left out.
       const newDynamicAuraObject = {}
       newDynamicAuraObject.graceCount = unitIsGrace ? graceCountersForEachVoiceInEachStaveSplittedInTimeFrames[time][staveVoiceKey] : undefined
       newDynamicAuraObject.type = currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey][currentDynamicsAuraObjectsForEachVoiceOnEachStave[staveVoiceKey].length - 1].type

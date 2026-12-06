@@ -101,7 +101,7 @@ The names above are not part of the language. They come from the font config:
 
 The names are not case sensitive: `music font is Leland` works as well as `music font is leland`.
 
-How to register fonts in the browser and in Node, you can read in [Fonts and font config](/docs/components/overview#1-msq-font-loader) and [setupFonts](/docs/api/overview#1-setupfonts).
+How to register fonts in the browser and in Node, you can read in [Fonts and font config](/docs/components/overview#1-template-ismsq-font-loader) and [setupFonts](/docs/api/overview#1-setupfonts).
 
 ## 5. Why a Music Font Is Two Files
 

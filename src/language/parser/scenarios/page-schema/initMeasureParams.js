@@ -12,6 +12,7 @@ export default function (pageSchema, parserState) {
       closingBarLineName: 'barLine',
       pageLineNumber: parserState.numberOfPageLines
     })
+    parserState.settingsCopiedByNewLine = []
   }
   parserState.newlineAlreadyIntroducedNewMeasure = false
   /* const updatedLastMeasureParamsValue = lastMeasureParams(pageSchema)

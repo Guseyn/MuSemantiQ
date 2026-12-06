@@ -1,0 +1,11 @@
+measure
+stave
+voice
+1/4 c
+1/4 d
+1/4 e
+1/4 f
+
+slur in measure 1 from unit 3 to unit 4
+
+slur in measure 1 from unit 1 to unit 2

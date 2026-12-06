@@ -1,0 +1,36 @@
+comment: "
+A tie can hang off the start or the end of a line, pointing at music on
+another system, and can name the measure it reaches.
+"
+measure
+stave
+treble clef
+voice
+1/2 a, is tied after up, with stem up
+1/2 b, with stem up
+
+measure
+stave
+voice
+1/2 a, is tied before up, with stem up
+1/2 b, with stem up
+
+new line
+
+measure
+stave
+voice
+1/2 a, is tied after measure 2 up, with stem up
+1/2 b, with stem up
+voice
+1/2 c, with stem down
+1/2 d, with stem down
+
+measure
+stave
+voice
+1/2 a, is tied before measure 2 up, with stem up
+1/2 b, with stem up
+voice
+1/2 c, with stem down
+1/2 d, with stem down

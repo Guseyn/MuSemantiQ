@@ -1,0 +1,22 @@
+comment: "
+A beamed group whose stems have to reach between two staves.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 f on next stave, beamed with next, with stem up
+1/16 e on next stave, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 c on next stave, not beamed with next, with stem up
+stave

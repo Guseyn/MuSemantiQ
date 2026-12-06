@@ -320,6 +320,9 @@ export default function (pageParamsOnInput) {
         'data-font-color': fontColor
       }
     )
+    // not drawn: how wide the widest page line came out, for a page line width
+    // that fits it (see src/omr/fitPageLineWidth.js)
+    groupedPage.widestPageLine = (measures && measures.widestPageLine) || 0
     return groupedPage
   }
 }

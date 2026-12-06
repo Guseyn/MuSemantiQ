@@ -1,4 +1,5 @@
 measure
 tempo is "Allegro" 2 up
 stave
+voice
 1/4 a, with stem up

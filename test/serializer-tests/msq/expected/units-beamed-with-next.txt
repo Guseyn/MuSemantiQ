@@ -1,4 +1,5 @@
 measure
 stave
+voice
 1/8 a, beamed with next, with stem up
-1/8 a, not beamed, with stem up
+1/8 a, not beamed with next, with stem up

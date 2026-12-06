@@ -1,0 +1,47 @@
+comment: "
+Ties between chords. One with no direction given, so each junction decides for
+itself; one where the chord holds a second and the tie has to clear the
+displaced head; one tying into a chord of a different size; and a chord whose
+tie hangs off the end of the line.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, is tied with next, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next, with stem up
+c, d, f, a
+
+1/2 chord, with stem up
+c, d, f, a
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next up, with stem up
+c, e, g, c5
+
+1/2 chord, with stem up
+e, g
+
+
+new line
+
+measure
+stave
+voice
+1/2 chord, is tied after up, with stem up
+c, e, g
+
+1/2 chord, is tied before up, with stem up
+c, e, g

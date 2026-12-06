@@ -8,6 +8,8 @@
     "src/drawer/lib",
     "src/language/lib",
     "src/midi/lib",
+    "src/omr/lib",
+    "src/omr/model/**",
     "src/language/parser/scenarios/string/*",
     "src/drawer/generateUnicodePoints.js",
     "src/drawer/font-urls.js",

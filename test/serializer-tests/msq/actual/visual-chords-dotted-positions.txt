@@ -1,0 +1,34 @@
+comment: "
+A dot sits in a space, so a note on a line has to push its dot up to the space
+above while a note already in a space keeps it in place. Here both, in one
+chord and then apart, including on ledger notes.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, dotted, with stem up
+e, g, b, d5
+
+1/4 chord, dotted, with stem up
+f, a, c5, e5
+
+
+measure
+stave
+voice
+1/2 chord, dotted, with stem up
+e, f, g, a
+
+1/4 chord, with two dots, with stem up
+c5, e5, g5
+
+
+measure
+stave
+voice
+1/2 chord, dotted, with stem up
+a3, c, e
+
+1/4 chord, dotted, with stem down
+g5, a5, b5

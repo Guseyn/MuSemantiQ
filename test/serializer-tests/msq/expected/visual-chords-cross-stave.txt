@@ -1,0 +1,26 @@
+comment: "
+A chord that reaches into the stave below, and one that is not a ghost
+after an earlier chord was.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with stem up
+c, e, g
+
+stave
+voice
+1/4 chord, with stem up
+c3 on next stave, e3 on next stave, g3 on next stave
+
+1/4 rest

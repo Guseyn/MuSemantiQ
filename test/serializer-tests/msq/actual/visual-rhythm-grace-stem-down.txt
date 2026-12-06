@@ -1,0 +1,25 @@
+comment: "
+Grace notes with the stem forced down, a grace chord holding a second, and a
+grace written long — each drawn smaller than the note it leans on, and each
+having to find room on the other side of its stem.
+"
+measure
+stave
+treble clef
+voice
+1/8 c5, is grace, with stem down
+1/4 b, with stem down
+1/8 chord, is grace, with stem down
+c5, d5, e5
+
+1/4 a, with stem down
+
+measure
+stave
+voice
+1/8 chord, is grace, with stem up
+c, d, e
+
+1/4 f, with stem up
+1 a, is grace, with stem up
+1/4 b, with stem up

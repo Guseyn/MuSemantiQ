@@ -1,0 +1,57 @@
+{
+  "drawnWith": "Bravura, at twice the size of the SVG",
+  "scan": "turned by 1°, blur 0.6 px, grain from seed 12345, JPEG quality 0.8",
+  "chrome": "Chrome/158.0.8127.108",
+  "pages": [
+    {
+      "name": "score-song-with-lyrics",
+      "width": 1960,
+      "height": 2118
+    },
+    {
+      "name": "layout-lyrics",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "layout-lyrics-verses",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "expression-tempo",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "layout-instrument-titles",
+      "width": 1960,
+      "height": 1768
+    },
+    {
+      "name": "expression-pedal-text-and-corrections",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "structure-measure-rests",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "structure-measure-rest-forms",
+      "width": 2056,
+      "height": 664
+    },
+    {
+      "name": "expression-metronome-mark",
+      "width": 1960,
+      "height": 374
+    },
+    {
+      "name": "omr-metronome-marks",
+      "width": 3476,
+      "height": 374
+    }
+  ]
+}

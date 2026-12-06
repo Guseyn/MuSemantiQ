@@ -21,6 +21,8 @@
       import '#msq/web-components/msq-midi-template.js'
       import '#msq/web-components/msq-svg-midi-template.js'
       import '#msq/web-components/msq-editor-template.js'
+      import '#msq/web-components/msq-omr-models-loader-template.js'
+      import '#msq/web-components/msq-omr-template.js'
     </script>
   </head>
   <body>
@@ -80,7 +82,33 @@
         treble clef
         1/4 c d e f
       </template>
+
+      <!-- sheet music recognition: the models are loaded when a picture is first read -->
+      <template
+        is="msq-omr-models-loader"
+        data-omr-models-reference="msqOmrModels"
+        data-omr-model-config='{ "modelUrl": "/omr-model/" }'
+      >
+        <!-- a picture, read into an editor beside it -->
+        <template
+          is="msq-omr"
+          data-omr-models="msqOmrModels"
+          data-font-sources="msqFontSources"
+          data-src="/images/sonata-page-1.png"
+        ></template>
+
+        <!-- an editor with a button that reads a picture into its text -->
+        <template is="msq-editor" data-font-sources="msqFontSources" data-omr-models="msqOmrModels">
+          measure
+          treble clef
+          1/4 c d e f
+        </template>
+      </template>
     </template>
   </body>
 </html>
 ```
+
+Recognition runs in a second worker (`utils/omr-worker-instance.js`), so the
+scores being drawn don't wait for a page being read. Its models come from
+`npm run omr:fetch-models` and are served as a folder, here at `/omr-model/`.

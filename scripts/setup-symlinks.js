@@ -88,6 +88,19 @@ for (const staticDir of staticDirs) {
     )
   }
   /*
+    The recognition models, their runtime and pdf.js, as npm run
+    omr:fetch-models leaves them in src/omr/model: one link for the folder, so
+    a model fetched later is served without running this again. A page gives
+    setupOmrModels { modelUrl: '/omr-model/' }.
+  */
+  mkdirSync(join(srcDir, 'omr/model'), { recursive: true })
+  createSymlink(
+    join(staticDir, 'omr-model'),
+    join(srcDir, 'omr/model'),
+    `${staticDir.replace(projectRoot + '/', '')}/omr-model → src/omr/model`
+  )
+
+  /*
     A set deleted by hand would otherwise leave its link behind pointing at
     nothing, and the app would go on offering a soundbank that cannot be played.
     Only links are removed, and only ones whose target is gone.

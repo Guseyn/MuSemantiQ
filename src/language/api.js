@@ -1,4 +1,9 @@
 import parseLanguage from '#msq/language/parser/parseLanguage.js'
+import serialize from '#msq/language/serializer/serialize.js'
+import serializeMultiplePagesOfSchemas from '#msq/language/serializer/serializeMultiplePages.js'
+import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
+
+export { PAGE_DELIMITER }
 
 // The two highlighting flags as the parser's options: which scenarios run, and which adapters with them
 function parserOptions ({ applyHighlighting, applyOnlyHighlightingWithoutRefIds, supportedFontNames }) {
@@ -369,6 +374,89 @@ export function generateIntermediateStructuresForMultiplePages ({
     commentsForEachPage,
     midiSettingsForEachPage
   }
+}
+
+/**
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ *                          7. serializeSinglePage
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ */
+/**
+ * The reverse of `generateIntermediateStructuresForSinglePage()`: a parsed page
+ * written back as MSQ text.
+ *
+ * It takes the same four structures the parser returns, so a parse result can
+ * be handed back as it is. Parsing the text it returns gives the same page
+ * schema, custom styles, MIDI settings and comments.
+ *
+ * The output is normalised, not a transcript: one accepted spelling of each
+ * command, stem directions always stated, one unit per line. It will rarely
+ * reproduce the original characters, and is not meant to.
+ *
+ * It is also how a page schema built by something other than the parser (an
+ * importer, a recognizer) becomes MSQ text.
+ *
+ * ---------------------------------------------------------------------------
+ * @function serializeSinglePage
+ *
+ * @param {Object} params
+ * @param {Object} params.pageSchema       the page, as the parser returns it
+ * @param {Object} [params.customStyles]   the page's custom styles
+ * @param {Object} [params.midiSettings]   the page's MIDI settings
+ * @param {Array}  [params.comments]       the page's comments
+ *
+ * @returns {string} MSQ text of the page
+ */
+export function serializeSinglePage ({
+  pageSchema,
+  customStyles,
+  midiSettings,
+  comments
+}) {
+  return serialize(pageSchema, customStyles, midiSettings, comments)
+}
+
+/**
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ *                         8. serializeMultiplePages
+ * ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆
+ */
+/**
+ * The reverse of `generateIntermediateStructuresForMultiplePages()`: parsed
+ * pages written back as one MSQ document.
+ *
+ * Each page is written as `serializeSinglePage()` writes it, and the pages are
+ * joined at `PAGE_DELIMITER` (`====next page====`). Splitting the result at
+ * that line and parsing every part gives back the pages it came from.
+ *
+ * The parameters carry the same names as the parser's result, so it can be
+ * spread straight in:
+ *
+ *   serializeMultiplePages(generateIntermediateStructuresForMultiplePages({ … }))
+ *
+ * ---------------------------------------------------------------------------
+ * @function serializeMultiplePages
+ *
+ * @param {Object} params
+ * @param {Array<Object>} params.pageSchemaForEachPage
+ * @param {Array<Object>} [params.customStylesForEachPage]
+ * @param {Array<Object>} [params.midiSettingsForEachPage]
+ * @param {Array<Array>}  [params.commentsForEachPage]
+ *
+ * @returns {string} MSQ text of every page, separated by the page delimiter
+ */
+export function serializeMultiplePages ({
+  pageSchemaForEachPage,
+  customStylesForEachPage,
+  midiSettingsForEachPage,
+  commentsForEachPage
+}) {
+  return serializeMultiplePagesOfSchemas(
+    pageSchemaForEachPage,
+    customStylesForEachPage,
+    midiSettingsForEachPage,
+    commentsForEachPage
+  )
 }
 
 // ⟅━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━⟆

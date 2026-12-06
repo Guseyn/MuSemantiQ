@@ -188,6 +188,18 @@ export const sitemap = [
     ]
   },
   {
+    slug: 'omr',
+    title: 'Sheet Music Recognition',
+    pages: [
+      { slug: 'overview', title: 'Sheet Music Recognition' },
+      { slug: 'setup', title: 'Setup' },
+      { slug: 'api', title: 'API' },
+      { slug: 'worker', title: 'In a Worker' },
+      { slug: 'components', title: 'Web Components' },
+      { slug: 'accuracy', title: 'How Well It Reads' }
+    ]
+  },
+  {
     slug: 'examples',
     title: 'Example apps',
     pages: [
@@ -218,7 +230,7 @@ export const sitemap = [
     slug: 'testing',
     title: 'Testing',
     pages: [
-      { slug: 'the-suites', title: 'The three suites' },
+      { slug: 'the-suites', title: 'The four suites' },
       { slug: 'baselines', title: 'Baselines' },
       { slug: 'coverage', title: 'Coverage' }
     ]

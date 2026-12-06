@@ -1,6 +1,8 @@
 measure
 brace from stave 1 to stave 2
 stave
+voice
 1/4 a, with stem up
 stave
+voice
 1/4 a, with stem up

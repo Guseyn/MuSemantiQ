@@ -11,6 +11,7 @@ import {
   generateStylesForMultiplePages,
   generateSvgForMultiplePages,
 } from '#msq/api.js'
+import PAGE_DELIMITER from '#msq/language/pageDelimiter.js'
 
 // Every test tree lives under test/ ; a runner only ever writes inside its own.
 const ROOT = 'test/visual-tests'
@@ -44,7 +45,6 @@ const visualTestsForEachFont = (
   return vt.isDirectory()
 }).map(vt => vt.name)
 
-const PAGE_DELIMITER = '====next page===='
 const EMPTY_STRING = ''
 
 /*

@@ -1,0 +1,5885 @@
+comment: "
+Pushed clear of the stave rather than sitting against the note, and nudged
+by a given number of intervals between stave lines.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with accent above stave, with stem up
+1/4 a, with accent below stave, with stem up
+1/4 a, with staccato above stave 1 up, with stem up
+1/4 a, with staccato below stave 1 down, with stem up
+====next page====
+comment: "
+A breath between two phrases, as a comma and as a pair of slashes, with a
+vertical nudge on the last one.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with breath comma before, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with breath double slashes before, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with breath comma before 1 down, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+Several marks on one note, which stack outward from the stave.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with staccato up, with accent up, with stem up
+1/4 b, with tenuto up, with marcato up, with stem up
+1/2 c5, with fermata up, with accent up, with stem up
+====next page====
+comment: "
+Every articulation the language knows, once above the note and once below,
+so both placements are drawn.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with staccato up, with stem down
+1/4 a, with spiccato up, with stem down
+1/4 a, with accent up, with stem down
+1/4 a, with tenuto up, with stem down
+1/4 a, with marcato up, with stem down
+1/4 a, with fermata up, with stem down
+
+measure
+stave
+voice
+1/4 a, with left hand pizzicato up, with stem down
+1/4 a, with snap pizzicato up, with stem down
+1/4 a, with natural harmonic up, with stem down
+1/4 a, with up bow up, with stem down
+1/4 a, with down bow up, with stem down
+
+new line
+
+measure
+stave
+voice
+1/4 a, with staccato down, with stem up
+1/4 a, with spiccato down, with stem up
+1/4 a, with accent down, with stem up
+1/4 a, with tenuto down, with stem up
+1/4 a, with marcato down, with stem up
+1/4 a, with fermata down, with stem up
+
+measure
+stave
+voice
+1/4 a, with left hand pizzicato down, with stem up
+1/4 a, with snap pizzicato down, with stem up
+1/4 a, with natural harmonic down, with stem up
+1/4 a, with up bow down, with stem up
+1/4 a, with down bow down, with stem up
+====next page====
+comment: "
+Ornaments nudged clear of the notes, and given a direction of their own.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with trill up 1 up, with stem up
+1/4 b, with trill down, with stem up
+1/4 c5, with turn up 1 up, with stem up
+1/4 d5, with mordent down 1 down, with stem up
+
+measure
+stave
+voice
+1/4 e5, with turn above stave, with stem up
+1/4 f5, with trill above stave 2 up, with stem up
+1/4 g5, is octave up 1 up, with stem up
+1/4 a5, with text "1" above stave, with stem up
+====next page====
+comment: "
+An ornament can carry an accidental above or below it, saying which way
+the alternating note leans.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with turn with sharp key above, with stem up
+1/4 b, with turn with flat key below, with stem up
+1/4 c5, with turn with sharp key above with natural key below, with stem up
+1/4 d5, with mordent with flat key above, with stem up
+====next page====
+comment: "
+The three ornaments, plain and inverted, with a trill carrying its wave.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with trill, with stem up
+1/2 b, with trill with wave after, with stem up
+1/4 c5, with mordent, with stem up
+
+measure
+stave
+voice
+1/4 d5, with mordent inverted, with stem up
+1/4 e5, with turn, with stem up
+1/4 f5, with turn inverted, with stem up
+1/4 g5, with turn after, with stem up
+====next page====
+comment: "
+Marks can be placed with `above` and `below` as well as with `up` and
+`down`, and a trill or a dynamic can take a direction of its own.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with accent up, with stem down
+1/4 b, with tenuto down, with stem up
+1/2 c5, with trill up, with stem up
+1/4 d5, with trill down, with stem up
+
+measure
+stave
+voice
+1/4 e5, with dynamic "p" up, with stem up
+1/4 f5, with dynamic "f" down, with stem up
+1/4 g5, with dynamic "mf" up, with stem up
+1/4 a5, with dynamic "mp" down, with stem up
+
+measure
+stave
+voice
+1/4 chord, with accent up, with stem up
+c, e, g
+
+1/4 chord, with dynamic "ff" down, with stem up
+d, f, a
+====next page====
+comment: "
+Several accidentals in one chord. They cannot all sit in the same column, so
+they step left in turn — once with plain sharps and flats, once with the
+doubles, and once with the quarter-tone signs.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c sharp, e flat, g sharp, b flat
+
+1/4 chord, with stem up
+c flat, e natural, g sharp, b
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c double sharp, e double flat, g double sharp
+
+1/4 chord, with stem up
+d double flat, f sharp, a double sharp, c5
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c demisharp, e demiflat, g sesquisharp, b sesquiflat
+====next page====
+comment: "
+Articulations on chords: above and below the notes, with the stem pointing
+each way, and several stacked on one chord.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with staccato up, with stem up
+c, e, g
+
+1/4 chord, with staccato down, with stem up
+c, e, g
+
+1/4 chord, with accent up, with staccato up, with stem up
+d, f, a
+
+1/4 chord, with accent down, with staccato down, with stem up
+d, f, a
+
+
+measure
+stave
+voice
+1/4 chord, with tenuto up, with stem down
+e, g, b
+
+1/4 chord, with marcato down, with stem down
+e, g, b
+
+1/2 chord, with fermata up, with stem down
+c, e, g, c5
+====next page====
+comment: "
+Chords as units: beamed together, dotted, tied, and with the stem forced.
+"
+measure
+stave
+treble clef
+voice
+1/8 chord, beamed with next, with stem up
+c, e, g
+
+1/8 chord, beamed with next, with stem up
+d, f, a
+
+1/8 chord, beamed with next, with stem up
+e, g, b
+
+1/8 chord, not beamed with next, with stem up
+f, a, c5
+
+
+measure
+stave
+voice
+1/4 chord, dotted, with stem up
+c, e, g
+
+1/8 chord, with stem up
+d, f, a
+
+1/2 chord, with two dots, with stem up
+e, g, b
+====next page====
+comment: "
+The same cluster at each of the long durations, where the offset a displaced
+note takes depends on how wide its head is, and once more as ghost notes.
+"
+measure
+stave
+treble clef
+voice
+1 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+2 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+4 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c is ghost, d is ghost, e is ghost
+
+1/4 chord, with stem up
+c, d, e
+====next page====
+comment: "
+A chord that reaches into the stave below, and one that is not a ghost
+after an earlier chord was.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with stem up
+c, e, g
+
+stave
+voice
+1/4 chord, with stem up
+c3 on next stave, e3 on next stave, g3 on next stave
+
+1/4 rest
+====next page====
+comment: "
+A dot sits in a space, so a note on a line has to push its dot up to the space
+above while a note already in a space keeps it in place. Here both, in one
+chord and then apart, including on ledger notes.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, dotted, with stem up
+e, g, b, d5
+
+1/4 chord, dotted, with stem up
+f, a, c5, e5
+
+
+measure
+stave
+voice
+1/2 chord, dotted, with stem up
+e, f, g, a
+
+1/4 chord, with two dots, with stem up
+c5, e5, g5
+
+
+measure
+stave
+voice
+1/2 chord, dotted, with stem up
+a3, c, e
+
+1/4 chord, dotted, with stem down
+g5, a5, b5
+====next page====
+comment: "
+A chord short enough to carry a flag, holding a second. The stem has to clear
+the displaced head, which depends on whether the note at the flag end sits on
+a line or in a space, and on whether there is any stave left beyond it.
+"
+measure
+stave
+treble clef
+voice
+1/8 chord, with stem up
+b, c5
+
+1/8 chord, with stem up
+c5, d5
+
+1/8 chord, with stem up
+e5, f5
+
+1/8 chord, with stem up
+f5, g5
+
+
+measure
+stave
+voice
+1/8 chord, with stem up
+c, d, e
+
+1/8 chord, with stem up
+d, e, f
+
+1/8 chord, with stem up
+f5, g5, a5
+
+1/8 chord, with stem up
+g5, a5, b5
+
+
+measure
+stave
+voice
+1/8 chord, with stem down
+c, d
+
+1/8 chord, with stem down
+c, d, e
+
+1/16 chord, with stem down
+e, f, g
+====next page====
+comment: "
+A ghost head is narrower than a normal one, so a chord holding both has to
+line the two widths up against the same stem — with the stem each way, and
+once with a second in the chord as well.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c is ghost, e is not ghost, g
+
+1/4 chord, with stem down
+c5 is ghost, e5 is not ghost, g5
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+c is ghost, d is not ghost, f, a is ghost
+
+1/2 chord, with stem down
+c5 is not ghost, b is ghost, g
+====next page====
+comment: "
+A chord takes the same modifiers a single note does.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with staccato up, with accent up, with stem up
+d is ghost, f is ghost, a is ghost
+
+1/4 chord, with mordent, with stem up
+e is ghost, g is ghost, b is ghost
+
+1/4 chord, with dynamic "mf" down, with stem up
+f is ghost, a is ghost, c5 is ghost
+
+
+measure
+stave
+voice
+1/8 chord, is grace, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, is right by 3, with stem up
+d is ghost, f is ghost, a is ghost
+
+1/4 chord, is rest
+e is ghost, g is ghost, b is ghost
+
+1/4 chord, with bass clef before, with stem up
+c3 is ghost, e3 is ghost, g3 is ghost
+====next page====
+comment: "
+Chords that reach past the stave, where the notes need ledger lines of their
+own: above, below, and one chord that does both at once.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+g5, a5, b5, c6
+
+1/4 chord, with stem down
+a5, c6, e6
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+a3, b3, c, d
+
+1/4 chord, with stem down
+f3, a3, c, e
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+a3, c, e, g, b, d5, f5, a5
+====next page====
+comment: "
+Where a chord sits changes how it is drawn. First chords whose notes are all
+on stave lines, then all in the spaces between them, then mixed — each with
+the stem up and again with the stem down.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+e, g, b, d5
+
+1/4 chord, with stem down
+e, g, b, d5
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+f, a, c5, e5
+
+1/4 chord, with stem down
+f, a, c5, e5
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+e, f, a, b
+
+1/4 chord, with stem down
+g, a, c5, d5
+====next page====
+comment: "
+A chord holding a second cannot put both notes on the same side of the stem,
+so one of them is displaced. Here a plain second, a three-note cluster, and
+both again with the stem down, where the displaced note swaps sides.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c, d
+
+1/4 chord, with stem up
+c, d, e
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+c5, d5
+
+1/4 chord, with stem down
+c5, d5, e5
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+c, d, f, a
+
+1/4 chord, with stem down
+c, d, f, a
+====next page====
+comment: "
+Chords packed in semitones. Every note is a second from the one beside it, so
+every head has to take a side of the stem and every accidental a column of its
+own — first rising, then the same falling, then deep enough to cross the whole
+stave.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c, c sharp, d, d sharp, e
+
+1/4 chord, with stem up
+e, e flat, d, d flat, c
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+g, g sharp, a, a sharp, b, c5
+
+1/4 chord, with stem down
+c5, b, b flat, a, a flat, g, g flat
+
+
+measure
+stave
+voice
+1/4 chord, with stem down
+a3, b3, c, c sharp, d, e, f, f sharp, g
+
+1/4 chord, with stem down
+f5, e5, e5 flat, d5, c5, c5 sharp, b, b flat, a
+====next page====
+comment: "
+A chord tied into the next, and a chord repeated by a simile.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, is tied with next up with roundness 6, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/4 chord, repeat 3 times, with stem up
+d, f, a
+====next page====
+comment: "
+Ties between chords. One with no direction given, so each junction decides for
+itself; one where the chord holds a second and the tie has to clear the
+displaced head; one tying into a chord of a different size; and a chord whose
+tie hangs off the end of the line.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, is tied with next, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next, with stem up
+c, d, f, a
+
+1/2 chord, with stem up
+c, d, f, a
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next up, with stem up
+c, e, g, c5
+
+1/2 chord, with stem up
+e, g
+
+
+new line
+
+measure
+stave
+voice
+1/2 chord, is tied after up, with stem up
+c, e, g
+
+1/2 chord, is tied before up, with stem up
+c, e, g
+====next page====
+measure
+stave
+treble clef
+voice
+comment: "a comment can interrupt a voice without ending it"
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+====next page====
+comment: "a comment that opens and closes on one line"
+measure
+comment: "
+A side note reads the same way but is meant for the reader rather than
+for the author, and can carry 'words in quotes' inside it.
+"
+stave
+comment: "
+A comment spanning several lines keeps its own line breaks, and can sit
+between commands as well as before them.
+"
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+comment: "and one at the end, after all the music"
+1/4 f, with stem up
+====next page====
+comment: "short"
+measure
+comment: "a comment whose colon stands apart from the word"
+stave
+comment: "a comment introduced with the word is"
+treble clef
+comment: "a comment written straight onto its colon"
+voice
+comment: "an aside, which is a comment by another name"
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+====next page====
+comment: "
+One wave spanning both hands, which is written on the upper chord.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, is arpeggiated with chord below, with stem up
+c5, e5, g5
+
+stave
+voice
+1/4 chord, is arpeggiated, with stem up
+c3, g3, c
+====next page====
+comment: "
+The arpeggio wave is drawn as tall as the chord it spans, so chords of
+different reach give waves of different length.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, is arpeggiated, with stem up
+c, e
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g, c5
+
+1/4 chord, is arpeggiated, with stem up
+c, e, g, c5, e5, g5
+
+
+measure
+stave
+voice
+1/4 chord, is arpeggiated with arrow up, with stem up
+c, e, g, c5, e5, g5, c
+
+1/4 chord, is arpeggiated with arrow down, with stem up
+c3, g3, e, g, c5, e5
+====next page====
+comment: "
+An arpeggiated chord, with and without an arrow, and one whose wave runs
+on into the chord below it.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, is arpeggiated, with stem up
+c, e, g, b
+
+1/4 chord, is arpeggiated with arrow up, with stem up
+c, e, g, b
+
+1/4 chord, is arpeggiated with arrow down, with stem up
+c, e, g, b
+
+stave
+voice
+1/4 chord, with stem up
+c3, e3, g3
+
+1/4 chord, with stem up
+c3, e3, g3
+
+1/4 chord, with stem up
+c3, e3, g3
+====next page====
+comment: "
+As its own command a glissando names both ends, so it can cross staves and
+measures, and can be drawn as a wave or as a straight line.
+"
+measure
+stave
+voice
+1/4 a, with stem up
+stave
+voice
+1/4 rest
+
+measure
+stave
+voice
+1/4 rest
+stave
+voice
+1/4 a, with stem up
+
+measure
+stave
+voice
+1/4 a, with stem up
+stave
+voice
+1/4 rest
+
+measure
+stave
+voice
+1/4 rest
+stave
+voice
+1/4 a, with stem up
+
+glissando as line
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 1 in measure 2 on stave 2
+
+glissando as wave
+starts at unit 1 in measure 3 on stave 1
+finishes at unit 1 in measure 4 on stave 2
+====next page====
+comment: "
+A glissando that reaches into another measure names it by number.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 a, with glissando after measure 2, with stem up
+stave
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed with next, with stem up
+
+measure
+stave
+stave
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/4 a, with glissando before measure 2, with stem up
+stave
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 d, not beamed with next, with stem up
+====next page====
+comment: "
+A glissando that begins before the unit it names and ends after another,
+each end naming the stave it belongs to. This is how a slide between the
+hands is written.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with glissando before up, with stem up
+1/4 rest
+stave
+voice
+1/4 rest, with glissando after down
+1/4 c3, with stem up
+====next page====
+comment: "
+A glissando written on the unit it leaves or arrives at.
+"
+measure
+stave
+treble clef
+voice
+1/4 c5, with glissando after, with stem up
+1/4 g, with stem up
+1/4 c, with glissando before up, with stem up
+1/4 e, with stem up
+====next page====
+comment: "
+An octave sign on a single unit, and as a bracket over a passage, one and
+two octaves, up and down.
+"
+measure
+stave
+treble clef
+voice
+1/4 c5, is octave up, with stem up
+1/4 d5, is two octaves up, with stem up
+1/4 c, is octave down, with stem up
+1/4 c, is two octaves down, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+
+measure
+stave
+voice
+1/4 f5, with stem up
+1/4 g5, with stem up
+1/4 a5, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+
+octave up in line 2
+starts at unit 1 in measure 1
+finishes at unit 3 in measure 2
+
+two octaves down in line 3
+starts at unit 1 in measure 1
+finishes at unit 3 in measure 2
+1 down
+====next page====
+comment: "
+A slur that starts or finishes at a note with an articulation on the same
+side goes from beyond the articulation, not from the note head.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with staccato down, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with accent down, with stem up
+
+measure
+stave
+voice
+1/4 c5, with tenuto up, with stem down
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with staccato up, with stem down
+
+slur in measure 1
+starts below unit 1
+finishes below unit 4
+
+slur in measure 2
+starts above unit 1
+finishes above unit 4
+====next page====
+comment: "
+A slur that opens before the unit it names and closes after another, which
+is what a phrase mark reaching past its notes needs.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+slur in measure 1 starts before unit 1 finishes after unit 4
+
+slur in measure 2
+starts above unit 1
+finishes above unit 4
+====next page====
+comment: "
+A slur over a line that rises and falls doubles back on itself, and can be
+told which notes to pass through on the way.
+"
+measure
+stave
+treble clef
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+
+slur in measure 1
+starts below unit 1
+goes through unit 5
+goes through unit 9
+finishes at unit 12
+with s-shape with roundness 9
+====next page====
+comment: "
+A slur can be told which units to pass over on its way, above or below
+each of them, which is how a long phrase mark is shaped.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 e, not beamed with next, with stem up
+
+slur in measure 1
+starts below unit 1
+goes through above unit 4
+goes through below unit 6
+finishes at unit 8
+====next page====
+comment: "
+A slur onto a grace note attaches to the note body rather than the stem.
+"
+measure
+stave
+treble clef
+voice
+1/8 g5, is crushed grace, with stem up
+1/4 a5, with stem up
+1/8 f5, is grace, with stem up
+1/4 g5, with stem up
+
+slur in measure 1 from unit 1 to unit 2 with right point attached to note body
+
+slur up in measure 1 from unit 3 to unit 4 with right point attached to middle of stem
+====next page====
+comment: "
+A slur over a phrase, drawn above and below, and one that carries its own
+roundness. Measures are numbered within their page line, so a slur on a
+later line names that line too.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 c, not beamed with next, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+
+slur in line 1, in measure 1 from unit 1 to unit 8
+
+slur down in line 1, in measure 2 from unit 1 to unit 8
+
+slur in line 2, in measure 1 from unit 1 to unit 4 with roundness 10
+
+slur in line 2, in measure 2 from unit 1 to unit 4 with left point 1 up with right point 1 up
+====next page====
+comment: "
+An endpoint can name the measure and stave it belongs to, which is how a
+span reaches across a system.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+
+measure
+stave
+voice
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 c, with stem up
+
+slur
+starts at unit 1 in measure 2 on stave 1
+goes through unit 3 in measure 2 on stave 1
+finishes at unit 4 in measure 3 on stave 1
+
+glissando
+starts at unit 2 in measure 2 on stave 2
+finishes at unit 1 in measure 3 on stave 2
+
+crescendo up
+starts with "p" at unit 1 in measure 2
+finishes with "f" at unit 4 in measure 3
+====next page====
+comment: "
+The endpoints of a span can open before and close after the unit they
+name, in the numeric form too.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed with next, with stem up
+
+tuplet 3 with brackets in measure 1 starts before unit 1 finishes after unit 3
+
+slur in measure 1 starts before unit 1 finishes after unit 6
+
+glissando in measure 1 from unit 4 to unit 6
+====next page====
+comment: "
+Endpoints naming their measure by number, and tuplet brackets opening
+before and closing after the units they name.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+repeat of previous beat in measure 1 from unit 1 to unit 2
+
+tuplet 3 in measure 2 starts before unit 1 finishes after unit 3
+
+slur
+starts at unit 1 in measure 1 on stave 1
+finishes at unit 4 in measure 2 on stave 1
+
+glissando
+starts at unit 5 in measure 1 on stave 1
+finishes at unit 1 in measure 2 on stave 1
+
+crescendo up
+starts with "p" at unit 1 in measure 1
+finishes with "f" at unit 4 in measure 2
+====next page====
+comment: "
+Every span command can name its line, measure, stave, voice and units by
+number as well as by ordinal.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed with next, with stem up
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+
+tuplet 3 in measure 2 from unit 1 to unit 3
+
+slur in measure 2 from unit 1 to unit 6
+
+octave up in measure 2, in voice 2 from unit 1 to unit 3
+
+crescendo up in measure 2, on stave 2 from unit 1 to unit 3
+====next page====
+comment: "
+The same span commands as before, written with ordinals rather than
+numbers. Both spellings are accepted everywhere a position is named.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed with next, with stem up
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+
+repeat of previous beat in measure 2, in voice 2 from unit 1 to unit 3 1 down
+
+tuplet 3 in measure 2, in voice 2 from unit 1 to unit 3
+
+slur in measure 2 from unit 1 to unit 6
+
+crescendo up in measure 2, on stave 2 from unit 1 to unit 3
+====next page====
+comment: "
+A span that names only the voice it belongs to, leaving the line, the measure
+and the stave to be understood from where the music has got to.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+voice
+1/4 c5, with stem down
+1/4 b, with stem down
+1/4 a, with stem down
+1/4 g, with stem down
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+voice
+1/4 e, with stem down
+1/4 f, with stem down
+1/4 g, with stem down
+1/4 a, with stem down
+
+slur in measure 1 from unit 1 to unit 4
+
+octave up in measure 1, in voice 2 from unit 1 to unit 3
+====next page====
+comment: "
+Spans that name some of where they belong and not the rest: the stave and the
+voice but not the measure, the measure and the voice but not the stave, and
+one naming only the stave while the music has already moved to a second line.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+1/4 c, with stem up
+
+new line
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+
+tuplet 3 in line 1, in measure 2, on stave 2 from unit 1 to unit 3
+
+slur in line 2, in measure 1 from unit 2 to unit 4
+
+glissando in line 1, in measure 3 from unit 1 to unit 3
+====next page====
+comment: "
+A tie leans away from the stem by default, and can be forced either way,
+on single notes and inside chords.
+"
+measure
+stave
+treble clef
+voice
+1/2 c, is tied with next up, with stem up
+1/2 c, with stem up
+
+measure
+stave
+voice
+1/2 c5, is tied with next down, with stem up
+1/2 c5, with stem up
+
+measure
+stave
+voice
+1/2 c, is tied with next down, with stem down
+1/2 c, with stem down
+
+measure
+stave
+voice
+1/2 c5, is tied with next up, with stem up
+1/2 c5, with stem up
+
+new line
+
+measure
+stave
+voice
+1/2 g, is tied with next up, with stem up
+1/2 g, with stem up
+voice
+1/2 c, is tied with next down, with stem down
+1/2 c, with stem down
+
+measure
+stave
+voice
+1/2 chord, is tied with next up, with stem up
+c, e, g, c5
+
+1/2 chord, with stem up
+c, e, g, c5
+====next page====
+comment: "
+How far a tie bends, from the flattest to the roundest.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, is tied with next up with roundness 1, with stem up
+1/4 a, with stem up
+1/4 b, is tied with next up with roundness 5, with stem up
+1/4 b, with stem up
+
+measure
+stave
+voice
+1/4 c5, is tied with next up with roundness 10, with stem up
+1/4 c5, with stem up
+1/4 d5, is tied with next down with roundness 7, with stem down
+1/4 d5, with stem down
+====next page====
+comment: "
+A tie takes `above` and `below` as well as `up` and `down`, and the
+hanging forms carry a roundness too.
+"
+measure
+stave
+treble clef
+voice
+1/2 a, is tied with next up, with stem up
+1/2 a, with stem up
+
+measure
+stave
+voice
+1/2 b, is tied with next down, with stem down
+1/2 b, with stem down
+
+measure
+stave
+voice
+1/2 c5, is tied after up with roundness 8, with stem down
+1/2 d5, with stem down
+====next page====
+comment: "
+A tie can hang off the start or the end of a line, pointing at music on
+another system, and can name the measure it reaches.
+"
+measure
+stave
+treble clef
+voice
+1/2 a, is tied after up, with stem up
+1/2 b, with stem up
+
+measure
+stave
+voice
+1/2 a, is tied before up, with stem up
+1/2 b, with stem up
+
+new line
+
+measure
+stave
+voice
+1/2 a, is tied after measure 2 up, with stem up
+1/2 b, with stem up
+voice
+1/2 c, with stem down
+1/2 d, with stem down
+
+measure
+stave
+voice
+1/2 a, is tied before measure 2 up, with stem up
+1/2 b, with stem up
+voice
+1/2 c, with stem down
+1/2 d, with stem down
+====next page====
+comment: "
+Ties inside chords, above and below, and across a barline.
+"
+measure
+stave
+treble clef
+voice
+1/2 chord, is tied with next up, with stem up
+c, e, g
+
+1/2 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/2 chord, is tied with next down, with stem down
+c5, e5, g5
+
+1/2 chord, with stem down
+c5, e5, g5
+
+
+measure
+stave
+voice
+1/4 c, is tied with next up, with stem down
+1/4 c, is tied with next up, with stem down
+1/4 c, is tied with next up, with stem down
+1/4 c, with stem down
+====next page====
+comment: "
+A note tied into a chord: the tie ends on the matching note of the chord,
+whichever one it is, and the chord's other notes have none.
+"
+measure
+stave
+treble clef
+voice
+1/4 e4, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+1/4 g4, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+
+measure
+stave
+voice
+1/4 c5, is tied with next, with stem up
+1/4 chord, with stem up
+e4, g4, c5
+
+1/4 chord, is tied with next, with stem up
+e4, c5
+
+1/4 chord, with stem up
+e4, g4, c5
+====next page====
+comment: "
+A tie holds one pitch across a barline and across a chord.
+"
+measure
+stave
+treble clef
+voice
+1/2 c, is tied with next up, with stem up
+1/2 e, with stem up
+
+measure
+stave
+voice
+1/2 c, is tied with next down, with stem down
+1/2 c, with stem down
+
+measure
+stave
+voice
+1/2 chord, is tied with next up, with stem down
+c, e, g
+
+1/2 chord, with stem down
+c, e, g
+====next page====
+comment: "
+A tremolo on one note, in one two and three strokes, and a tremolo
+measured between two notes.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with tremolo, with 1 stroke, with stem up
+1/4 b, with tremolo, with 2 strokes, with stem up
+1/2 c5, with tremolo, with 3 strokes, with stem up
+
+measure
+stave
+voice
+1 f, with tremolo with next, with stem up
+1 a, with tremolo with next, with stem up
+
+measure
+stave
+voice
+1/2 f, with tremolo with next, with stem up
+1/2 a, with tremolo with next, with stem up
+====next page====
+comment: "
+The dynamics that mark a single note rather than a passage.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with dynamic "fp", with stem up
+1/4 b, with dynamic "fz", with stem up
+1/4 c5, with dynamic "sf", with stem up
+1/4 d5, with dynamic "sfp", with stem up
+
+measure
+stave
+voice
+1/4 e5, with dynamic "sfpp", with stem up
+1/4 f5, with dynamic "sfz", with stem up
+1/4 g5, with dynamic "sfzp", with stem up
+1/4 a5, with dynamic "sffz", with stem up
+
+measure
+stave
+voice
+1/4 b5, with dynamic "rf", with stem up
+1/4 a5, with dynamic "rfz", with stem up
+1/4 g5, with dynamic "z", with stem up
+1/4 f5, with dynamic "s", with stem up
+====next page====
+comment: "
+Hairpins drawn in every direction and placement, including one that ends
+without naming a dynamic.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+
+crescendo up in measure 1 from unit 1 to unit 4
+
+diminuendo down in measure 2 from unit 1 to unit 4
+
+crescendo down in measure 3 from unit 1 to unit 4 1 down
+
+diminuendo up in measure 4
+starts with "ff" at unit 1
+finishes with "pp" at unit 4
+====next page====
+comment: "
+A dynamic sits below the stave by default; it can be put above, or nudged.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with dynamic "p" up, with stem up
+1/4 b, with dynamic "f" down, with stem up
+1/4 c5, with dynamic "mf" up, with stem up
+1/4 d5, with dynamic "mp" down 1 down, with stem up
+====next page====
+comment: "
+A phrase that walks the whole dynamic range, from the quietest marking to
+the loudest and back.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with dynamic "pppppp", with stem up
+1/4 d, with dynamic "ppppp", with stem up
+1/4 e, with dynamic "pppp", with stem up
+1/4 f, with dynamic "ppp", with stem up
+
+measure
+stave
+voice
+1/4 g, with dynamic "pp", with stem up
+1/4 a, with dynamic "p", with stem up
+1/4 b, with dynamic "mp", with stem up
+1/4 c5, with dynamic "mf", with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 d5, with dynamic "f", with stem up
+1/4 e5, with dynamic "ff", with stem up
+1/4 f5, with dynamic "fff", with stem up
+1/4 g5, with dynamic "ffff", with stem up
+
+measure
+stave
+voice
+1/4 a5, with dynamic "fffff", with stem up
+1/4 g5, with dynamic "ffffff", with stem up
+1/2 f5, with dynamic "p", with stem up
+====next page====
+comment: "
+A crescendo and a diminuendo, each naming the dynamic it starts and ends on,
+then the same pair drawn above the stave and nudged clear of the notes.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+
+crescendo up in measure 1
+starts with "p" at unit 1
+finishes with "f" at unit 4
+
+diminuendo up in measure 2
+starts with "f" at unit 1
+finishes with "pp" at unit 4
+
+crescendo up in measure 3 from unit 1 to unit 4
+
+diminuendo up in measure 4 from unit 1 to unit 4 1 up
+====next page====
+comment: "
+A metronome mark draws the note symbol it names, in every value the
+language knows, plain and dotted.
+"
+measure
+tempo is "quarter = 120"
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+tempo is "whole dotted, half dotted, quarter dotted, eighth dotted, sixteenth dotted, 1/32 dotted"
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+tempo is "whole, half, quarter, eighth, sixteenth, thirty second, sixty fourth"
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+====next page====
+comment: "
+A pedal can carry its own wording, be nudged vertically, and be released
+before or after the unit it is written on, or at the end of the measure.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with pedal 2 down, before, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with release, after, with stem up
+
+measure
+stave
+voice
+1/4 c, with pedal, before, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with release, at the end of measure, with stem up
+====next page====
+comment: "
+In a two-stave score the pedal line belongs under the lower stave.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 e5, with stem up
+1/4 g5, with stem up
+1/4 e5, with stem up
+stave
+voice
+1/4 c3, with pedal, before, under stave 2, with stem up
+1/4 g3, with stem up
+1/4 c3, with stem up
+1/4 g3, with release, with stem up
+====next page====
+comment: "
+A pedal lifted and re-taken without fully releasing, which draws a peak,
+and one that carries past the barline before releasing.
+"
+measure
+stave
+treble clef
+voice
+1/4 e, with pedal, before, with stem up
+1/8 a, with stem up
+1/4 e, with variable peak, after, with stem up
+1/8 a, with stem up
+
+measure
+stave
+voice
+1/4 e, with variable peak, before, with stem up
+1/8 a, with stem up
+1/4 e, with variable peak "Soft", after, with stem up
+1/8 a, with stem up
+
+measure
+stave
+voice
+1/4 e, with variable peak, before, with stem up
+1/8 a, with stem up
+1/4 e, with stem up
+1/8 a, with stem up, with release after measure
+====next page====
+comment: "
+The bracket form, which draws a line under the passage rather than the
+word, and closes with a bracket.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with pedal opens with bracket, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with release bracket, with stem up
+====next page====
+comment: "
+A pedal held under a phrase and released at the end of it, written before
+the unit it starts on.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with pedal, before, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with release, with stem up
+====next page====
+comment: "
+A tempo as plain words, and lifted clear of the notes below it.
+"
+measure
+tempo is "Allegro"
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+tempo is "Meno mosso" 2 up
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+A unit nudged left or right of where the spacing would put it.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, is right by 4, with stem up
+1/4 e, with stem up
+1/4 f, is left by 2, with stem up
+====next page====
+comment: "
+A whole-measure note centred over the bar rather than sitting at its start.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1 a5, is centralized, with stem up
+voice
+1/4 a, with stem down
+1/4 b, with stem down
+1/4 c5, with stem down
+1/4 a, with stem down
+stave
+voice
+1 rest, is centralized
+====next page====
+comment: "
+Chord symbols above the stave, with the raised and lowered figures the
+notation uses.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with chord "C", with stem up
+1/4 e, with chord "C^9", with stem up
+1/4 g, with chord "C^halfdim13", with stem up
+1/4 c5, with chord "C/F^sharp", with stem up
+
+measure
+stave
+voice
+1/4 d, with chord "A^flat/C", with stem up
+1/4 f, with chord "Dm7" 1 up, with stem up
+1/4 a, with chord "G7" down, with stem up
+1/4 c5, with chord "Cmaj7" down, with stem up
+====next page====
+comment: "
+Colours can be named, given as a hex triplet, or given as rgb.
+"
+background color is lavenderblush
+stave lines color is #2A2922
+font color is rgb(40, 40, 60)
+title is "Coloured"
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+The text on a page sizes independently of the music.
+"
+title font size is 10
+subtitle font size is 6
+left subtitle font size is 5
+right subtitle font size is 5
+page number font size is 4
+title top offset is 3
+subtitle top offset is 2
+left and right subtitles top offset is 2
+page number bottom offset is 3
+instrument font size is 4
+title is "Sizes"
+subtitle is "a subtitle"
+left subtitle is "a composer"
+right subtitle is "a date"
+page number is "2"
+
+measure
+instrument title is "Violin" for stave 1
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+====next page====
+comment: "
+A ghost note in every value and in both stem directions, so each note body
+is drawn as a cross.
+"
+measure
+stave
+treble clef
+voice
+4 a is ghost, with stem up
+
+measure
+stave
+voice
+2 a is ghost, with stem up
+2 c5 is ghost, with stem up
+
+measure
+stave
+voice
+1 a is ghost, with stem up
+1 c5 is ghost, with stem up
+
+measure
+stave
+voice
+1/2 a is ghost, with stem up
+1/2 c5 is ghost, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 a is ghost, with stem up
+1/8 a is ghost, with stem up
+1/16 a is ghost, with stem up
+1/32 a is ghost, with stem up
+1/64 a is ghost, with stem up
+1/128 a is ghost, with stem up
+1/256 a is ghost, with stem up
+
+measure
+stave
+voice
+1/4 c5 is ghost, with stem down
+1/8 c5 is ghost, with stem down
+1/16 c5 is ghost, with stem down
+1/4 rest
+====next page====
+comment: "
+A note stays a ghost until something says otherwise, so the setting can be
+turned back off.
+"
+measure
+stave
+treble clef
+voice
+1/4 a is ghost, with stem up
+1/4 b is ghost, with stem up
+1/4 c5 is not ghost, with stem up
+1/4 d5, with stem up
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c is ghost, e is ghost, g is ghost
+
+1/4 chord, with stem up
+c, e, g
+====next page====
+comment: "
+A ghost note, whose head is an x rather than a body, in every value.
+"
+measure
+stave
+treble clef
+voice
+4 a is ghost, with stem up
+
+measure
+stave
+voice
+1 a is ghost, with stem up
+1/4 b is ghost, with stem up
+1/8 c5 is ghost, with stem up
+1/8 d5 is ghost, with stem up
+
+measure
+stave
+voice
+1/16 a is ghost, with stem up
+1/16 b is ghost, with stem up
+1/8 c5 is ghost, with stem up
+1/4 rest
+1/4 rest
+====next page====
+comment: "
+The trailing empty measure a page line would otherwise draw is hidden.
+"
+hide the last measure
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+====next page====
+comment: "
+A title against a single stave, one centred between a pair, and both
+restated on every page line.
+"
+measure
+instrument title is "Flute" for stave 1 for each line
+instrument "Piano" between stave 2 and stave 3 for each line
+stave
+treble clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 g5, with stem up
+1/4 a5, with stem up
+1/4 b5, with stem up
+1/4 c5, with stem up
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+1/4 c3, with stem up
+====next page====
+comment: "
+Everything on a page is measured against the interval between stave lines,
+so changing it scales the whole score.
+"
+font size is 10
+interval between staves is 11
+interval between lines is 16
+empty measure width is 10
+
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+====next page====
+comment: "
+Lyrics in every form the language writes them: plain syllables, dashes
+between them, an underscore holding a word over several notes, a syllable
+with no text carrying only the underscore, and a nudge.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with lyrics "A", with stem up
+1/4 d, with lyrics "men" followed by dash, with stem up
+1/4 e, with lyrics "a" followed by dash, with stem up
+1/4 f, with lyrics "men", with stem up
+
+measure
+stave
+voice
+1/4 g, with lyrics "glo" with underscore starts, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with lyrics "ri" where underscore ends, with stem up
+
+measure
+stave
+voice
+1/4 d5, with lyrics "a" 1 down, with stem up
+1/4 e5, with lyrics "in" 2 down, with stem up
+1/2 f5, with lyrics "deo", with stem up
+====next page====
+comment: "
+In a two-stave score the words can belong under the lower stave.
+"
+lyrics is under stave 2
+
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c, with lyrics "one", with stem up
+1/4 d, with lyrics "two", with stem up
+1/4 e, with lyrics "three", with stem up
+1/4 f, with lyrics "four", with stem up
+====next page====
+comment: "
+Two verses under one line, with syllables, melismas and a word held by an
+underscore, and a vertical nudge on the second verse.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with lyrics "Hark" followed by dash, with lyrics "See" followed by dash 1 down, with stem up
+1/4 d, with lyrics "the", with lyrics "how" 1 down, with stem up
+1/4 e, with lyrics "her" with underscore starts, with lyrics "they" 1 down, with stem up
+1/4 f, with lyrics "run" 1 down, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with lyrics "ald" where underscore ends, with stem up
+1/2 b, with lyrics "sing", with lyrics "now" 1 down, with stem up
+====next page====
+comment: "
+A line of text under the notes: syllables joined by a dash, a word held
+over several notes by an underscore, and a second verse beneath the first.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with lyrics "Glo" followed by dash, with stem up
+1/4 d, with lyrics "ri" followed by dash, with stem up
+1/4 e, with lyrics "a", with stem up
+1/4 f, with lyrics "in" with underscore starts, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with lyrics "ex" where underscore ends, with stem up
+1/2 b, with lyrics "cel" followed by dash, with stem up
+
+measure
+stave
+voice
+1 c5, with lyrics "sis", with stem up
+====next page====
+comment: "
+Numbered on every measure, written under the stave.
+"
+measure numbers for all measures below measures
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+====next page====
+comment: "
+Measure numbers over the first measure of each line, over all of them, and
+below the stave instead of above.
+"
+measure numbers for first measures
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+A border drawn around the page.
+"
+page border width is 1.1
+page border color is #454545
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+====next page====
+comment: "
+A named paper size instead of an explicit height.
+"
+page format is a4
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+====next page====
+title is "Prelude"
+subtitle is "from the First Book"
+left subtitle is "J. S. Bach"
+right subtitle is "1722"
+page number is "1"
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with stem up
+1/4 g, with stem up
+1/4 d, with stem up
+1/4 b3, with stem up
+====next page====
+comment: "
+The page frame: how wide a line runs, how tall the page is, and the space
+around it.
+"
+page line width is 700
+page height is 900
+page left and right paddings is 6
+page top padding is 10
+page bottom padding is 6
+page lines top offset is 6
+
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+Parentheses around a whole chord, around one note of it, and around a
+range within it.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with parentheses, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, e, g with parentheses, b
+
+1/4 chord, with parentheses from 2nd note to 3rd note, with stem up
+c, e, g, b
+====next page====
+comment: "
+Stems follow the pitch by default, and can be forced either way.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 c5, with stem up
+1/4 c, with stem down
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 chord, with stem down
+c, e, g
+
+1/4 chord, with stem up
+c5, e5, g5
+====next page====
+comment: "
+The text and chord-letter faces can be chosen separately from the music font.
+"
+text font is noto-sans
+chord letters font is gothic a1
+title is "Other faces"
+
+measure
+stave
+treble clef
+voice
+1/4 c, with chord "Cmaj7", with stem up
+1/4 d, with chord "Dm7", with stem up
+1/4 g, with chord "G7", with stem up
+1/4 c, with chord "C6", with stem up
+====next page====
+comment: "
+Short labels on units, for fingerings and string numbers.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with text "1" up, with stem up
+1/4 b, with text "2" down, with stem up
+1/4 c5, with text "3" beside, with stem up
+1/4 d5, with text "4" up 1 up, with stem up
+
+measure
+stave
+voice
+1/4 chord, with text "1" up, with stem up
+c, e, g
+
+1/4 chord, with text "3" down, with text "1" up, with stem up
+c, e with text "2" beside, g
+====next page====
+comment: "
+How tightly the units of a line are packed, tightened on one line and
+loosened on the next.
+"
+compress units by 1.2 times in line 1
+stretch units by 1.3 times in line 2
+
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+new line
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 c, not beamed with next, with stem up
+====next page====
+comment: "
+Accidentals on notes close enough together that their signs have to be
+stacked into columns rather than sitting in one line.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c sharp, e flat, g sharp, b flat
+
+1/4 chord, with stem up
+c sharp, d sharp, e sharp, f sharp
+
+1/4 chord, with stem up
+c flat, e flat, g flat, b double flat
+====next page====
+comment: "
+A cautionary accidental is written with parentheses around the sign.
+"
+measure
+stave
+treble clef
+voice
+1/4 f, with sharp key, with stem up
+1/4 g, with stem up
+1/4 f, with sharp key with parentheses, with stem up
+1/4 g, with stem up
+====next page====
+comment: "
+Every accidental the language knows, including the quarter-tone ones.
+Written as a rising line so each sign is read against the one before it.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, with flat key, with stem up
+1/4 a, with natural key, with stem up
+1/4 a, with sharp key, with stem up
+
+measure
+stave
+voice
+1/4 a, with double flat key, with stem up
+1/4 a, with double sharp key, with stem up
+
+measure
+stave
+voice
+1/4 a, with demiflat key, with stem up
+1/4 a, with demisharp key, with stem up
+
+measure
+stave
+voice
+1/4 a, with sesquiflat key, with stem up
+1/4 a, with sesquisharp key, with stem up
+====next page====
+comment: "
+The seven clefs that name a line of the stave, each carrying the same
+written note so the sounding pitch differs from stave to stave.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+stave
+alto clef
+stave
+tenor clef
+stave
+soprano clef
+stave
+mezzo soprano clef
+stave
+baritone clef
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+====next page====
+comment: "
+Moving from one key to another cancels the signs the old key carried,
+which is written as a transition rather than as a plain key signature.
+"
+measure
+key signature is e flat major
+stave
+treble clef
+voice
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+measure
+key signature is e flat major to c major
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+key signature is a major
+stave
+voice
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+key signature is a major to c major
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+====next page====
+comment: "
+A key signature declared for each line is repeated at the head of every
+page line, the way a printed score restates it.
+"
+measure
+key signature is d major for each line
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+stave
+voice
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+====next page====
+comment: "
+The flat side of the circle of fifths.
+"
+measure
+key signature is f major
+stave
+treble clef
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+
+measure
+key signature is b flat major
+stave
+voice
+1/4 b, with stem up
+1/4 c5, with stem up
+1/4 d5, with stem up
+
+measure
+key signature is e flat major
+stave
+voice
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+measure
+key signature is a flat major
+stave
+voice
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+new line
+
+measure
+key signature is d flat major
+stave
+voice
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+key signature is g flat major
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+
+measure
+key signature is c flat major
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+====next page====
+comment: "
+The sharp side of the circle of fifths, one measure per key, each opening
+on its own tonic.
+"
+measure
+key signature is g major
+stave
+treble clef
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+
+measure
+key signature is d major
+stave
+voice
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+key signature is a major
+stave
+voice
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+key signature is e major
+stave
+voice
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+new line
+
+measure
+key signature is b major
+stave
+voice
+1/4 b, with stem up
+1/4 c5, with stem up
+1/4 d5, with stem up
+
+measure
+key signature is f sharp major
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+
+measure
+key signature is c sharp major
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+====next page====
+comment: "
+Both at once, before the same unit.
+"
+measure
+key signature is g major
+stave
+treble clef
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 d3, with bass clef before, with key signature f major before, with stem up
+1/4 c3, with stem up
+====next page====
+comment: "
+A clef change part way through a measure, so a line that runs low can be
+read without ledger lines.
+"
+measure
+stave
+treble clef
+voice
+1/4 g5, with stem up
+1/4 e5, with stem up
+1/4 c5, with stem up
+1/4 a3, with bass clef before, with stem up
+
+measure
+stave
+voice
+1/4 f3, with stem up
+1/4 d3, with stem up
+1/4 b3, with treble clef before, with stem up
+1/4 d5, with stem up
+====next page====
+comment: "
+A key can change part way through a measure, before the unit it applies to.
+"
+measure
+key signature is f sharp major
+stave
+treble clef
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with treble clef before, with key signature g major before, with stem up
+1/4 b, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with treble clef before, with key signature c major before, with stem up
+1/4 f5, with stem up
+====next page====
+comment: "
+A C major scale up and back down, one letter per note.
+Without an octave number a note sits in the octave the clef puts it in.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+Clefs that transpose by an octave or two, written above and below the
+ordinary treble and bass.
+"
+measure
+stave
+octave eight up clef
+stave
+octave eight down clef
+stave
+octave fifteen up clef
+stave
+octave fifteen down clef
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+====next page====
+comment: "
+The same note name in five octaves. The digit after the letter names the
+octave, and it stays in force until another one is given.
+"
+measure
+stave
+treble clef
+voice
+1/4 c3, with stem up
+1/4 c, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 c, with stem up
+1/4 c3, with stem up
+====next page====
+comment: "
+A beam can be opened and closed in either wording: `beamed` on its own, or
+`beamed with next`, and the matching negatives.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, not beamed with next, with stem up
+1/8 f, with stem up
+
+measure
+stave
+voice
+1/8 chord, beamed with next, with stem up
+c, e, g
+
+1/8 chord, not beamed with next, with stem up
+d, f, a
+
+1/4 chord, with stem up
+e, g, b
+====next page====
+comment: "
+Beamed groups whose first and last stems sit at very different heights,
+which is what decides how the beam slopes and how long each stem runs.
+"
+measure
+stave
+treble clef
+voice
+1/8 c3, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f5, not beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 d3, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 c, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 a5, beamed with next, with stem up
+1/16 g5, beamed with next, with stem up
+1/16 f5, beamed with next, with stem up
+1/16 e5, beamed with next, with stem up
+1/16 d5, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/32 c, beamed with next, with stem up
+1/32 d, beamed with next, with stem up
+1/32 e, beamed with next, with stem up
+1/32 f, beamed with next, with stem up
+1/32 g, beamed with next, with stem up
+1/32 a, beamed with next, with stem up
+1/32 b, beamed with next, with stem up
+1/32 c5, beamed with next, with stem up
+1/32 d5, beamed with next, with stem up
+1/32 e5, beamed with next, with stem up
+1/32 f5, beamed with next, with stem up
+1/32 g5, beamed with next, with stem up
+1/32 a5, beamed with next, with stem up
+1/32 b5, beamed with next, with stem up
+1/32 c5, beamed with next, with stem up
+1/32 d5, not beamed with next, with stem up
+====next page====
+comment: "
+Where a group of sixteenths is beamed in pairs, the join between the pairs
+carries only the primary line.
+"
+measure
+stave
+treble clef
+voice
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with only primary line, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+====next page====
+comment: "
+A beamed group whose stems have to reach between two staves.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 f on next stave, beamed with next, with stem up
+1/16 e on next stave, beamed with next, with stem up
+1/16 d on next stave, beamed with next, with stem up
+1/16 c on next stave, not beamed with next, with stem up
+stave
+====next page====
+comment: "
+A beamed run in the second voice, which points its stems down without being
+told to, under held notes in the first.
+"
+measure
+stave
+treble clef
+voice
+1/2 c5, with stem up
+1/2 d5, with stem up
+voice
+1/8 c, beamed with next, with stem down
+1/8 d, beamed with next, with stem down
+1/8 e, beamed with next, with stem down
+1/8 f, beamed with next, with stem down
+1/8 g, beamed with next, with stem down
+1/8 a, beamed with next, with stem down
+1/8 b, beamed with next, with stem down
+1/8 c5, not beamed with next, with stem down
+
+measure
+stave
+voice
+1 e5, with stem up
+voice
+1/16 e, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 e5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 e, beamed with next, with stem down
+1/16 d, not beamed with next, with stem down
+====next page====
+comment: "
+A beam whose stems change direction part way through. The beam has to span
+from the stems on one side of it to the stems on the other, which is a
+different shape from a beam whose notes all point the same way.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 a5, beamed with next, with stem down
+1/8 d, beamed with next, with stem up
+1/8 b5, not beamed with next, with stem down
+
+measure
+stave
+voice
+1/8 g5, beamed with next, with stem down
+1/8 e, beamed with next, with stem up
+1/8 f5, beamed with next, with stem down
+1/8 f, not beamed with next, with stem up
+====next page====
+comment: "
+Mixed values under one beam, where the shorter notes carry extra lines
+that stop and start inside the group.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/32 g, beamed with next, with stem up
+1/32 f, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/16 c, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/32 e, beamed with next, with stem up
+1/64 f, beamed with next, with stem up
+1/64 g, beamed with next, with stem up
+1/32 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+====next page====
+comment: "
+Beams over wide leaps, which slope steeply and have to keep their stems
+long enough to reach.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 f5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 g5, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 a5, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 c, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c3, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 c3, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 g3, beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 g3, not beamed with next, with stem up
+====next page====
+comment: "
+Beamed runs with their stems forced down: a falling line, a flat one where the
+beam stays level, and a pair of leaps wide enough that the beam would cut
+through a notehead if it were not held back.
+"
+measure
+stave
+treble clef
+voice
+1/16 a5, beamed with next, with stem down
+1/16 g5, beamed with next, with stem down
+1/16 f5, beamed with next, with stem down
+1/16 e5, beamed with next, with stem down
+1/16 d5, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 a, not beamed with next, with stem down
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem down
+1/8 c5, beamed with next, with stem down
+1/8 c5, beamed with next, with stem down
+1/8 c5, not beamed with next, with stem down
+1/8 a5, beamed with next, with stem down
+1/8 b3, beamed with next, with stem down
+1/8 a5, beamed with next, with stem down
+1/8 b3, not beamed with next, with stem down
+====next page====
+comment: "
+Dotted values under a beam, and beamed groups on either side of a rest.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, dotted, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/8 e, dotted, beamed with next, with stem up
+1/16 f, not beamed with next, with stem up
+1/4 rest
+1/8 g, dotted, beamed with next, with stem up
+1/16 a, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/8 d5, dotted, beamed with next, with stem up
+1/32 e5, beamed with next, with stem up
+1/32 f5, not beamed with next, with stem up
+1/4 rest
+1/4 g5, with stem up
+====next page====
+comment: "
+A beam runs until something stops it. The first unit opens the group and
+the last one closes it.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 f, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/16 d, beamed with next, with stem up
+1/16 c, not beamed with next, with stem up
+====next page====
+comment: "
+A dot adds half the value again; a second dot adds half of that. Written
+here as a dotted rhythm that fills each measure.
+"
+measure
+stave
+treble clef
+voice
+1/4 a, dotted, with stem up
+1/8 b, with stem up
+1/4 c5, dotted, with stem up
+1/8 b, with stem up
+
+measure
+stave
+voice
+1/2 a, with two dots, with stem up
+1/16 b, with stem up
+1/16 c5, with stem up
+
+measure
+stave
+voice
+1/4 rest, dotted
+1/8 a, with stem up
+1/2 b, with stem up
+====next page====
+comment: "
+Every note value the language can write, from the quadruple whole down to
+the two-hundred-fifty-sixth, halving at each step.
+"
+measure
+stave
+treble clef
+voice
+4 a, with stem up
+
+measure
+stave
+voice
+2 a, with stem up
+
+measure
+stave
+voice
+1 a, with stem up
+
+measure
+stave
+voice
+1/2 a, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 a, with stem up
+1/8 a, with stem up
+1/16 a, with stem up
+1/32 a, with stem up
+1/64 a, with stem up
+1/128 a, with stem up
+1/256 a, with stem up
+====next page====
+comment: "
+A crushed grace can be written as such, or as a grace carrying a crush line.
+"
+measure
+stave
+treble clef
+voice
+1/8 g, is crushed grace, with stem up
+1/4 a, with stem up
+1/8 b, is crushed grace, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+Grace notes with the stem forced down, a grace chord holding a second, and a
+grace written long — each drawn smaller than the note it leans on, and each
+having to find room on the other side of its stem.
+"
+measure
+stave
+treble clef
+voice
+1/8 c5, is grace, with stem down
+1/4 b, with stem down
+1/8 chord, is grace, with stem down
+c5, d5, e5
+
+1/4 a, with stem down
+
+measure
+stave
+voice
+1/8 chord, is grace, with stem up
+c, d, e
+
+1/4 f, with stem up
+1 a, is grace, with stem up
+1/4 b, with stem up
+====next page====
+comment: "
+Grace notes, beamed together and slurred into the note they decorate.
+A crushed grace carries the slash through its stem.
+"
+measure
+stave
+treble clef
+voice
+1/8 g, is grace, beamed with next, with stem up
+1/8 a, is grace, beamed with next, with stem up
+1/4 b, not beamed with next, with stem up
+1/8 c5, is crushed grace, with stem up
+1/4 d5, with stem up
+
+slur in measure 1 from unit 1 to unit 3
+====next page====
+comment: "
+Chords in every note value, so each body is drawn stacked as well as alone.
+"
+measure
+stave
+treble clef
+voice
+4 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+2 chord, with stem up
+c, e, g
+
+1 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/2 chord, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, e, g
+
+1/8 chord, with stem up
+c, e, g
+
+1/8 chord, with stem up
+c, e, g
+
+
+measure
+stave
+voice
+1/16 chord, with stem up
+c, e, g
+
+1/16 chord, with stem up
+c, e, g
+
+1/32 chord, with stem up
+c, e, g
+
+1/32 chord, with stem up
+c, e, g
+
+1/4 rest
+1/4 rest
+====next page====
+comment: "
+Every note body the font draws, above and below the middle line so both
+stem directions are used.
+"
+measure
+stave
+treble clef
+voice
+4 c, with stem up
+4 c5, with stem up
+
+measure
+stave
+voice
+2 c, with stem up
+2 c5, with stem up
+
+measure
+stave
+voice
+1 c, with stem up
+1 c5, with stem up
+
+measure
+stave
+voice
+1/2 c, with stem up
+1/2 c5, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 c5, with stem up
+1/8 c, with stem up
+1/8 c5, with stem up
+1/16 c, with stem up
+1/16 c5, with stem up
+
+measure
+stave
+voice
+1/32 c, with stem up
+1/32 c5, with stem up
+1/64 c, with stem up
+1/64 c5, with stem up
+1/128 c, with stem up
+1/128 c5, with stem up
+====next page====
+comment: "
+A rest can be placed high or low on the stave, which is what two voices
+sharing one stave need so their rests do not collide. It can also be
+pinned to the line a named note would sit on.
+"
+measure
+stave
+treble clef
+voice
+1/4 top rest
+1/4 a, with stem up
+1/4 top rest
+1/4 b, with stem up
+voice
+1/4 bottom rest
+1/4 c, with stem down
+1/4 bottom rest
+1/4 d, with stem down
+
+measure
+stave
+voice
+1/4 rest
+1/4 rest
+1/4 g is rest
+1/4 e is rest
+====next page====
+comment: "
+The same values as rests. A rest hangs from its own line of the stave
+rather than from a pitch.
+"
+measure
+stave
+treble clef
+voice
+4 rest
+
+measure
+stave
+voice
+2 rest
+
+measure
+stave
+voice
+1 rest
+
+measure
+stave
+voice
+1/2 rest
+
+new line
+
+measure
+stave
+voice
+1/4 rest
+1/8 rest
+1/16 rest
+1/32 rest
+1/64 rest
+1/128 rest
+1/256 rest
+====next page====
+comment: "
+Single flagged notes with the stem down, at the pitches where the stem's reach
+changes: on a stave line, in a space, and past the bottom of the stave where
+there is no stave left to reach.
+"
+measure
+stave
+treble clef
+voice
+1/8 g, with stem down
+1/8 e, with stem down
+1/8 d, with stem down
+1/8 b3, with stem down
+
+measure
+stave
+voice
+1/16 c5, with stem down
+1/16 a, with stem down
+1/16 f, with stem down
+1/16 a3, with stem down
+====next page====
+comment: "
+Restated at the head of every page line.
+"
+measure
+time signature is 5:4
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+====next page====
+comment: "
+A time signature as two numbers, as common time, and as cut common time.
+"
+measure
+time signature is 3:4
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+time signature is 6:8
+stave
+voice
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed with next, with stem up
+
+measure
+time signature is c
+stave
+voice
+1/4 e5, with stem up
+1/4 f5, with stem up
+1/4 g5, with stem up
+1/4 a5, with stem up
+
+measure
+time signature is crossed c
+stave
+voice
+1/2 b5, with stem up
+1/2 a5, with stem up
+====next page====
+comment: "
+A tremolo between two notes short enough that its strokes and the beam they
+would otherwise be share the same space, and a pair asking for fewer strokes
+than the duration would give them.
+"
+measure
+stave
+treble clef
+voice
+1/4 f, with tremolo with next, with stem up
+1/4 a, with tremolo with next, with stem up
+
+measure
+stave
+voice
+1/2 f, with tremolo with next, with 2 strokes, with stem up
+1/2 a, with tremolo with next, with 2 strokes, with stem up
+====next page====
+comment: "
+Tuplets over values other than eighths, including one that holds a rest.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+stave
+voice
+1/16 f, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 a, beamed with next, with stem up
+1/16 b, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 d5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 e5, beamed with next, with stem up
+1/8 f5, not beamed with next, with stem up
+1/8 rest
+
+tuplet 3 in measure 1 from unit 1 to unit 3
+
+tuplet 6 with brackets in measure 2 from unit 1 to unit 6
+
+tuplet 3 with brackets in measure 3 from unit 1 to unit 3
+====next page====
+comment: "
+A tuplet number can be put above or below, against the notes or clear of
+the stave, with or without a bracket, and nudged.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, not beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 b3, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 d, not beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, not beamed with next, with stem up
+
+tuplet 3 with brackets up in measure 1 from unit 1 to unit 3
+
+tuplet 3 with brackets up in measure 1 from unit 4 to unit 6
+
+tuplet 3 with brackets down in measure 2 from unit 1 to unit 3
+
+tuplet 3 with brackets below stave in measure 2 from unit 4 to unit 6 1 down
+====next page====
+comment: "
+A tuplet can name both sides of the ratio, and can run across a barline.
+"
+measure
+stave
+treble clef
+voice
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 f5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/4 g5, with stem up
+1/4 f5, with stem up
+1/4 e5, with stem up
+1/4 d5, with stem up
+
+tuplet 6:4 in measure 1 from unit 1 to unit 6
+
+tuplet 3 in measure 2 from unit 1 to unit 3
+====next page====
+comment: "
+Triplets, written with and without a bracket, above and below the stave.
+"
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, not beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 b3, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 d, not beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, not beamed with next, with stem up
+
+tuplet 3 in measure 1 from unit 1 to unit 3
+
+tuplet 3 with brackets in measure 1 from unit 4 to unit 6
+
+tuplet 3 with brackets above stave in measure 2 from unit 1 to unit 3
+
+tuplet 3 with brackets below stave in measure 2 from unit 4 to unit 6
+====next page====
+comment: "
+A single long line with no explicit page break. The page width forces the
+wrap, so the slurs and the octave sign are cut in two and each half has to
+be drawn with its own open end.
+"
+page line width is 320
+
+measure
+stave
+treble clef
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 d5, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 f5, beamed with next, with stem up
+1/8 g5, beamed with next, with stem up
+1/8 a5, beamed with next, with stem up
+1/8 b5, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 c, not beamed with next, with stem up
+
+measure
+stave
+voice
+1 c, with stem up
+
+slur in measure 1 from unit 1 to unit 8
+
+slur in measure 2 from unit 1 to unit 8
+
+slur in measure 3 from unit 1 to unit 8
+
+octave up in measure 2 from unit 1 to unit 8
+====next page====
+comment: "
+A vocal line over an accompaniment: words under the melody, a hairpin, a
+repeated strain with a first and second time bar, and a coda.
+The opening measure declares the staves and the settings that repeat on
+every page line, so the first measure of music is the second of the page.
+Measures are numbered within their page line, which is why the commands at
+the end name the line as well as the measure.
+
+"
+title is "A Song"
+subtitle is "for voice and piano"
+
+measure
+time signature is 4:4 for each line
+brace from stave 2 to stave 3 for each line
+instrument title is "Voice" for stave 1 for each line
+instrument "Piano" between stave 2 and stave 3 for each line
+stave
+treble clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+starts with double bold barline
+with repeat sign at the start
+stave
+voice
+1/4 e, with dynamic "p", with lyrics "When", with stem up
+1/4 f, with lyrics "that", with stem up
+1/4 g, with lyrics "I", with stem up
+1/4 a, with lyrics "was", with stem up
+stave
+voice
+1/4 chord, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, f, a
+
+1/4 chord, with stem up
+c, e, g
+
+1/4 chord, with stem up
+c, f, a
+
+stave
+voice
+1/2 c3, with stem up
+1/2 f3, with stem up
+
+measure
+ends with double bold barline
+with repeat sign at the end
+stave
+voice
+1/2 g, with dynamic "mf", with lyrics "young", with stem up
+1/2 rest
+stave
+voice
+1 chord, with stem up
+c, e, g
+
+stave
+voice
+1 c3, with stem up
+
+new line
+
+measure
+coda at the end of the measure
+stave
+voice
+1 a, with lyrics "long", with stem up
+stave
+voice
+1 chord, with stem up
+c, f, a
+
+stave
+voice
+1 f3, with stem up
+
+crescendo up in line 1, in measure 2 from unit 1 to unit 4
+
+volta in line 1 with text "1." from measure 2 to measure 3
+====next page====
+comment: "
+A short two-voice keyboard piece. Both hands, a brace, a key signature and
+a time signature restated on every line, slurs that cross the barline and
+a tie into the final chord.
+"
+title is "Invention"
+left subtitle is "after J. S. Bach"
+
+measure
+time signature is 3:4 for each line
+key signature is f major for each line
+brace from stave 1 to stave 2 for each line
+instrument title is "Piano" for stave 1
+stave
+treble clef
+stave
+bass clef
+
+measure
+tempo is "Andante"
+stave
+voice
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, with flat key, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 d5, not beamed with next, with stem up
+stave
+voice
+1/4 f3, with pedal, before, with stem up
+1/4 a3, with stem up
+1/4 c, with stem up
+
+measure
+stave
+voice
+1/8 e5, beamed with next, with stem up
+1/8 f5, beamed with next, with stem up
+1/8 e5, beamed with next, with stem up
+1/8 d5, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 b, with flat key, not beamed with next, with stem up
+stave
+voice
+1/4 f3, with stem up
+1/4 a3, with stem up
+1/4 c, with release, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 a, with dynamic "mp", with stem up
+1/2 g, is tied with next up, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+
+measure
+stave
+voice
+1/2 g, with stem up
+1/4 f, with fermata up, with stem up
+stave
+voice
+1/2 c3, with stem up
+1/4 f3, with fermata up, with stem up
+
+measure
+ends with double bold barline
+stave
+voice
+1 rest
+stave
+voice
+1 rest
+
+slur in line 1, in measure 2 from unit 1 to unit 6
+====next page====
+comment: "
+Opening and closing barlines written as their own commands inside the
+measure, and a measure that opens with no barline at all.
+"
+measure
+without start barline
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+starts with barline
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double barline
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+starts with double bold barline
+ends with dotted barline
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+Every barline the language can draw, opening and closing a measure.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+ends with double barline
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with dotted barline
+stave
+voice
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+measure
+ends with double bold barline
+stave
+voice
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+
+new line
+
+measure
+without start barline
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+
+measure
+starts with barline
+stave
+voice
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+
+measure
+starts with double bold barline
+stave
+voice
+1/4 b, with stem up
+1/4 c5, with stem up
+1/4 d5, with stem up
+====next page====
+comment: "
+Chords built of seconds, which have to displace their note bodies to
+either side of the stem, and chords in two voices that overlap.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+c, d, e, f, g
+
+1/4 chord, with stem up
+c5, b, a, g, f
+
+
+measure
+stave
+voice
+1/4 chord, with stem up
+e, g, c5
+
+1/4 chord, with stem up
+f, a, d5
+
+voice
+1/4 chord, with stem down
+c, e
+
+1/4 chord, with stem down
+d, f
+====next page====
+comment: "
+Voices that share a stave and run into each other: unisons, seconds, and
+notes whose stems would overlap.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+voice
+1/4 c, with stem down
+1/4 d, with stem down
+1/4 e, with stem down
+1/4 f, with stem down
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 f, with stem up
+1/4 g, with stem up
+1/4 a, with stem up
+voice
+1/4 d, with stem down
+1/4 e, with stem down
+1/4 f, with stem down
+1/4 g, with stem down
+
+measure
+stave
+voice
+1/8 c, beamed with next, with stem up
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, beamed with next, with stem up
+1/8 c5, not beamed with next, with stem up
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+====next page====
+comment: "
+A brace named against a single stave rather than a range.
+"
+measure
+brace from stave 1 to stave 1
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+====next page====
+comment: "
+A brace restated on every page line, the way a printed score repeats it.
+"
+measure
+brace from stave 1 to stave 2 for each line
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 f5, with stem up
+1/4 g5, with stem up
+1/4 a5, with stem up
+stave
+voice
+1/4 f3, with stem up
+1/4 g3, with stem up
+1/4 a3, with stem up
+====next page====
+comment: "
+A brace joins the two hands of a keyboard part; a bracket joins a family
+of instruments.
+"
+measure
+brace from stave 1 to stave 2
+bracket from stave 3 to stave 4
+stave
+treble clef
+stave
+bass clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+stave
+voice
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 e3, with stem up
+1/4 f3, with stem up
+====next page====
+comment: "
+One chord whose notes are shared between the hands, and one that reaches
+back to the stave above.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 chord, with stem up
+c3 on next stave, g3 on next stave, e, g, c5
+
+stave
+
+measure
+stave
+stave
+voice
+1/4 chord, with stem up
+c3, g3, e on prev stave, g on prev stave
+====next page====
+comment: "
+A keyboard texture where both hands share a beamed group, chords cross the
+brace, and the stems have to reach between the staves.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/16 c5, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/16 c, beamed with next, with stem up
+1/16 g3 on next stave, beamed with next, with stem up
+1/16 e3 on next stave, beamed with next, with stem up
+1/16 c3 on next stave, beamed with next, with stem up
+1/16 g3 on next stave, beamed with next, with stem up
+1/16 c on current stave, beamed with next, with stem up
+1/16 e, beamed with next, with stem up
+1/16 g, beamed with next, with stem up
+1/16 c5, beamed with next, with stem up
+1/16 e5, beamed with next, with stem up
+1/16 g5, beamed with next, with stem up
+1/16 e5, beamed with next, with stem up
+1/16 c5, not beamed with next, with stem up
+stave
+
+measure
+stave
+voice
+1/16 chord, with stem up
+c3 on next stave, g3 on next stave, c, e, g, c5
+
+stave
+
+measure
+stave
+stave
+voice
+1/4 chord, with stem up
+c3, e3, g3, c on prev stave, e on prev stave
+====next page====
+comment: "
+A note can belong to the stave above, the stave it is written on, or the
+one below, and the setting holds until it is changed.
+"
+measure
+brace from stave 1 to stave 3
+stave
+treble clef
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 e5, with stem up
+1/4 g5, with stem up
+1/4 e5, with stem up
+stave
+voice
+1/4 c on prev stave, with stem up
+1/4 e, with stem up
+1/4 g on next stave, with stem up
+1/4 e, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+1/4 e3, with stem up
+
+measure
+stave
+stave
+voice
+1/4 chord, with stem up
+c3 on next stave, g3 on next stave, e, g, c5 on prev stave
+
+stave
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, not beamed with next, with stem up
+stave
+stave
+====next page====
+comment: "
+Cross-stave notes carrying accidentals, which have to be stacked against
+the stave they belong to rather than the one they are written on.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/16 f on next stave, with sharp key, beamed with next, with stem up
+1/16 a on next stave, with flat key, beamed with next, with stem up
+1/16 c, with sharp key, beamed with next, with stem up
+1/16 e, with flat key, beamed with next, with stem up
+1/16 g, with sharp key, beamed with next, with stem up
+1/16 b, with flat key, beamed with next, with stem up
+1/16 d5, with sharp key, beamed with next, with stem up
+1/16 f5, with sharp key, not beamed with next, with stem up
+stave
+
+measure
+stave
+voice
+1/16 chord, with stem up
+c3 on next stave sharp, g3 on next stave sharp, e flat, g sharp, c5 sharp
+
+stave
+====next page====
+comment: "
+A line that crosses from one hand to the other, with its beam spanning
+both staves. A note says which stave it belongs to; the setting holds
+until another one is given.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/8 c5, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 c on next stave, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, not beamed with next, with stem up
+stave
+
+measure
+stave
+voice
+1/8 c3 on next stave, beamed with next, with stem up
+1/8 e3 on next stave, beamed with next, with stem up
+1/8 g3 on next stave, beamed with next, with stem up
+1/8 c on current stave, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 c5, beamed with next, with stem up
+1/8 e5, not beamed with next, with stem up
+stave
+====next page====
+comment: "
+A setting can apply to the line it is written on and every line after it,
+rather than to all of them.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+time signature is 3:4 for each line
+key signature is d major for each line
+brace from stave 1 to stave 2 for each line
+instrument title is "Piano" for stave 1 for each line
+stave
+voice
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 g5, with stem up
+1/4 a5, with stem up
+1/4 b5, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+====next page====
+comment: "
+The commands a measure carries can be written on their own lines inside it
+rather than after the word `measure`.
+"
+measure
+without start barline
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+starts with barline
+ends with double barline
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+with repeat sign at the start
+with repeat sign at the end
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+with measure rest
+
+measure
+with measure rest
+with multi measure rest 6 times
+
+measure
+ends with fermata
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+A fermata over the barline, at the end of a measure and over the final one.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+ends with fermata
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+ends with double bold barline
+ends with fermata
+stave
+voice
+1 c, with stem up
+====next page====
+comment: "
+A fermata over the barline, which is where a piece pauses between phrases.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+ends with fermata
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/2 c5, with stem up
+====next page====
+comment: "
+A bar of rest written as a measure rest, counted over several bars, and
+spread across the staves of a system.
+"
+measure
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+measure
+with measure rest
+
+measure
+with measure rest
+with multi measure rest 4 times
+
+measure
+with measure rest
+with multi measure rest 12 times
+
+measure
+stave
+voice
+1/4 g5, with stem up
+1/4 a5, with stem up
+1/4 b5, with stem up
+1/4 c5, with stem up
+stave
+voice
+1/4 g3, with stem up
+1/4 a3, with stem up
+1/4 b3, with stem up
+1/4 c3, with stem up
+====next page====
+comment: "
+A measure of silence, and several of them counted into one bar.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+with measure rest
+
+measure
+with measure rest
+with multi measure rest 8 times
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+The repeat dots on their own, and against the bold barlines that usually
+carry them, at the start and at the end of a measure.
+"
+measure
+with repeat sign at the start
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+with repeat sign at the end
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+with repeat sign at the start
+with repeat sign at the end
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+starts with double bold barline
+ends with double bold barline
+with repeat sign at the start
+with repeat sign at the end
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+A repeated section, opening and closing with colons against bold barlines.
+"
+measure
+starts with double bold barline
+with repeat sign at the start
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+
+measure
+stave
+voice
+1/4 b, with stem up
+1/4 g, with stem up
+1/4 d, with stem up
+1/4 b3, with stem up
+
+measure
+ends with double bold barline
+with repeat sign at the end
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 c5, with stem up
+====next page====
+comment: "
+The marks that tell a player where to jump: a segno, a coda, and the words
+that name the jump.
+"
+measure
+sign at the start of the measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+coda at the end of the measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+repetition note "D.S. al Coda" at the end of the measure
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+
+measure
+sign at the start of the measure 1 up
+repetition note "Fine" at the start of the measure 2 up
+stave
+voice
+1/4 f, with stem up
+1/4 e, with stem up
+1/4 d, with stem up
+1/4 c, with stem up
+====next page====
+comment: "
+A simile slash can be nudged, whether it stands for a unit or a run.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 c, repeat 2 times 1 down, with stem up
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+repeat of previous beat in measure 1 from unit 1 to unit 4 2 up
+====next page====
+comment: "
+Every way a simile can stand for what came before it.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 1 times
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 f, with stem up
+1/4 a, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 b, with stem up
+1/4 g, with stem up
+
+measure
+with simile of two previous measures 1 times
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 c, repeat 3 times, with stem up
+
+measure
+stave
+voice
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 a, beamed with next, with stem up
+1/8 b, not beamed with next, with stem up
+
+repeat of previous beat in line 2, in measure 2 from unit 1 to unit 3
+====next page====
+comment: "
+A measure simile written against a system of several staves, counted and
+uncounted, one bar and two.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 e5, with stem up
+1/4 g5, with stem up
+1/4 e5, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 g3, with stem up
+1/4 c, with stem up
+1/4 g3, with stem up
+
+measure
+with simile of previous measure 1 times
+stave
+stave
+
+measure
+with simile of previous measure 1 times
+
+measure
+stave
+voice
+1/4 d5, with stem up
+1/4 f5, with stem up
+1/4 a5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 d3, with stem up
+1/4 a3, with stem up
+1/4 d, with stem up
+1/4 a3, with stem up
+
+measure
+with simile of two previous measures 1 times
+stave
+stave
+
+measure
+with simile of two previous measures 1 times
+
+measure
+stave
+stave
+====next page====
+comment: "
+A measure simile can stand for several bars at once, and a two-bar simile
+can be counted too.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 2 times
+
+measure
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 f, with stem up
+1/4 a, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 b, with stem up
+1/4 g, with stem up
+
+measure
+with simile of two previous measures 2 times
+
+measure
+
+measure
+
+measure
+====next page====
+comment: "
+A beat repeated, and a run of beats repeated, each drawn as a slash
+through the measure.
+"
+measure
+stave
+treble clef
+voice
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+
+measure
+stave
+voice
+1/8 d, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, not beamed with next, with stem up
+1/8 g, beamed with next, with stem up
+1/8 e, beamed with next, with stem up
+1/8 f, beamed with next, with stem up
+
+repeat of previous beat in measure 1 from unit 1 to unit 3
+
+repeat of previous beats in measure 2 from unit 1 to unit 6
+====next page====
+comment: "
+A whole measure repeated, a pair of measures repeated, and both counted.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 1 times
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 f, with stem up
+1/4 a, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 b, with stem up
+1/4 g, with stem up
+
+measure
+with simile of two previous measures 1 times
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 3 times
+
+measure
+
+measure
+====next page====
+comment: "
+A simile stands for the unit before it, or for a whole group of them.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 c, repeat 3 times, with stem up
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+repeat of previous beat in measure 1 from unit 1 to unit 4
+====next page====
+comment: "
+The standalone simile carrying a count: repeat the bar before this one twice,
+and later the two bars before it twice.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 2 times
+
+measure
+
+measure
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 f, with stem up
+1/4 a, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 b, with stem up
+1/4 g, with stem up
+
+measure
+with simile of two previous measures 2 times
+
+measure
+
+measure
+
+measure
+
+measure
+====next page====
+comment: "
+Measure similes written as their own command inside the measure.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+
+measure
+with simile of previous measure 1 times
+
+measure
+stave
+voice
+1/4 d, with stem up
+1/4 f, with stem up
+1/4 a, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 e, with stem up
+1/4 g, with stem up
+1/4 b, with stem up
+1/4 g, with stem up
+
+measure
+with simile of two previous measures 1 times
+
+measure
+====next page====
+comment: "
+Three staves in one system, and a measure where one of them falls silent.
+"
+measure
+stave
+treble clef
+stave
+alto clef
+stave
+bass clef
+
+measure
+stave
+voice
+1/4 c5, with stem up
+1/4 d5, with stem up
+1/4 e5, with stem up
+1/4 f5, with stem up
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+stave
+voice
+1/4 c3, with stem up
+1/4 d3, with stem up
+1/4 e3, with stem up
+1/4 f3, with stem up
+
+measure
+stave
+voice
+1 g5, with stem up
+stave
+voice
+1 rest
+stave
+voice
+1 g3, with stem up
+====next page====
+comment: "
+A voice that reaches into the stave below while another stays where it is, so
+one hand's notes are drawn on both staves at once.
+"
+measure
+brace from stave 1 to stave 2
+stave
+treble clef
+stave
+bass clef
+stave
+voice
+1/4 c5, with stem up
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+voice
+1/4 chord, with stem down
+c3 on next stave, g3 on next stave, e
+
+1/4 chord, with stem down
+d3 on next stave, a3 on next stave, f
+
+stave
+voice
+1/2 c3, with stem up
+1/2 g3, with stem up
+
+measure
+stave
+voice
+1/4 chord, with stem up
+e, g, c5
+
+stave
+voice
+1/4 c3, with stem up
+1/4 e3, with stem up
+1/4 g3, with stem up
+1/4 c, with stem up
+voice
+1 e3, with stem down
+====next page====
+comment: "
+The voices cross: the one written first dips below the one written second and
+comes back, so for part of the bar the upper voice is the lower sound and the
+stems point through each other.
+"
+measure
+stave
+treble clef
+voice
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+1/4 e, with stem up
+voice
+1/4 e, with stem down
+1/4 g, with stem down
+1/4 b, with stem down
+1/4 g, with stem down
+
+measure
+stave
+voice
+1/2 c, with stem up
+1/2 a, with stem up
+voice
+1/2 e, with stem down
+1/2 d, with stem down
+====next page====
+comment: "
+Three voices on a stave, then four. Each after the first points its stems the
+other way, and the rests they need to keep out of each other have to stack
+rather than sit on top of one another.
+"
+measure
+stave
+treble clef
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+voice
+1/4 e, with stem down
+1/4 f, with stem down
+1/4 g, with stem down
+1/4 a, with stem down
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+
+measure
+stave
+voice
+1/2 c5, with stem up
+1/2 b, with stem up
+voice
+1/4 rest
+1/4 g, with stem down
+1/4 a, with stem down
+1/4 b, with stem down
+voice
+1/2 e, with stem down
+1/2 d, with stem down
+voice
+1 c, with stem down
+====next page====
+comment: "
+Voices running at different rates against each other: a beamed sixteenth run
+under sustained halves, dotted against undotted, and a triplet against plain
+quavers — so the two voices meet at different moments in the bar.
+"
+measure
+stave
+treble clef
+voice
+1/2 c5, with stem up
+1/2 d5, with stem up
+voice
+1/16 c, beamed with next, with stem down
+1/16 d, beamed with next, with stem down
+1/16 e, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 c5, beamed with next, with stem down
+1/16 b, beamed with next, with stem down
+1/16 a, beamed with next, with stem down
+1/16 g, beamed with next, with stem down
+1/16 f, beamed with next, with stem down
+1/16 e, beamed with next, with stem down
+1/16 d, beamed with next, with stem down
+1/16 c, beamed with next, with stem down
+1/16 b3, not beamed with next, with stem down
+
+measure
+stave
+voice
+1/4 e5, dotted, with stem up
+1/8 d5, with stem up
+1/4 c5, dotted, with stem up
+1/8 b, with stem up
+voice
+1/4 g, with stem down
+1/4 a, with stem down
+1/4 g, with stem down
+1/4 a, with stem down
+
+measure
+stave
+voice
+voice
+1/8 c5, beamed with next, with stem down
+1/8 b, beamed with next, with stem down
+1/8 a, beamed with next, with stem down
+1/8 g, not beamed with next, with stem down
+voice
+1/4 e, with stem down
+1/4 e, with stem down
+1/4 e, with stem down
+
+tuplet 3 in measure 1, in voice 2 from unit 1 to unit 3
+====next page====
+comment: "
+Chords in more than one voice at once: two voices whose chords share a pitch,
+a chord against a single line, and a semitone cluster meeting another voice
+in the same bar.
+"
+measure
+stave
+treble clef
+voice
+1/4 chord, with stem up
+e, g, c5
+
+1/4 chord, with stem up
+f, a, d5
+
+voice
+1/4 chord, with stem down
+c, e
+
+1/4 chord, with stem down
+d, f
+
+
+measure
+stave
+voice
+1/2 chord, with stem up
+g, b, d5
+
+1/2 chord, with stem up
+a, c5, e5
+
+voice
+1/4 c, with stem down
+1/4 d, with stem down
+1/4 e, with stem down
+1/4 f, with stem down
+
+measure
+stave
+voice
+1/2 chord, with stem up
+c, c sharp, d, d sharp
+
+1/2 chord, with stem up
+e, f, f sharp, g
+
+voice
+1/2 a5, with stem down
+1/2 g5, with stem down
+====next page====
+comment: "
+Two voices on one stave, their stems pointing away from each other, and
+the rests they need to stay out of each other's way.
+"
+measure
+stave
+treble clef
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+voice
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+1/4 c, with stem down
+
+measure
+stave
+voice
+1/2 d5, with stem up
+1/4 c5, with stem up
+1/4 b, with stem up
+voice
+1/4 rest
+1/4 g, with stem down
+1/4 f, with stem down
+1/4 e, with stem down
+====next page====
+comment: "
+Volta brackets named by the page line they sit on, opening and closing
+before and after the measures they cover, and nudged clear of the stave.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+with repeat sign at the end
+stave
+voice
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+stave
+voice
+1/4 c5, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+
+volta in line 1 with text "1." from measure 1 to measure 3
+
+volta in line 2 with text "2." starts before measure 1 and finishes after measure 3 1 up
+====next page====
+comment: "
+First and second time bars over a repeated strain.
+"
+measure
+stave
+treble clef
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+with repeat sign at the end
+stave
+voice
+1/4 b, with stem up
+1/4 a, with stem up
+1/4 g, with stem up
+1/4 f, with stem up
+
+new line
+
+measure
+stave
+voice
+1/4 c, with stem up
+1/4 d, with stem up
+1/4 e, with stem up
+1/4 f, with stem up
+
+measure
+stave
+voice
+1/4 g, with stem up
+1/4 a, with stem up
+1/4 b, with stem up
+1/4 c5, with stem up
+
+measure
+ends with double bold barline
+stave
+voice
+1/4 c5, with stem up
+1/4 g, with stem up
+1/4 e, with stem up
+1/4 c, with stem up
+
+volta in line 1 with text "1." from measure 1 to measure 3
+
+volta in line 2 with text "2." starts before measure 1 and finishes after measure 3

@@ -39,6 +39,8 @@ f e d c
 
 This draws two page lines with two measures on each. The last measure of each line takes the rest of the space on that line, and it grows when you add more to it.
 
+The same goes for a key or a time signature that measure changes: one declared `for each line` is already in the line's first measure, and `key signature is d major` after `measure` changes it there, without opening another measure.
+
 Page lines can be empty:
 
 ```msq-editor opens-with=text

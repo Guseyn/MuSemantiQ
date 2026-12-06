@@ -5,6 +5,8 @@ export default [
   globalIgnores([
     'src/midi/lib/**',
     'src/drawer/lib/**',
+    'src/omr/lib/**',
+    'src/omr/model/**',
     'src/drawer/elements/basic/convertSvgToAnimatedString.js'
   ]),
   ...neostandard(),
