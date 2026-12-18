@@ -6,7 +6,7 @@
     <title>MuSemantiQ — sheet music, written with words</title>
     <meta
       name="description"
-      content="MuSemantiQ is a toolkit for writing sheet music with words. It engraves what you write as an SVG score and plays it back, the same way every time."
+      content="MuSemantiQ is a toolkit for writing sheet music with words. It engraves what you write as an SVG score and plays it back, the same way every time, and reads a picture of printed music into words you can correct."
     >
     <meta name="color-scheme" content="light">
     <link rel="stylesheet" href="/css/landing.css">
@@ -252,68 +252,134 @@
 
         <!-- ── 03 ───────────────────────────────────────────────────────── -->
         <section is="landing-screen" data-screen id="features" data-number="03" data-label="What you get">
-          <div data-inner data-wide>
+          <div data-inner data-widest>
             <h2 data-reveal>What you get</h2>
-            <ul data-icon-list>
-              <li data-reveal style="--d: 60ms">
-                <span data-icon aria-hidden="true">translate</span>
-                <div data-icon-text>
-                  <h3>Language</h3>
-                  <p>One command a line, structured and readable, and every error visible in the input.</p>
+            <div is="landing-tabs" data-tabs data-slides data-swipe data-reveal style="--d: 120ms">
+              <div data-slides-nav>
+                <div data-tab-list aria-label="What you get">
+                  <button type="button" data-tab="language"><span data-tab-number>01</span>Language</button>
+                  <button type="button" data-tab="api"><span data-tab-number>02</span>API</button>
+                  <button type="button" data-tab="svg"><span data-tab-number>03</span>SVG</button>
+                  <button type="button" data-tab="components"><span data-tab-number>04</span>Web components</button>
+                  <button type="button" data-tab="showdown"><span data-tab-number>05</span>Markdown</button>
+                  <button type="button" data-tab="omr"><span data-tab-number>06</span>Recognition</button>
+                  <button type="button" data-tab="cli"><span data-tab-number>07</span>CLI</button>
+                  <button type="button" data-tab="dev-tools"><span data-tab-number>08</span>Dev tools</button>
                 </div>
-              </li>
-              <li data-reveal style="--d: 120ms">
-                <span data-icon aria-hidden="true">api</span>
-                <div data-icon-text>
-                  <h3>Low level API</h3>
-                  <p>Plain JavaScript modules: set up the fonts once, parse a page, then make an SVG and a MIDI file from it.</p>
+                <div data-slides-controls>
+                  <span data-tab-count aria-hidden="true"></span>
+                  <button type="button" data-tab-prev aria-label="Previous"><span data-icon aria-hidden="true">arrow_back</span></button>
+                  <button type="button" data-tab-next aria-label="Next"><span data-icon aria-hidden="true">arrow_forward</span></button>
                 </div>
-              </li>
-              <li data-reveal style="--d: 180ms">
-                <span data-icon aria-hidden="true">image</span>
-                <div data-icon-text>
-                  <h3>SVG Renderer</h3>
-                  <p>One engraved score per page, as an SVG that every browser can draw.</p>
-                </div>
-              </li>
-              <li data-reveal style="--d: 240ms">
-                <span data-icon aria-hidden="true">widgets</span>
-                <div data-icon-text>
-                  <h3>Native web components</h3>
-                  <p>The score, the player and the editor as elements: no build step, and nothing to configure but the fonts.</p>
-                </div>
-              </li>
-              <li data-reveal style="--d: 300ms">
-                <span data-icon aria-hidden="true">extension</span>
-                <div data-icon-text>
-                  <h3>Showdown extensions</h3>
-                  <p>MSQ inside a markdown document becomes a score, highlighted like the editor’s own text.</p>
-                </div>
-              </li>
-              <li data-reveal style="--d: 360ms">
-                <span data-icon aria-hidden="true">terminal</span>
-                <div data-icon-text>
-                  <h3>CLI app</h3>
-                  <p>The whole pipeline from a terminal: a file, some text or a pipe in; SVG, MIDI and page schemas out.</p>
-                </div>
-              </li>
-              <li data-reveal style="--d: 420ms">
-                <span data-icon aria-hidden="true">construction</span>
-                <div data-icon-text>
-                  <h3>Dev tools</h3>
-                  <ul data-icon-sublist>
-                    <li>
-                      <span data-icon aria-hidden="true">music_note</span>
-                      <span>Music Font Generator (using SMuFL)</span>
-                    </li>
-                    <li>
-                      <span data-icon aria-hidden="true">graphic_eq</span>
-                      <span>Sound Font Generator (for Magenta)</span>
-                    </li>
-                  </ul>
-                </div>
-              </li>
-            </ul>
+              </div>
+
+              <div data-slides-stage>
+                <figure data-tab-panel="language" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">translate</span>
+                    <div data-slide-text>
+                      <h3>Language</h3>
+                      <p>One command a line, structured and readable. Every mistake is underlined where you made it and listed below, and the rest of the page is still drawn. <a data-link href="/docs/language/first-notes">Learn the language&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>msq-editor · first-page.msq</span></div>
+                    <img src="/images/landing/language.webp" alt="An MSQ page in the editor, with one mistyped command underlined and listed as an error, and the score drawn from the rest of the page" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="api" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">api</span>
+                    <div data-slide-text>
+                      <h3>Low-level API</h3>
+                      <p>Plain JavaScript modules: load the fonts once, parse a page, then make an SVG and a MIDI file from it. No build step, and every structure in between is yours to read. <a data-link href="/docs/api/overview">Low-level API&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>render.js</span></div>
+                    <img src="/images/landing/api.webp" alt="A short Node.js script beside the score.svg it writes: a treble clef and the notes c, d, e, f and g" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="svg" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">image</span>
+                    <div data-slide-text>
+                      <h3>SVG renderer</h3>
+                      <p>One engraved page per page of text, as an SVG every browser can draw, print and zoom without losing an edge. <a data-link href="/docs/language/page-format">Layout and styles&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>prelude-op28-no16.svg</span></div>
+                    <img src="/images/landing/svg.webp" alt="The opening of Chopin's Prelude Op. 28 No. 16, engraved: two staves for piano, accents, tuplets, a crescendo and pedal marks" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="components" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">widgets</span>
+                    <div data-slide-text>
+                      <h3>Web components</h3>
+                      <p>The score, the player and the editor as HTML elements. Every note lights up as it sounds, and a click on a note moves the player there. <a data-link href="/docs/components/overview">Web components&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>msq-svg-midi</span></div>
+                    <img src="/images/landing/components.webp" alt="The msq-svg-midi element playing Ode to Joy, with the sounding note in red and the player below the score" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="showdown" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">extension</span>
+                    <div data-slide-text>
+                      <h3>Showdown extensions</h3>
+                      <p>A fenced block of MSQ in a markdown document becomes a live score, so a page written in markdown can hold real music. <a data-link href="/docs/showdown/overview">Showdown extensions&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>ode.md</span></div>
+                    <img src="/images/landing/showdown.webp" alt="A markdown file with an msq-svg-midi fence, and the page it renders into, with a playing score in the middle of the text" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="omr" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">document_scanner</span>
+                    <div data-slide-text>
+                      <h3>Sheet music recognition</h3>
+                      <p>A picture or a PDF of printed music in, MSQ out: a draft to correct instead of a page to type, read on your own machine. <a data-link href="/recognition">Open the reader&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png → rondo.msq</span></div>
+                    <img src="/images/landing/omr.webp" alt="A phone photo of Clementi's Rondo, Op. 36 No. 2, beside the same page engraved from what recognition read" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="cli" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">terminal</span>
+                    <div data-slide-text>
+                      <h3>CLI app</h3>
+                      <p>The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out. <a data-link href="/docs/examples/cli">CLI&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame data-frame-dark>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+                    <img src="/images/landing/cli.webp" alt="A terminal running the MuSemantiQ CLI: one file in, an SVG and a MIDI file out, then a piped page written out as a page schema and highlighted HTML" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="dev-tools" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">construction</span>
+                    <div data-slide-text>
+                      <h3>Dev tools</h3>
+                      <p>A second app for the work around the music: a font viewer, a music font generator for any SMuFL font, a sound font generator for the player, and a test viewer. <a data-link href="/docs/dev-tools/overview">Dev tools&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889</span></div>
+                    <img src="/images/landing/dev-tools-overview.webp" alt="The dev tools home page: cards for the font viewer, the test viewer, MusicXML, the music font generator and the Magenta sound font generator" width="1920" height="1200" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -392,11 +458,120 @@
         </section>
 
         <!-- ── 05 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="toolkit" data-number="05" data-label="Powerful toolkit">
+        <section is="landing-screen" data-screen id="omr" data-number="05" data-label="Read a page">
+          <div data-inner data-widest>
+            <h2 data-reveal>Already on paper? Read it in.</h2>
+            <p data-reveal style="--d: 60ms">
+              Sheet music recognition reads a picture of printed music and writes it as MSQ, so a score you already have doesn't have to be typed again. You get a draft that sounds and looks like the page, with the places to check listed at the top, and you correct it instead of typing it.
+            </p>
+
+            <a data-omr-preview href="/recognition" data-reveal style="--d: 120ms">
+              <img
+                src="/images/omr/clementi-rondo-op36.png"
+                alt="A phone photo of the first page of Clementi's Rondo, Op. 36 No. 2, with pencil marks on it"
+                loading="lazy"
+              >
+              <span data-omr-preview-label>
+                <span data-icon aria-hidden="true">document_scanner</span>
+                Read this page, or one of yours
+              </span>
+            </a>
+
+            <p data-actions data-reveal style="--d: 180ms">
+              <a data-button href="/recognition">Open the reader</a>
+              <a data-link href="/docs/omr/overview">How it reads</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 06 ───────────────────────────────────────────────────────── -->
+        <section is="landing-screen" data-screen id="omr-reads" data-number="06" data-label="What it reads">
+          <div data-inner data-widest>
+            <h2 data-reveal>What it reads, and how well</h2>
+
+            <div is="landing-tabs" data-tabs data-slides data-slides-short data-swipe data-reveal style="--d: 120ms">
+              <div data-slides-nav>
+                <div data-tab-list aria-label="What it reads">
+                  <button type="button" data-tab="music"><span data-tab-number>01</span>The music</button>
+                  <button type="button" data-tab="words"><span data-tab-number>02</span>The words</button>
+                  <button type="button" data-tab="checks"><span data-tab-number>03</span>The places to check</button>
+                  <button type="button" data-tab="local"><span data-tab-number>04</span>On your machine</button>
+                </div>
+                <div data-slides-controls>
+                  <span data-tab-count aria-hidden="true"></span>
+                  <button type="button" data-tab-prev aria-label="Previous"><span data-icon aria-hidden="true">arrow_back</span></button>
+                  <button type="button" data-tab-next aria-label="Next"><span data-icon aria-hidden="true">arrow_forward</span></button>
+                </div>
+              </div>
+
+              <div data-slides-stage>
+                <figure data-tab-panel="music" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">music_note</span>
+                    <div data-slide-text>
+                      <h3>The music</h3>
+                      <p>Notes, rests and chords, clefs, keys and meters, ties, slurs, hairpins, pedals, dynamics, grace notes, voices, and chords and beams across two staves. <a data-link href="/docs/omr/overview">What it reads&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png · rondo.msq</span></div>
+                    <img src="/images/landing/omr-music.webp" alt="The first two lines of Clementi's Rondo: the phone photo with pencil marks on it, and the same measures engraved from what recognition read" width="1920" height="960" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="words" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">text_fields</span>
+                    <div data-slide-text>
+                      <h3>The words</h3>
+                      <p>Titles and composers, instrument titles, tempo and metronome marks, lyrics with every verse, measure numbers and fingerings, read by an OCR. <a data-link href="/docs/omr/overview">What it reads&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png · rondo.msq</span></div>
+                    <img src="/images/landing/omr-words.webp" alt="The top of the photo, with the title RONDO, the opus, the composer and the metronome mark, beside the MSQ lines recognition wrote for them" width="1920" height="960" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="checks" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">fact_check</span>
+                    <div data-slide-text>
+                      <h3>The places to check</h3>
+                      <p>What it wasn't sure of, and what it repaired, listed by line, measure, stave, voice and unit at the top of the page. The MSQ always parses, however badly a page reads. <a data-link href="/docs/omr/accuracy">How well it reads&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>msq-editor · rondo.msq</span></div>
+                    <img src="/images/landing/checks.webp" alt="The MSQ that recognition wrote, open in the editor: a comment at the top lists every place to check, each with its line, measure, stave, voice and unit" width="1920" height="960" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+                <figure data-tab-panel="local" data-slide>
+                  <figcaption data-slide-head>
+                    <span data-icon aria-hidden="true">lock</span>
+                    <div data-slide-text>
+                      <h3>On your machine</h3>
+                      <p>In Node.js or in a browser worker, about ten seconds a page. The models are downloaded once, and no page is sent anywhere. <a data-link href="/docs/omr/setup">Setup&nbsp;→</a></p>
+                    </div>
+                  </figcaption>
+                  <div data-frame data-frame-dark>
+                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+                    <img src="/images/landing/omr-cli.webp" alt="A terminal reading one photo with the CLI in about ten seconds, and the first lines of the MSQ it wrote: the places to check" width="1920" height="960" loading="lazy" decoding="async">
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <p data-tools-start data-slides-note data-reveal style="--d: 200ms">
+              On real piano pages, about one note in twenty needs correcting (<strong>4.7&nbsp;%</strong> on the Rondo photos). It doesn't read handwriting: its models were trained on printed music only. The models are <a data-link href="https://github.com/kobimusic/copisteria">copisteria</a>'s, by KobiMusic, through <a data-link href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a>, and the words are read by <a data-link href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 07 ───────────────────────────────────────────────────────── -->
+        <section is="landing-screen" data-screen id="toolkit" data-number="07" data-label="Powerful toolkit">
           <div data-inner data-widest>
             <h2 data-reveal>Powerful toolkit</h2>
             <p data-reveal style="--d: 60ms">
-              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line.
+              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line. Recognition too.
             </p>
 
             <div is="landing-tabs" data-tabs data-reveal style="--d: 120ms">
@@ -405,6 +580,7 @@
                 <button type="button" data-tab="worker">API with worker</button>
                 <button type="button" data-tab="components">Web components</button>
                 <button type="button" data-tab="showdown">Showdown extensions</button>
+                <button type="button" data-tab="omr">Recognition</button>
                 <button type="button" data-tab="cli">CLI</button>
                 <button type="button" data-tab="dev-tools">Dev tools</button>
               </div>
@@ -423,12 +599,16 @@
                   <figure data-live data-picture>
                     <img src="/images/pipeline/score.svg" alt="The score that code writes: a treble clef and the notes c, d, e, f and g">
                     <figcaption>
-                      <code>score.svg</code>, as written by the code, and
+                      <code>score.svg</code>, exactly as the code on the left writes it, and
                       <a data-link href="/images/pipeline/example.mid" download><code>score.mid</code></a>.
-                      More in <a data-link href="/docs/api/overview">Low-level API</a>.
                     </figcaption>
                   </figure>
                 </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/api/overview">Low-level API&nbsp;→</a>
+                  <a data-link href="/docs/getting-started/full-setup">Full setup&nbsp;→</a>
+                </p>
               </div>
 
               <div data-tab-panel="worker">
@@ -453,11 +633,16 @@
                         <tr><td><code>midi.generate</code></td><td><code>midiDataSrc</code> and <code>errors</code></td></tr>
                         <tr><td><code>svg.midi.generate</code></td><td>both, with the maps that tie notes to moments</td></tr>
                         <tr><td><code>svg.midi.text.generate</code></td><td>both, and the highlighted text</td></tr>
+                        <tr><td><code>omr.translate</code></td><td><code>msqText</code> and <code>diagnostics</code>, read from a picture</td></tr>
                       </tbody>
                     </table>
                     <p>It is what every element on this page talks to.</p>
                   </div>
                 </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/worker/overview">API with worker&nbsp;→</a>
+                </p>
               </div>
 
               <div data-tab-panel="components">
@@ -574,6 +759,10 @@
                     </div>
                   </div>
                 </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/components/overview">Web components&nbsp;→</a>
+                </p>
               </div>
 
               <div data-tab-panel="showdown">
@@ -602,50 +791,126 @@
                     ></e-markdown>
                   </div>
                 </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/showdown/overview">Showdown extensions&nbsp;→</a>
+                </p>
+              </div>
+
+              <div data-tab-panel="omr">
+                <p>
+                  Three functions read pictures of music into MSQ, exported from <code>#msq/api.js</code> with the rest of the API. They load recognition only when you call them first, so drawing scores doesn't get slower.
+                </p>
+                <div data-split>
+                  <div data-code>
+                    <e-markdown
+                      data-src="/md/landing/toolkit/omr.md"
+                      data-internal-state="${{ extensions: [ showdownHighlight({ auto_detection: false }) ] }}"
+                    ></e-markdown>
+                  </div>
+                  <div data-live>
+                    <table data-messages>
+                      <thead>
+                        <tr><th>Where</th><th>What reads a picture</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><code>translateImageToMsq</code></td><td>One page: PNG, JPEG, a phone photo, or a <code>Blob</code>, <code>File</code> or <code>ImageBitmap</code> in the browser</td></tr>
+                        <tr><td><code>translateImagesToMsqPages</code></td><td>Several pages, or a PDF in the browser, into one text with a page each</td></tr>
+                        <tr><td><code>translateFilesToMsqPageFiles</code></td><td>Picture files in, a MSQ file per page out, in Node.js</td></tr>
+                        <tr><td><code>omr.translate.pages</code></td><td>The same in the worker, with progress and cancel</td></tr>
+                        <tr><td><code>msq-omr</code></td><td>The picture and an editor with what was read, side by side</td></tr>
+                        <tr><td><code>msq omr</code></td><td>From the terminal, a folder of pages at a time</td></tr>
+                      </tbody>
+                    </table>
+                    <p>The models are downloaded once, with <code>npm run omr:fetch-models</code>.</p>
+                  </div>
+                </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/omr/api">Recognition API&nbsp;→</a>
+                  <a data-link href="/docs/omr/worker">In a worker&nbsp;→</a>
+                  <a data-link href="/docs/omr/components">As an element&nbsp;→</a>
+                  <a data-link href="/docs/omr/setup">Setup&nbsp;→</a>
+                </p>
               </div>
 
               <div data-tab-panel="dev-tools">
                 <p>
-                  A second app for the work around the music: the fonts, the sound and the tests. It runs on your machine, against your working tree, and what it changes shows up in <code>git status</code>.
+                  A second app for the work around the music: the fonts, the sound and the tests. It runs on your machine, against your working tree.
                 </p>
-                <ul data-tools>
-                  <li data-tool>
-                    <span data-icon aria-hidden="true">draw</span>
-                    <div>
-                      <h4><a data-link href="/docs/dev-tools/font-viewer">Font viewer</a></h4>
-                      <p>Traces one glyph at a time out of a music font, engraves it in real music, and writes the tuned glyph back into the font's table.</p>
+                <div is="landing-tabs" data-tabs data-gallery>
+                  <div data-tab-list aria-label="The dev tools">
+                    <button type="button" data-tab="overview">
+                      <span data-icon aria-hidden="true">dashboard</span>
+                      <span data-tool-text><strong>All tools</strong><span>Five tools that read and write your working tree; what they change shows up in git status.</span></span>
+                    </button>
+                    <button type="button" data-tab="font-viewer">
+                      <span data-icon aria-hidden="true">draw</span>
+                      <span data-tool-text><strong>Font viewer</strong><span>Traces one glyph at a time out of a music font, engraves it in real music, and writes the tuned glyph back into the font's table.</span></span>
+                    </button>
+                    <button type="button" data-tab="font-generator">
+                      <span data-icon aria-hidden="true">font_download</span>
+                      <span data-tool-text><strong>Music font generator</strong><span>Turns any SMuFL .otf into the music-js font the drawer reads, so a new music font is a file away.</span></span>
+                    </button>
+                    <button type="button" data-tab="soundfont-generator">
+                      <span data-icon aria-hidden="true">graphic_eq</span>
+                      <span data-tool-text><strong>Sound font generator</strong><span>Renders a General MIDI .sf2 soundbank into the sample sets the MIDI player loads, one instrument at a time.</span></span>
+                    </button>
+                    <button type="button" data-tab="test-viewer">
+                      <span data-icon aria-hidden="true">fact_check</span>
+                      <span data-tool-text><strong>Test viewer</strong><span>Shows what the last test run produced beside the committed baseline, and adopts the new one when it is what you meant.</span></span>
+                    </button>
+                  </div>
+                  <div data-tab-panel="overview">
+                    <div data-frame>
+                      <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889</span></div>
+                      <img src="/images/landing/dev-tools-overview.webp" alt="The dev tools home page, with a card for each tool" width="1400" height="900" loading="lazy" decoding="async">
                     </div>
-                  </li>
-                  <li data-tool>
-                    <span data-icon aria-hidden="true">font_download</span>
-                    <div>
-                      <h4><a data-link href="/docs/dev-tools/font-generator">Font generator</a></h4>
-                      <p>Turns any SMuFL <code>.otf</code> into the music-js font the drawer reads, so a new music font is a file away.</p>
+                  </div>
+                  <div data-tab-panel="font-viewer">
+                    <div data-frame>
+                      <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889/font-viewer</span></div>
+                      <img src="/images/landing/dev-tools-font-viewer.webp" alt="The font viewer: a glyph chosen from Bravura, and a scale engraved with it below" width="1400" height="900" loading="lazy" decoding="async">
                     </div>
-                  </li>
-                  <li data-tool>
-                    <span data-icon aria-hidden="true">graphic_eq</span>
-                    <div>
-                      <h4><a data-link href="/docs/dev-tools/soundfont-generator">Soundfont generator</a></h4>
-                      <p>Renders a General MIDI <code>.sf2</code> soundbank into the sample sets the MIDI player loads, one instrument at a time.</p>
+                    <p data-frame-caption><a data-link href="/docs/dev-tools/font-viewer">Font viewer&nbsp;→</a></p>
+                  </div>
+                  <div data-tab-panel="font-generator">
+                    <div data-frame>
+                      <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889/font-generator</span></div>
+                      <img src="/images/landing/dev-tools-font-generator.webp" alt="The music font generator, with a SMuFL font chosen to convert" width="1400" height="900" loading="lazy" decoding="async">
                     </div>
-                  </li>
-                  <li data-tool>
-                    <span data-icon aria-hidden="true">fact_check</span>
-                    <div>
-                      <h4><a data-link href="/docs/dev-tools/test-viewer">Test viewer</a></h4>
-                      <p>Shows what the last test run produced beside the committed baseline, and adopts the new one when it is what you meant.</p>
+                    <p data-frame-caption><a data-link href="/docs/dev-tools/music-font-generator">Music font generator&nbsp;→</a></p>
+                  </div>
+                  <div data-tab-panel="soundfont-generator">
+                    <div data-frame>
+                      <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889/soundfont-generator</span></div>
+                      <img src="/images/landing/dev-tools-soundfont-generator.webp" alt="The sound font generator, with a soundbank and its instruments listed" width="1400" height="900" loading="lazy" decoding="async">
                     </div>
-                  </li>
-                </ul>
-                <p data-tools-start>
-                  Set them up once with <code>npm run dev-tools:setup</code>, start them with <code>npm run dev-tools</code>, then open <a data-link href="https://127.0.0.1:8889">127.0.0.1:8889</a>. More in <a data-link href="/docs/dev-tools/overview">Dev tools</a>.
+                    <p data-frame-caption><a data-link href="/docs/dev-tools/soundfont-generator">Sound font generator&nbsp;→</a></p>
+                  </div>
+                  <div data-tab-panel="test-viewer">
+                    <div data-frame>
+                      <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>127.0.0.1:8889/test-viewer</span></div>
+                      <img src="/images/landing/dev-tools-test-viewer.webp" alt="The test viewer: a test's output beside its committed baseline" width="1400" height="900" loading="lazy" decoding="async">
+                    </div>
+                    <p data-frame-caption><a data-link href="/docs/dev-tools/test-viewer">Test viewer&nbsp;→</a></p>
+                  </div>
+                </div>
+                <div data-code data-code-short>
+                  <e-markdown
+                    data-src="/md/landing/toolkit/dev-tools.md"
+                    data-internal-state="${{ extensions: [ showdownHighlight({ auto_detection: false }) ] }}"
+                  ></e-markdown>
+                </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/dev-tools/overview">Dev tools&nbsp;→</a>
                 </p>
               </div>
 
               <div data-tab-panel="cli">
                 <p>
-                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out.
+                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out. And <code>msq omr</code> reads pictures of printed music into a MSQ file per page.
                 </p>
                 <div data-split>
                   <div data-code>
@@ -667,16 +932,20 @@
                         <tr><td><code>--fonts &lt;file&gt;</code></td><td>Your own fonts instead of the built-in ones</td></tr>
                       </tbody>
                     </table>
-                    <p>Pages are split on <code>====next page====</code>. More in <a data-link href="/docs/examples/cli">CLI</a>.</p>
+                    <p>Pages are split on <code>====next page====</code>.</p>
                   </div>
                 </div>
+                <p data-more>
+                  <span data-icon aria-hidden="true">menu_book</span>
+                  <a data-link href="/docs/examples/cli">CLI&nbsp;→</a>
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ── 06 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="who" data-number="06" data-label="Who it is for">
+        <!-- ── 08 ───────────────────────────────────────────────────────── -->
+        <section is="landing-screen" data-screen id="who" data-number="08" data-label="Who it is for">
           <div data-inner data-wide>
             <h2 data-reveal>Who it is for</h2>
             <ul data-icon-list>
@@ -684,7 +953,7 @@
                 <span data-icon aria-hidden="true">piano</span>
                 <div data-icon-text>
                   <h3>Musicians</h3>
-                  <p>Easy access to their sheet music on any device: a score is a few lines of text that every browser can draw and play.</p>
+                  <p>Easy access to their sheet music on any device: a score is a few lines of text that every browser can draw and play, and a score they have on paper is a photo away.</p>
                 </div>
               </li>
               <li data-reveal style="--d: 180ms">
@@ -712,8 +981,8 @@
           </div>
         </section>
 
-        <!-- ── 07 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="status" data-number="07" data-label="Status">
+        <!-- ── 09 ───────────────────────────────────────────────────────── -->
+        <section is="landing-screen" data-screen id="status" data-number="09" data-label="Status">
           <div data-inner>
             <h2 data-reveal>Links</h2>
 

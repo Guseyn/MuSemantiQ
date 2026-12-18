@@ -25,6 +25,16 @@ function docsShellPath() {
 }
 
 /*
+  The sheet music reader, on a page of its own so it can take the whole window.
+  Anchored, so it doesn't also take /recognition-anything, or /omr-model.
+*/
+const recognitionPage = path.join(baseFolder, 'html', 'recognition.html')
+
+function recognitionPagePath() {
+  return recognitionPage
+}
+
+/*
   e-dev: open a page with ?dev=true and Alt + click any element to open its line
   in the editor. Its endpoints serve html with source locations and start the
   editor, so they exist only locally (they also refuse anyone but localhost).
@@ -57,6 +67,12 @@ server(
         of its own rather than the 404 page: e-markdown renders whatever body
         comes back, whatever the status, so that body has to read as a page.
       */
+      src(/^\/recognition\/?(\?.*)?$/, {
+        mapper: recognitionPagePath,
+        useGzip: true,
+        cacheControl: 'no-cache',
+        fileNotFound: notFound
+      }),
       src(/^\/md/, {
         baseFolder,
         useGzip: true,

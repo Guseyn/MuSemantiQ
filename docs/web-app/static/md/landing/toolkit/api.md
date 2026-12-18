@@ -1,4 +1,5 @@
 ```js
+// render.js: a page of MSQ in, score.svg and score.mid out
 import fs from 'node:fs'
 import {
   setupFonts,
@@ -6,22 +7,28 @@ import {
   generateStylesForSinglePage,
   generateSvgForSinglePage,
   generateMidiForSinglePage
-} from './src/api.js'
+} from '#msq/api.js'
 
-// JSON config
-// In Node.js, it's optional and we use default one
-// In browser, it's required
-// More info in docs
-const fontConfig = ...
-const supportedFontSources = await setupFonts(fontConfig)
+// 1. Load the fonts, once. Node.js has built-in defaults;
+//    a browser passes a font config.
+const supportedFontSources = await setupFonts()
 
+// 2. Parse the page. Mistakes come back in `errors`, never thrown.
 const { pageSchema, customStyles, midiSettings, errors } =
   generateIntermediateStructuresForSinglePage({
     pageText: 'treble clef\nc d e f g'
   })
 
-const pageStyles = generateStylesForSinglePage({ customStyles, supportedFontSources })
+// 3. Merge the page's own styles with the loaded fonts.
+const pageStyles = generateStylesForSinglePage({
+  customStyles,
+  supportedFontSources
+})
 
-fs.writeFileSync('score.svg', generateSvgForSinglePage({ pageSchema, pageStyles }))
-fs.writeFileSync('score.mid', generateMidiForSinglePage({ pageSchema, midiSettings }).data)
+// 4. Engrave, and perform.
+const svg = generateSvgForSinglePage({ pageSchema, pageStyles })
+const midi = generateMidiForSinglePage({ pageSchema, midiSettings })
+
+fs.writeFileSync('score.svg', svg)
+fs.writeFileSync('score.mid', midi.data)
 ```

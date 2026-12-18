@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Read sheet music — MuSemantiQ</title>
+    <meta
+      name="description"
+      content="Read a picture or a PDF of printed music into MSQ, on your machine, and correct it beside the picture."
+    >
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="/css/recognition.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "#msq/web-components/": "/js/msq/web-components/",
+          "#msq/language/": "/js/msq/language/"
+        }
+      }
+    </script>
+    <script type="module">
+      import '#msq/web-components/msq-font-loader-template.js'
+      import '#msq/web-components/msq-omr-models-loader-template.js'
+      import '#msq/web-components/msq-omr-template.js'
+    </script>
+  </head>
+
+  <body>
+    <!--
+      The reader, and as little as possible around it: it is a tool, so it gets
+      the whole window, and the page scrolls like a page rather than snapping
+      screen by screen like the landing page does.
+    -->
+    <header data-bar>
+      <a href="/" data-logo aria-label="MuSemantiQ"></a>
+      <h1>Read sheet music</h1>
+      <nav data-bar-links aria-label="More">
+        <a data-link href="/docs/omr/overview">How it reads</a>
+        <a data-link href="/docs/omr/accuracy">How well</a>
+        <a data-link href="/docs/omr/components">Put it on your page</a>
+      </nav>
+    </header>
+
+    <main data-reader>
+      <p data-lede>
+        Choose or drop a picture of printed music, or a PDF, and press <strong>Read the music</strong>. The first time, it loads the models, a few tens of megabytes. Everything runs here, in your browser: no page is sent anywhere. What it wasn't sure of is listed at the top of the MSQ, to check against the picture in <strong>Side by side</strong>.
+      </p>
+
+      <template
+        is="msq-font-loader"
+        data-font-sources-reference="msqFontSources"
+        data-font-config-src="/js/font-config.json"
+      >
+        <template
+          is="msq-omr-models-loader"
+          data-omr-models-reference="msqOmrModels"
+          data-omr-model-config='{ "modelUrl": "/omr-model/" }'
+        >
+          <template
+            is="msq-omr"
+            data-omr-models="msqOmrModels"
+            data-font-sources="msqFontSources"
+            data-src="/images/omr/clementi-rondo-op36.png"
+            data-alt="Clementi, Rondo, Op. 36 No. 2: page 1"
+            data-file-name="clementi-rondo"
+          ></template>
+        </template>
+      </template>
+    </main>
+
+    <footer data-credit>
+      The page it opens with is a phone photo of a well-used copy, pencil marks and all: the first page of Muzio Clementi's Rondo, Op.&nbsp;36 No.&nbsp;2. The photo comes from the test pictures of <a data-link href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a> (MIT); the music is in the public domain. The models are <a data-link href="https://github.com/kobimusic/copisteria">copisteria</a>'s, by KobiMusic, and the words are read by <a data-link href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>.
+    </footer>
+  </body>
+</html>

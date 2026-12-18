@@ -13,6 +13,6 @@
     "staticFolder": "docs/web-app/static",
     "indexPage": "html/index.html",
     "notFoundPage": "html/404.html",
-    "pageUrls": { "/docs": "html/docs.html" }
+    "pageUrls": { "/docs": "html/docs.html", "/recognition": "html/recognition.html" }
   }
 }

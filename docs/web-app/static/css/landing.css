@@ -430,7 +430,7 @@ are drawn at the diagram's own size and scroll with it.
 /* ── The lists with material icons ───────────────────────────────────── */
 
 /*
-What you get and who it is for are one shape: a Material Symbol in the accent,
+Who it is for is one shape: a Material Symbol in the accent,
 the name beside it, and one line under the name. Nothing around the glyph — no
 tile, no colour behind it — and the glyph sits on the middle of the row, the
 way a list's leading icon does. The accent is all the colour these icons get,
@@ -495,33 +495,6 @@ the one colour the docs' diagrams use for every icon and arrow of their own.
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--ink-soft);
-}
-
-/* The two generators under Dev tools: the same row, smaller. */
-[data-icon-sublist] {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-icon-sublist] > li {
-  display: flex;
-  gap: 0.65rem;
-  align-items: center;
-  font-size: 0.875rem;
-  color: var(--ink);
-}
-
-[data-icon-sublist] [data-icon] {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 0.6rem;
-  font-size: 1.15rem;
 }
 
 /* ── Code ────────────────────────────────────────────────────────────── */
@@ -801,43 +774,58 @@ their own inside, smaller, as pills of code.
   white-space: nowrap;
 }
 
-[data-tools] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-[data-tool] {
-  display: flex;
-  gap: 0.9rem;
-  align-items: flex-start;
-  padding: 1rem;
+/*
+The reader has a page of its own, /recognition, where it can take the whole
+window. Here is only its picture, the top of the page, as the way in.
+*/
+[data-omr-preview] {
+  position: relative;
+  display: block;
+  margin: 1.75rem 0;
+  height: clamp(12rem, 40svh, 24rem);
+  overflow: hidden;
   border: 1px solid var(--rule);
   background-color: var(--surface);
 }
 
-[data-tool] [data-icon] {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+[data-omr-preview] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
+}
+
+[data-omr-preview]:hover img,
+[data-omr-preview]:focus-visible img {
+  transform: scale(1.02);
+}
+
+[data-omr-preview-label] {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
   border: 1px solid var(--rule-strong);
-  border-radius: 0.75rem;
-  font-size: 1.4rem;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
 }
 
-[data-tool] h4 {
-  margin: 0 0 0.3rem;
-  font-size: 0.9375rem;
+[data-omr-preview-label] [data-icon] {
+  font-size: 1.1rem;
+  color: var(--accent);
 }
 
-[data-tool] p {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--ink-soft);
+[data-omr-preview]:hover [data-omr-preview-label],
+[data-omr-preview]:focus-visible [data-omr-preview-label] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 [data-tools-start] {
@@ -849,6 +837,438 @@ their own inside, smaller, as pills of code.
 @media (max-width: 900px) {
   [data-split] {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Slides: one feature at a time ───────────────────────────────────── */
+
+/*
+What you get and What it reads are the same thing: one feature at a time
+(landing-tabs, again), its name and a line about it, and under them the feature
+itself, as a screenshot in a window frame. The frames are all one size, so
+moving from one to the next changes the picture and nothing around it.
+
+The row of names doubles as the table of contents; the arrows and the count on
+its right are for reading straight through, and a finger can swipe instead.
+*/
+[data-slides] {
+  /* What the rest of the screen takes, so a frame fills what is left and no more */
+  --slides-room: 26rem;
+  --slides-ratio: 1.6;
+  margin-top: 1.5rem;
+}
+
+/* What it reads shares its screen with a note under it: wider frames, 2:1 */
+[data-slides][data-slides-short] {
+  --slides-room: 30rem;
+  --slides-ratio: 2;
+}
+
+[data-slides-nav] {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+[data-slides-nav] > [data-tab-list] {
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+  gap: 0 1.35rem;
+  overflow-x: auto;
+  border-bottom: none;
+  scrollbar-width: none;
+}
+
+[data-slides-nav] > [data-tab-list]::-webkit-scrollbar {
+  display: none;
+}
+
+[data-slides] [data-tab] {
+  display: inline-flex;
+  flex: none;
+  gap: 0.45rem;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+[data-tab-number] {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  transition: color 0.2s var(--ease);
+}
+
+[data-tab][aria-selected="true"] [data-tab-number] {
+  color: var(--accent);
+}
+
+[data-slides-controls] {
+  display: flex;
+  flex: none;
+  gap: 0.45rem;
+  align-items: center;
+  padding-bottom: 0.3rem;
+}
+
+/* Without JavaScript every slide is shown, so there is nothing to step through */
+[data-slides]:not([data-enhanced="true"]) [data-slides-controls] {
+  display: none;
+}
+
+[data-tab-count] {
+  margin-right: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+[data-tab-prev],
+[data-tab-next] {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+[data-tab-prev]:hover,
+[data-tab-prev]:focus-visible,
+[data-tab-next]:hover,
+[data-tab-next]:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+[data-tab-prev] [data-icon],
+[data-tab-next] [data-icon] {
+  font-size: 1.15rem;
+  color: inherit;
+}
+
+/*
+One slide: as wide as a 16:10 frame can be in the height that is left, and the
+name above it lined up with the frame rather than with the page.
+*/
+[data-slide] {
+  width: min(100%, max(20rem, calc((100svh - var(--slides-room)) * var(--slides-ratio))));
+  margin: 0 auto;
+  padding-top: 1.35rem;
+}
+
+[data-slide-head] {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 1.1rem;
+}
+
+[data-slide-head] > [data-icon] {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.75rem;
+  font-size: 1.4rem;
+}
+
+[data-slide-text] h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+[data-slide-text] p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+[data-slide-text] [data-link] {
+  margin-left: 0.25rem;
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+/*
+A stave behind the frames: five hairlines running the width of the screen and
+passing under the window, the page's one shape once more.
+*/
+[data-slides-stage] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-slides-stage]::before {
+  content: "";
+  position: absolute;
+  top: 62%;
+  left: -50vw;
+  right: -50vw;
+  z-index: -1;
+  height: 1px;
+  background-color: var(--rule);
+  box-shadow:
+    0 0.6rem 0 var(--rule),
+    0 1.2rem 0 var(--rule),
+    0 1.8rem 0 var(--rule),
+    0 2.4rem 0 var(--rule);
+  pointer-events: none;
+}
+
+/* A slide arrives from the side it was asked for, and fades in from nowhere at first */
+[data-slides][data-enhanced="true"] [data-slide]:not([hidden]) {
+  animation: slide-in 0.5s var(--ease) both;
+}
+
+[data-slides][data-direction="next"] {
+  --slide-from: 1.75rem;
+}
+
+[data-slides][data-direction="prev"] {
+  --slide-from: -1.75rem;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-from, 0));
+  }
+}
+
+[data-slides-note] {
+  max-width: 52rem;
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+/* ── The window frame ────────────────────────────────────────────────── */
+
+/*
+Every screenshot sits in the same frame: a hairline, a soft shadow that lifts
+it off the paper, and a title bar with three quiet dots and the name of what is
+on screen. The dots are grey, not traffic lights: the accent stays the colour of
+a sounding note. A terminal gets the same frame, dark.
+*/
+[data-frame] {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+  background-color: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(20, 22, 26, 0.04),
+    0 12px 24px -12px rgba(20, 22, 26, 0.12),
+    0 32px 64px -32px rgba(20, 22, 26, 0.22);
+}
+
+[data-frame-bar] {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  height: 2.1rem;
+  padding: 0 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--paper);
+}
+
+[data-frame-bar] i {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--rule-strong);
+}
+
+[data-frame-bar] span {
+  flex: 1;
+  min-width: 0;
+  /* the width of the dots, so the name is centred on the window, not the rest */
+  margin-right: 2.2rem;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The ratio comes from the width and height in the markup, so nothing jumps as it loads */
+[data-frame] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--paper);
+}
+
+[data-frame][data-frame-dark] {
+  border-color: #2a2e36;
+  background-color: #16181d;
+}
+
+[data-frame][data-frame-dark] [data-frame-bar] {
+  border-bottom-color: #2a2e36;
+  background-color: #1f232a;
+}
+
+[data-frame][data-frame-dark] [data-frame-bar] i {
+  background-color: #3a3f49;
+}
+
+[data-frame][data-frame-dark] [data-frame-bar] span {
+  color: #8a919e;
+}
+
+[data-frame][data-frame-dark] img {
+  background-color: #16181d;
+}
+
+/* ── The dev tools gallery ───────────────────────────────────────────── */
+
+/*
+The tools down the left, the chosen one open with a line about it, and its
+screen on the right in the same frame as the slides.
+*/
+[data-gallery] {
+  display: grid;
+  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 0;
+}
+
+[data-gallery] > [data-tab-list] {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  border-bottom: none;
+}
+
+[data-gallery] [data-tab] {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+[data-gallery] [data-tab][aria-selected="true"] {
+  border-color: var(--rule);
+  background-color: var(--surface);
+}
+
+[data-gallery] [data-tab] [data-icon] {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.6rem;
+  font-size: 1.2rem;
+}
+
+[data-tool-text] {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.25rem;
+}
+
+[data-tool-text] strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+[data-tool-text] > span {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Only the open tool says what it does; the others are a list of names */
+[data-gallery][data-enhanced="true"] [data-tab]:not([aria-selected="true"]) [data-tool-text] > span {
+  display: none;
+}
+
+[data-gallery] > [data-tab-panel] {
+  max-width: max(22rem, calc((100svh - 24rem) * 1.556));
+  padding-top: 0;
+  animation: slide-in 0.4s var(--ease) both;
+}
+
+[data-frame-caption] {
+  margin: 0.85rem 0 0;
+  font-size: 0.875rem;
+}
+
+[data-code][data-code-short] {
+  margin: 1.5rem 0 0;
+}
+
+/* ── Docs links under each part of the toolkit ───────────────────────── */
+
+[data-more] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+[data-more] [data-icon] {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  [data-gallery] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-gallery] > [data-tab-list] {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [data-gallery] [data-tab] {
+    flex: none;
+  }
+
+  [data-gallery] [data-tab] [data-tool-text] > span {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  [data-slide-head] > [data-icon],
+  [data-tab-count] {
+    display: none;
+  }
+
+  [data-slides-stage]::before {
+    display: none;
   }
 }
 
@@ -1071,6 +1491,12 @@ which is itself motion the reader did not ask for.
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  /* A slide is simply there when chosen, with nothing sliding in. */
+  [data-slides][data-enhanced="true"] [data-slide]:not([hidden]),
+  [data-gallery] > [data-tab-panel] {
+    animation: none;
   }
 
   /* An animated arrow stands still: the dashes stop sliding. */
