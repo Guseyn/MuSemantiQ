@@ -9,20 +9,39 @@
   are wired here, so the markup stays a plain list of buttons and a plain list of
   panels: ← and → move along the tabs, Home and End go to the first and last.
 
+  The same element is the slideshow of "What you get" and "What it reads". For
+  that it takes three optional parts, found anywhere inside it but not inside a
+  panel (a panel can hold tabs of its own):
+
+    <button data-tab-prev>   one back, wrapping round to the last
+    <button data-tab-next>   one on, wrapping round to the first
+    <span data-tab-count>    "03 / 08", kept up to date
+
+  and a swipe across a panel moves one either way. data-direction says which
+  way the last move went ("next" or "prev"), so the styles can slide the new
+  panel in from the side it came from.
+
   Without JavaScript every panel is shown, one after another, which is still the
   whole of the content.
 */
 let tabsOnPage = 0
 
+// How far a finger has to travel sideways, and how much further than it went up
+// or down, before it counts as a swipe rather than a scroll or a tap.
+const SWIPE_DISTANCE = 48
+const SWIPE_RATIO = 1.5
+
 class LandingTabs extends HTMLDivElement {
   #buttons = []
   #panels = []
+  #count = null
+  #swipeStart = null
 
   connectedCallback() {
     // Its own tabs only: a panel can hold tabs of its own (the web components do)
-    const list = this.querySelector(':scope > [data-tab-list]')
+    const list = this.querySelector(':scope > [data-tab-list], :scope > * > [data-tab-list]')
     this.#buttons = list ? [ ...list.querySelectorAll(':scope > [data-tab]') ] : []
-    this.#panels = [ ...this.querySelectorAll(':scope > [data-tab-panel]') ]
+    this.#panels = [ ...this.querySelectorAll(':scope > [data-tab-panel], :scope > * > [data-tab-panel]') ]
     if (!list || !this.#buttons.length) {
       return
     }
@@ -42,12 +61,44 @@ class LandingTabs extends HTMLDivElement {
       button.addEventListener('click', this.#onClick)
     }
     list.addEventListener('keydown', this.#onKeydown)
+
+    this.#own('[data-tab-prev]')?.addEventListener('click', () => this.#step(-1))
+    this.#own('[data-tab-next]')?.addEventListener('click', () => this.#step(1))
+    this.#count = this.#own('[data-tab-count]')
+
+    if (this.hasAttribute('data-swipe')) {
+      for (const panel of this.#panels) {
+        panel.addEventListener('pointerdown', this.#onPointerDown)
+        panel.addEventListener('pointerup', this.#onPointerUp)
+        panel.addEventListener('pointercancel', () => { this.#swipeStart = null })
+      }
+    }
+
     this.setAttribute('data-enhanced', 'true')
-    this.#select(this.#buttons[0], { focus: false })
+    this.#select(this.#buttons[0], { focus: false, animate: false })
+  }
+
+  // A part of this element, not of a panel's tabs nested inside it
+  #own(selector) {
+    return [ ...this.querySelectorAll(selector) ]
+      .find((element) => element.closest('[is="landing-tabs"]') === this) || null
   }
 
   #panelOf(button) {
     return this.#panels.find((panel) => panel.dataset.tabPanel === button.dataset.tab)
+  }
+
+  #current() {
+    return this.#buttons.findIndex((button) => button.getAttribute('aria-selected') === 'true')
+  }
+
+  #step(by) {
+    const last = this.#buttons.length - 1
+    const index = this.#current() + by
+    this.#select(this.#buttons[index > last ? 0 : index < 0 ? last : index], {
+      focus: false,
+      direction: by > 0 ? 'next' : 'prev'
+    })
   }
 
   #onClick = (event) => {
@@ -73,7 +124,33 @@ class LandingTabs extends HTMLDivElement {
     this.#select(this.#buttons[next], { focus: true })
   }
 
-  #select(chosen, { focus }) {
+  #onPointerDown = (event) => {
+    // A mouse drags to select text; only a finger or a pen swipes
+    if (event.pointerType === 'mouse') {
+      return
+    }
+    this.#swipeStart = { x: event.clientX, y: event.clientY }
+  }
+
+  #onPointerUp = (event) => {
+    const start = this.#swipeStart
+    this.#swipeStart = null
+    if (!start) {
+      return
+    }
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (Math.abs(dx) >= SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+      this.#step(dx < 0 ? 1 : -1)
+    }
+  }
+
+  #select(chosen, { focus, animate = true, direction }) {
+    const from = this.#current()
+    const to = this.#buttons.indexOf(chosen)
+    if (animate && from !== -1 && from !== to) {
+      this.setAttribute('data-direction', direction || (to > from ? 'next' : 'prev'))
+    }
     for (const button of this.#buttons) {
       const isChosen = button === chosen
       button.setAttribute('aria-selected', String(isChosen))
@@ -83,6 +160,14 @@ class LandingTabs extends HTMLDivElement {
       if (panel) {
         panel.hidden = !isChosen
       }
+    }
+    if (this.#count) {
+      const pad = (n) => String(n).padStart(2, '0')
+      this.#count.textContent = `${pad(to + 1)} / ${pad(this.#buttons.length)}`
+    }
+    // Keep the chosen tab in view when the list scrolls sideways (on a phone)
+    if (animate) {
+      chosen.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
     }
     if (focus) {
       chosen.focus()
