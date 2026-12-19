@@ -27,9 +27,13 @@
   never sees them, and neither do the router and the lint.
 
   Each section's sidebar icon is /images/sidebar/<section.slug>.svg.
-*/
 
-export const sitemap = [
+  A section may belong to a feature flag: `feature: 'omr'`. While the server has
+  that flag off (window.docsFeatures, from /js/features.js) the section is left
+  out of the sitemap, so the sidebar doesn't list it and the router finds no page
+  at its URLs. Outside a browser there are no flags, and every section is in.
+*/
+const everySection = [
   {
     slug: 'getting-started',
     title: 'Getting started',
@@ -190,6 +194,7 @@ export const sitemap = [
   {
     slug: 'omr',
     title: 'Sheet Music Recognition',
+    feature: 'omr',
     pages: [
       { slug: 'overview', title: 'Sheet Music Recognition' },
       { slug: 'setup', title: 'Setup' },
@@ -249,6 +254,15 @@ export const sitemap = [
     ]
   }
 ]
+
+function isShown(section) {
+  if (!section.feature || typeof window === 'undefined') {
+    return true
+  }
+  return window.docsFeatures?.[section.feature] === true
+}
+
+export const sitemap = everySection.filter(isShown)
 
 /** Every page, flattened, in reading order. The lint's page index is this order. */
 export function allPages() {

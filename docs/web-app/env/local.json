@@ -5,6 +5,9 @@
   "key": "./browser-app/web-app/ssl/key.tmp.pem",
   "cert": "./browser-app/web-app/ssl/cert.tmp.pem",
   "webroot": "web-app",
+  "features": {
+    "omr": false
+  },
   "proxy": {
     "port": 80
   },

@@ -1045,6 +1045,10 @@ const PAGE_DELIMITER = '====next page===='
 
 The line that separates pages in an MSQ document. The parser does not split pages itself, so this is what you split the text at before calling `generateIntermediateStructuresForMultiplePages`, and what `serializeMultiplePages` joins the pages with. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.
 
+<docs-feature data-feature="omr">
+
 The same API reads pictures of printed music as MSQ, with `setupOmrModels`, `translateImageToMsq` and `translateImagesToMsqPages`. More about that you can read in [Sheet Music Recognition](/docs/omr/api).
+
+</docs-feature>
 
 Read next: [Worker](/docs/worker/overview)

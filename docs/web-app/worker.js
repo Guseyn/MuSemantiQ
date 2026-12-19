@@ -5,6 +5,7 @@ import server from '#docs-nodes/server.js'
 import app from '#docs-nodes/app.js'
 import src from '#docs-nodes/src.js'
 import runtime from '#docs-nodes/runtime.js'
+import endpoint from '#docs-nodes/endpoint.js'
 
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
@@ -35,6 +36,47 @@ function recognitionPagePath() {
 }
 
 /*
+  Feature flags, from `features` in env/<ENV>.json: { "omr": false } hides sheet
+  music recognition, which isn't good enough yet to put in front of readers.
+
+  The pages learn them from /js/features.js, a classic script each page loads in
+  its head, before anything is drawn. It sets the flags as window.docsFeatures,
+  and the ones that are on as <html data-features="…">, which /css/features.css
+  reads to hide what belongs to a feature that is off. Off is the default: a flag
+  missing from the env file, or a page that couldn't load the script, shows less,
+  never something hidden.
+*/
+const features = runtime.config.features || {}
+const featureIsOn = (name) => features[name] === true
+
+const featuresScript = [
+  `window.docsFeatures = Object.freeze(${JSON.stringify(features)})`,
+  `document.documentElement.setAttribute('data-features', ${JSON.stringify(
+    Object.keys(features).filter(featureIsOn).join(' ')
+  )})`,
+  ''
+].join('\n')
+
+// Where a page behind a flag that is off would be: the site's own 404 page
+function serveNotFound({ stream }) {
+  stream.respond({
+    ':status': 404,
+    'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'no-cache'
+  })
+  stream.end(fs.readFileSync(notFound))
+}
+
+function serveFeatures({ stream }) {
+  stream.respond({
+    ':status': 200,
+    'content-type': 'text/javascript; charset=utf-8',
+    'cache-control': 'no-cache'
+  })
+  stream.end(featuresScript)
+}
+
+/*
   e-dev: open a page with ?dev=true and Alt + click any element to open its line
   in the editor. Its endpoints serve html with source locations and start the
   editor, so they exist only locally (they also refuse anyone but localhost).
@@ -50,7 +92,13 @@ const eDevApi = process.env.ENV === 'local' && fs.existsSync(eDevRoutes)
 server(
   app({
     indexFile: './docs/web-app/static/html/index.html',
-    api: eDevApi,
+    api: [
+      endpoint(/^\/js\/features\.js(\?.*)?$/, 'GET', serveFeatures),
+      ...(featureIsOn('omr') ? [] : [
+        endpoint(/^\/recognition\/?(\?.*)?$/, 'GET', serveNotFound)
+      ]),
+      ...eDevApi
+    ],
     static: [
       src(/^\/docs/, {
         mapper: docsShellPath,
@@ -67,12 +115,13 @@ server(
         of its own rather than the 404 page: e-markdown renders whatever body
         comes back, whatever the status, so that body has to read as a page.
       */
-      src(/^\/recognition\/?(\?.*)?$/, {
+      // Behind the omr flag: with it off, /recognition is the 404 page (serveNotFound)
+      ...(featureIsOn('omr') ? [ src(/^\/recognition\/?(\?.*)?$/, {
         mapper: recognitionPagePath,
         useGzip: true,
         cacheControl: 'no-cache',
         fileNotFound: notFound
-      }),
+      }) ] : []),
       src(/^\/md/, {
         baseFolder,
         useGzip: true,

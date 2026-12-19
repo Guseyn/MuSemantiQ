@@ -23,7 +23,14 @@
 
   Without JavaScript every panel is shown, one after another, which is still the
   whole of the content.
+
+  A tab and its panel behind a feature flag that is off (data-feature, see
+  /css/features.css) are hidden, and left out here: the arrows skip them, and
+  each slide's own "03 / 08" (data-slide-count) is written again from the slides
+  that are left.
 */
+import isFlaggedOff from '/js/landing/isFlaggedOff.js'
+
 let tabsOnPage = 0
 
 // How far a finger has to travel sideways, and how much further than it went up
@@ -41,8 +48,11 @@ class LandingTabs extends HTMLDivElement {
   connectedCallback() {
     // Its own tabs only: a panel can hold tabs of its own (the web components do)
     const list = this.querySelector(':scope > [data-tab-list], :scope > * > [data-tab-list]')
-    this.#buttons = list ? [ ...list.querySelectorAll(':scope > [data-tab]') ] : []
+    this.#buttons = list
+      ? [ ...list.querySelectorAll(':scope > [data-tab]') ].filter((button) => !isFlaggedOff(button))
+      : []
     this.#panels = [ ...this.querySelectorAll(':scope > [data-tab-panel], :scope > * > [data-tab-panel]') ]
+      .filter((panel) => !isFlaggedOff(panel))
     if (!list || !this.#buttons.length) {
       return
     }
@@ -67,6 +77,7 @@ class LandingTabs extends HTMLDivElement {
     this.#own('[data-tab-prev]')?.addEventListener('click', () => this.#step(-1))
     this.#own('[data-tab-next]')?.addEventListener('click', () => this.#step(1))
     this.#count = this.#own('[data-tab-count]')
+    this.#numberSlides()
 
     if (this.hasAttribute('data-swipe')) {
       for (const panel of this.#panels) {
@@ -78,6 +89,16 @@ class LandingTabs extends HTMLDivElement {
 
     this.setAttribute('data-enhanced', 'true')
     this.#select(this.#buttons[0], { focus: false, animate: false })
+  }
+
+  #numberSlides() {
+    const pad = (n) => String(n).padStart(2, '0')
+    this.#panels.forEach((panel, index) => {
+      const count = panel.querySelector('[data-slide-count]')
+      if (count) {
+        count.textContent = `${pad(index + 1)} / ${pad(this.#panels.length)}`
+      }
+    })
   }
 
   // A part of this element, not of a panel's tabs nested inside it

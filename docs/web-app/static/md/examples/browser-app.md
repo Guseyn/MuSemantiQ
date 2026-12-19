@@ -2,7 +2,17 @@
 
 <nav is="docs-contents"></nav>
 
+<docs-feature data-feature="omr">
+
 The browser app is one page with all the web components on it, each with two tabs, **Preview** and **Code**: the element, and the HTML that makes it. They are a score, a player, a score with a player, an editor that can also read a photo or a PDF of sheet music, and sheet music recognition, with a photo of a real page to read and compare. It runs on [nodes](https://github.com/Guseyn/nodes.js).
+
+</docs-feature>
+
+<docs-feature data-without-feature="omr">
+
+The browser app is one page with all the web components on it, each with two tabs, **Preview** and **Code**: the element, and the HTML that makes it. They are a score, a player, a score with a player, and an editor. It runs on [nodes](https://github.com/Guseyn/nodes.js).
+
+</docs-feature>
 
 ## Setup
 
@@ -19,6 +29,8 @@ It does three things:
 - copies `src/` into `static/js/msq/worker/` and `src/language/` into `static/js/msq/language/`
 - copies `web-components/` into `static/js/msq/web-components/`
 
+<docs-feature data-feature="omr">
+
 Reading pictures needs the recognition models too, which aren't in the repository. Download them once:
 
 ```sh
@@ -27,6 +39,8 @@ npm run omr:fetch-models
 ```
 
 `npm run browser-app:setup` links that folder into the app as `static/omr-model/`, which the page serves at `/omr-model/`. Without it, everything else on the page still works, and a reading says it couldn't load the models.
+
+</docs-feature>
 
 If you change `src/` or `web-components/` a lot, you can run `npm run watch:src` and `npm run watch:web-components`.
 

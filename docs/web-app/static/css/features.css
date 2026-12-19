@@ -1,0 +1,25 @@
+/*
+  What belongs to a feature flag, hidden while the flag is off.
+
+  The flags come from the server's env file, through /js/features.js, which
+  marks the ones that are on as <html data-features="omr …">. A page marks what
+  belongs to one with data-feature="omr", and what stands in for it while it is
+  off with data-without-feature="omr".
+
+  In markdown that is <docs-feature data-feature="omr">, on a line of its own
+  between blank lines around the markdown it holds (e-blocks-extension takes the
+  paragraphs back off the tags), or around the whole of a list item. It is
+  display: contents, so it adds no box of its own.
+
+  Hidden while not on, rather than shown while off, so a page that couldn't load
+  the flags shows less rather than something that isn't ready.
+*/
+docs-feature {
+  display: contents;
+}
+
+html:not([data-features~="omr"]) [data-feature~="omr"],
+html:not([data-features~="omr"]) li:has(> [data-feature~="omr"]:only-child),
+html[data-features~="omr"] [data-without-feature~="omr"] {
+  display: none !important;
+}

@@ -125,6 +125,8 @@ The files are always written from everything the parser could read, and the mist
 | `3` | A file could not be read or written, or the fonts failed to load |
 | `130` | Cancelled with **Ctrl + C** |
 
+<docs-feature data-feature="omr">
+
 ## 7. Reading Pictures of Music
 
 `msq omr` reads pictures of printed music, PNG or JPEG, one page each, and writes a MSQ file per page. It needs the models first, from `npm run omr:fetch-models` (see [Setup](/docs/omr/setup)):
@@ -164,5 +166,7 @@ npm run cli-app -- omr
 `--models` and `--quiet` given with it are kept.
 
 A PDF is not read here, because Node.js has no canvas to draw its pages on: save its pages as images first. `msq omr --help` lists the flags too.
+
+</docs-feature>
 
 Read next: [SMuFL to music-js font](/docs/tools/smufl-font-generator)

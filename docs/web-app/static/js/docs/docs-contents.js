@@ -16,6 +16,9 @@
   Many headings carry their own number ("1. `<template is=…>`"). A list whose
   entries all start with one is marked data-numbered, and shows no marker of
   its own, so the number isn't written twice.
+
+  A heading inside a part of the page behind a feature flag that is off (see
+  css/features.css) is hidden, and is left out of the list too.
 */
 class DocsContents extends HTMLElement {
   connectedCallback() {
@@ -23,6 +26,9 @@ class DocsContents extends HTMLElement {
     const list = document.createElement('ol')
     let lastSubList = null
     for (const heading of headings) {
+      if (heading.closest('[data-feature], [data-without-feature]') && !heading.checkVisibility()) {
+        continue
+      }
       if (!heading.id) {
         heading.id = heading.textContent.trim().toLowerCase().replace(/[^\w]+/g, '-')
       }

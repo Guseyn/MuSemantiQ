@@ -10,6 +10,9 @@
     >
     <meta name="color-scheme" content="light">
     <link rel="stylesheet" href="/css/landing.css">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    <script src="/js/features.js"></script>
+    <link rel="stylesheet" href="/css/features.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -332,7 +335,7 @@
                     <img src="/images/landing/showdown.webp" alt="A markdown file with an msq-svg-midi fence, and the page it renders into, with a playing score in the middle of the text" width="1920" height="1200" loading="lazy" decoding="async">
                   </div>
                 </figure>
-                <figure data-tab-panel="omr" data-slide>
+                <figure data-tab-panel="omr" data-slide data-feature="omr">
                   <figcaption data-slide-head>
                     <span data-icon aria-hidden="true">document_scanner</span>
                     <div data-slide-text>
@@ -386,7 +389,7 @@
                 <button type="button" data-tab="svg" aria-label="SVG renderer" title="SVG renderer"></button>
                 <button type="button" data-tab="components" aria-label="Web components" title="Web components"></button>
                 <button type="button" data-tab="showdown" aria-label="Showdown extensions" title="Showdown extensions"></button>
-                <button type="button" data-tab="omr" aria-label="Sheet music recognition" title="Sheet music recognition"></button>
+                <button type="button" data-tab="omr" data-feature="omr" aria-label="Sheet music recognition" title="Sheet music recognition"></button>
                 <button type="button" data-tab="cli" aria-label="CLI app" title="CLI app"></button>
                 <button type="button" data-tab="dev-tools" aria-label="Dev tools" title="Dev tools"></button>
               </div>
@@ -469,7 +472,7 @@
         </section>
 
         <!-- ── 05 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="omr" data-number="05" data-label="Read a page">
+        <section is="landing-screen" data-screen id="omr" data-number="05" data-label="Read a page" data-feature="omr">
           <div data-inner data-widest>
             <h2 data-reveal>Already on paper? Read it in.</h2>
             <p data-reveal style="--d: 60ms">
@@ -496,7 +499,7 @@
         </section>
 
         <!-- ── 06 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="omr-reads" data-number="06" data-label="What it reads">
+        <section is="landing-screen" data-screen id="omr-reads" data-number="06" data-label="What it reads" data-feature="omr">
           <div data-inner data-full>
             <h2 data-reveal>What it reads, and how well</h2>
 
@@ -585,7 +588,7 @@
           <div data-inner data-widest>
             <h2 data-reveal>Powerful toolkit</h2>
             <p data-reveal style="--d: 60ms">
-              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line. Recognition too.
+              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line.<span data-feature="omr"> Recognition too.</span>
             </p>
 
             <div is="landing-tabs" data-tabs data-reveal style="--d: 120ms">
@@ -594,7 +597,7 @@
                 <button type="button" data-tab="worker">API with worker</button>
                 <button type="button" data-tab="components">Web components</button>
                 <button type="button" data-tab="showdown">Showdown extensions</button>
-                <button type="button" data-tab="omr">Recognition</button>
+                <button type="button" data-tab="omr" data-feature="omr">Recognition</button>
                 <button type="button" data-tab="cli">CLI</button>
                 <button type="button" data-tab="dev-tools">Dev tools</button>
               </div>
@@ -647,7 +650,7 @@
                         <tr><td><code>midi.generate</code></td><td><code>midiDataSrc</code> and <code>errors</code></td></tr>
                         <tr><td><code>svg.midi.generate</code></td><td>both, with the maps that tie notes to moments</td></tr>
                         <tr><td><code>svg.midi.text.generate</code></td><td>both, and the highlighted text</td></tr>
-                        <tr><td><code>omr.translate</code></td><td><code>msqText</code> and <code>diagnostics</code>, read from a picture</td></tr>
+                        <tr data-feature="omr"><td><code>omr.translate</code></td><td><code>msqText</code> and <code>diagnostics</code>, read from a picture</td></tr>
                       </tbody>
                     </table>
                     <p>It is what every element on this page talks to.</p>
@@ -811,7 +814,7 @@
                 </p>
               </div>
 
-              <div data-tab-panel="omr">
+              <div data-tab-panel="omr" data-feature="omr">
                 <p>
                   Three functions read pictures of music into MSQ, exported from <code>#msq/api.js</code> with the rest of the API. They load recognition only when you call them first, so drawing scores doesn't get slower.
                 </p>
@@ -924,7 +927,7 @@
 
               <div data-tab-panel="cli">
                 <p>
-                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out. And <code>msq omr</code> reads pictures of printed music into a MSQ file per page.
+                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out.<span data-feature="omr"> And <code>msq omr</code> reads pictures of printed music into a MSQ file per page.</span>
                 </p>
                 <div data-split>
                   <div data-code>
