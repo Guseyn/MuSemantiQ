@@ -33,20 +33,11 @@
 
     <script type="module">
       /*
-      Safari does not implement customized built-in elements — <template is="…">,
-      which the msq, e-ui and EHTML elements all are — so this polyfill goes first,
-      before anything defines one. EHTML imports it too, but only once main.js
-      runs, after the elements above it are defined. It is the same URL, so it
-      still runs once: it has no guard against being run twice.
-      */
-      import '#ehtml/third-party/custom-elements-polyfill.js'
+        The msq elements are plain custom elements driven by connectedCallback, so
+        defining them here is enough for any that markdown inserts later.
 
-      /*
-      The msq elements are plain custom elements driven by connectedCallback, so
-      defining them here is enough for any that markdown inserts later.
-
-      '#ehtml/main' goes last. Every e-ui component waits for the
-      'ehtml:activated' event and does nothing at all until EHTML dispatches it.
+        '#ehtml/main' goes last. Every e-ui component waits for the
+        'ehtml:activated' event and does nothing at all until EHTML dispatches it.
       */
       import '#msq/web-components/msq-font-loader-template.js'
       import '#msq/web-components/msq-svg-template.js'
@@ -70,17 +61,17 @@
       import '#ehtml/main'
 
       /*
-      e-markdown takes extensions through data-internal-state, which is an
-      expression, so this one is a global. The e-markdown that uses it is inside
-      the font loader and is activated long after this has run.
+        e-markdown takes extensions through data-internal-state, which is an
+        expression, so this one is a global. The e-markdown that uses it is inside
+        the font loader and is activated long after this has run.
       */
       import showdownHighlight from '#ehtml/showdown/extensions/highlight.js'
       window.showdownHighlight = showdownHighlight
 
       /*
-      ```msq-svg, ```msq-midi, ```msq-svg-midi and ```msq-editor fences become
-      those elements, with the fonts the loader below registers. A global for
-      the same reason as the highlighting.
+        ```msq-svg, ```msq-midi, ```msq-svg-midi and ```msq-editor fences become
+        those elements, with the fonts the loader below registers. A global for
+        the same reason as the highlighting.
       */
       import msqExtensions from '/js/showdown-extensions/msqExtensions.js'
       window.msqExtensions = msqExtensions
@@ -315,7 +306,16 @@
           >
             <e-markdown
               data-src="${currentPage.md}"
-              data-internal-state="${{ extensions: [ msqExtensions({ fontSources: 'msqFontSources' }), showdownHighlight({ auto_detection: false }), eTableExtension(), eBlocksExtension(), diagramExtension(), eHeadingExtension() ] }}"
+              data-internal-state="${{
+                extensions: [
+                  msqExtensions({ fontSources: 'msqFontSources' }),
+                  showdownHighlight({ auto_detection: false }),
+                  eTableExtension(),
+                  eBlocksExtension(),
+                  diagramExtension(),
+                  eHeadingExtension()
+                ]
+              }}"
               data-actions-on-progress-start="
                 document
                   .querySelectorAll('e-sidebar nav details[data-current=true]')

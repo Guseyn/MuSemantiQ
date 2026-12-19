@@ -1,0 +1,16 @@
+{
+  "port": 443,
+  "host": "0.0.0.0",
+  "domain": "",
+  "key": "./docs/web-app/ssl/key.tmp.pem",
+  "cert": "./docs/web-app/ssl/cert.tmp.pem",
+  "tmpKey": "./docs/web-app/ssl/key.tmp.pem",
+  "tmpCert": "./docs/web-app/ssl/cert.tmp.pem",
+  "webroot": "docs/web-app",
+  "proxy": {
+    "port": 80
+  },
+  "numberOfWorkers": 2,
+  "useCache": true,
+  "cacheControl": "no-cache"
+}
