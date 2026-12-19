@@ -32,6 +32,7 @@ const SWIPE_DISTANCE = 48
 const SWIPE_RATIO = 1.5
 
 class LandingTabs extends HTMLDivElement {
+  #list = null
   #buttons = []
   #panels = []
   #count = null
@@ -45,6 +46,7 @@ class LandingTabs extends HTMLDivElement {
     if (!list || !this.#buttons.length) {
       return
     }
+    this.#list = list
 
     const prefix = `landing-tabs-${++tabsOnPage}`
     list.setAttribute('role', 'tablist')
@@ -165,9 +167,17 @@ class LandingTabs extends HTMLDivElement {
       const pad = (n) => String(n).padStart(2, '0')
       this.#count.textContent = `${pad(to + 1)} / ${pad(this.#buttons.length)}`
     }
-    // Keep the chosen tab in view when the list scrolls sideways (on a phone)
-    if (animate) {
-      chosen.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+    /*
+      Keep the chosen tab in view when the list scrolls sideways (on a phone).
+      The list is scrolled, not the tab into view: that would also scroll the
+      page, to wherever the list is.
+    */
+    const list = this.#list
+    if (animate && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({
+        left: chosen.offsetLeft - list.offsetLeft - (list.clientWidth - chosen.offsetWidth) / 2,
+        behavior: 'smooth'
+      })
     }
     if (focus) {
       chosen.focus()
