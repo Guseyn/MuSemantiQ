@@ -1,4 +1,5 @@
 import scrollToScreen from '/js/landing/scrollToScreen.js'
+import isFlaggedOff from '/js/landing/isFlaggedOff.js'
 
 /*
   <nav is="landing-rail" data-rail aria-label="Sections"></nav>
@@ -9,6 +10,9 @@ import scrollToScreen from '/js/landing/scrollToScreen.js'
   So the rail is rebuilt, in document order, whenever a screen says it has
   arrived in the document, and a screen that turns up late still lands in the
   right place rather than on the end.
+
+  A screen behind a feature flag that is off is hidden (see /css/features.css),
+  so it gets no notehead, and the screens after it are numbered on, without a gap.
 */
 class LandingRail extends HTMLElement {
   /*
@@ -47,7 +51,12 @@ class LandingRail extends HTMLElement {
 
   #rebuild() {
     const dots = document.createDocumentFragment()
-    for (const screen of document.querySelectorAll('[data-screen]')) {
+    const screens = [ ...document.querySelectorAll('[data-screen]') ]
+      .filter((screen) => !isFlaggedOff(screen))
+    screens.forEach((screen, index) => {
+      screen.setAttribute('data-number', String(index).padStart(2, '0'))
+    })
+    for (const screen of screens) {
       const label = screen.getAttribute('data-label') || screen.id
       const dot = document.createElement('a')
       dot.href = `#${screen.id}`

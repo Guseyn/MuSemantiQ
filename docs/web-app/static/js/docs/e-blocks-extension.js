@@ -36,7 +36,8 @@
   the content in a nested pass that runs the msq extensions again and loses the
   examples the outer pass had taken out.
 */
-const structuralTag = '<\\/?(?:e-tabs|e-tab|details)\\b[^>]*>|<summary>[^<]*<\\/summary>|<br \\/>'
+// docs-feature: a part of a page behind a feature flag (see css/features.css)
+const structuralTag = '<\\/?(?:e-tabs|e-tab|details|docs-feature)\\b[^>]*>|<summary>[^<]*<\\/summary>|<br \\/>'
 const paragraphOfStructuralTags = new RegExp(`<p>((?:\\s*(?:${structuralTag}))+)\\s*<\\/p>`, 'g')
 
 export default function eBlocksExtension() {

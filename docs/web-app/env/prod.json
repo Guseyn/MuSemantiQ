@@ -7,6 +7,9 @@
   "tmpKey": "./docs/web-app/ssl/key.tmp.pem",
   "tmpCert": "./docs/web-app/ssl/cert.tmp.pem",
   "webroot": "docs/web-app",
+  "features": {
+    "omr": false
+  },
   "proxy": {
     "port": 80
   },
