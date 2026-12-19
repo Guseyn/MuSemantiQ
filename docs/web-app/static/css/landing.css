@@ -116,6 +116,10 @@ body {
   max-width: 68rem;
 }
 
+[data-inner][data-full] {
+  max-width: 84rem;
+}
+
 /*
 The screen number, set the way a measure number is: small, in the margin,
 above a rule that runs the width of the text.
@@ -1054,6 +1058,225 @@ passing under the window, the page's one shape once more.
   max-width: 52rem;
   margin: 1.5rem auto 0;
   text-align: center;
+}
+
+/*
+What you get, side by side: the words in a narrow column on the left, the
+screen as large as the screen allows on the right, the arrows either side of
+both, and a dot for each feature underneath. No row of names above, so all the
+height it saves goes to the frame.
+*/
+[data-slides][data-slides-side] {
+  /* the heading, the dots and the screen's own padding */
+  --slides-room: 20rem;
+  margin-top: 0.75rem;
+}
+
+[data-slides-side] > [data-slides-stage] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: center;
+}
+
+[data-slides-side] > [data-slides-stage]::before {
+  display: none;
+}
+
+[data-slides-side] [data-tab-prev] {
+  grid-column: 1;
+}
+
+[data-slides-side] [data-tab-next] {
+  grid-column: 3;
+}
+
+[data-slides-side] [data-tab-prev],
+[data-slides-side] [data-tab-next] {
+  width: 3rem;
+  height: 3rem;
+  grid-row: 1;
+}
+
+[data-slides-side] [data-tab-prev] [data-icon],
+[data-slides-side] [data-tab-next] [data-icon] {
+  font-size: 1.3rem;
+}
+
+/* Without JavaScript there is nothing to step through: no arrows, every slide in turn */
+[data-slides-side]:not([data-enhanced="true"]) [data-tab-prev],
+[data-slides-side]:not([data-enhanced="true"]) [data-tab-next],
+[data-slides-side]:not([data-enhanced="true"]) [data-slides-dots] {
+  display: none;
+}
+
+[data-slides-side] [data-slide] {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  width: auto;
+  padding: 0.75rem 0 1.75rem;
+}
+
+[data-slides-side][data-enhanced="true"] [data-slide] {
+  grid-row: 1;
+}
+
+/*
+What you get: a closer, narrower column of words, so the screen next to it
+gets the width they gave up.
+*/
+[data-slides-side]:not([data-slides-short]) [data-slide] {
+  --slide-gap: clamp(1rem, 1.6vw, 1.5rem);
+  --slide-words: clamp(14rem, 22cqi, 18rem);
+  container-type: inline-size;
+  /* stretched across its column: auto margins would shrink it to nothing */
+  margin: 0;
+  grid-template-columns: var(--slide-words) auto;
+  justify-content: center;
+  gap: var(--slide-gap);
+}
+
+/*
+The frame is as wide as the slide leaves it next to the words, or as the
+screen's height allows, whichever is less; the two are centred together, so
+the gap between them stays the same whichever one wins.
+*/
+[data-slides-side]:not([data-slides-short]) [data-frame] {
+  width: max(20rem, min(
+    calc(100cqi - var(--slide-words) - var(--slide-gap)),
+    calc((100svh - var(--slides-room)) * var(--slides-ratio))
+  ));
+}
+
+/* display: grid above would otherwise win over the hidden attribute */
+[data-slides-side] [data-slide][hidden] {
+  display: none;
+}
+
+[data-slides-side] [data-slide-head] {
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+[data-slide-count] {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+[data-slides-side] [data-slide-text] h3 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+
+[data-slides-side] [data-slide-text] p {
+  font-size: 0.9375rem;
+}
+
+[data-slide-more] {
+  margin-top: 1rem !important;
+}
+
+[data-slide-more] [data-link] {
+  margin-left: 0;
+}
+
+/* The frame takes the column, but never more height than the screen has */
+[data-slides-side] [data-frame] {
+  justify-self: center;
+  width: min(100%, max(20rem, calc((100svh - var(--slides-room)) * var(--slides-ratio))));
+}
+
+/* What it reads keeps its wider 2:1 frames, and room for the note under them */
+[data-slides][data-slides-side][data-slides-short] {
+  --slides-room: 25rem;
+}
+
+/* A dot for each feature; the one on screen is a longer dash in the accent */
+[data-slides-dots] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  justify-content: center;
+  margin-top: 0.25rem;
+  border-bottom: none;
+}
+
+[data-slides-dots] [data-tab] {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+}
+
+[data-slides-dots] [data-tab]::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: var(--rule-strong);
+  transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+[data-slides-dots] [data-tab]:hover::before {
+  background-color: var(--ink-faint);
+}
+
+[data-slides-dots] [data-tab][aria-selected="true"]::before {
+  width: 1.5rem;
+  background-color: var(--accent);
+}
+
+[data-slides-dots] [data-tab]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+@media (max-width: 950px) {
+  [data-slides-side] [data-slide],
+  [data-slides-side]:not([data-slides-short]) [data-slide] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  [data-slides-side]:not([data-slides-short]) [data-frame] {
+    width: min(100cqi, max(20rem, calc((100svh - var(--slides-room)) * var(--slides-ratio))));
+  }
+
+  [data-slides-side] [data-slide-head] {
+    flex-direction: row;
+  }
+
+  [data-slides-side] [data-slide-text] h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* A phone swipes, and has the dots; no arrows */
+  [data-slides-side] > [data-slides-stage] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-slides-side] [data-tab-prev],
+  [data-slides-side] [data-tab-next] {
+    display: none;
+  }
+
+  [data-slides-side] [data-slide] {
+    grid-column: 1;
+  }
 }
 
 /* ── The window frame ────────────────────────────────────────────────── */
