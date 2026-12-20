@@ -26,19 +26,20 @@ e-ui.css is loaded first and everything here is an override of it.
 /*
 The reading text is set in Noto Serif, the face the engine engraves titles and
 lyrics in, so the prose and the scores between it look like one page. It is the
-file the drawer already uses, served from /font/text; there is no italic, so the
+file the drawer already uses, served from /js/msq/worker/drawer/font/text (as in
+font-config.json); there is no italic, so the
 browser slants the regular.
 */
 @font-face {
   font-family: 'Noto Serif';
-  src: url('/font/text/NotoSerif-Regular.ttf') format('truetype');
+  src: url('/js/msq/worker/drawer/font/text/NotoSerif-Regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Serif';
-  src: url('/font/text/NotoSerif-Bold.ttf') format('truetype');
+  src: url('/js/msq/worker/drawer/font/text/NotoSerif-Bold.ttf') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
