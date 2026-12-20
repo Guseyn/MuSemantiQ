@@ -52,7 +52,7 @@
       import '#e-ui/e-kbd.js'
       // The tabs some pages write in their markdown
       import '#e-ui/e-tab.js'
-      // A click on a heading's share link copies its address; the diagrams of ```mermaid fences
+      // A click on a heading's share link copies its address; the diagrams of mermaid code fences
       import '#docs/e-h.js'
       import '#docs/docs-diagram.js'
       // The sitemap and the page the URL names, for the templates below.
@@ -72,7 +72,7 @@
       window.showdownHighlight = showdownHighlight
 
       /*
-        ```msq-svg, ```msq-midi, ```msq-svg-midi and ```msq-editor fences become
+        msq-svg, msq-midi, msq-svg-midi and msq-editor code fences become
         those elements, with the fonts the loader below registers. A global for
         the same reason as the highlighting.
       */
@@ -85,7 +85,7 @@
       // <e-tabs>, <e-tab> and <details is="e-details"> written in a page's markdown
       import eBlocksExtension from '#docs/e-blocks-extension.js'
       window.eBlocksExtension = eBlocksExtension
-      // ```mermaid fences as <docs-diagram>
+      // mermaid code fences as <docs-diagram>
       import diagramExtension from '#docs/diagram-extension.js'
       window.diagramExtension = diagramExtension
       // Every heading as <h… is="e-h">, with its share link
