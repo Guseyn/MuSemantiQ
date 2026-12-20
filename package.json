@@ -79,6 +79,11 @@
     "#mermaid": "/js/docs/lib/mermaid/mermaid.esm.mjs"
   },
   "jsFileEntriesForCacheUpdates": [
+    "./docs/web-app/static/js/msq/web-components/msq-font-loader-template.js",
+    "./docs/web-app/static/js/msq/web-components/msq-svg-template.js",
+    "./docs/web-app/static/js/msq/web-components/msq-midi-template.js",
+    "./docs/web-app/static/js/msq/web-components/msq-svg-midi-template.js",
+    "./docs/web-app/static/js/msq/web-components/msq-editor-template.js",
     "./docs/web-app/static/js/e-ui/e-sidebar.js",
     "./docs/web-app/static/js/e-ui/e-kbd.js",
     "./docs/web-app/static/js/e-ui/e-tab.js",
@@ -100,7 +105,9 @@
     "./docs/web-app/static/js/landing/landing-phrase.js",
     "./docs/web-app/static/js/landing/landing-scroll-hint.js",
     "./docs/web-app/static/js/landing/landing-tabs.js",
-    "./docs/web-app/static/js/landing/landing-diagram.js"
+    "./docs/web-app/static/js/landing/landing-diagram.js",
+    "./docs/web-app/static/js/msq/web-components/msq-omr-models-loader-template.js",
+    "./docs/web-app/static/js/msq/web-components/msq-omr-template.js"
   ],
   "worker.importmap": {
     "#msq": "/js/msq/worker"
