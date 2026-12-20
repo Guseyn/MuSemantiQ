@@ -1,0 +1,33 @@
+# generated-by: deployer (environment "prod"). Used by remote-prod-run-app.sh.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docs/Dockerfile
+    container_name: musemantiq-docs-prod
+    restart: unless-stopped
+    environment:
+      ENV: prod
+    command: ["npm", "run", "docs"]
+    # nodes forwards SIGINT to its workers and waits for them to finish
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+    volumes:
+      # The whole folder is mounted: git pull updates code, and output.log, ssl/ and the env file stay on the host
+      - ../:/app
+      # ...except node_modules, which come from the image
+      - /app/node_modules
+    ports:
+      - "443:443"
+      - "80:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

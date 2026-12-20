@@ -1,0 +1,14 @@
+# generated-by: deployer (environment "prod"). Used by remote-prod-run-certbot.sh.
+services:
+  certbot:
+    # certbot + the DigitalOcean DNS plugin (wildcard certificates); webroot certificates work too
+    image: certbot/dns-digitalocean
+    volumes:
+      - ./web-app/.well-known/acme-challenge:/var/www/html/.well-known/acme-challenge
+      - ./web-app/ssl:/etc/letsencrypt
+      - ./certbot-entry.sh:/certbot-entry.sh
+    environment:
+      DOMAIN: ${DOMAIN}
+      DOMAIN_EMAIL: ${DOMAIN_EMAIL}
+      CERTBOT_MODE: ${CERTBOT_MODE:-generate}
+    entrypoint: ["sh", "/certbot-entry.sh"]
