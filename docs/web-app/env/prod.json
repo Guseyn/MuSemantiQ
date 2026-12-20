@@ -15,5 +15,5 @@
   },
   "numberOfWorkers": 2,
   "useCache": true,
-  "cacheControl": "no-cache"
+  "cacheControl": "public, max-age=432000"
 }
