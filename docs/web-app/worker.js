@@ -10,7 +10,7 @@ import endpoint from '#docs-nodes/endpoint.js'
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
 // Assets are cached as the env file says when their URLs carry ?v= hashes (useCache,
-// see primary.js); pages and markdown are always revalidated
+// see primary.js); the pages are always revalidated
 const assetsCacheControl = (runtime.config.useCache && runtime.config.cacheControl) || 'no-cache'
 
 /*
@@ -128,7 +128,9 @@ server(
       src(/^\/md/, {
         baseFolder,
         useGzip: true,
-        cacheControl: 'no-cache',
+        // cached like the assets: the pages fetch it with ?v= (md-versions.js, primary.js);
+        // a page not written yet has no ?v=, so it gets a new URL once it is
+        cacheControl: assetsCacheControl,
         fileNotFound: path.join(baseFolder, 'md', 'not-written-yet.md')
       }),
       src(/^\/(css|js|images|font|magenta-sound-font|omr-model)/, {

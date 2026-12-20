@@ -33,6 +33,8 @@
   out of the sitemap, so the sidebar doesn't list it and the router finds no page
   at its URLs. Outside a browser there are no flags, and every section is in.
 */
+
+import mdVersions from '#docs/md-versions.js'
 const everySection = [
   {
     slug: 'getting-started',
@@ -264,6 +266,12 @@ function isShown(section) {
 
 export const sitemap = everySection.filter(isShown)
 
+/** A page's markdown, with its ?v= when caching is on (see md-versions.js) */
+function mdUrl(ref) {
+  const version = mdVersions[ref]
+  return version ? `/md/${ref}.md?v=${version}` : `/md/${ref}.md`
+}
+
 /** Every page, flattened, in reading order. The lint's page index is this order. */
 export function allPages() {
   const flat = []
@@ -276,7 +284,7 @@ export function allPages() {
         section: section.slug,
         sectionTitle: section.title,
         url: `/docs/${section.slug}/${page.slug}`,
-        md: `/md/${section.slug}/${page.slug}.md`,
+        md: mdUrl(`${section.slug}/${page.slug}`),
         ref: `${section.slug}/${page.slug}`
       })
     }
