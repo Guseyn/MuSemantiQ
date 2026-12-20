@@ -78,6 +78,30 @@
     "#docs/": "/js/docs/",
     "#mermaid": "/js/docs/lib/mermaid/mermaid.esm.mjs"
   },
+  "jsFileEntriesForCacheUpdates": [
+    "./docs/web-app/static/js/e-ui/e-sidebar.js",
+    "./docs/web-app/static/js/e-ui/e-kbd.js",
+    "./docs/web-app/static/js/e-ui/e-tab.js",
+    "./docs/web-app/static/js/docs/e-h.js",
+    "./docs/web-app/static/js/docs/docs-diagram.js",
+    "./docs/web-app/static/js/docs/docs.js",
+    "./docs/web-app/static/js/docs/copy-code.js",
+    "./docs/web-app/static/js/docs/docs-contents.js",
+    "./docs/web-app/static/js/ehtml/main.js",
+    "./docs/web-app/static/js/ehtml/showdown/extensions/highlight.js",
+    "./docs/web-app/static/js/showdown-extensions/msqExtensions.js",
+    "./docs/web-app/static/js/docs/e-table-extension.js",
+    "./docs/web-app/static/js/docs/e-blocks-extension.js",
+    "./docs/web-app/static/js/docs/diagram-extension.js",
+    "./docs/web-app/static/js/docs/e-heading-extension.js",
+    "./docs/web-app/static/js/docs/app.js",
+    "./docs/web-app/static/js/landing/landing-screen.js",
+    "./docs/web-app/static/js/landing/landing-rail.js",
+    "./docs/web-app/static/js/landing/landing-phrase.js",
+    "./docs/web-app/static/js/landing/landing-scroll-hint.js",
+    "./docs/web-app/static/js/landing/landing-tabs.js",
+    "./docs/web-app/static/js/landing/landing-diagram.js"
+  ],
   "worker.importmap": {
     "#msq": "/js/msq/worker"
   },

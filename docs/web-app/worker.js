@@ -9,6 +9,9 @@ import endpoint from '#docs-nodes/endpoint.js'
 
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
+// Assets are cached as the env file says when their URLs carry ?v= hashes (useCache,
+// see primary.js); pages, markdown and js/msq are always revalidated
+const assetsCacheControl = (runtime.config.useCache && runtime.config.cacheControl) || 'no-cache'
 
 /*
   Every /docs/... URL is the same file. The shell reads location.pathname and
@@ -128,10 +131,17 @@ server(
         cacheControl: 'no-cache',
         fileNotFound: path.join(baseFolder, 'md', 'not-written-yet.md')
       }),
-      src(/^\/(css|js|images|font|magenta-sound-font|omr-model)/, {
+      // js/msq gets no ?v= in its imports (see primary.js), so it can't be cached for long
+      src(/^\/js\/msq\//, {
         baseFolder,
         useGzip: true,
         cacheControl: 'no-cache',
+        fileNotFound: notFound
+      }),
+      src(/^\/(css|js|images|font|magenta-sound-font|omr-model)/, {
+        baseFolder,
+        useGzip: true,
+        cacheControl: assetsCacheControl,
         fileNotFound: notFound
       }),
       src(/^\/html/, {
