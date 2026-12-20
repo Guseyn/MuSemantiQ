@@ -18,9 +18,10 @@ COPY . .
 # The install scripts skipped above: dependencies' (native builds), then the project's postinstall
 RUN npm rebuild && npm run postinstall --if-present
 
-# The node user must be able to write primary.pid, output.log and ?v= cache versions in static files
-RUN chown -R node:node /app
-USER node
+# Runs as root, like the checkout it serves: the compose file mounts the server's
+# checkout (owned by root, who pulls it with git) over /app, and the app writes
+# there (primary.pid, output.log, ?v= cache versions, symlinks at start). A
+# non-root user here couldn't, and chown in the image is hidden by the mount.
 
 ENV ENV=prod
 EXPOSE 443 80
