@@ -24,6 +24,7 @@ echo "🌐 Fetching origin/${BRANCH}…"
 git fetch -q origin "$BRANCH"
 git reset -q --hard "origin/$BRANCH"
 echo "📌 Now at $(git log -1 --format='%h %s')"
-echo "ℹ Static files are served from disk, so they are live now (code changes need a restart)."
+echo "🔁 Refreshing the app (npm run pull:prod)…"
+docker exec "$CONTAINER" npm run pull:prod
 echo "✅ Done"
 REMOTE

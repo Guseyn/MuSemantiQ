@@ -45,6 +45,7 @@
     "docs:pipeline": "node scripts/generate-landing-pipeline.js",
     "docs:api-example": "node scripts/generate-api-example.js",
     "docs": "npm run setup:symlinks && npm run msq:apps:update && npm run web-components:update && node docs/web-app/main.js",
+    "pull:prod": "ENV=prod node docs/web-app/pull.js",
     "browser-app:setup": "npm run setup:symlinks && npm run msq:apps:update && npm run web-components:update",
     "browser-app": "node browser-app/web-app/main.js",
     "cli-app": "node cli-app/msq.js"
