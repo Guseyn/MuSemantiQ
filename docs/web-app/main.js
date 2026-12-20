@@ -19,5 +19,8 @@ cluster(
   'docs/web-app/worker.js'
 )({
   config,
-  numberOfWorkers: 1
+  numberOfWorkers: 1,
+  // In prod the log goes to output.log, which the compose file mounts from the
+  // server's checkout, so it survives rebuilds (the deployer's Logs page reads it)
+  logFile: process.env.ENV === 'prod' ? './output.log' : undefined
 })
