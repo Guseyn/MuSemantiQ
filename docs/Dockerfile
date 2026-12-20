@@ -8,11 +8,15 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends procps curl && \
     rm -rf /var/lib/apt/lists/*
 
-# Install dependencies first, so this layer is cached until package*.json changes
+# Install dependencies first, so this layer is cached until package*.json changes.
+# Without scripts: a postinstall of the project (or a dependency's) may need files
+# that are not copied yet; they run below, once the whole project is in.
 COPY package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev --ignore-scripts; else npm install --omit=dev --ignore-scripts; fi
 
 COPY . .
+# The install scripts skipped above: dependencies' (native builds), then the project's postinstall
+RUN npm rebuild && npm run postinstall --if-present
 
 # The node user must be able to write primary.pid, output.log and ?v= cache versions in static files
 RUN chown -R node:node /app
