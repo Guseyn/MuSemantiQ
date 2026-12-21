@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Similes — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/language/similes"><meta property="og:url" content="https://musemantiq.com/docs/language/similes"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="true" open="">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="true" open="">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="true"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="false"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="false"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="similes">Similes</h1>
+<p>A simile is a mark that says "repeat what came before", so you don't write the same music again. A simile can repeat:</p>
+<ol>
+<li>a unit: you write it after the unit;</li>
+<li>a range of units: a separate command after the music;</li>
+<li>the previous measure: a property of a measure;</li>
+<li>the two previous measures: a property of a measure.</li>
+</ol>
+<h2 is="e-h" id="1-simile-as-a-unit"><a href="#1-simile-as-a-unit" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. Simile as a Unit</h2>
+<p>A simile is a sound unit, like notes, rests and chords. Let's start with a simple example, where we repeat a note several times:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you can see, <code>repeat</code> goes right after the unit, and <code>N times</code> says how many times. Without <code>N times</code>, the unit is repeated once. You can also write <code>repeat via simile</code>:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>A simile has the same duration as the unit it repeats:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>It works for chords as well:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>By default, simile marks are in the middle of the stave. But you can easily change that:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>All you need is to write a number and a direction. <code>2 down</code> moves the mark down by two intervals between stave lines.</p>
+<h2 is="e-h" id="2-simile-for-a-range-of-units"><a href="#2-simile-for-a-range-of-units" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. Simile for a Range of Units</h2>
+<p>A simile can also repeat a range of units. Here we point to units by their positions, like for <a href="https://musemantiq.com/docs/language/slurs">slurs</a>:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>The simile is drawn in the measure, but the <code>simile</code> command doesn't have to be written there. You can write all similes after all measures:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you may notice, we didn't write a page line for the simile above. In this case, it takes the last line before <code>simile</code>. That's why <code>measure 1</code> is the first measure of the second line.</p>
+<p>Let's put the simile before the second line:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>You can also just name the line:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>If you don't write <code>measure</code>, <code>stave</code> or <code>voice</code>, the simile takes the first measure, the first stave and the first voice of the line. Here we write all of them:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you can see, the line, the measure, the stave and the voice go right after <code>simile</code>, and the units go after <code>from</code> and <code>to</code> (or <code>starts at</code> and <code>finishes at</code>).</p>
+<p>It's important to mention that similes are sound units. The <code>simile</code> command is not a part of the measure, but the simile marks it adds are units of the measure. Let's take a look at the following example:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you can see, you need to be careful with unit positions: the 4th unit above is actually the first simile. So the range we repeated includes a simile. This is not what we want, so let's fix it:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>By default, a simile for a range of units is drawn as if it repeats the previous beat. MSQ doesn't know what your beat is, so you say yourself whether you repeat one beat or several beats:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you can see, the beat above is 3/8:</p>
+<ul>
+<li>in the first measure, we repeat one previous beat, so the simile mark has just two strokes;</li>
+<li>in the second measure, we repeat two previous beats, so the mark has two strokes and a dot on each side.</li>
+</ul>
+<p>You can write <code>simile</code> instead of <code>repeat</code>, and <code>prev</code> or <code>prev.</code> instead of <code>previous</code>.</p>
+<p><strong>Important note:</strong> if a range simile that starts with <code>repeat</code> comes right after a line of units, put an empty line before it. Otherwise <code>repeat</code> is read as a simile of the last unit. <code>simile</code> doesn't have this problem.</p>
+<p>The same example with beams, to show the beats:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>Similes are lined up by their durations, like other units:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>Like in the previous section, you can move simile marks up or down:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<h2 is="e-h" id="3-simile-of-the-previous-measure"><a href="#3-simile-of-the-previous-measure" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. Simile of the Previous Measure</h2>
+<p>Like a <a href="https://musemantiq.com/docs/language/measures">measure rest</a>, a simile of the previous measure is a property of a measure:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>It can also be written on one line with <code>measure</code>, and you can say how many times:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>To repeat the previous measure once, you don't need to write the number:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>A simile of the previous measure applies to all the staves:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As a separate command, the number works the same way:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>You can write <code>repeat</code> instead of <code>simile</code>, <code>for</code> instead of <code>of</code>, and <code>prev</code> or <code>prev.</code> instead of <code>previous</code>.</p>
+<h2 is="e-h" id="4-simile-of-the-two-previous-measures"><a href="#4-simile-of-the-two-previous-measures" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>4. Simile of the Two Previous Measures</h2>
+<p>In the same way, you can repeat the two previous measures:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>To repeat them once, you don't need to write the number:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>It also applies to all the staves:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>You can also write it as a separate command:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p><code>2</code> can be written instead of <code>two</code>.</p>
+<p>Similes are not only drawn. The MIDI player plays the repeated units, measures and ranges as if they were written out in full.</p>
+<p>Read next: <a href="https://musemantiq.com/docs/language/unit-spacing">Unit spacing</a></p>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>

@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIDI Settings — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/language/midi-settings"><meta property="og:url" content="https://musemantiq.com/docs/language/midi-settings"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="true" open="">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="false"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="true" open="">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="true"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="false"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="midi-settings">MIDI Settings</h1>
+<p>A page is not only drawn, it's also played. MIDI settings change how it sounds. There are three of them: the instrument, the tempo, and how long a fermata holds. You write them like styles: the name, <code>is</code>, and a value, on a separate line.</p>
+<p>It's important to mention that MIDI settings change only what you hear, never what you see. That's why every example here has a player: press <strong>Render the score</strong>, and then play, to hear the difference.</p>
+<h2 is="e-h" id="1-default-instrument"><a href="#1-default-instrument" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. Default Instrument</h2>
+<p>By default, a page is played on a piano. You can set <code>default instrument</code> for the whole page, without writing an instrument anywhere in the score:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>As you remember from <a href="https://musemantiq.com/docs/language/instrument-titles">Instrument titles</a>, a stave can have an instrument title. If MuSemantiQ knows that name, the stave is played on that instrument instead of the default one. So in the following example the first stave is played on a flute, and the second one on the default instrument, a cello:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<ul>
+<li>An instrument title is matched by its whole name, in any case. If that doesn't match, it's matched by its first word. So a stave titled "Violin I" is played on a violin.</li>
+<li><code>default instrument</code> has to be exactly one of the names, in lower case.</li>
+</ul>
+<p>The names come from the General MIDI list of instruments, and many of them have shorter forms. Here are all the names, with the number of the MIDI program each one plays:</p>
+<div data-table=""><table is="e-table">
+<thead>
+<tr>
+<th id="program">Program</th>
+<th id="names">Names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>acoustic grand piano</code>, <code>grand piano</code>, <code>piano</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>bright acoustic piano</code>, <code>bright piano</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>electric grand piano</code>, <code>electric piano</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>honky-tonk piano</code>, <code>honky-tonk</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>electric piano 1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>electric piano 2</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>harpsichord</code>, <code>harp</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>clavi</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>celesta</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>glockenspiel</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>music box</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>vibraphone</code>, <code>vibra</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>marimba</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>xylophone</code>, <code>xylo</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>tubular bells</code>, <code>bells</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>dulcimer</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>drawbar organ</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>percussive organ</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>rock organ</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>church organ</code>, <code>organ</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>reed organ</code></td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>accordion</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>harmonica</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>tango accordion</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>acoustic guitar (nylon)</code>, <code>classic guitar</code>, <code>nylon guitar</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>acoustic guitar (steel)</code>, <code>acoustic guitar</code>, <code>concert guitar</code>, <code>steel guitar</code>, <code>guitar</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>electric guitar (jazz)</code>, <code>electric jazz guitar</code>, <code>jazz guitar</code></td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>electric guitar (clean)</code>, <code>electric guitar</code>, <code>electric clean guitar</code>, <code>clean guitar</code></td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>electric guitar (muted)</code>, <code>electric muted guitar</code>, <code>muted guitar</code></td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>overdriven guitar</code></td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>distortion guitar</code></td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>guitar harmonics</code></td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>acoustic bass</code>, <code>bass</code></td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>electric bass (finger)</code>, <code>electric finger bass</code>, <code>finger bass</code>, <code>bass guitar</code></td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>electric bass (pick)</code>, <code>electric pick bass</code>, <code>pick bass</code></td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>fretless bass</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>slap bass 1</code></td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>slap bass 2</code></td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>synth bass 1</code></td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>synth bass 2</code></td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>violin</code></td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>viola</code></td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>cello</code></td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>contrabass</code></td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>tremolo strings</code>, <code>strings</code></td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>pizzicato strings</code></td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>orchestral harp</code></td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>timpani</code></td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>string ensemble 1</code></td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>string ensemble 2</code></td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>synthstrings 1</code></td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>synthstrings 2</code></td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>choir aahs</code></td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>voice oohs</code></td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>synth voice</code></td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>orchestra hit</code></td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>trumpet</code></td>
+</tr>
+<tr>
+<td>57</td>
+<td><code>trombone</code></td>
+</tr>
+<tr>
+<td>58</td>
+<td><code>tuba</code></td>
+</tr>
+<tr>
+<td>59</td>
+<td><code>muted trumpet</code></td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>french horn</code>, <code>horn</code></td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>brass section</code></td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>synthbrass 1</code>, <code>synthbrass 2</code></td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>soprano sax</code></td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>alto sax</code></td>
+</tr>
+<tr>
+<td>65</td>
+<td><code>tenor sax</code></td>
+</tr>
+<tr>
+<td>66</td>
+<td><code>baritone sax</code></td>
+</tr>
+<tr>
+<td>67</td>
+<td><code>oboe</code></td>
+</tr>
+<tr>
+<td>68</td>
+<td><code>english horn</code></td>
+</tr>
+<tr>
+<td>69</td>
+<td><code>bassoon</code></td>
+</tr>
+<tr>
+<td>70</td>
+<td><code>clarinet</code></td>
+</tr>
+<tr>
+<td>71</td>
+<td><code>piccolo</code></td>
+</tr>
+<tr>
+<td>72</td>
+<td><code>flute</code></td>
+</tr>
+<tr>
+<td>73</td>
+<td><code>recorder</code></td>
+</tr>
+<tr>
+<td>74</td>
+<td><code>pan flute</code></td>
+</tr>
+<tr>
+<td>75</td>
+<td><code>blown bottle</code></td>
+</tr>
+<tr>
+<td>76</td>
+<td><code>shakuhachi</code></td>
+</tr>
+<tr>
+<td>77</td>
+<td><code>whistle</code></td>
+</tr>
+<tr>
+<td>78</td>
+<td><code>ocarina</code></td>
+</tr>
+<tr>
+<td>79</td>
+<td><code>lead 1 (square)</code>, <code>square</code></td>
+</tr>
+<tr>
+<td>80</td>
+<td><code>lead 2 (sawtooth)</code>, <code>sawtooth</code></td>
+</tr>
+<tr>
+<td>81</td>
+<td><code>lead 3 (calliope)</code>, <code>calliope</code></td>
+</tr>
+<tr>
+<td>82</td>
+<td><code>lead 4 (chiff)</code>, <code>chiff</code></td>
+</tr>
+<tr>
+<td>83</td>
+<td><code>lead 5 (charang)</code>, <code>charang</code></td>
+</tr>
+<tr>
+<td>84</td>
+<td><code>lead 6 (voice)</code>, <code>voice</code></td>
+</tr>
+<tr>
+<td>85</td>
+<td><code>lead 7 (fifths)</code>, <code>fifths</code></td>
+</tr>
+<tr>
+<td>86</td>
+<td><code>lead 8 (bass + lead)</code>, <code>bass + lead</code>, <code>bass &amp; lead</code>, <code>bass and lead</code></td>
+</tr>
+<tr>
+<td>87</td>
+<td><code>pad 1 (new age)</code>, <code>new age</code></td>
+</tr>
+<tr>
+<td>88</td>
+<td><code>pad 2 (warm)</code>, <code>warm</code></td>
+</tr>
+<tr>
+<td>89</td>
+<td><code>pad 3 (polysynth)</code>, <code>polysynth</code></td>
+</tr>
+<tr>
+<td>90</td>
+<td><code>pad 4 (choir)</code>, <code>choir</code></td>
+</tr>
+<tr>
+<td>91</td>
+<td><code>pad 5 (bowed)</code>, <code>bowed</code></td>
+</tr>
+<tr>
+<td>92</td>
+<td><code>pad 6 (metallic)</code>, <code>metallic</code></td>
+</tr>
+<tr>
+<td>93</td>
+<td><code>pad 7 (halo)</code>, <code>halo</code></td>
+</tr>
+<tr>
+<td>94</td>
+<td><code>pad 8 (sweep)</code>, <code>sweep</code></td>
+</tr>
+<tr>
+<td>95</td>
+<td><code>fx 1 (rain)</code>, <code>rain</code></td>
+</tr>
+<tr>
+<td>96</td>
+<td><code>fx 2 (soundtrack)</code>, <code>soundtrack</code></td>
+</tr>
+<tr>
+<td>97</td>
+<td><code>fx 3 (crystal)</code>, <code>crystal</code></td>
+</tr>
+<tr>
+<td>98</td>
+<td><code>fx 4 (atmosphere)</code>, <code>atmosphere</code></td>
+</tr>
+<tr>
+<td>99</td>
+<td><code>fx 5 (brightness)</code>, <code>brightness</code></td>
+</tr>
+<tr>
+<td>100</td>
+<td><code>fx 6 (goblins)</code>, <code>goblins</code></td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>fx 7 (echoes)</code>, <code>echoes</code></td>
+</tr>
+<tr>
+<td>102</td>
+<td><code>fx 8 (sci-fi)</code>, <code>sci-fi</code></td>
+</tr>
+<tr>
+<td>103</td>
+<td><code>sitar</code></td>
+</tr>
+<tr>
+<td>104</td>
+<td><code>banjo</code></td>
+</tr>
+<tr>
+<td>105</td>
+<td><code>shamisen</code></td>
+</tr>
+<tr>
+<td>106</td>
+<td><code>koto</code></td>
+</tr>
+<tr>
+<td>107</td>
+<td><code>kalimba</code></td>
+</tr>
+<tr>
+<td>108</td>
+<td><code>bag pipe</code></td>
+</tr>
+<tr>
+<td>109</td>
+<td><code>fiddle</code></td>
+</tr>
+<tr>
+<td>110</td>
+<td><code>shanai</code></td>
+</tr>
+<tr>
+<td>111</td>
+<td><code>tinkle bell</code></td>
+</tr>
+<tr>
+<td>112</td>
+<td><code>agogo</code></td>
+</tr>
+<tr>
+<td>113</td>
+<td><code>steel drums</code></td>
+</tr>
+<tr>
+<td>114</td>
+<td><code>woodblock</code></td>
+</tr>
+<tr>
+<td>115</td>
+<td><code>taiko drum</code></td>
+</tr>
+<tr>
+<td>116</td>
+<td><code>melodic tom</code></td>
+</tr>
+<tr>
+<td>117</td>
+<td><code>synth drum</code></td>
+</tr>
+<tr>
+<td>118</td>
+<td><code>reverse cymbal</code></td>
+</tr>
+<tr>
+<td>119</td>
+<td><code>guitar fret noise</code></td>
+</tr>
+<tr>
+<td>120</td>
+<td><code>breath noise</code></td>
+</tr>
+<tr>
+<td>121</td>
+<td><code>seashore</code></td>
+</tr>
+<tr>
+<td>122</td>
+<td><code>bird tweet</code>, <code>bird</code>, <code>tweet</code></td>
+</tr>
+<tr>
+<td>123</td>
+<td><code>telephone ring</code>, <code>telephone</code>, <code>ring</code></td>
+</tr>
+<tr>
+<td>124</td>
+<td><code>helicopter</code></td>
+</tr>
+<tr>
+<td>125</td>
+<td><code>applause</code></td>
+</tr>
+<tr>
+<td>126</td>
+<td><code>gunshot</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 is="e-h" id="2-default-tempo"><a href="#2-default-tempo" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. Default Tempo</h2>
+<p>By default, a page is played at <strong>120</strong> quarter notes per minute. You can change it with <code>default tempo</code>:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>Unlike a style, the value of <code>default tempo</code> is in quotes, because it's the same text as in a tempo mark, and it works the same way. As you remember from <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks">Tempo and metronome marks</a>, it can be a duration and a number, like <strong>"1/4 = 76"</strong> or <strong>"1/2 = 60"</strong>, a tempo word, like <strong>"Andante"</strong>, or both. A word alone gives the tempo that word usually means:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>The difference is that a tempo mark is drawn, and the default tempo is not. So you use the default tempo when a score has to be played at a certain speed, but you don't want a metronome mark on it.</p>
+<p>If the first measure has its own tempo mark, the default tempo is not used at all. And a tempo mark later on changes the tempo from its measure, no matter what the default was:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<h2 is="e-h" id="3-fermata-duration"><a href="#3-fermata-duration" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. Fermata Duration</h2>
+<p>A fermata holds the music: the unit under it sounds longer, and everything after it comes later. By default:</p>
+<ul>
+<li>a fermata on a unit adds <strong>2</strong> seconds;</li>
+<li>a fermata over a barline adds <strong>2.5</strong> seconds.</li>
+</ul>
+<p>You can set how many <strong>seconds</strong> a fermata adds with <code>fermata duration</code>. It works for both kinds of fermata:</p>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<div role="group" aria-label="Music score editor" data-rendered-by="template[is=&quot;msq-editor&quot;]"></div>
+<p>The number can have a fraction, and it can be <strong>0</strong>. Then a fermata is drawn, but doesn't hold the music at all.</p>
+<h2 is="e-h" id="4-spellings-and-values"><a href="#4-spellings-and-values" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>4. Spellings and Values</h2>
+<div data-table=""><table is="e-table">
+<thead>
+<tr>
+<th id="setting">Setting</th>
+<th id="value">Value</th>
+<th id="default">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default instrument</code></td>
+<td>one of the names above, without quotes</td>
+<td><strong>acoustic grand piano</strong></td>
+</tr>
+<tr>
+<td><code>default tempo</code></td>
+<td>the text of a tempo mark, in quotes</td>
+<td><strong>120</strong> quarter notes per minute</td>
+</tr>
+<tr>
+<td><code>fermata duration</code></td>
+<td>a number of seconds, without quotes</td>
+<td><strong>2</strong> on a unit, <strong>2.5</strong> over a barline</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Like styles, MIDI settings apply to the whole page, no matter where you write them.</li>
+<li>If you set the same one twice, the last one wins.</li>
+<li>A value that is not recognised, like an instrument that is not in the table, is reported as an error (see <a href="https://musemantiq.com/docs/language/handling-errors">Handling errors</a>), and the default is used.</li>
+</ul>
+<p>Read next: <a href="https://musemantiq.com/docs/language/command-index">Command index</a></p>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>

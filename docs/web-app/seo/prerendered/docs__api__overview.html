@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Low-Level API — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/api/overview"><meta property="og:url" content="https://musemantiq.com/docs/api/overview"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="false"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="false"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="false"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="true">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="low-level-api">Low-Level API</h1>
+<nav is="docs-contents" aria-label="Contents"><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#setup-and-a-full-example">Setup and a Full Example</a></li><li><a href="#functions">Functions</a><ol data-numbered=""><li><a href="#1-setupfonts">1. setupFonts</a></li><li><a href="#2-supportedfontnamesfrom">2. supportedFontNamesFrom</a></li><li><a href="#3-generateintermediatestructuresforsinglepage">3. generateIntermediateStructuresForSinglePage</a></li><li><a href="#4-generateintermediatestructuresformultiplepages">4. generateIntermediateStructuresForMultiplePages</a></li><li><a href="#5-generatestylesforsinglepage">5. generateStylesForSinglePage</a></li><li><a href="#6-generatestylesformultiplepages">6. generateStylesForMultiplePages</a></li><li><a href="#7-generatesvgforsinglepage">7. generateSvgForSinglePage</a></li><li><a href="#8-generatesvgformultiplepages">8. generateSvgForMultiplePages</a></li><li><a href="#9-generatemidiforsinglepage">9. generateMidiForSinglePage</a></li><li><a href="#10-generatemidiformultiplepages">10. generateMidiForMultiplePages</a></li><li><a href="#11-ispageschemavalid">11. isPageSchemaValid</a></li><li><a href="#12-areallpageschemasvalid">12. areAllPageSchemasValid</a></li><li><a href="#13-serializesinglepage">13. serializeSinglePage</a></li><li><a href="#14-serializemultiplepages">14. serializeMultiplePages</a></li><li><a href="#15-page_delimiter">15. PAGE_DELIMITER</a></li></ol></li></ol></nav>
+<h2 is="e-h" id="how-it-works"><a href="#how-it-works" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>How It Works</h2>
+<ol>
+<li><strong>Plain ES modules.</strong> Every file in <code>src</code> is a standard module with <code>import</code> and <code>export</code>, so Node.js and browsers load it as it is.</li>
+<li><strong>Import maps.</strong> Inside <code>src</code>, modules import each other as <code>#msq/…</code>. In Node.js the <code>imports</code> are configured in <code>package.json</code>, and in the browser <code>&lt;script type="importmap"&gt;</code> does that.</li>
+<li><strong>No build.</strong> No bundler, no transpiler, no <code>npm install</code>. You copy <code>src</code> and use it.</li>
+<li><strong>The same API for the browser and Node.js.</strong> The same functions, the same arguments, the same results. Only the font config differs: file paths in Node.js, URLs in the browser.</li>
+</ol>
+<p>Below is a diagram of how the MSQ engine works:</p>
+<ol>
+<li>We load the fonts declared in the <strong>font configuration</strong>, which gives us the glyph shapes for each font.</li>
+<li>From the loaded fonts, we take their names, the <strong>supported font names</strong>: the only fonts our MSQ text may choose.</li>
+<li>From the <strong>MSQ text</strong>, we parse the page structure, or <strong>page schema</strong>, and extract any <strong>custom styles</strong> and <strong>MIDI settings</strong> we have specified. A font chosen in the text must be one of the <strong>supported font names</strong>.</li>
+<li>The glyph shapes, combined with our <strong>custom styles</strong>, give us the <strong>page styles</strong>.</li>
+<li>We use the <strong>page schema</strong> and the <strong>page styles</strong> to generate <strong>SVG</strong>.</li>
+<li>We use the <strong>page schema</strong> and the extracted <strong>MIDI settings</strong> to generate <strong>MIDI</strong>.</li>
+</ol>
+<docs-diagram data-drawn=""><svg id="docs-diagram-1" width="918.578125" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="405" viewBox="0 -9.5 918.578125 405" role="graphics-document document" aria-roledescription="flowchart-v2" style="min-width: 689px;"><style>#docs-diagram-1{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#0f172a;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#docs-diagram-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#docs-diagram-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#docs-diagram-1 .error-icon{fill:hsl(180, 0%, 100%);}#docs-diagram-1 .error-text{fill:rgb(0, 0, 0);stroke:rgb(0, 0, 0);}#docs-diagram-1 .edge-thickness-normal{stroke-width:1px;}#docs-diagram-1 .edge-thickness-thick{stroke-width:3.5px;}#docs-diagram-1 .edge-pattern-solid{stroke-dasharray:0;}#docs-diagram-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#docs-diagram-1 .edge-pattern-dashed{stroke-dasharray:3;}#docs-diagram-1 .edge-pattern-dotted{stroke-dasharray:2;}#docs-diagram-1 .marker{fill:#36454f;stroke:#36454f;}#docs-diagram-1 .marker.cross{stroke:#36454f;}#docs-diagram-1 svg{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;}#docs-diagram-1 p{margin:0;}#docs-diagram-1 .label{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;}#docs-diagram-1 .cluster-label text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span{color:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span p{background-color:transparent;}#docs-diagram-1 .label text,#docs-diagram-1 span{fill:#0f172a;color:#0f172a;}#docs-diagram-1 .node rect,#docs-diagram-1 .node circle,#docs-diagram-1 .node ellipse,#docs-diagram-1 .node polygon,#docs-diagram-1 .node path{fill:#ffffff;stroke:#c0c0c0;stroke-width:1px;}#docs-diagram-1 .rough-node .label text,#docs-diagram-1 .node .label text,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-anchor:middle;}#docs-diagram-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#docs-diagram-1 .rough-node .label,#docs-diagram-1 .node .label,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-align:center;}#docs-diagram-1 .node.clickable{cursor:pointer;}#docs-diagram-1 .root .anchor path{fill:#36454f!important;stroke-width:0;stroke:#36454f;}#docs-diagram-1 .arrowheadPath{fill:#0b0b0b;}#docs-diagram-1 .edgePaths .path{stroke:#36454f;stroke-width:1px;}#docs-diagram-1 .flowchart-link{stroke:#36454f;fill:none;}#docs-diagram-1 .edgeLabel{background-color:#ffffff;text-align:center;}#docs-diagram-1 .edgeLabel p{background-color:#ffffff;}#docs-diagram-1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#docs-diagram-1 .cluster rect{fill:hsl(180, 0%, 100%);stroke:hsl(180, 0%, 90%);stroke-width:1px;}#docs-diagram-1 .cluster text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster span{color:rgb(0, 0, 0);}#docs-diagram-1 .node .collapsed-indicator{fill:hsl(180, 0%, 90%);stroke:none;opacity:0.6;}#docs-diagram-1 .node .collapsed-separator{stroke:hsl(180, 0%, 90%);stroke-width:0.75px;}#docs-diagram-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:12px;background:hsl(180, 0%, 100%);border:1px solid hsl(180, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#docs-diagram-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0f172a;}#docs-diagram-1 rect.text{fill:none;stroke-width:0;}#docs-diagram-1 .icon-shape,#docs-diagram-1 .image-shape{background-color:#ffffff;text-align:center;}#docs-diagram-1 .icon-shape p,#docs-diagram-1 .image-shape p{background-color:#ffffff;padding:2px;}#docs-diagram-1 .icon-shape .label rect,#docs-diagram-1 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#docs-diagram-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#docs-diagram-1 .node .neo-node{stroke:#c0c0c0;}#docs-diagram-1 [data-look="neo"].node rect,#docs-diagram-1 [data-look="neo"].cluster rect,#docs-diagram-1 [data-look="neo"].node polygon{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#docs-diagram-1 [data-look="neo"].node path{stroke:url(#docs-diagram-1-gradient);stroke-width:1px;}#docs-diagram-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node .neo-line path{stroke:#c0c0c0;filter:none;}#docs-diagram-1 [data-look="neo"].node circle{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node circle .state-start{fill:#000000;}#docs-diagram-1 [data-look="neo"].icon-shape .icon{fill:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 :root{--mermaid-font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}#docs-diagram-1 .default&gt;*{stroke:rgb(238, 82, 83)!important;}#docs-diagram-1 .default span{stroke:rgb(238, 82, 83)!important;}</style><g><marker id="docs-diagram-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M66.672,69.659L94.927,69.917C99.01,69.833,107.177,69.667,114.844,69.654C122.511,69.641,129.678,69.781,133.261,69.851L202.563,69.587" id="docs-diagram-1-e1" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e1" data-points="W3sieCI6OTAuODQzNzUsInkiOjcwfSx7IngiOjExNS4zNDM3NSwieSI6NjkuNX0seyJ4IjoxNDAuODQzNzUsInkiOjcwfV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M244.563,69.588L315.365,69.917C319.448,69.833,327.615,69.667,335.281,69.654C342.948,69.641,350.115,69.781,353.699,69.851L420.227,69.586" id="docs-diagram-1-e2" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e2" data-points="W3sieCI6MzExLjI4MTI1LCJ5Ijo3MH0seyJ4IjozMzUuNzgxMjUsInkiOjY5LjV9LHsieCI6MzYxLjI4MTI1LCJ5Ijo3MH1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M244.563,57.646L259.349,48.421C274.635,38.437,305.208,18.468,338.152,8.484C371.096,-1.5,406.411,-1.5,441.727,-1.5C477.042,-1.5,512.357,-1.5,542.695,-1.5C573.034,-1.5,598.396,-1.5,623.758,-1.5C649.12,-1.5,674.482,-1.5,696.079,3.983C717.677,9.466,735.51,20.432,744.426,25.915L754.25,31.872" id="docs-diagram-1-e3" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e3" data-points="W3sieCI6MjQ0LjA2MjUsInkiOjU4LjQwNDg3NjY2NTcyMTU3NH0seyJ4IjozMzUuNzgxMjUsInkiOi0xLjV9LHsieCI6NDQxLjcyNjU2MjUsInkiOi0xLjV9LHsieCI6NTQ3LjY3MTg3NSwieSI6LTEuNX0seyJ4Ijo2MjMuNzU3ODEyNSwieSI6LTEuNX0seyJ4Ijo2OTkuODQzNzUsInkiOi0xLjV9LHsieCI6NzU2Ljc1LCJ5IjozMy40OTI4NjAxNDI3OTcxNH1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M459.227,69.585L527.255,69.917C531.339,69.833,539.505,69.667,552.693,70.847C565.88,72.028,584.088,74.556,593.192,75.82L600.758,76.731" id="docs-diagram-1-e4" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e4" data-points="W3sieCI6NTIzLjE3MTg3NSwieSI6NzB9LHsieCI6NTQ3LjY3MTg3NSwieSI6NjkuNX0seyJ4Ijo2MDYuMjU3ODEyNSwieSI6NzcuNjM0MjU0MDMwMTg3OX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M241.452,88.5L269.399,121.917C282.675,137.833,309.228,169.667,334.308,185.667C359.388,201.667,382.995,201.833,394.798,201.917L421.727,201.678" id="docs-diagram-1-L_supportedFontSources_pageText_0" class="edge-thickness-invisible edge-pattern-solid" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="L_supportedFontSources_pageText_0" data-points="W3sieCI6MjU2LjEyMjE1OTA5MDkwOTA3LCJ5IjoxMDZ9LHsieCI6MzM1Ljc4MTI1LCJ5IjoyMDEuNX0seyJ4Ijo0MDYuNjAxNTYyNSwieSI6MjAyfV0=" data-look="classic"></path><path d="M457.727,191.114L474.801,180.031C489.375,170.125,518.523,150.312,536.786,138.055C555.048,125.798,562.423,121.095,566.111,118.744L600.758,95.158" id="docs-diagram-1-e5" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e5" data-points="W3sieCI6NDYwLjIyNjU2MjUsInkiOjE4OS45MzcxNzI3NzQ4NjkxfSx7IngiOjU0Ny42NzE4NzUsInkiOjEzMC41fSx7IngiOjU3My4xNzE4NzUsInkiOjExNC4yNDI2MzI3MTM4MzA5OX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M457.727,203.14L488.164,206.26C500.065,207.308,523.869,209.404,548.451,210.452C573.034,211.5,598.396,211.5,623.758,211.5C649.12,211.5,674.482,211.5,690.746,211.57C707.011,211.641,714.178,211.781,717.761,211.851L751.25,211.643" id="docs-diagram-1-e6" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e6" data-points="W3sieCI6NDc2LjI2MjAxOTcyNDcxNDEsInkiOjIwNS4yMTI1NDk2MDg5OTg5fSx7IngiOjU0Ny42NzE4NzUsInkiOjIxMS41fSx7IngiOjYyMy43NTc4MTI1LCJ5IjoyMTEuNX0seyJ4Ijo2OTkuODQzNzUsInkiOjIxMS41fSx7IngiOjcyNS4zNDM3NSwieSI6MjEyfV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M454.597,217.5L478.166,246.799C492.067,264.139,519.87,298.82,546.452,316.16C573.034,333.5,598.396,333.5,623.758,333.5C649.12,333.5,674.482,333.5,691.124,333.571C707.766,333.643,715.688,333.785,719.649,333.857L752.75,333.641" id="docs-diagram-1-e7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e7" data-points="W3sieCI6NDY0LjI2NTI3NTM3ODA2MjE0LCJ5IjoyMjkuNDU4NjAxMzQxMTc5N30seyJ4Ijo1NDcuNjcxODc1LCJ5IjozMzMuNX0seyJ4Ijo2MjMuNzU3ODEyNSwieSI6MzMzLjV9LHsieCI6Njk5Ljg0Mzc1LCJ5IjozMzMuNX0seyJ4Ijo3MjcuNjA5Mzc1LCJ5IjozMzR9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M642.758,79.642L679.427,79.917C683.51,79.833,691.677,79.667,700.586,77.39C709.494,75.114,719.145,70.728,723.971,68.536L754.25,53.76" id="docs-diagram-1-e8" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e8" data-points="W3sieCI6Njc1LjM0Mzc1LCJ5Ijo4MH0seyJ4Ijo2OTkuODQzNzUsInkiOjc5LjV9LHsieCI6NzMyLjQzNzUsInkiOjY0LjY4NzczNjI0NTI3NTA5fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M790.25,44.139L822.328,44.417C827.594,44.333,838.125,44.167,847.07,44.984C856.015,45.802,863.373,47.605,867.053,48.506L870.617,49.287" id="docs-diagram-1-e9" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e9" data-points="W3sieCI6ODE3LjA2MjUsInkiOjQ0LjV9LHsieCI6ODQ4LjY1NjI1LCJ5Ijo0NH0seyJ4Ijo4NzQuNjE3MTg3NSwieSI6NTAuMzU4MzQ5ODExMjUyOTJ9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M793.25,196.442L802.068,189.453C811.385,181.662,830.021,166.081,843.683,148.896C857.346,131.71,866.035,112.92,870.38,103.525L882.681,75.5" id="docs-diagram-1-e10" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e10" data-points="W3sieCI6NzkyLjc1LCJ5IjoxOTcuMjQzMTc1MTM2NDk3MjZ9LHsieCI6ODQ4LjY1NjI1LCJ5IjoxNTAuNX0seyJ4Ijo4NzYuNDAzNzgwNzY0MjQ4NywieSI6OTAuNX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M793.25,222.053L816.943,235.212C823.286,238.67,835.971,245.585,846.291,255.491C856.61,265.397,864.564,278.293,868.541,284.741L881.845,306.612" id="docs-diagram-1-e11" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e11" data-points="W3sieCI6ODEwLjYwMDYwMTg5NzExODcsInkiOjIzMS43NTQ3MjA1NzQ5NzY4M30seyJ4Ijo4NDguNjU2MjUsInkiOjI1Mi41fSx7IngiOjg3NC42MTcxODc1LCJ5IjoyOTQuNTk0MjgzNjU5ODk1N31d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M791.75,333.64L826.352,333.917C830.813,333.833,839.734,333.667,847.792,332.842C855.85,332.018,863.044,330.536,866.641,329.796L875.23,327.673" id="docs-diagram-1-e12" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e12" data-points="W3sieCI6ODIxLjg5MDYyNSwieSI6MzM0fSx7IngiOjg0OC42NTYyNSwieSI6MzMzLjV9LHsieCI6ODc0LjE1NjI1LCJ5IjozMjguMjQ3NzA4MDcxMTg0Nn1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="e1" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e2" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e3" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e4" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_supportedFontSources_pageText_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e5" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e6" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e7" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e8" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e9" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e10" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e11" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e12" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="icon-shape default" id="docs-diagram-1-flowchart-fontConfig-0" data-look="classic" transform="translate(49.171875, 69.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-41.171875,8)"><rect></rect><foreignObject width="82.34375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>font config</p></span></div></foreignObject></g><g><path d="M-41.171875 -36 L41.171875 -36 L41.171875 36 L-41.171875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-pageText-2" data-look="classic" transform="translate(441.7265625, 201.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-35.625,8)"><rect></rect><foreignObject width="71.25" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>MSQ text</p></span></div></foreignObject></g><g><path d="M-35.625 -36 L35.625 -36 L35.625 36 L-35.625 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-supportedFontSources-4" data-look="classic" transform="translate(225.5625, 69.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-85.21875,8)"><rect></rect><foreignObject width="170.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>supportedFontSources</p></span></div></foreignObject></g><g><path d="M-85.21875 -36 L85.21875 -36 L85.21875 36 L-85.21875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M264-240h67l45-124h209l45 124h66L512-720h-65L264-240Zm133-179 82-230h2l82 230H397ZM140-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h680q24 0 42 18t18 42v680q0 24-18 42t-42 18H140Zm1-60h680v-680H141v680Zm0-680v680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-supportedFontNames-6" data-look="classic" transform="translate(441.7265625, 69.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-80.9453125,8)"><rect></rect><foreignObject width="161.890625" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>supportedFontNames</p></span></div></foreignObject></g><g><path d="M-80.9453125 -36 L80.9453125 -36 L80.9453125 36 L-80.9453125 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M290-620v-60h550v60H290Zm0 170v-60h550v60H290Zm0 170v-60h550v60H290ZM150-620q-12 0-21-9t-9-21.5q0-12.5 9-21t21.5-8.5q12.5 0 21 8.62 8.5 8.63 8.5 21.38 0 12-8.62 21-8.63 9-21.38 9Zm0 170q-12 0-21-9t-9-21.5q0-12.5 9-21t21.5-8.5q12.5 0 21 8.62 8.5 8.63 8.5 21.38 0 12-8.62 21-8.63 9-21.38 9Zm0 170q-12 0-21-9t-9-21.5q0-12.5 9-21t21.5-8.5q12.5 0 21 8.62 8.5 8.63 8.5 21.38 0 12-8.62 21-8.63 9-21.38 9Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-customStyles-8" data-look="classic" transform="translate(623.7578125, 79.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-51.0859375,8)"><rect></rect><foreignObject width="102.171875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>customStyles</p></span></div></foreignObject></g><g><path d="M-51.0859375 -36 L51.0859375 -36 L51.0859375 36 L-51.0859375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-85 32-158t87.5-127q55.5-54 130-84.5T489-880q79 0 150 26.5T763.5-780q53.5 47 85 111.5T880-527q0 108-63 170.5T650-294h-75q-18 0-31 14t-13 31q0 27 14.5 46t14.5 44q0 38-21 58.5T480-80Zm0-400Zm-233 26q20 0 35-15t15-35q0-20-15-35t-35-15q-20 0-35 15t-15 35q0 20 15 35t35 15Zm126-170q20 0 35-15t15-35q0-20-15-35t-35-15q-20 0-35 15t-15 35q0 20 15 35t35 15Zm214 0q20 0 35-15t15-35q0-20-15-35t-35-15q-20 0-35 15t-15 35q0 20 15 35t35 15Zm131 170q20 0 35-15t15-35q0-20-15-35t-35-15q-20 0-35 15t-15 35q0 20 15 35t35 15ZM480-140q11 0 15.5-4.5T500-159q0-14-14.5-26T471-238q0-46 30-81t76-35h73q76 0 123-44.5T820-527q0-132-100-212.5T489-820q-146 0-247.5 98.5T140-480q0 141 99.5 240.5T480-140Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-pageSchema-10" data-look="classic" transform="translate(774.25, 211.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-49.40625,8)"><rect></rect><foreignObject width="98.8125" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>pageSchema</p></span></div></foreignObject></g><g><path d="M-49.40625 -36 L49.40625 -36 L49.40625 36 L-49.40625 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M570-160v-60h120q21 0 35.5-14.38Q740-248.75 740-270v-100q0-37 22.5-66t57.5-40v-8q-35-10-57.5-39.5T740-590v-100q0-21.25-14.37-35.63Q711.25-740 690-740H570v-60h120q46 0 78 32.08 32 32.09 32 77.92v100q0 21.25 14.38 35.62Q828.75-540 850-540h30v120h-30q-21.25 0-35.62 14.37Q800-391.25 800-370v100q0 45.83-32.08 77.92Q735.83-160 690-160H570Zm-300 0q-46 0-78-32.08-32-32.09-32-77.92v-100q0-21.25-14.37-35.63Q131.25-420 110-420H80v-120h30q21.25 0 35.63-14.38Q160-568.75 160-590v-100q0-45.83 32.08-77.92Q224.17-800 270-800h120v60H270q-21 0-35.5 14.37Q220-711.25 220-690v100q0 37-22.5 66.5T140-484v8q35 11 57.5 40t22.5 66v100q0 21.25 14.38 35.62Q248.75-220 270-220h120v60H270Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-midiSettings-12" data-look="classic" transform="translate(774.25, 333.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-47.140625,8)"><rect></rect><foreignObject width="94.28125" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>midiSettings</p></span></div></foreignObject></g><g><path d="M-47.140625 -36 L47.140625 -36 L47.140625 36 L-47.140625 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-23 18-41.5t42-18.5h600q23 0 41.5 18.5T840-780v600q0 24-18.5 42T780-120H180Zm0-60h157v-210h-20q-12.75 0-21.37-8.63Q287-407.25 287-420v-360H180v600Zm443 0h157v-600H673v360q0 12.75-8.62 21.37Q655.75-390 643-390h-20v210Zm-246 0h206v-210h-20q-12.75 0-21.37-8.63Q533-407.25 533-420v-360H427v360q0 12.75-8.62 21.37Q409.75-390 397-390h-20v210Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-pageStyles-14" data-look="classic" transform="translate(774.25, 44)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-42.3125,8)"><rect></rect><foreignObject width="84.625" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>pageStyles</p></span></div></foreignObject></g><g><path d="M-42.3125 -36 L42.3125 -36 L42.3125 36 L-42.3125 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36.75)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M437-80q-24 0-42-17.63-18-17.62-18-42.37v-200H220q-24 0-42-18t-18-42v-303q0-55 39.66-96 39.65-41 95.34-41h505v440q0 24-18 42t-42 18H583v200q0 24.75-18 42.37Q547-80 523-80h-86ZM220-554h520v-226h-56v171h-60v-171h-71v85h-60v-85H295q-32 0-53.5 23T220-703v149Zm0 154h520v-94H220v94Zm0 0v-94 94Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-svg-16" data-look="classic" transform="translate(892.1171875, 54)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-17.71875,8)"><rect></rect><foreignObject width="35.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>SVG</p></span></div></foreignObject></g><g><path d="M-18 -36 L18 -36 L18 36 L-18 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm56-97h489L578-473 446-302l-93-127-117 152Zm-56 97v-600 600Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-midi-18" data-look="classic" transform="translate(892.1171875, 323.5)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-18.4609375,8)"><rect></rect><foreignObject width="36.921875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>MIDI</p></span></div></foreignObject></g><g><path d="M-18.4609375 -36 L18.4609375 -36 L18.4609375 36 L-18.4609375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18.000000953674316,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M393-120q-63 0-106.5-43.5T243-270q0-63 43.5-106.5T393-420q28 0 50.5 8t39.5 22v-450h234v135H543v435q0 63-43.5 106.5T393-120Z"></path></svg></g></g></g></g></g><marker id="docs-diagram-1_flowchart-v2-pointEnd__EE5253" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" stroke="#EE5253" fill="#EE5253"></path></marker></g><defs><filter id="docs-diagram-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="docs-diagram-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="docs-diagram-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c0c0c0" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(-120, 0%, 90%)" stop-opacity="1"></stop></linearGradient></svg></docs-diagram>
+<h2 is="e-h" id="setup-and-a-full-example"><a href="#setup-and-a-full-example" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Setup and a Full Example</h2>
+<e-tabs data-apply-hash-navigation="" data-current-tab="0"><nav><button type="button" data-active="true">Node.js</button><button type="button" data-active="false">Browser</button></nav>
+<e-tab data-title="Node.js" data-active="true">
+<details is="e-details">
+<summary>Setup</summary><div>
+<p>First, download MuSemantiQ next to your project:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># download the main branch as a zip</span>
+curl -L https://github.com/Guseyn/MuSemantiQ/archive/refs/heads/main.zip -o MuSemantiQ.zip
+<span class="hljs-comment"># unpack it</span>
+unzip MuSemantiQ.zip
+<span class="hljs-comment"># name the folder MuSemantiQ</span>
+<span class="hljs-built_in">mv</span> MuSemantiQ-main MuSemantiQ</code></pre>
+<p>Then copy <code>src</code> from <code>MuSemantiQ</code> into your project, as the <code>msq</code> folder:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># go to your project</span>
+<span class="hljs-built_in">cd</span> your-project
+<span class="hljs-comment"># make the folder for MSQ</span>
+<span class="hljs-built_in">mkdir</span> msq
+<span class="hljs-comment"># copy src into it, the fonts included</span>
+rsync -a --delete ../MuSemantiQ/src/ msq/</code></pre>
+<p>Finally, add the imports to your <code>package.json</code> and mark the package as a module, so that every <code>#msq/…</code> import inside <code>msq</code> resolves:</p>
+<pre><code class="hljs json language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"module"</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"imports"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"#msq/drawer/*"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/drawer/*"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"#msq/language/*"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/language/*"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"#msq/midi/*"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/midi/*"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"#msq/api.js"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/api.js"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Full Example</summary><div>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// render.js</span>
+
+<span class="hljs-keyword">import</span> fs <span class="hljs-keyword">from</span> <span class="hljs-string">'fs'</span>
+
+<span class="hljs-keyword">import</span> {
+  setupFonts,
+  supportedFontNamesFrom,
+  generateIntermediateStructuresForMultiplePages,
+  generateStylesForMultiplePages,
+  generateSvgForMultiplePages,
+  generateMidiForMultiplePages
+} <span class="hljs-keyword">from</span> <span class="hljs-string">'#msq/api.js'</span>
+
+<span class="hljs-comment">// the fonts, as paths into your copy</span>
+<span class="hljs-keyword">const</span> fontConfig = {
+  <span class="hljs-string">'chord-letters'</span>: {
+    <span class="hljs-string">'gentium plus'</span>: <span class="hljs-string">'./msq/drawer/font/chord-letters/GentiumPlus-Regular.ttf'</span>
+  },
+  <span class="hljs-string">'text'</span>: {
+    <span class="hljs-string">'noto-serif'</span>: {
+      <span class="hljs-string">'regular'</span>: <span class="hljs-string">'./msq/drawer/font/text/NotoSerif-Regular.ttf'</span>,
+      <span class="hljs-string">'bold'</span>: <span class="hljs-string">'./msq/drawer/font/text/NotoSerif-Bold.ttf'</span>
+    }
+  },
+  <span class="hljs-string">'music'</span>: {
+    <span class="hljs-string">'bravura'</span>: {
+      <span class="hljs-string">'font'</span>: <span class="hljs-string">'./msq/drawer/font/music/Bravura.otf'</span>,
+      <span class="hljs-string">'js'</span>: <span class="hljs-string">'#msq/drawer/font/music-js/bravura.js'</span>
+    }
+  }
+}
+
+<span class="hljs-comment">// one file per page, in the order of their names: 1.txt, 2.txt, …, 10.txt</span>
+<span class="hljs-keyword">const</span> multiplePagesText = fs.<span class="hljs-title function_">readdirSync</span>(<span class="hljs-string">'pages'</span>)
+  .<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">left, right</span>) =&gt;</span> left.<span class="hljs-title function_">localeCompare</span>(right, <span class="hljs-literal">undefined</span>, { <span class="hljs-attr">numeric</span>: <span class="hljs-literal">true</span> }))
+  .<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">fileName</span>) =&gt;</span> fs.<span class="hljs-title function_">readFileSync</span>(<span class="hljs-string">`pages/<span class="hljs-subst">${fileName}</span>`</span>, <span class="hljs-string">'utf-8'</span>))
+
+<span class="hljs-comment">// load the fonts once; the only async call</span>
+<span class="hljs-keyword">const</span> supportedFontSources = <span class="hljs-keyword">await</span> <span class="hljs-title function_">setupFonts</span>(fontConfig)
+
+<span class="hljs-comment">// the names of those fonts, which the pages may choose</span>
+<span class="hljs-keyword">const</span> supportedFontNames = <span class="hljs-title function_">supportedFontNamesFrom</span>(supportedFontSources)
+
+<span class="hljs-comment">// parse every page; a mistake is reported, never thrown</span>
+<span class="hljs-keyword">const</span> {
+  pageSchemaForEachPage,
+  errorsForEachPage,
+  customStylesForEachPage,
+  midiSettingsForEachPage
+} = <span class="hljs-title function_">generateIntermediateStructuresForMultiplePages</span>({
+  multiplePagesText,
+  supportedFontNames
+})
+
+<span class="hljs-comment">// print user errors from the parser, page by page</span>
+errorsForEachPage.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">errors, pageIndex</span>) =&gt;</span> {
+  errors.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">error</span>) =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">`page <span class="hljs-subst">${pageIndex + <span class="hljs-number">1</span>}</span>: <span class="hljs-subst">${error.trim()}</span>`</span>))
+})
+
+<span class="hljs-comment">// merge the styles of each page with the defaults and the loaded fonts</span>
+<span class="hljs-keyword">const</span> pageStylesForEachPage = <span class="hljs-title function_">generateStylesForMultiplePages</span>({
+  customStylesForEachPage,
+  supportedFontSources
+})
+
+<span class="hljs-comment">// draw every page into one SVG, one under another</span>
+<span class="hljs-keyword">const</span> svg = <span class="hljs-title function_">generateSvgForMultiplePages</span>({
+  pageSchemaForEachPage,
+  pageStylesForEachPage
+})
+
+<span class="hljs-comment">// perform every page as one piece</span>
+<span class="hljs-keyword">const</span> midi = <span class="hljs-title function_">generateMidiForMultiplePages</span>({
+  pageSchemaForEachPage,
+  midiSettingsForEachPage
+})
+
+<span class="hljs-comment">// write both files</span>
+fs.<span class="hljs-title function_">writeFileSync</span>(<span class="hljs-string">'score.svg'</span>, svg)
+fs.<span class="hljs-title function_">writeFileSync</span>(<span class="hljs-string">'score.mid'</span>, midi.<span class="hljs-property">data</span>)</code></pre>
+</div></details>
+<p>Let's say, this is the first page, <code>pages/1.txt</code>:</p>
+<pre><code class="hljs text language-text">default tempo is "1/4 = 76"
+
+title is "A Short Piece"
+
+measure
+treble clef
+c d e f</code></pre>
+<p>And this is the second one, <code>pages/2.txt</code>:</p>
+<pre><code class="hljs text language-text">measure
+g a b c5</code></pre>
+<p>Run the script:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># run the script from the root of your project</span>
+node render.js</code></pre>
+<p>As a result, you will get music score <a href="https://musemantiq.com/images/api/score.svg"><code>score.svg</code></a> and MIDI file <a href="https://musemantiq.com/images/api/score.mid"><code>score.mid</code></a>.</p>
+</e-tab>
+
+</e-tabs>
+<h2 is="e-h" id="functions"><a href="#functions" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Functions</h2>
+<h3 is="e-h" id="1-setupfonts"><a href="#1-setupfonts" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. setupFonts</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupFonts</span>(<span class="hljs-params">fontConfig</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Loads every font the engine draws with. It is the only async function here, because it is the only one that reads files, so call it once and keep what it returns.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>fontConfig</code>: the fonts, by name, in three categories; optional in Node, where a category you leave out keeps its default, and required in full in the browser, where every entry is a URL.</p>
+<pre><code class="hljs js language-js">{
+  <span class="hljs-string">'chord-letters'</span>: { [name]: pathToTtf },
+  <span class="hljs-string">'text'</span>: { [name]: { <span class="hljs-attr">regular</span>: pathToTtf, <span class="hljs-attr">bold</span>: pathToTtf } },
+  <span class="hljs-string">'music'</span>: { [name]: { <span class="hljs-attr">font</span>: pathToSmuflOtf, <span class="hljs-attr">js</span>: moduleOfItsGlyphTable } }
+}</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>A promise of <code>supportedFontSources</code>, the same tree with every file loaded:</p>
+<ul>
+<li><code>chord-letters</code>: each chord-letter font, by name, as an opentype.js font.</li>
+<li><code>text.regular</code>, <code>text.bold</code>: each text font, by name, as an opentype.js font.</li>
+<li><code>music</code>: each music font, by name, as an opentype.js font; only braces are drawn from it.</li>
+<li><code>music-js</code>: each music font's glyph table, by name;</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="2-supportedfontnamesfrom"><a href="#2-supportedfontnamesfrom" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. supportedFontNamesFrom</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">supportedFontNamesFrom</span>(<span class="hljs-params">supportedFontSources</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Lists the names of the fonts you loaded, so the parser accepts <code>music font is …</code>, <code>text font is …</code> and <code>chord letters font is …</code> for exactly those.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>supportedFontSources</code>: what <a href="#1-setupfonts">setupFonts</a> returned.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-string">'chord-letters'</span>: { … }, <span class="hljs-string">'text'</span>: { <span class="hljs-attr">regular</span>: { … }, <span class="hljs-attr">bold</span>: { … } }, <span class="hljs-string">'music'</span>: { … }, <span class="hljs-string">'music-js'</span>: { … } }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p><code>supportedFontNames</code>, the names by category, for the parse functions:</p>
+<ul>
+<li><code>chord-letters</code>: the name of each chord-letter font.</li>
+<li><code>music</code>: the name of each music font.</li>
+<li><code>text</code>: the name of each text font, once, whether it was loaded as regular, bold or both.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="3-generateintermediatestructuresforsinglepage"><a href="#3-generateintermediatestructuresforsinglepage" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. generateIntermediateStructuresForSinglePage</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateIntermediateStructuresForSinglePage</span>(<span class="hljs-params">{
+  pageText,
+  applyHighlighting,
+  applyOnlyHighlightingWithoutRefIds,
+  progressionOfCommandsFromScenarios,
+  supportedFontNames
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Parses the MSQ text of one page into everything the rest of the pipeline needs, in one pass. It tries to parse as much as possible, and never throws user errors, instead it returns them in <code>errors</code> property.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageText</code>: the MSQ text of one page; required.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'measure\ntreble clef\nc d e f'</span></code></pre>
+<p><code>applyHighlighting</code>: whether to build the highlighted source for the editor; <code>true</code> by default, and <code>false</code> skips it, which is all you want when you only draw or play.</p>
+<pre><code class="hljs js language-js"><span class="hljs-literal">true</span></code></pre>
+<p><code>applyOnlyHighlightingWithoutRefIds</code>: only highlight, with no ref ids, no page schema and no MIDI settings; this is the cheap parse that, for example, the editor runs on every keystroke. <strong>false</strong> by default.</p>
+<pre><code class="hljs js language-js"><span class="hljs-literal">false</span></code></pre>
+<p><code>progressionOfCommandsFromScenarios</code>: the progression of commands to start from, for parsing from the middle of a text. Empty by default.</p>
+<pre><code class="hljs js language-js">[]</code></pre>
+<p><code>supportedFontNames</code>: the font names a page may choose; by default the built-in ones, so pass what <a href="#2-supportedfontnamesfrom">supportedFontNamesFrom</a> returns for the fonts you loaded.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-string">'chord-letters'</span>: [ <span class="hljs-string">'gentium plus'</span> ], <span class="hljs-string">'music'</span>: [ <span class="hljs-string">'bravura'</span> ], <span class="hljs-string">'text'</span>: [ <span class="hljs-string">'noto-serif'</span> ] }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>One object:</p>
+<ul>
+<li><code>pageSchema</code>: what the page means: measures, staves, voices and units, as plain JSON.</li>
+<li><code>errors</code>: one string per line the parser could not use, naming the command and the line.</li>
+<li><code>customStyles</code>: the style commands of the page, as written, for example <code>{ musicFont: 'leland' }</code>.</li>
+<li><code>midiSettings</code>: the MIDI settings of the page, for example <code>{ defaultTempo: '"1/4 = 76"' }</code>.</li>
+<li><code>comments</code>: the <code>comment:</code> blocks, each with its <code>text</code>, its quote and its line numbers.</li>
+<li><code>highlightsHtmlBuffer</code>: the source as an array of HTML fragments, each token in a <code>&lt;span&gt;</code> with a <code>ref-id</code>; <code>join('')</code> it before use.</li>
+<li><code>mapOfCharIndexesWithProgressionOfCommandsFromScenarios</code>: for every character of the source, the progression of commands at that point. It can be used by the editor for autocompletion of commands.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="4-generateintermediatestructuresformultiplepages"><a href="#4-generateintermediatestructuresformultiplepages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>4. generateIntermediateStructuresForMultiplePages</h3>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// also in '#msq/language/api.js'</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">generateIntermediateStructuresForMultiplePages</span>(<span class="hljs-params">{
+  multiplePagesText,
+  applyHighlighting,
+  applyOnlyHighlightingWithoutRefIds,
+  progressionOfCommandsFromScenarios,
+  supportedFontNames
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>The same parse, once per page, plus <code>pageIndex</code> and <code>measureIndexOnPage</code> written on every measure, which the MIDI ref ids are built from.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>multiplePagesText</code>: the text of each page, in order; MSQ has no page break, so you split the text yourself, usually at <code>====next page====</code>, which is exported as <code>PAGE_DELIMITER</code> (see <a href="#15-page_delimiter">below</a>).</p>
+<pre><code class="hljs js language-js">[ <span class="hljs-string">'measure\nc d e f'</span>, <span class="hljs-string">'measure\ng a b c5'</span> ]</code></pre>
+<p>The other four are the same as in <a href="#3-generateintermediatestructuresforsinglepage">generateIntermediateStructuresForSinglePage</a>, and apply to every page.</p>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>One object, with one array entry per page:</p>
+<ul>
+<li><code>pageSchemaForEachPage</code>: the page schema of each page.</li>
+<li><code>errorsForEachPage</code>: the errors of each page.</li>
+<li><code>customStylesForEachPage</code>: the custom styles of each page; a style set on one page is not carried into the next.</li>
+<li><code>midiSettingsForEachPage</code>: the MIDI settings of each page.</li>
+<li><code>commentsForEachPage</code>: the comments of each page.</li>
+<li><code>htmlHighlightsForEachPage</code>: the highlighted source of each page.</li>
+<li><code>mapOfCharIndexesWithProgressionOfCommandsFromScenariosForEachPage</code>: the progression of commands of each page.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="5-generatestylesforsinglepage"><a href="#5-generatestylesforsinglepage" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>5. generateStylesForSinglePage</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateStylesForSinglePage</span>(<span class="hljs-params">{
+  customStyles,
+  supportedFontSources
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Merges a page's custom styles with the defaults and picks its fonts out of the loaded ones. The page schema says what to draw; this says how it looks.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>customStyles</code>: what <code>generateIntermediateStructuresForSinglePage</code> returned under that name.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">musicFont</span>: <span class="hljs-string">'leland'</span>, <span class="hljs-attr">intervalBetweenStaveLines</span>: <span class="hljs-string">'10'</span> }</code></pre>
+<p><code>supportedFontSources</code>: what <code>setupFonts</code> returned.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-string">'chord-letters'</span>: {…}, <span class="hljs-string">'text'</span>: {…}, <span class="hljs-string">'music'</span>: {…}, <span class="hljs-string">'music-js'</span>: {…} }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p><code>pageStyles</code>:</p>
+<ul>
+<li><code>pageStyles</code>: one flat object of a few hundred entries, the numbers, colours, fonts and glyphs the drawer reads, with every distance already multiplied by the interval between stave lines (<strong>8.5</strong> by default).</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="6-generatestylesformultiplepages"><a href="#6-generatestylesformultiplepages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>6. generateStylesForMultiplePages</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateStylesForMultiplePages</span>(<span class="hljs-params">{
+  customStylesForEachPage,
+  supportedFontSources
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p><code>generateStylesForSinglePage</code> once per page, with the same loaded fonts for all of them.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>customStylesForEachPage</code>: what <code>generateIntermediateStructuresForMultiplePages</code> returned under that name.</p>
+<pre><code class="hljs js language-js">[ { <span class="hljs-attr">musicFont</span>: <span class="hljs-string">'leland'</span> }, {} ]</code></pre>
+<p><code>supportedFontSources</code>: what <code>setupFonts</code> returned.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-string">'chord-letters'</span>: {…}, <span class="hljs-string">'text'</span>: {…}, <span class="hljs-string">'music'</span>: {…}, <span class="hljs-string">'music-js'</span>: {…} }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p><code>pageStylesForEachPage</code>:</p>
+<ul>
+<li><code>pageStylesForEachPage</code>: the page styles of each page, in order.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="7-generatesvgforsinglepage"><a href="#7-generatesvgforsinglepage" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>7. generateSvgForSinglePage</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateSvgForSinglePage</span>(<span class="hljs-params">{
+  pageSchema,
+  pageStyles,
+  left,
+  top
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Draws one page. You get a string, so where it goes, a file or the DOM, is up to you.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchema</code>: the page to draw.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">measuresParams</span>: [ … ] }</code></pre>
+<p><code>pageStyles</code>: what <code>generateStylesForSinglePage</code> returned.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">intervalBetweenStaveLines</span>: <span class="hljs-number">8.5</span>, … }</code></pre>
+<p><code>left</code>, <code>top</code>: move the page right and down, in SVG units, by adding empty space; <strong>0</strong> by default.</p>
+<pre><code class="hljs js language-js"><span class="hljs-number">0</span>, <span class="hljs-number">0</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>The SVG:</p>
+<ul>
+<li>a string with one <code>&lt;svg&gt;</code> element in it, where every drawn element carries a <code>ref-ids</code> attribute naming what it belongs to.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="8-generatesvgformultiplepages"><a href="#8-generatesvgformultiplepages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>8. generateSvgForMultiplePages</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateSvgForMultiplePages</span>(<span class="hljs-params">{
+  pageSchemaForEachPage,
+  pageStylesForEachPage,
+  left,
+  top,
+  intervalBetweenPages
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Draws every page into one SVG, stacked from top to bottom. If you want one SVG per page, call <code>generateSvgForSinglePage</code> for each one instead.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchemaForEachPage</code>: the pages to draw, in order.</p>
+<pre><code class="hljs js language-js">[ { <span class="hljs-attr">measuresParams</span>: [ … ] }, { <span class="hljs-attr">measuresParams</span>: [ … ] } ]</code></pre>
+<p><code>pageStylesForEachPage</code>: what <code>generateStylesForMultiplePages</code> returned.</p>
+<pre><code class="hljs js language-js">[ { … }, { … } ]</code></pre>
+<p><code>left</code>, <code>top</code>: place the first page, as in the single-page form; <strong>0</strong> by default.</p>
+<pre><code class="hljs js language-js"><span class="hljs-number">0</span>, <span class="hljs-number">0</span></code></pre>
+<p><code>intervalBetweenPages</code>: the space between two pages, in SVG units; <strong>15</strong> by default, and it is read as <code>intervalBetweenPages || 15</code>, so <strong>0</strong> gives you <strong>15</strong>.</p>
+<pre><code class="hljs js language-js"><span class="hljs-number">15</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>The SVG:</p>
+<ul>
+<li>a string with one <code>&lt;svg&gt;</code> element that holds every page.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="9-generatemidiforsinglepage"><a href="#9-generatemidiforsinglepage" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>9. generateMidiForSinglePage</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateMidiForSinglePage</span>(<span class="hljs-params">{
+  pageSchema,
+  midiSettings
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Performs one page. It needs no styles and no fonts, because nobody has ever heard a font.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchema</code>: the page to perform, with <code>pageIndex</code> and <code>measureIndexOnPage</code> on every measure, which the single-page parser does not set, so set them as the Browser example above does, or the ref ids come out as <code>note-NaN-…</code>.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">measuresParams</span>: [ { <span class="hljs-attr">pageIndex</span>: <span class="hljs-number">0</span>, <span class="hljs-attr">measureIndexOnPage</span>: <span class="hljs-number">0</span>, … } ] }</code></pre>
+<p><code>midiSettings</code>: what <code>generateIntermediateStructuresForSinglePage</code> returned under that name.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">defaultTempo</span>: <span class="hljs-string">'"1/4 = 76"'</span>, <span class="hljs-attr">defaultInstrument</span>: <span class="hljs-string">'flute'</span> }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>One object; a page with no measures gives an empty <code>Buffer</code> instead:</p>
+<ul>
+<li><code>data</code>: the MIDI file, a <code>Buffer</code> in Node and a <code>Uint8Array</code> in the browser.</li>
+<li><code>timeStampsMappedWithRefsOn</code>: for each moment in seconds, what starts sounding then, as <code>{ 0.5: [ { refId, duration, pageIndex, measureIndexOnPage } ] }</code>.</li>
+<li><code>refsOnMappedWithTimeStamps</code>: for each page index, when each unit starts, as <code>{ 0: { 'note-1-1-1-1-1': 0 } }</code>.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="10-generatemidiformultiplepages"><a href="#10-generatemidiformultiplepages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>10. generateMidiForMultiplePages</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">generateMidiForMultiplePages</span>(<span class="hljs-params">{
+  pageSchemaForEachPage,
+  midiSettingsForEachPage
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Performs every page as one continuous piece, because music does not stop at a page boundary. So a repeat on the second page can go back to the first, and no silence is added between pages.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchemaForEachPage</code>: what <code>generateIntermediateStructuresForMultiplePages</code> returned under that name, with <code>pageIndex</code> and <code>measureIndexOnPage</code> already set.</p>
+<pre><code class="hljs js language-js">[ { <span class="hljs-attr">measuresParams</span>: [ … ] }, { <span class="hljs-attr">measuresParams</span>: [ … ] } ]</code></pre>
+<p><code>midiSettingsForEachPage</code>: the MIDI settings of each page; <code>default instrument</code> is taken from the page a note is on, and <code>default tempo</code> only from the first page.</p>
+<pre><code class="hljs js language-js">[ { <span class="hljs-attr">defaultTempo</span>: <span class="hljs-string">'"1/4 = 76"'</span> }, {} ]</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>The same object as the single-page form, for the whole document:</p>
+<ul>
+<li><code>data</code>: one MIDI file for every page.</li>
+<li><code>timeStampsMappedWithRefsOn</code>: every entry carries the <code>pageIndex</code> it came from.</li>
+<li><code>refsOnMappedWithTimeStamps</code>: keyed by page index first, so the same ref id on two pages does not collide.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="11-ispageschemavalid"><a href="#11-ispageschemavalid" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>11. isPageSchemaValid</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">isPageSchemaValid</span>(<span class="hljs-params">pageSchema</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Checks the structure of a page schema against <code>src/language/schema/pageSchema.js</code>, not its music, so four whole notes in a measure of <strong>2/4</strong> pass with flying colours. It is for schemas that did not come from the parser: built by hand, or changed after parsing.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchema</code>: the page schema to check.</p>
+<pre><code class="hljs js language-js">{ <span class="hljs-attr">measuresParams</span>: [ { <span class="hljs-attr">stavesParams</span>: [ { <span class="hljs-attr">voicesParams</span>: [ [ { <span class="hljs-attr">unitDuration</span>: <span class="hljs-number">0.3</span> } ] ] } ] } ] }</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p><strong>true</strong> when the page schema is valid, <strong>false</strong> when it is not. To find out what is wrong, <code>validatePageSchema(pageSchema)</code> from <code>#msq/language/schema/validatePageSchema.js</code> returns the validator's <code>errors</code>, each with a <code>stack</code> naming the path to the value and what is wrong with it.</p>
+</div></details>
+<h3 is="e-h" id="12-areallpageschemasvalid"><a href="#12-areallpageschemasvalid" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>12. areAllPageSchemasValid</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">areAllPageSchemasValid</span>(<span class="hljs-params">pageSchemas</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Checks every page at once, with the same rules as <code>isPageSchemaValid</code>. Handy in tests, where one answer for the whole document is all you want.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>pageSchemas</code>: the page schema of each page.</p>
+<pre><code class="hljs js language-js">[ { <span class="hljs-attr">measuresParams</span>: [ … ] }, { <span class="hljs-attr">measuresParams</span>: [ … ] } ]</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>A boolean:</p>
+<ul>
+<li><strong>true</strong> when every page schema is valid, <strong>false</strong> as soon as one is not.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="13-serializesinglepage"><a href="#13-serializesinglepage" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>13. serializeSinglePage</h3>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// also in '#msq/language/api.js'</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">serializeSinglePage</span>(<span class="hljs-params">{
+  pageSchema,
+  customStyles,
+  midiSettings,
+  comments
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>The reverse of <a href="#3-generateintermediatestructuresforsinglepage">generateIntermediateStructuresForSinglePage</a>: a parsed page written back as MSQ text. Parsing that text gives the same page schema, custom styles, MIDI settings and comments.</p>
+<p>The text is normalised, not a copy of what you typed: one spelling for each command, stem directions always stated, one unit per line. So it will rarely give you back your original characters, and it is not meant to.</p>
+<p>It's also how you get MSQ from a page schema that did not come from the parser, for example one built by an importer. It's important to mention that such a schema has to pass <a href="#11-ispageschemavalid">isPageSchemaValid</a> first. What is written for things the parser never makes, like a missing stem direction or a slur that crosses a line break, is listed in the header of <code>src/language/serializer/serialize.js</code>.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p>The four structures <code>generateIntermediateStructuresForSinglePage</code> returns under the same names, so a parse result can be handed back as it is. Only <code>pageSchema</code> is required.</p>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">const</span> { pageSchema, customStyles, midiSettings, comments } = <span class="hljs-title function_">generateIntermediateStructuresForSinglePage</span>({ pageText })
+<span class="hljs-keyword">const</span> msqText = <span class="hljs-title function_">serializeSinglePage</span>({ pageSchema, customStyles, midiSettings, comments })</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>A string: the MSQ text of the page, ending with a new line.</p>
+</div></details>
+<h3 is="e-h" id="14-serializemultiplepages"><a href="#14-serializemultiplepages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>14. serializeMultiplePages</h3>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// also in '#msq/language/api.js'</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">serializeMultiplePages</span>(<span class="hljs-params">{
+  pageSchemaForEachPage,
+  customStylesForEachPage,
+  midiSettingsForEachPage,
+  commentsForEachPage
+}</span>)</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>The reverse of <a href="#4-generateintermediatestructuresformultiplepages">generateIntermediateStructuresForMultiplePages</a>: every page is written as <code>serializeSinglePage</code> writes it, and the pages are joined with <code>PAGE_DELIMITER</code>. Splitting the result at <code>PAGE_DELIMITER</code> and parsing each part gives the pages back.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p>The arrays <code>generateIntermediateStructuresForMultiplePages</code> returns under the same names, one entry per page. Only <code>pageSchemaForEachPage</code> is required.</p>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">const</span> parsed = <span class="hljs-title function_">generateIntermediateStructuresForMultiplePages</span>({
+  <span class="hljs-attr">multiplePagesText</span>: text.<span class="hljs-title function_">split</span>(<span class="hljs-variable constant_">PAGE_DELIMITER</span>)
+})
+<span class="hljs-keyword">const</span> msqText = <span class="hljs-title function_">serializeMultiplePages</span>(parsed)</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>A string: the MSQ text of every page, separated by <code>PAGE_DELIMITER</code>. Every page after the first starts on the line after the delimiter, so the comments of each page keep their line numbers.</p>
+</div></details>
+<h3 is="e-h" id="15-page_delimiter"><a href="#15-page_delimiter" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>15. PAGE_DELIMITER</h3>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// also in '#msq/language/api.js'</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">PAGE_DELIMITER</span> = <span class="hljs-string">'====next page===='</span></code></pre>
+<p>The line that separates pages in an MSQ document. The parser does not split pages itself, so this is what you split the text at before calling <code>generateIntermediateStructuresForMultiplePages</code>, and what <code>serializeMultiplePages</code> joins the pages with. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.</p>
+
+<p>Read next: <a href="https://musemantiq.com/docs/worker/overview">Worker</a></p>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>
