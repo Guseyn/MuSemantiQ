@@ -17,7 +17,8 @@
     <button data-tab-next>   one on, wrapping round to the first
     <span data-tab-count>    "03 / 08", kept up to date
 
-  and a swipe across a panel moves one either way. data-direction says which
+  and, with data-swipe, a finger drags the panel sideways and lets go of it:
+  far enough and the next or previous one comes in, otherwise it springs back. data-direction says which
   way the last move went ("next" or "prev"), so the styles can slide the new
   panel in from the side it came from.
 
@@ -37,6 +38,8 @@ let tabsOnPage = 0
 // or down, before it counts as a swipe rather than a scroll or a tap.
 const SWIPE_DISTANCE = 48
 const SWIPE_RATIO = 1.5
+// How far it moves before it is known to be a drag sideways and starts to follow
+const DRAG_START = 8
 
 class LandingTabs extends HTMLDivElement {
   #list = null
@@ -44,6 +47,7 @@ class LandingTabs extends HTMLDivElement {
   #panels = []
   #count = null
   #swipeStart = null
+  #dragging = false
 
   connectedCallback() {
     // Its own tabs only: a panel can hold tabs of its own (the web components do)
@@ -82,8 +86,9 @@ class LandingTabs extends HTMLDivElement {
     if (this.hasAttribute('data-swipe')) {
       for (const panel of this.#panels) {
         panel.addEventListener('pointerdown', this.#onPointerDown)
+        panel.addEventListener('pointermove', this.#onPointerMove)
         panel.addEventListener('pointerup', this.#onPointerUp)
-        panel.addEventListener('pointercancel', () => { this.#swipeStart = null })
+        panel.addEventListener('pointercancel', this.#onPointerCancel)
       }
     }
 
@@ -155,17 +160,48 @@ class LandingTabs extends HTMLDivElement {
     this.#swipeStart = { x: event.clientX, y: event.clientY }
   }
 
-  #onPointerUp = (event) => {
+  #onPointerMove = (event) => {
     const start = this.#swipeStart
-    this.#swipeStart = null
     if (!start) {
       return
     }
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
-    if (Math.abs(dx) >= SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+    if (!this.#dragging) {
+      if (Math.abs(dx) < DRAG_START || Math.abs(dx) <= Math.abs(dy) * SWIPE_RATIO) {
+        return
+      }
+      this.#dragging = true
+      this.setAttribute('data-dragging', '')
+    }
+    event.currentTarget.style.translate = `${dx}px 0`
+  }
+
+  #onPointerUp = (event) => {
+    const start = this.#swipeStart
+    const panel = event.currentTarget
+    const dragged = this.#dragging
+    this.#endDrag(panel)
+    if (!start) {
+      return
+    }
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (Math.abs(dx) >= SWIPE_DISTANCE && (dragged || Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO)) {
       this.#step(dx < 0 ? 1 : -1)
     }
+  }
+
+  #onPointerCancel = (event) => {
+    this.#endDrag(event.currentTarget)
+  }
+
+  // The panel springs back from wherever the finger left it (see landing.css)
+  #endDrag(panel) {
+    this.#swipeStart = null
+    this.#dragging = false
+    this.removeAttribute('data-dragging')
+    panel.style.translate = ''
   }
 
   #select(chosen, { focus, animate = true, direction }) {

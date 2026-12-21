@@ -1047,6 +1047,21 @@ passing under the window, the page's one shape once more.
   --slide-from: -1.75rem;
 }
 
+/*
+A finger drags a slide sideways (data-swipe, see landing-tabs.js): the page
+still scrolls up and down under it, the slide follows the finger across, and
+springs back if it was let go too soon.
+*/
+[data-swipe] [data-tab-panel] {
+  touch-action: pan-y;
+  transition: translate 0.3s var(--ease);
+}
+
+[data-swipe][data-dragging] [data-tab-panel] {
+  transition: none;
+  user-select: none;
+}
+
 @keyframes slide-in {
   from {
     opacity: 0;
