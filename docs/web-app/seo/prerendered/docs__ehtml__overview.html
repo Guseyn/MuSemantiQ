@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>With EHTML — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/ehtml/overview"><meta property="og:url" content="https://musemantiq.com/docs/ehtml/overview"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="false"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="false"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="false"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="true">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="with-ehtml">With EHTML</h1>
+<nav is="docs-contents" aria-label="Contents"><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#setup-and-a-full-example">Setup and a Full Example</a></li><li><a href="#elements-and-imports">Elements and Imports</a><ol data-numbered=""><li><a href="#1-the-imports">1. The Imports</a></li><li><a href="#2-e-markdown">2. &lt;e-markdown&gt;</a></li><li><a href="#3-showdownhighlight">3. showdownHighlight</a></li></ol></li></ol></nav>
+<h2 is="e-h" id="how-it-works"><a href="#how-it-works" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>How It Works</h2>
+<ol>
+<li><a href="https://github.com/Guseyn/EHTML">EHTML</a> has <code>&lt;e-markdown&gt;</code>. It's an element that fetches a markdown file, converts it with showdown, and replaces itself with the result. With the <a href="https://musemantiq.com/docs/showdown/overview">showdown extensions</a>, a markdown file with music becomes a page with scores, and you don't need to build anything. These docs are made exactly this way.</li>
+<li>You don't need to write any code. EHTML activates the page once <code>#ehtml/main</code> is loaded. Anything that is added to the page later, like the content of a font loader, is activated as soon as it appears.</li>
+<li>If you put <code>&lt;e-markdown&gt;</code> inside of <code>&lt;msq-font-loader&gt;</code>, it starts only when the fonts are ready. So every score in the markdown has its fonts.</li>
+<li><code>msqExtensions({ fontSources: 'myFonts' })</code> in the <code>data-internal-state</code> attribute adds <code>data-font-sources="myFonts"</code> to every element, and the font loader around <code>&lt;e-markdown&gt;</code> registers fonts with <code>data-font-sources-reference="myFonts"</code>. So both names must be the same. More about that you can read in <a href="https://musemantiq.com/docs/showdown/overview#how-it-works">Showdown Extensions</a>.</li>
+</ol>
+<p>Below is a diagram of how a markdown file becomes a page with scores:</p>
+<ol>
+<li><code>&lt;msq-font-loader&gt;</code> loads the fonts from its <strong>font config</strong> into the worker with the <code>fonts.setup</code> message, and only then puts its content, <code>&lt;e-markdown&gt;</code>, on the page.</li>
+<li><code>&lt;e-markdown&gt;</code> fetches the <strong>markdown</strong> file.</li>
+<li><strong>Showdown</strong>, with the msq extensions, turns it into HTML: the <code>lang</code> filter takes the <strong>msq fences</strong> out, showdown converts everything else, and the <code>output</code> filter puts each fence back as a <code>&lt;template is="msq-…"&gt;</code>.</li>
+<li><code>&lt;e-markdown&gt;</code> replaces itself with that HTML.</li>
+<li>From there it's the same as on the <a href="https://musemantiq.com/docs/components/overview#how-it-works">Web Components</a> page: every template sends its <strong>MSQ text</strong> to the worker with its own message, the worker runs the <strong>low-level API</strong>, and the element puts the <strong>score</strong>, the <strong>player</strong> or both into its own page</li>
+</ol>
+<docs-diagram data-drawn=""><svg id="docs-diagram-1" width="649.37890625" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="1460" viewBox="0 0 649.37890625 1460" role="graphics-document document" aria-roledescription="flowchart-v2" style="min-width: 487px;"><style>#docs-diagram-1{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#0f172a;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#docs-diagram-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#docs-diagram-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#docs-diagram-1 .error-icon{fill:hsl(180, 0%, 100%);}#docs-diagram-1 .error-text{fill:rgb(0, 0, 0);stroke:rgb(0, 0, 0);}#docs-diagram-1 .edge-thickness-normal{stroke-width:1px;}#docs-diagram-1 .edge-thickness-thick{stroke-width:3.5px;}#docs-diagram-1 .edge-pattern-solid{stroke-dasharray:0;}#docs-diagram-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#docs-diagram-1 .edge-pattern-dashed{stroke-dasharray:3;}#docs-diagram-1 .edge-pattern-dotted{stroke-dasharray:2;}#docs-diagram-1 .marker{fill:#36454f;stroke:#36454f;}#docs-diagram-1 .marker.cross{stroke:#36454f;}#docs-diagram-1 svg{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;}#docs-diagram-1 p{margin:0;}#docs-diagram-1 .label{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;}#docs-diagram-1 .cluster-label text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span{color:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span p{background-color:transparent;}#docs-diagram-1 .label text,#docs-diagram-1 span{fill:#0f172a;color:#0f172a;}#docs-diagram-1 .node rect,#docs-diagram-1 .node circle,#docs-diagram-1 .node ellipse,#docs-diagram-1 .node polygon,#docs-diagram-1 .node path{fill:#ffffff;stroke:#c0c0c0;stroke-width:1px;}#docs-diagram-1 .rough-node .label text,#docs-diagram-1 .node .label text,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-anchor:middle;}#docs-diagram-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#docs-diagram-1 .rough-node .label,#docs-diagram-1 .node .label,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-align:center;}#docs-diagram-1 .node.clickable{cursor:pointer;}#docs-diagram-1 .root .anchor path{fill:#36454f!important;stroke-width:0;stroke:#36454f;}#docs-diagram-1 .arrowheadPath{fill:#0b0b0b;}#docs-diagram-1 .edgePaths .path{stroke:#36454f;stroke-width:1px;}#docs-diagram-1 .flowchart-link{stroke:#36454f;fill:none;}#docs-diagram-1 .edgeLabel{background-color:#ffffff;text-align:center;}#docs-diagram-1 .edgeLabel p{background-color:#ffffff;}#docs-diagram-1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#docs-diagram-1 .cluster rect{fill:hsl(180, 0%, 100%);stroke:hsl(180, 0%, 90%);stroke-width:1px;}#docs-diagram-1 .cluster text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster span{color:rgb(0, 0, 0);}#docs-diagram-1 .node .collapsed-indicator{fill:hsl(180, 0%, 90%);stroke:none;opacity:0.6;}#docs-diagram-1 .node .collapsed-separator{stroke:hsl(180, 0%, 90%);stroke-width:0.75px;}#docs-diagram-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:12px;background:hsl(180, 0%, 100%);border:1px solid hsl(180, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#docs-diagram-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0f172a;}#docs-diagram-1 rect.text{fill:none;stroke-width:0;}#docs-diagram-1 .icon-shape,#docs-diagram-1 .image-shape{background-color:#ffffff;text-align:center;}#docs-diagram-1 .icon-shape p,#docs-diagram-1 .image-shape p{background-color:#ffffff;padding:2px;}#docs-diagram-1 .icon-shape .label rect,#docs-diagram-1 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#docs-diagram-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#docs-diagram-1 .node .neo-node{stroke:#c0c0c0;}#docs-diagram-1 [data-look="neo"].node rect,#docs-diagram-1 [data-look="neo"].cluster rect,#docs-diagram-1 [data-look="neo"].node polygon{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#docs-diagram-1 [data-look="neo"].node path{stroke:url(#docs-diagram-1-gradient);stroke-width:1px;}#docs-diagram-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node .neo-line path{stroke:#c0c0c0;filter:none;}#docs-diagram-1 [data-look="neo"].node circle{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node circle .state-start{fill:#000000;}#docs-diagram-1 [data-look="neo"].icon-shape .icon{fill:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 :root{--mermaid-font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}#docs-diagram-1 .default&gt;*{stroke:rgb(238, 82, 83)!important;}#docs-diagram-1 .default span{stroke:rgb(238, 82, 83)!important;}</style><g><marker id="docs-diagram-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster" id="docs-diagram-1-result" data-look="classic"><rect style="stroke:#EE5253 !important" x="392.453125" y="1330" width="212.28125" height="122"></rect></g><g class="cluster" id="docs-diagram-1-worker" data-look="classic"><rect style="stroke:#EE5253 !important" x="387.7578125" y="988" width="253.62109375" height="292"></rect></g><g class="cluster" id="docs-diagram-1-conversion" data-look="classic"><rect style="stroke:#EE5253 !important" x="42.62109375" y="474" width="381.5078125" height="318"></rect></g><g class="cluster" id="docs-diagram-1-server" data-look="classic"><rect style="stroke:#EE5253 !important" x="8" y="155" width="137.796875" height="122"></rect></g><g class="cluster" id="docs-diagram-1-page" data-look="classic"><rect style="stroke:#EE5253 !important" x="165.796875" y="8" width="413.6796875" height="416"></rect></g></g><g class="edgePaths"><path d="M483.023,86.5L483.26,109.583C483.177,113.667,483.01,121.833,482.927,130.083C482.844,138.333,482.844,146.667,482.914,154.417C482.984,162.167,483.125,169.334,483.195,172.917L483.007,196" id="docs-diagram-1-e1" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e1" data-points="W3sieCI6NDgzLjM0Mzc1LCJ5IjoxMDUuNX0seyJ4Ijo0ODIuODQzNzUsInkiOjEzMH0seyJ4Ijo0ODIuODQzNzUsInkiOjE1NX0seyJ4Ijo0ODMuMzQzNzUsInkiOjE4MC41fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M466.844,223.218L408.95,249.336C396.189,254.869,370.667,265.934,357.906,275.634C345.145,285.333,345.145,293.667,332.682,305.83C320.219,317.993,295.293,333.986,282.83,341.982L271.5,348.919" id="docs-diagram-1-e2" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e2" data-points="W3sieCI6NDIxLjcxMDkzNzUsInkiOjI0My44MDI5OTg0OTY0OTY1NH0seyJ4IjozNDUuMTQ0NTMxMjUsInkiOjI3N30seyJ4IjozNDUuMTQ0NTMxMjUsInkiOjMwMn0seyJ4IjoyNjcsInkiOjM1Mi4xMzg3Nzc3MzczNTl9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M492.955,232L508.491,256.583C511.025,260.667,516.092,268.833,518.626,277.083C521.16,285.333,521.16,293.667,521.16,308C521.16,322.333,521.16,342.667,521.16,363C521.16,383.333,521.16,403.667,521.16,418C521.16,432.333,521.16,440.667,521.16,449C521.16,457.333,521.16,465.667,521.16,478C521.16,490.333,521.16,506.667,521.16,523C521.16,539.333,521.16,555.667,521.16,574C521.16,592.333,521.16,612.667,521.16,633C521.16,653.333,521.16,673.667,521.16,692C521.16,710.333,521.16,726.667,521.16,743C521.16,759.333,521.16,775.667,521.16,788C521.16,800.333,521.16,808.667,521.16,821C521.16,833.333,521.16,849.667,521.16,857.833L521.16,866" id="docs-diagram-1-e3" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e3" data-points="W3sieCI6NTA1Ljk1NjcxMTA2NTU3Mzc2LCJ5IjoyNTIuNX0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjI3N30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjMwMn0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjM2M30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjQyNH0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjQ0OX0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjQ3NH0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjUyM30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjU3Mn0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjYzM30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjY5NH0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjc0M30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjc5Mn0seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjgxN30seyJ4Ijo1MjEuMTYwMTU2MjUsInkiOjg2Nn1d" data-look="classic"></path><path d="M521.16,914L521.16,922.167C521.16,930.333,521.16,946.667,521.16,959C521.16,971.333,521.16,979.667,521.237,991.417C521.313,1003.167,521.467,1018.333,521.543,1025.917L521.347,1050" id="docs-diagram-1-e4" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e4" data-points="W3sieCI6NTIxLjE2MDE1NjI1LCJ5Ijo5MTR9LHsieCI6NTIxLjE2MDE1NjI1LCJ5Ijo5NjN9LHsieCI6NTIxLjE2MDE1NjI1LCJ5Ijo5ODh9LHsieCI6NTIxLjY2MDE1NjI1LCJ5IjoxMDM3LjV9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M77.063,232L77.315,256.583C77.232,260.667,77.065,268.833,100.357,277.083C123.648,285.333,170.398,293.667,195.773,301.656C221.148,309.645,225.147,317.289,227.146,321.111L236.775,340" id="docs-diagram-1-e5" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e5" data-points="W3sieCI6NzcuMzk4NDM3NSwieSI6MjUyLjV9LHsieCI6NzYuODk4NDM3NSwieSI6Mjc3fSx7IngiOjIxNy4xNDg0Mzc1LCJ5IjozMDJ9LHsieCI6MjMxLCJ5IjozMjguNDc3ODIyMDc4MjQ1N31d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M248.695,382L248.917,403.583C248.833,407.667,248.667,415.833,248.583,424.083C248.5,432.333,248.5,440.667,248.5,449C248.5,457.333,248.5,465.667,248.5,474C248.5,482.333,248.5,490.667,248.5,494.833L248.5,499" id="docs-diagram-1-e6" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e6" data-points="W3sieCI6MjQ5LCJ5IjozOTkuNX0seyJ4IjoyNDguNSwieSI6NDI0fSx7IngiOjI0OC41LCJ5Ijo0NDl9LHsieCI6MjQ4LjUsInkiOjQ3NH0seyJ4IjoyNDguNSwieSI6NDk5fV0=" data-look="classic"></path><path d="M205.809,547L198.398,551.167C190.986,555.333,176.163,563.667,168.822,571.417C161.48,579.167,161.621,586.334,161.691,589.917L161.477,616.112" id="docs-diagram-1-e7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e7" data-points="W3sieCI6MjA1LjgwOTMxMTIyNDQ4OTgsInkiOjU0N30seyJ4IjoxNjEuMzM5ODQzNzUsInkiOjU3Mn0seyJ4IjoxNjEuODM5ODQzNzUsInkiOjU5Ny41fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M291.191,547L298.602,551.167C306.014,555.333,320.837,563.667,328.319,571.417C335.801,579.167,335.941,586.334,336.011,589.917L335.835,611.5" id="docs-diagram-1-e8" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e8" data-points="W3sieCI6MjkxLjE5MDY4ODc3NTUxMDIsInkiOjU0N30seyJ4IjozMzUuNjYwMTU2MjUsInkiOjU3Mn0seyJ4IjozMzYuMTYwMTU2MjUsInkiOjU5Ny41fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M335.84,650.5L336.077,673.583C335.993,677.667,335.827,685.833,328.332,694.083C320.837,702.333,306.014,710.667,298.602,714.833L291.191,719" id="docs-diagram-1-e9" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e9" data-points="W3sieCI6MzM2LjE2MDE1NjI1LCJ5Ijo2NjkuNX0seyJ4IjozMzUuNjYwMTU2MjUsInkiOjY5NH0seyJ4IjoyOTEuMTkwNjg4Nzc1NTEwMiwieSI6NzE5fV0=" data-look="classic"></path><path d="M161.472,645.888L161.757,673.583C161.673,677.667,161.507,685.833,168.835,694.083C176.163,702.333,190.986,710.667,198.398,714.833L205.809,719" id="docs-diagram-1-e10" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e10" data-points="W3sieCI6MTYxLjgzOTg0Mzc1LCJ5Ijo2NjkuNX0seyJ4IjoxNjEuMzM5ODQzNzUsInkiOjY5NH0seyJ4IjoyMDUuODA5MzExMjI0NDg5OCwieSI6NzE5fV0=" data-look="classic"></path><path d="M248.5,767L248.5,771.167C248.5,775.333,248.5,783.667,248.5,792C248.5,800.333,248.5,808.667,248.57,816.417C248.641,824.167,248.781,831.334,248.851,834.917L248.647,867" id="docs-diagram-1-e11" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e11" data-points="W3sieCI6MjQ4LjUsInkiOjc2N30seyJ4IjoyNDguNSwieSI6NzkyfSx7IngiOjI0OC41LCJ5Ijo4MTd9LHsieCI6MjQ5LCJ5Ijo4NDIuNX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M248.651,909L248.917,942.583C248.833,946.667,248.667,954.833,248.583,963.083C248.5,971.333,248.5,979.667,248.5,988C248.5,996.333,248.5,1004.667,248.5,1008.833L248.5,1013" id="docs-diagram-1-e12" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e12" data-points="W3sieCI6MjQ5LCJ5Ijo5MzguNX0seyJ4IjoyNDguNSwieSI6OTYzfSx7IngiOjI0OC41LCJ5Ijo5ODh9LHsieCI6MjQ4LjUsInkiOjEwMTN9XQ==" data-look="classic"></path><path d="M352.758,1119.382L367.225,1125.819C381.693,1132.255,410.628,1145.127,431.397,1158.18C452.166,1171.232,464.77,1184.464,471.072,1191.08L477.179,1197.5" id="docs-diagram-1-e13" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e13" data-points="W3sieCI6MzUyLjc1NzgxMjUsInkiOjExMTkuMzgyMjc4Mzc3NDk0Mn0seyJ4Ijo0MzkuNTYyNSwieSI6MTE1OH0seyJ4Ijo0ODAuMTMyODEyNSwieSI6MTIwMC41OTE4ODc1Mjg1ODg4fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M521.338,1092L521.577,1117.583C521.493,1125.667,521.327,1141.833,519.945,1153.539C518.563,1165.245,515.965,1172.49,514.666,1176.112L506.172,1197.5" id="docs-diagram-1-e14" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e14" data-points="W3sieCI6NTIxLjY2MDE1NjI1LCJ5IjoxMTA5LjV9LHsieCI6NTIxLjE2MDE1NjI1LCJ5IjoxMTU4fSx7IngiOjUxMi4wMTc4MDIyNTQwOTgzLCJ5IjoxMTgzLjV9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M484.163,1236.5L466.397,1259.583C463.03,1263.667,456.296,1271.833,452.929,1280.083C449.563,1288.333,449.563,1296.667,449.563,1305C449.563,1313.333,449.563,1321.667,449.633,1329.417C449.703,1337.167,449.844,1344.334,449.914,1347.917L449.738,1369.5" id="docs-diagram-1-e15" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e15" data-points="W3sieCI6NDY5Ljc2MzQ0Nzc0NTkwMTY2LCJ5IjoxMjU1LjV9LHsieCI6NDQ5LjU2MjUsInkiOjEyODB9LHsieCI6NDQ5LjU2MjUsInkiOjEzMDV9LHsieCI6NDQ5LjU2MjUsInkiOjEzMzB9LHsieCI6NDUwLjA2MjUsInkiOjEzNTUuNX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M511.464,1236.5L527.878,1257.268C531.443,1261.815,538.573,1270.907,542.138,1279.62C545.703,1288.333,545.703,1296.667,545.703,1305C545.703,1313.333,545.703,1321.667,545.773,1329.417C545.844,1337.167,545.984,1344.334,546.054,1347.917L545.89,1368" id="docs-diagram-1-e16" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e16" data-points="W3sieCI6NTI0LjMxMzAwOTk3NTQzNjMsInkiOjEyNTIuNzIyMDAyNTgyMTg4N30seyJ4Ijo1NDUuNzAzMTI1LCJ5IjoxMjgwfSx7IngiOjU0NS43MDMxMjUsInkiOjEzMDV9LHsieCI6NTQ1LjcwMzEyNSwieSI6MTMzMH0seyJ4Ijo1NDYuMjAzMTI1LCJ5IjoxMzU1LjV9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="e1" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e2" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e3" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e4" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e5" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e6" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e7" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e8" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e9" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e10" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e11" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e12" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e13" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e14" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e15" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e16" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="icon-shape default" id="docs-diagram-1-flowchart-fontConfig-0" data-look="classic" transform="translate(482.84375, 69)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-41.171875,8)"><rect></rect><foreignObject width="82.34375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>font config</p></span></div></foreignObject></g><g><path d="M-41.171875 -36 L41.171875 -36 L41.171875 36 L-41.171875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-fontLoader-2" data-look="classic" transform="translate(482.84375, 216)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-61.6328125,8)"><rect></rect><foreignObject width="123.265625" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>msq-font-loader</p></span></div></foreignObject></g><g><path d="M-61.6328125 -36 L61.6328125 -36 L61.6328125 36 L-61.6328125 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-eMarkdown-4" data-look="classic" transform="translate(248.5, 363)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-47.703125,8)"><rect></rect><foreignObject width="95.40625" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>e-markdown</p></span></div></foreignObject></g><g><path d="M-47.703125 -36 L47.703125 -36 L47.703125 36 L-47.703125 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-35.92500019073486)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M320-242 80-482l242-242 43 43-199 199 197 197-43 43Zm318 2-43-43 199-199-197-197 43-43 240 240-242 242Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-markdown-6" data-look="classic" transform="translate(76.8984375, 216)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-33.8984375,8)"><rect></rect><foreignObject width="67.796875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>page.md</p></span></div></foreignObject></g><g><path d="M-33.8984375 -36 L33.8984375 -36 L33.8984375 36 L-33.8984375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-fences-8" data-look="classic" transform="translate(161.33984375, 633)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-83.71875,8)"><rect></rect><foreignObject width="167.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>msq fences, as written</p></span></div></foreignObject></g><g><path d="M-83.71875 -36 L83.71875 -36 L83.71875 36 L-83.71875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18.000000953674316,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M393-120q-63 0-106.5-43.5T243-270q0-63 43.5-106.5T393-420q28 0 50.5 8t39.5 22v-450h234v135H543v435q0 63-43.5 106.5T393-120Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-showdown-10" data-look="classic" transform="translate(335.66015625, 633)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-40.6015625,8)"><rect></rect><foreignObject width="81.203125" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>showdown</p></span></div></foreignObject></g><g><path d="M-40.6015625 -36 L40.6015625 -36 L40.6015625 36 L-40.6015625 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M377-377v-205h205v205H377Zm60-60h85v-85h-85v85Zm-77 317v-80H260q-24 0-42-18t-18-42v-100h-80v-60h80v-124h-80v-60h80v-100q0-24 18-42t42-18h100v-76h60v76h124v-76h60v76h100q24 0 42 18t18 42v100h76v60h-76v124h76v60h-76v100q0 24-18 42t-42 18H604v80h-60v-80H420v80h-60Zm344-140v-444H260v444h444ZM480-480Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-elements-12" data-look="classic" transform="translate(248.5, 890)"><g transform="translate(0,30) translate(0,-30)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,30) translate(-87.2109375,-4)"><rect></rect><foreignObject width="174.421875" height="52"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>msq-* templates,<br>in place of e-markdown</p></span></div></foreignObject></g><g><path d="M-87.2109375 -48 L87.2109375 -48 L87.2109375 48 L-87.2109375 48" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,30) translate(-18,-47.92500019073486)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M320-242 80-482l242-242 43 43-199 199 197 197-43 43Zm318 2-43-43 199-199-197-197 43-43 240 240-242 242Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-supportedFontSources-14" data-look="classic" transform="translate(521.16015625, 1073)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-85.21875,8)"><rect></rect><foreignObject width="170.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>supportedFontSources</p></span></div></foreignObject></g><g><path d="M-85.21875 -36 L85.21875 -36 L85.21875 36 L-85.21875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M264-240h67l45-124h209l45 124h66L512-720h-65L264-240Zm133-179 82-230h2l82 230H397ZM140-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h680q24 0 42 18t18 42v680q0 24-18 42t-42 18H140Zm1-60h680v-680H141v680Zm0-680v680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-engine-16" data-look="classic" transform="translate(497.6328125, 1219)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-48.609375,8)"><rect></rect><foreignObject width="97.21875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>low-level API</p></span></div></foreignObject></g><g><path d="M-48.609375 -36 L48.609375 -36 L48.609375 36 L-48.609375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M377-377v-205h205v205H377Zm60-60h85v-85h-85v85Zm-77 317v-80H260q-24 0-42-18t-18-42v-100h-80v-60h80v-124h-80v-60h80v-100q0-24 18-42t42-18h100v-76h60v76h124v-76h60v76h100q24 0 42 18t18 42v100h76v60h-76v124h76v60h-76v100q0 24-18 42t-42 18H604v80h-60v-80H420v80h-60Zm344-140v-444H260v444h444ZM480-480Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-score-18" data-look="classic" transform="translate(449.5625, 1391)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-22.109375,8)"><rect></rect><foreignObject width="44.21875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>score</p></span></div></foreignObject></g><g><path d="M-22.109375 -36 L22.109375 -36 L22.109375 36 L-22.109375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm56-97h489L578-473 446-302l-93-127-117 152Zm-56 97v-600 600Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-player-20" data-look="classic" transform="translate(545.703125, 1391)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-24.03125,8)"><rect></rect><foreignObject width="48.0625" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>player</p></span></div></foreignObject></g><g><path d="M-24.03125 -36 L24.03125 -36 L24.03125 36 L-24.03125 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="m383-310 267-170-267-170v340Zm97 230q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"></path></svg></g></g></g><g class="node default" id="docs-diagram-1-flowchart-lang-26" data-look="classic" transform="translate(248.5, 523)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-57.875" y="-24" width="115.75" height="48"></rect><g class="label" style="" transform="translate(-33.875, -12)"><rect></rect><foreignObject width="67.75" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>lang filter</p></span></div></foreignObject></g></g><g class="node default" id="docs-diagram-1-flowchart-output-29" data-look="classic" transform="translate(248.5, 743)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-66.3359375" y="-24" width="132.671875" height="48"></rect><g class="label" style="" transform="translate(-42.3359375, -12)"><rect></rect><foreignObject width="84.671875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>output filter</p></span></div></foreignObject></g></g><g class="node default" id="docs-diagram-1-flowchart-fontsSetup-34" data-look="classic" transform="translate(521.16015625, 890)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-65" y="-24" width="130" height="48"></rect><g class="label" style="" transform="translate(-41, -12)"><rect></rect><foreignObject width="82" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>fonts.setup</p></span></div></foreignObject></g></g><g class="node default" id="docs-diagram-1-flowchart-generate-35" data-look="classic" transform="translate(248.5, 1073)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-104.2578125" y="-60" width="208.515625" height="120"></rect><g class="label" style="" transform="translate(-80.2578125, -48)"><rect></rect><foreignObject width="160.515625" height="96"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>svg.generate<br>midi.generate<br>svg.midi.generate<br>svg.midi.text.generate</p></span></div></foreignObject></g></g></g><g class="cluster-label" transform="translate(480.4765625, 1330)"><foreignObject width="36.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>page</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(428.201171875, 988)"><foreignObject width="172.734375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>one worker for the page</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(105.0859375, 474)"><foreignObject width="256.578125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>showdown with the msq extensions</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(54.1953125, 155)"><foreignObject width="45.40625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>server</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(354.51953125, 8)"><foreignObject width="36.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>page</p></span></div></foreignObject></g></g><marker id="docs-diagram-1_flowchart-v2-pointEnd__EE5253" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" stroke="#EE5253" fill="#EE5253"></path></marker></g><defs><filter id="docs-diagram-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="docs-diagram-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="docs-diagram-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c0c0c0" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(-120, 0%, 90%)" stop-opacity="1"></stop></linearGradient></svg></docs-diagram>
+<h2 is="e-h" id="setup-and-a-full-example"><a href="#setup-and-a-full-example" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Setup and a Full Example</h2>
+<details is="e-details">
+<summary>Setup</summary><div>
+<p>First, download MuSemantiQ and EHTML next to your project. EHTML carries showdown as an ES module, so you don't need to download it separately:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># download MuSemantiQ as a zip</span>
+curl -L https://github.com/Guseyn/MuSemantiQ/archive/refs/heads/main.zip -o MuSemantiQ.zip
+<span class="hljs-comment"># unpack it</span>
+unzip MuSemantiQ.zip
+<span class="hljs-comment"># name the folder MuSemantiQ</span>
+<span class="hljs-built_in">mv</span> MuSemantiQ-main MuSemantiQ
+<span class="hljs-comment"># download EHTML as a zip</span>
+curl -L https://github.com/Guseyn/EHTML/archive/refs/heads/master.zip -o EHTML.zip
+<span class="hljs-comment"># unpack it</span>
+unzip EHTML.zip
+<span class="hljs-comment"># name the folder EHTML</span>
+<span class="hljs-built_in">mv</span> EHTML-master EHTML</code></pre>
+<p>Then set up the web components and the extensions: the worker, the components, the language, the fonts and <code>showdown-extensions</code>:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># go to your project</span>
+<span class="hljs-built_in">cd</span> your-project
+<span class="hljs-comment"># make the folder for MSQ in your static js folder</span>
+<span class="hljs-built_in">mkdir</span> -p static/js/msq
+<span class="hljs-comment"># generate the worker: src, with every #msq/… import made relative</span>
+node ../MuSemantiQ/scripts/create-msq-worker.js -o static/js/msq/worker
+<span class="hljs-comment"># copy the components next to the worker</span>
+rsync -a --delete ../MuSemantiQ/web-components/ static/js/msq/web-components
+<span class="hljs-comment"># copy the language, which the editor parses with on the page</span>
+rsync -a --delete ../MuSemantiQ/src/language/ static/js/msq/language
+<span class="hljs-comment"># the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)</span>
+<span class="hljs-comment"># copy the showdown extensions next to the components</span>
+rsync -a --delete ../MuSemantiQ/showdown-extensions/ static/js/msq/showdown-extensions</code></pre>
+<p>Copy EHTML into your static <code>js</code> folder. It already carries showdown, in <code>static/js/ehtml/showdown/</code>:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># copy EHTML, showdown included</span>
+rsync -a --delete ../EHTML/src/ static/js/ehtml</code></pre>
+<p>Finally, create the font config, <code>static/js/font-config.json</code>, the same one the web components use:</p>
+<pre><code class="hljs json language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"chord-letters"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"gentium plus"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/js/msq/worker/drawer/font/chord-letters/GentiumPlus-Regular.ttf"</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"text"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"noto-serif"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"regular"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/js/msq/worker/drawer/font/text/NotoSerif-Regular.ttf"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"bold"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/js/msq/worker/drawer/font/text/NotoSerif-Bold.ttf"</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">"music"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"bravura"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"font"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/js/msq/worker/drawer/font/music/Bravura.otf"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"js"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"/js/msq/worker/drawer/font/music-js/bravura.js"</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Full Example</summary><div>
+<pre><code class="hljs html language-html"><span class="hljs-comment">&lt;!-- static/index.html --&gt;</span>
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"en"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>A Short Piece<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- one import map for EHTML and the components --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"importmap"</span>&gt;</span><span class="language-javascript">
+      {
+        <span class="hljs-string">"imports"</span>: {
+          <span class="hljs-string">"#ehtml/"</span>: <span class="hljs-string">"/js/ehtml/"</span>,
+          <span class="hljs-string">"#ehtml/main"</span>: <span class="hljs-string">"/js/ehtml/main.js"</span>,
+          <span class="hljs-string">"#msq/web-components/"</span>: <span class="hljs-string">"/js/msq/web-components/"</span>,
+          <span class="hljs-string">"#msq/language/"</span>: <span class="hljs-string">"/js/msq/language/"</span>
+        }
+      }
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"module"</span>&gt;</span><span class="language-javascript">
+      <span class="hljs-comment">// EHTML first; it also loads the polyfill Safari needs for &lt;template is="…"&gt;</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#ehtml/main'</span>
+
+      <span class="hljs-comment">// the elements the markdown may use</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-font-loader-template.js'</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-svg-template.js'</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-midi-template.js'</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-svg-midi-template.js'</span>
+      <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-editor-template.js'</span>
+
+      <span class="hljs-comment">// the extensions, as a global, for the data-internal-state attribute</span>
+      <span class="hljs-keyword">import</span> msqExtensions <span class="hljs-keyword">from</span> <span class="hljs-string">'/js/msq/showdown-extensions/msqExtensions.js'</span>
+      <span class="hljs-variable language_">window</span>.<span class="hljs-property">msqExtensions</span> = msqExtensions
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- load the fonts under the name myFonts, then show what is inside --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">template</span>
+      <span class="hljs-attr">is</span>=<span class="hljs-string">"msq-font-loader"</span>
+      <span class="hljs-attr">data-font-sources-reference</span>=<span class="hljs-string">"myFonts"</span>
+      <span class="hljs-attr">data-font-config-src</span>=<span class="hljs-string">"/js/font-config.json"</span>
+    &gt;</span>
+      <span class="hljs-comment">&lt;!-- fetch the markdown and render it with the extensions --&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">e-markdown</span>
+        <span class="hljs-attr">data-src</span>=<span class="hljs-string">"/md/page.md"</span>
+        <span class="hljs-attr">data-internal-state</span>=<span class="hljs-string">"${{
+          extensions: [
+            msqExtensions({ fontSources: 'myFonts' })
+          ]
+        }}"</span>
+      &gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">e-markdown</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre>
+</div></details>
+<p>Let's say, this is the markdown it fetches, <code>static/md/page.md</code>:</p>
+<pre><code class="hljs markdown language-markdown"> # A Short Piece
+
+ Here it is:
+
+ <span class="hljs-code">```msq-svg-midi file-name=a-short-piece
+ measure
+ treble clef
+ c d e f g
+ ```</span></code></pre>
+<p>Serve <code>static/</code> with any static server, and open http://localhost:8080:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># serve static/ on port 8080; npx fetches http-server the first time</span>
+npx http-server static -p 8080</code></pre>
+<p>As a result, you will get:</p>
+<div role="group" aria-label="Music score with MIDI player" data-rendered-by="template[is=&quot;msq-svg-midi&quot;]"></div>
+<h2 is="e-h" id="elements-and-imports"><a href="#elements-and-imports" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Elements and Imports</h2>
+<h3 is="e-h" id="1-the-imports"><a href="#1-the-imports" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. The Imports</h3>
+<pre><code class="hljs html language-html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"module"</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> <span class="hljs-string">'#ehtml/main'</span>
+  <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-font-loader-template.js?v=8eedf835'</span>
+  <span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-svg-midi-template.js?v=0aea567c'</span>
+  <span class="hljs-keyword">import</span> msqExtensions <span class="hljs-keyword">from</span> <span class="hljs-string">'/js/msq/showdown-extensions/msqExtensions.js'</span>
+  <span class="hljs-variable language_">window</span>.<span class="hljs-property">msqExtensions</span> = msqExtensions
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Everything the page uses. EHTML goes first, because it also loads the polyfill that Safari needs for <code>&lt;template is="…"&gt;</code>, so you don't need to import it yourself.</p>
+</div></details>
+<details is="e-details">
+<summary>Parts</summary><div>
+<p><code>#ehtml/main</code>: first; it loads the polyfill, and the components see that it's already loaded and don't load their own copy.</p>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">import</span> <span class="hljs-string">'#ehtml/main'</span></code></pre>
+<p><code>msq-*-template.js</code>: the components the markdown uses; a component that is not imported stays an invisible <code>&lt;template&gt;</code>.</p>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">import</span> <span class="hljs-string">'#msq/web-components/msq-svg-midi-template.js'</span></code></pre>
+<p><code>window.msqExtensions</code>: the extensions, as a global, for the <code>data-internal-state</code> attribute. <code>&lt;e-markdown&gt;</code> reads it only when it renders, and inside a font loader that happens after the fonts are loaded, so by then it's already there.</p>
+<pre><code class="hljs js language-js"><span class="hljs-variable language_">window</span>.<span class="hljs-property">msqExtensions</span> = msqExtensions</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Result</summary><div>
+<ul>
+<li>a page where every <code>&lt;e-markdown&gt;</code> renders, and every score in it waits for its fonts without any code of yours.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="2-e-markdown"><a href="#2-e-markdown" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. <code>&lt;e-markdown&gt;</code></h3>
+<pre><code class="hljs html language-html"><span class="hljs-tag">&lt;<span class="hljs-name">e-markdown</span> <span class="hljs-attr">data-src</span> <span class="hljs-attr">data-internal-state</span> <span class="hljs-attr">data-actions-on-progress-start</span> <span class="hljs-attr">data-actions-on-progress-end</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">e-markdown</span>&gt;</span></code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Fetches a markdown file, renders it with showdown and the extensions you give it, and replaces itself with the result. Inside a <code>&lt;msq-font-loader&gt;</code>, it does not even start until the fonts are ready.</p>
+</div></details>
+<details is="e-details">
+<summary>Attributes</summary><div>
+<p><code>data-src</code> attribute: the URL of the markdown file; required, and it can be an expression.</p>
+<pre><code class="hljs html language-html">data-src="/md/page.md"</code></pre>
+<p><code>data-internal-state</code> attribute: an expression whose <code>extensions</code> are given to showdown; an expression sees only globals, which is why <code>msqExtensions</code> is assigned to <code>window</code>.</p>
+<pre><code class="hljs html language-html">data-internal-state="${{
+  extensions: [
+    msqExtensions({ fontSources: 'myFonts' })
+  ]
+}}"</code></pre>
+<p><code>data-actions-on-progress-start</code> and <code>data-actions-on-progress-end</code> attributes: code to run before the file is fetched and after it is rendered.</p>
+<pre><code class="hljs html language-html">data-actions-on-progress-end="document.title = document.querySelector('h1').textContent"</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Renders</summary><div>
+<ul>
+<li>the HTML of the markdown, in its place, with every fence named after a component turned into that component.</li>
+<li>a jump to the heading named in the URL's <code>#hash</code>, if there is one, once it is rendered.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="3-showdownhighlight"><a href="#3-showdownhighlight" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. showdownHighlight</h3>
+<pre><code class="hljs js language-js"><span class="hljs-keyword">import</span> showdownHighlight <span class="hljs-keyword">from</span> <span class="hljs-string">'#ehtml/showdown/extensions/highlight.js'</span>
+<span class="hljs-variable language_">window</span>.<span class="hljs-property">showdownHighlight</span> = showdownHighlight</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Highlights the code blocks of the markdown. It ships with EHTML and goes into the same list as <code>msqExtensions</code>, which is what these docs do.</p>
+</div></details>
+<details is="e-details">
+<summary>Arguments</summary><div>
+<p><code>auto_detection</code>: whether to guess the language of a fence that names none; turn it off if your unnamed fences are MSQ, which it would guess wrong.</p>
+<pre><code class="hljs html language-html">data-internal-state="${{
+  extensions: [
+    msqExtensions({ fontSources: 'myFonts' }),
+    showdownHighlight({ auto_detection: false })
+  ]
+}}"</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Returns</summary><div>
+<p>A showdown extension:</p>
+<ul>
+<li>every fence that names a language, such as <code>js</code> or <code>html</code>, comes out highlighted; the <code>msq-*</code> fences are left to <code>msqExtensions</code>.</li>
+</ul>
+</div></details>
+
+<docs-feature data-without-feature="omr">
+<p>Read next: <a href="https://musemantiq.com/docs/examples/browser-app">Browser app</a></p>
+</docs-feature>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>

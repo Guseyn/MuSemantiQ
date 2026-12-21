@@ -6,6 +6,7 @@ import app from '#docs-nodes/app.js'
 import src from '#docs-nodes/src.js'
 import runtime from '#docs-nodes/runtime.js'
 import endpoint from '#docs-nodes/endpoint.js'
+import seoEndpoints from './seo/seoRoutes.js'
 
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
@@ -94,8 +95,9 @@ const eDevApi = process.env.ENV === 'local' && fs.existsSync(eDevRoutes)
 
 server(
   app({
-    indexFile: './docs/web-app/static/html/index.html',
+    // indexFile is served by seoEndpoints below (deployer SEO), so "/" gets a prerendered snapshot for crawlers
     api: [
+      ...seoEndpoints({ indexFile: './docs/web-app/static/html/index.html' }),
       endpoint(/^\/js\/features\.js(\?.*)?$/, 'GET', serveFeatures),
       ...(featureIsOn('omr') ? [] : [
         endpoint(/^\/recognition\/?(\?.*)?$/, 'GET', serveNotFound)

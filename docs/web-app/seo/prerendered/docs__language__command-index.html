@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Command Index — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/language/command-index"><meta property="og:url" content="https://musemantiq.com/docs/language/command-index"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="true" open="">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="false"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="false"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="true" open="">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="true"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="command-index">Command Index</h1>
+<p>This page lists every command of the language in alphabetical order, with its other spellings and a link to the page that explains it. The other pages are in learning order, so use this one when you just need to find a name.</p>
+<p>In the tables below:</p>
+<ul>
+<li><code>N</code> is a number;</li>
+<li><code>"…"</code> is text in quotes;</li>
+<li>a word in angle brackets, like <code>&lt;clef&gt;</code>, is one of the names listed on the linked page.</li>
+</ul>
+<p>Many commands also accept small words that change nothing: <code>is</code>, <code>the</code>, and <code>in</code>, <code>on</code> or <code>at</code> before a position. They are left out here to keep the tables short.</p>
+<h2 is="e-h" id="1-commands-that-start-a-line"><a href="#1-commands-that-start-a-line" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. Commands That Start a Line</h2>
+<p>You write these at the start of a line. Most of them take the whole line.</p>
+<div data-table=""><table is="e-table">
+<thead>
+<tr>
+<th id="command">Command</th>
+<th id="also_written_as">Also written as</th>
+<th id="what_it_does">What it does</th>
+<th id="page">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;clef&gt; clef</code></td>
+<td><code>treble</code> or <code>g</code>, <code>bass</code> or <code>f</code>, <code>alto</code> or <code>c</code>, <code>tenor</code>, <code>soprano</code>, <code>mezzo soprano</code> or <code>mezzo</code>, <code>baritone</code>, <code>octave up</code>, <code>octave down</code>, <code>two octaves up</code>, <code>two octaves down</code></td>
+<td>sets the clef of the current stave</td>
+<td><a href="https://musemantiq.com/docs/language/clefs">Clefs</a></td>
+</tr>
+<tr>
+<td><code>bracket from stave N to stave M</code></td>
+<td><code>brace</code>; <code>for stave N</code>; <code>for each line</code>, <code>for lines below</code></td>
+<td>connects staves with a bracket or a brace</td>
+<td><a href="https://musemantiq.com/docs/language/cross-stave-connections">Cross-stave connections</a></td>
+</tr>
+<tr>
+<td><code>c d e f</code></td>
+<td><code>1/4 c</code>, <code>c5</code>, <code>a flat</code>, <code>rest</code></td>
+<td>notes and rests: the units themselves</td>
+<td><a href="https://musemantiq.com/docs/language/first-notes">Your first notes</a></td>
+</tr>
+<tr>
+<td><code>chord</code></td>
+<td><code>1/4 chord</code>, followed by its notes on the next line</td>
+<td>groups the notes of the next line into one unit</td>
+<td><a href="https://musemantiq.com/docs/language/chords">Chords</a></td>
+</tr>
+<tr>
+<td><code>closing barline</code></td>
+<td><code>closing double barline</code>, <code>closing bold double barline</code>, <code>closing double bold barline</code>, <code>closing dotted barline</code></td>
+<td>sets the barline at the end of the current measure</td>
+<td><a href="https://musemantiq.com/docs/language/barlines">Barlines</a></td>
+</tr>
+<tr>
+<td><code>coda</code></td>
+<td><code>at the start of the measure</code>, <code>at the end of the measure</code>, <code>N up</code>, <code>N down</code></td>
+<td>draws a coda sign</td>
+<td><a href="https://musemantiq.com/docs/language/coda">Coda</a></td>
+</tr>
+<tr>
+<td><code>comment: "…"</code></td>
+<td><code>comment : "…"</code>, <code>comment is "…"</code>, <code>side note: "…"</code></td>
+<td>text that is not drawn, on one line or several</td>
+<td><a href="https://musemantiq.com/docs/language/comments">Comments</a></td>
+</tr>
+<tr>
+<td><code>compress units by N times</code></td>
+<td><code>two</code> for <code>2</code>; <code>in line N</code>, <code>in the Nth line</code></td>
+<td>brings units closer together</td>
+<td><a href="https://musemantiq.com/docs/language/unit-spacing">Unit spacing</a></td>
+</tr>
+<tr>
+<td><code>crescendo from … to …</code></td>
+<td><code>cresc</code>, <code>cresc.</code>, <code>cres</code>, <code>cres.</code>, <code>diminuendo</code>, <code>dim</code>, <code>dim.</code>; <code>starts … finishes …</code>; <code>above stave</code>, <code>below stave</code></td>
+<td>draws a crescendo or diminuendo</td>
+<td><a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo">Crescendo and diminuendo</a></td>
+</tr>
+<tr>
+<td><code>default instrument is &lt;instrument&gt;</code></td>
+<td></td>
+<td>the instrument the page is played on</td>
+<td><a href="https://musemantiq.com/docs/language/midi-settings">MIDI settings</a></td>
+</tr>
+<tr>
+<td><code>default tempo is "…"</code></td>
+<td></td>
+<td>the tempo the page is played at</td>
+<td><a href="https://musemantiq.com/docs/language/midi-settings">MIDI settings</a></td>
+</tr>
+<tr>
+<td><code>ends with &lt;barline&gt;</code></td>
+<td><code>closes with</code>, <code>finishes with</code></td>
+<td>sets the barline at the end of the measure, right after <code>measure</code></td>
+<td><a href="https://musemantiq.com/docs/language/barlines">Barlines</a></td>
+</tr>
+<tr>
+<td><code>ends with fermata</code></td>
+<td><code>fermata at the end</code></td>
+<td>puts a fermata over the closing barline</td>
+<td><a href="https://musemantiq.com/docs/language/fermata-over-barline">Fermata over barline</a></td>
+</tr>
+<tr>
+<td><code>fermata duration is N</code></td>
+<td></td>
+<td>how many seconds a fermata adds in playback</td>
+<td><a href="https://musemantiq.com/docs/language/midi-settings">MIDI settings</a></td>
+</tr>
+<tr>
+<td><code>glissando from … to …</code></td>
+<td><code>gliss</code>, <code>gliss.</code>; <code>up</code>, <code>down</code>; <code>as wave</code>, <code>as line</code></td>
+<td>draws a glissando between two units</td>
+<td><a href="https://musemantiq.com/docs/language/glissando">Glissando</a></td>
+</tr>
+<tr>
+<td><code>hide the last measure</code></td>
+<td></td>
+<td>hides the empty last measure of the page</td>
+<td><a href="https://musemantiq.com/docs/language/unit-spacing">Unit spacing</a></td>
+</tr>
+<tr>
+<td><code>instrument title is "…" for stave N</code></td>
+<td><code>instrument title "…"</code>, <code>instrument is "…"</code>, <code>instrument "…"</code>; <code>between stave N and stave M</code>; <code>for each line</code>, <code>for lines below</code></td>
+<td>names the instrument of a stave, or of a group of staves</td>
+<td><a href="https://musemantiq.com/docs/language/instrument-titles">Instrument titles</a></td>
+</tr>
+<tr>
+<td><code>key signature is &lt;key&gt;</code></td>
+<td><code>for each line</code>, <code>for lines below</code></td>
+<td>sets the key signature</td>
+<td><a href="https://musemantiq.com/docs/language/key-signatures">Key signatures</a></td>
+</tr>
+<tr>
+<td><code>lyrics is under stave N</code></td>
+<td><code>lyrics are</code></td>
+<td>puts the lyrics under another stave</td>
+<td><a href="https://musemantiq.com/docs/language/lyrics">Lyrics</a></td>
+</tr>
+<tr>
+<td><code>measure</code></td>
+<td><code>measure with …</code>, followed by the measure commands of this table</td>
+<td>starts a new measure</td>
+<td><a href="https://musemantiq.com/docs/language/measures">Measures</a></td>
+</tr>
+<tr>
+<td><code>measure numbers for first measures</code></td>
+<td><code>last</code>, <code>all</code>, <code>first and last</code>, <code>first &amp; last</code>; <code>above measures</code>, <code>below measures</code></td>
+<td>numbers the measures</td>
+<td><a href="https://musemantiq.com/docs/language/measure-numbers">Measure numbers</a></td>
+</tr>
+<tr>
+<td><code>measure rest</code></td>
+<td><code>multi measure rest N times</code></td>
+<td>a rest for the whole measure, or for several</td>
+<td><a href="https://musemantiq.com/docs/language/measures">Measures</a></td>
+</tr>
+<tr>
+<td><code>new line</code></td>
+<td></td>
+<td>ends the page line and starts the next one, with a new measure</td>
+<td><a href="https://musemantiq.com/docs/language/page-lines">Page lines</a></td>
+</tr>
+<tr>
+<td><code>no opening barline</code></td>
+<td><code>no start barline</code>, <code>bar line</code> for <code>barline</code>; <code>without opening barline</code>, <code>without start barline</code>, <code>starts without barline</code>, <code>opens without barline</code>, <code>with no opening barline</code></td>
+<td>a measure without a barline at its start</td>
+<td><a href="https://musemantiq.com/docs/language/barlines">Barlines</a></td>
+</tr>
+<tr>
+<td><code>octave up from … to …</code></td>
+<td><code>octave down</code>, <code>octave higher</code>, <code>octave lower</code>, <code>two octaves up</code>, <code>two octaves down</code>, <code>2 octaves …</code></td>
+<td>draws an octave sign over a span</td>
+<td><a href="https://musemantiq.com/docs/language/octave-signs">Octave signs</a></td>
+</tr>
+<tr>
+<td><code>opening barline</code></td>
+<td><code>opening double bold barline</code>, <code>opening bold double barline</code>; <code>opens with barline</code>, <code>starts with</code>, <code>begins with</code></td>
+<td>sets the barline at the start of the measure</td>
+<td><a href="https://musemantiq.com/docs/language/barlines">Barlines</a></td>
+</tr>
+<tr>
+<td><code>repeat of previous beat from … to …</code></td>
+<td><code>repeat of previous beats</code>, <code>prev</code>, <code>prev.</code></td>
+<td>a beat simile</td>
+<td><a href="https://musemantiq.com/docs/language/similes">Similes</a></td>
+</tr>
+<tr>
+<td><code>repeat sign at the start</code></td>
+<td><code>colon</code>; <code>at the end</code>; <code>measure with colon at the start</code></td>
+<td>a repeat sign at one end of the measure</td>
+<td><a href="https://musemantiq.com/docs/language/repeat-signs">Repeat signs</a></td>
+</tr>
+<tr>
+<td><code>repetition note "…"</code></td>
+<td><code>repetition mark</code>, <code>repetition instruction</code>, <code>repetition note is "…"</code>; <code>at the start of the measure</code>, <code>at the end of the measure</code></td>
+<td>an instruction like <strong>D.C. al Coda</strong></td>
+<td><a href="https://musemantiq.com/docs/language/repetition-instructions">Repetition instructions</a></td>
+</tr>
+<tr>
+<td><code>sign</code></td>
+<td><code>segno</code>; <code>at the start of the measure</code>, <code>at the end of the measure</code></td>
+<td>draws a segno</td>
+<td><a href="https://musemantiq.com/docs/language/sign">Sign (segno)</a></td>
+</tr>
+<tr>
+<td><code>simile from … to …</code></td>
+<td><code>repeat from … to …</code>; <code>N times</code></td>
+<td>a simile over several units</td>
+<td><a href="https://musemantiq.com/docs/language/similes">Similes</a></td>
+</tr>
+<tr>
+<td><code>simile of previous measure</code></td>
+<td><code>repeat of</code>, <code>simile for</code>, <code>prev</code>, <code>prev.</code>; <code>simile of two previous measures</code>; <code>N times</code>; <code>measure with simile of …</code></td>
+<td>repeats the measure, or the two measures, before</td>
+<td><a href="https://musemantiq.com/docs/language/similes">Similes</a></td>
+</tr>
+<tr>
+<td><code>slur from … to …</code></td>
+<td><code>starts at</code>, <code>starts before</code>, <code>finishes at</code>, <code>finishes after</code>, <code>begins</code>, <code>ends</code>; <code>up</code>, <code>down</code>, <code>above</code>, <code>below</code></td>
+<td>draws a slur</td>
+<td><a href="https://musemantiq.com/docs/language/slurs">Slurs</a></td>
+</tr>
+<tr>
+<td><code>stave</code></td>
+<td><code>staff</code>; <code>stave with &lt;clef&gt; clef</code></td>
+<td>starts a new stave in the current measure</td>
+<td><a href="https://musemantiq.com/docs/language/staves">Staves</a></td>
+</tr>
+<tr>
+<td><code>stretch units by N times</code></td>
+<td><code>two</code> for <code>2</code>; <code>in line N</code>, <code>in the Nth line</code></td>
+<td>moves units further apart</td>
+<td><a href="https://musemantiq.com/docs/language/unit-spacing">Unit spacing</a></td>
+</tr>
+<tr>
+<td><code>&lt;style&gt; is &lt;value&gt;</code></td>
+<td>see the style reference</td>
+<td>colours, fonts and sizes of the page</td>
+<td><a href="https://musemantiq.com/docs/language/style-reference">The full style reference</a></td>
+</tr>
+<tr>
+<td><code>tempo is "…"</code></td>
+<td><code>tempo mark</code>, <code>tempo note</code>, <code>metronome</code>, <code>metronome mark</code>, <code>metro</code>; <code>N up</code>, <code>N down</code></td>
+<td>a tempo or metronome mark over the measure</td>
+<td><a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks">Tempo and metronome marks</a></td>
+</tr>
+<tr>
+<td><code>time signature is 3:4</code></td>
+<td><code>c</code>, <code>crossed c</code>; <code>for each line</code>, <code>for lines below</code></td>
+<td>sets the time signature</td>
+<td><a href="https://musemantiq.com/docs/language/time-signatures">Time signatures</a></td>
+</tr>
+<tr>
+<td><code>title is "…"</code></td>
+<td><code>subtitle</code>, <code>author</code>, <code>description</code>; <code>left subtitle</code>, <code>composer</code>, <code>arrangement</code>; <code>right subtitle</code>; <code>page number</code></td>
+<td>the titles and the page number</td>
+<td><a href="https://musemantiq.com/docs/language/titles-and-page-meta">Titles and page meta</a></td>
+</tr>
+<tr>
+<td><code>tuplet 3 from … to …</code></td>
+<td><code>tuplet 3:2</code>; <code>with brackets</code>; <code>up</code>, <code>down</code>, <code>above</code>, <code>below</code></td>
+<td>draws a tuplet over a span</td>
+<td><a href="https://musemantiq.com/docs/language/tuplets">Tuplets</a></td>
+</tr>
+<tr>
+<td><code>voice</code></td>
+<td></td>
+<td>starts a new voice on the current stave</td>
+<td><a href="https://musemantiq.com/docs/language/voices">Voices</a></td>
+</tr>
+<tr>
+<td><code>volta with text "…" from … to …</code></td>
+<td><code>volta bracket</code>, <code>volta brackets</code>; <code>starts before</code>, <code>finishes after</code></td>
+<td>draws a volta bracket over measures</td>
+<td><a href="https://musemantiq.com/docs/language/volta-brackets">Volta brackets</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 is="e-h" id="2-what-a-unit-can-carry"><a href="#2-what-a-unit-can-carry" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. What a Unit Can Carry</h2>
+<p>You write these after a unit, on the same line. Several of them are separated by commas: <code>1/4 c with stem up, with staccato</code>. Everything here works for a note and for a chord, unless the row says otherwise.</p>
+<div data-table=""><table is="e-table">
+<thead>
+<tr>
+<th id="command">Command</th>
+<th id="also_written_as">Also written as</th>
+<th id="what_it_does">What it does</th>
+<th id="page">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1/4</code> before the unit</td>
+<td><code>4</code>, <code>2</code>, <code>1</code>, <code>1/2</code>, <code>1/8</code>, <code>1/16</code>, <code>1/32</code>, <code>1/64</code>, <code>1/128</code>, <code>1/256</code></td>
+<td>the duration</td>
+<td><a href="https://musemantiq.com/docs/language/durations">Durations</a></td>
+</tr>
+<tr>
+<td><code>5</code> after the letter</td>
+<td><code>c3</code>, <code>c5</code>, and so on</td>
+<td>the octave</td>
+<td><a href="https://musemantiq.com/docs/language/octaves">Octaves</a></td>
+</tr>
+<tr>
+<td><code>beamed</code></td>
+<td><code>is beamed</code>, <code>beamed with next</code>; <code>not beamed</code>, <code>not beamed with next</code>; <code>beamed with only primary line</code>, <code>with only one line</code></td>
+<td>opens and closes beams</td>
+<td><a href="https://musemantiq.com/docs/language/beams">Beams</a></td>
+</tr>
+<tr>
+<td><code>dotted</code></td>
+<td><code>is dotted</code>, <code>with dot</code>, <code>with 1 dot</code>, <code>with 2 dots</code></td>
+<td>dots</td>
+<td><a href="https://musemantiq.com/docs/language/dots">Dots</a></td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td><code>sharp</code>, <code>natural</code>, <code>double flat</code>, <code>double sharp</code>, <code>demiflat</code>, <code>sesquiflat</code>, <code>demisharp</code>, <code>sesquisharp</code>; <code>with &lt;accidental&gt; key</code>, which also takes the short forms like <code>fl</code>, <code>#</code>, <code>n</code>, <code>2fl</code>, <code>dmsh</code>; <code>with sharp key with parentheses</code></td>
+<td>an accidental</td>
+<td><a href="https://musemantiq.com/docs/language/accidentals">Accidentals</a></td>
+</tr>
+<tr>
+<td><code>is centralized</code></td>
+<td><code>centralized</code>, <code>is in the center</code>, <code>in the center</code></td>
+<td>centres a whole-measure unit</td>
+<td><a href="https://musemantiq.com/docs/language/centralized-units">Centralized units</a></td>
+</tr>
+<tr>
+<td><code>is ghost</code></td>
+<td><code>ghost</code>; <code>is not ghost</code>, <code>not ghost</code></td>
+<td>a note with an x for a head</td>
+<td><a href="https://musemantiq.com/docs/language/ghost-units">Ghost units</a></td>
+</tr>
+<tr>
+<td><code>is grace</code></td>
+<td><code>grace</code>, <code>is crushed grace</code>, <code>crushed grace</code>, <code>is grace with crush line</code></td>
+<td>a grace unit</td>
+<td><a href="https://musemantiq.com/docs/language/grace-units">Grace units</a></td>
+</tr>
+<tr>
+<td><code>is left by N</code></td>
+<td><code>is right by N</code></td>
+<td>moves the unit sideways</td>
+<td><a href="https://musemantiq.com/docs/language/adjusting-units">Adjusting units</a></td>
+</tr>
+<tr>
+<td><code>is octave up</code></td>
+<td><code>octave down</code>, <code>octave higher</code>, <code>octave lower</code>, <code>two octaves …</code></td>
+<td>an octave sign over one unit</td>
+<td><a href="https://musemantiq.com/docs/language/octave-signs">Octave signs</a></td>
+</tr>
+<tr>
+<td><code>is rest</code></td>
+<td><code>rest</code>, <code>top rest</code>, <code>mid rest</code>, <code>middle rest</code>, <code>bottom rest</code></td>
+<td>makes the unit a rest, or places a rest</td>
+<td><a href="https://musemantiq.com/docs/language/rests">Rests</a></td>
+</tr>
+<tr>
+<td><code>is arpeggiated</code></td>
+<td><code>is arpeggio</code>, <code>arpeggiated</code>, <code>arpeggio</code>; <code>with chord below</code>; <code>with arrow up</code>, <code>with arrow down</code></td>
+<td>an arpeggio line, for a chord</td>
+<td><a href="https://musemantiq.com/docs/language/arpeggiated-chords">Arpeggiated chords</a></td>
+</tr>
+<tr>
+<td><code>on the next stave</code></td>
+<td><code>on next stave</code>, <code>on the previous stave</code>, <code>on the prev stave</code>, <code>on the current stave</code>, <code>in</code>, <code>at</code></td>
+<td>draws a unit on a neighbouring stave</td>
+<td><a href="https://musemantiq.com/docs/language/cross-stave-chords">Cross-stave chords</a></td>
+</tr>
+<tr>
+<td><code>repeat N times</code></td>
+<td><code>repeat N times via simile</code></td>
+<td>repeats the unit, or draws a simile for the repeats</td>
+<td><a href="https://musemantiq.com/docs/language/similes">Similes</a></td>
+</tr>
+<tr>
+<td><code>tied with next</code></td>
+<td><code>is tied with next</code>; <code>is tied before</code>, <code>is tied after</code>, <code>… measure N</code>; <code>up</code>, <code>down</code>, <code>above</code>, <code>below</code>; <code>with roundness N</code></td>
+<td>a tie</td>
+<td><a href="https://musemantiq.com/docs/language/ties">Ties</a></td>
+</tr>
+<tr>
+<td><code>with &lt;articulation&gt;</code></td>
+<td><code>staccato</code>, <code>spiccato</code>, <code>accent</code>, <code>tenuto</code>, <code>marcato</code>, <code>fermata</code>, <code>left hand pizzicato</code>, <code>snap pizzicato</code>, <code>natural harmonic</code>, <code>up bow</code>, <code>down bow</code>, and their short forms; <code>up</code>, <code>down</code>, <code>above stave</code>, <code>below stave</code></td>
+<td>an articulation</td>
+<td><a href="https://musemantiq.com/docs/language/articulations">Articulations</a></td>
+</tr>
+<tr>
+<td><code>with bass clef before</code></td>
+<td>any clef; <code>with bass clef and key signature f major before</code></td>
+<td>a clef in the middle of a measure</td>
+<td><a href="https://musemantiq.com/docs/language/mid-measure-clefs">Mid-measure clefs</a></td>
+</tr>
+<tr>
+<td><code>with breath mark before</code></td>
+<td><code>with breath before</code>, <code>with breath comma before</code>, <code>with breath double slash before</code></td>
+<td>a breath mark</td>
+<td><a href="https://musemantiq.com/docs/language/breath-marks">Breath marks</a></td>
+</tr>
+<tr>
+<td><code>with chord "…"</code></td>
+<td><code>above measure</code>, <code>below measure</code>; <code>N up</code>, <code>N down</code></td>
+<td>a chord letter</td>
+<td><a href="https://musemantiq.com/docs/language/chord-letters">Chord letters</a></td>
+</tr>
+<tr>
+<td><code>with dynamic "…"</code></td>
+<td><code>up</code>, <code>down</code>, <code>above</code>, <code>below</code>, <code>above stave</code>, <code>below stave</code></td>
+<td>a dynamic</td>
+<td><a href="https://musemantiq.com/docs/language/dynamics">Dynamics</a></td>
+</tr>
+<tr>
+<td><code>with glissando after</code></td>
+<td><code>with gliss</code>, <code>with gliss.</code>; <code>before</code>; <code>after measure N</code></td>
+<td>a glissando that runs off the unit</td>
+<td><a href="https://musemantiq.com/docs/language/glissando">Glissando</a></td>
+</tr>
+<tr>
+<td><code>with key signature g major before</code></td>
+<td><code>with g major before</code></td>
+<td>a key signature in the middle of a measure</td>
+<td><a href="https://musemantiq.com/docs/language/mid-measure-key-signatures">Mid-measure key signatures</a></td>
+</tr>
+<tr>
+<td><code>with lyrics "…"</code></td>
+<td><code>with lyric</code>, <code>with new lyrics</code>, <code>with new lyric</code>; <code>followed by dash</code>, <code>followed by hyphen</code>; <code>where underscore starts</code>, <code>where underscore ends</code>; <code>N down</code></td>
+<td>a syllable of lyrics</td>
+<td><a href="https://musemantiq.com/docs/language/lyrics">Lyrics</a></td>
+</tr>
+<tr>
+<td><code>with parentheses</code></td>
+<td><code>with brackets</code>; for a chord <code>from note N to note M</code></td>
+<td>parentheses around a unit or a part of a chord</td>
+<td><a href="https://musemantiq.com/docs/language/parentheses">Parentheses</a></td>
+</tr>
+<tr>
+<td><code>with pedal before</code></td>
+<td><code>with sustain pedal</code>; <code>after</code>; <code>"Ped."</code>; <code>opens with bracket</code>; <code>under stave N</code>; <code>with variable peak</code>; <code>with release</code>, <code>with pedal release</code>, <code>with release bracket</code>, <code>at the end of measure</code>, <code>after measure</code></td>
+<td>pedal marks</td>
+<td><a href="https://musemantiq.com/docs/language/pedal-marks">Pedal marks</a></td>
+</tr>
+<tr>
+<td><code>with stem up</code></td>
+<td><code>with stem down</code>, <code>stem up</code>, <code>with up stem</code></td>
+<td>the stem direction</td>
+<td><a href="https://musemantiq.com/docs/language/stems">Stems</a></td>
+</tr>
+<tr>
+<td><code>with text "…"</code></td>
+<td><code>beside</code>, <code>up</code>, <code>down</code>, <code>above</code>, <code>below</code>, <code>above stave</code>, <code>below stave</code></td>
+<td>a text label</td>
+<td><a href="https://musemantiq.com/docs/language/text-labels">Text labels</a></td>
+</tr>
+<tr>
+<td><code>with tremolo</code></td>
+<td><code>with tremolo with next</code>; <code>with 1 stroke</code>, <code>with 2 strokes</code>, <code>with 3 strokes</code></td>
+<td>a tremolo</td>
+<td><a href="https://musemantiq.com/docs/language/tremolo">Tremolo</a></td>
+</tr>
+<tr>
+<td><code>with trill</code></td>
+<td><code>with turn</code>, <code>with mordent</code>; <code>inverted</code>, for a turn or a mordent; <code>with wave after</code>; <code>with turn after</code>; <code>with sharp key above</code>; <code>up</code>, <code>down</code>, <code>above stave</code>, <code>below stave</code></td>
+<td>an ornament</td>
+<td><a href="https://musemantiq.com/docs/language/ornaments">Ornaments</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>You can move almost every mark on a unit up or down a little by adding <code>N up</code> or <code>N down</code> at its end: <code>with staccato above stave 1 up</code>.</p>
+<h2 is="e-h" id="3-what-goes-inside-a-span"><a href="#3-what-goes-inside-a-span" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. What Goes Inside a Span</h2>
+<p>A span is a command that goes from one unit to another: a slur, a tuplet, a glissando, a crescendo, an octave sign, a simile, a volta bracket. They all name their ends the same way, as explained in <a href="https://musemantiq.com/docs/language/slurs">Slurs</a>.</p>
+<div data-table=""><table is="e-table">
+<thead>
+<tr>
+<th id="part">Part</th>
+<th id="also_written_as">Also written as</th>
+<th id="what_it_does">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from unit N to unit M</code></td>
+<td><code>starts at unit N</code>, <code>finishes at unit M</code>, <code>begins at</code>, <code>ends at</code></td>
+<td>where the span starts and finishes</td>
+</tr>
+<tr>
+<td><code>starts before unit N</code></td>
+<td><code>begins before</code>, <code>finishes after unit M</code>, <code>ends after</code></td>
+<td>a span that begins before the unit or ends after it</td>
+</tr>
+<tr>
+<td><code>unit N</code></td>
+<td><code>note N</code>, <code>chord N</code>, <code>the unit N</code>, <code>the Nth unit</code>, <code>first unit</code>, <code>3rd note</code></td>
+<td>names a unit</td>
+</tr>
+<tr>
+<td><code>in measure N</code></td>
+<td><code>in the Nth measure</code>, <code>on</code>, <code>at</code></td>
+<td>names a measure of the page line</td>
+</tr>
+<tr>
+<td><code>on stave N</code></td>
+<td><code>on staff N</code>, <code>in the Nth stave</code></td>
+<td>names a stave</td>
+</tr>
+<tr>
+<td><code>in voice N</code></td>
+<td><code>in the Nth voice</code></td>
+<td>names a voice</td>
+</tr>
+<tr>
+<td><code>in line N</code></td>
+<td><code>in the Nth line</code></td>
+<td>names a page line</td>
+</tr>
+<tr>
+<td><code>goes through unit N</code></td>
+<td><code>changes stave</code>, <code>goes through above unit N</code></td>
+<td>a point a slur passes through</td>
+</tr>
+<tr>
+<td><code>with s shape</code></td>
+<td><code>with s-shape</code>, <code>with sshape</code></td>
+<td>an S-shaped slur</td>
+</tr>
+<tr>
+<td><code>with left point N up</code></td>
+<td><code>with right point</code>; <code>attached to middle of stem</code>, <code>attached to note body</code>, <code>attached to note head</code></td>
+<td>moves the ends of a slur</td>
+</tr>
+<tr>
+<td><code>with roundness N</code></td>
+<td></td>
+<td>how round a slur or a tie is, from <strong>1</strong> to <strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 is="e-h" id="4-styles-and-midi-settings"><a href="#4-styles-and-midi-settings" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>4. Styles and MIDI Settings</h2>
+<p>All the styles, with their spellings and defaults, are in <a href="https://musemantiq.com/docs/language/style-reference">The full style reference</a>. The three MIDI settings, and every instrument name for <code>default instrument</code>, are in <a href="https://musemantiq.com/docs/language/midi-settings">MIDI settings</a>.</p>
+<h2 is="e-h" id="5-keeping-this-list-honest"><a href="#5-keeping-this-list-honest" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>5. Keeping This List Honest</h2>
+<p>The parser has a name for every construct it knows: <strong>578</strong> of them at the moment. <code>docs/concepts.js</code> says which page introduces each one. So you can always print the full list from the source. Run this from the root of the repository:</p>
+<pre><code class="hljs js language-js"><span class="hljs-comment">// node --input-type=module -e "…this…"</span>
+<span class="hljs-keyword">import</span> createParserScenarios <span class="hljs-keyword">from</span> <span class="hljs-string">'#msq/language/parser/scenarios/createParserScenarios.js'</span>
+<span class="hljs-keyword">import</span> { introducedBy } <span class="hljs-keyword">from</span> <span class="hljs-string">'./docs/concepts.js'</span>
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> name <span class="hljs-keyword">of</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(<span class="hljs-title function_">createParserScenarios</span>()).<span class="hljs-title function_">sort</span>()) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">introducedBy</span>(name), <span class="hljs-string">'\t'</span>, name)
+}</code></pre>
+<p>It prints every construct next to the page that introduces it. The names in angle brackets, like every clef, articulation, accidental and instrument, are in <code>src/language/parser/scenarios/static-objects/</code>, one file for each list.</p>
+<p>Read next: <a href="https://musemantiq.com/docs/api/overview">Low-Level API</a></p>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>

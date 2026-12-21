@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Worker — MuSemantiQ docs</title>
+    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
+    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <!-- The feature flags, from the server's env file: before anything is drawn -->
+    
+    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+
+    
+
+    <!--
+      Before anything else, and not a module: it decides how the sidebar opens,
+      and e-sidebar reads that decision the moment EHTML activates it.
+    -->
+    
+
+    
+  <link rel="canonical" href="https://musemantiq.com/docs/worker/overview"><meta property="og:url" content="https://musemantiq.com/docs/worker/overview"></head>
+
+  <body>
+    <!--
+      Used on narrow screens while the sidebar is open: it dims the page, and a
+      click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
+    -->
+    <div is="overlay"></div>
+
+    <!--
+      The mobile header. e-ui shows it only below 981px and moves main down to
+      make room for it, and e-sidebar puts its menu button in here. It has to be
+      the element right before e-sidebar for that offset to apply.
+    -->
+    
+
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+      <!--
+        All three of header, nav and footer have to be here: e-sidebar observes
+        the first and the last without checking they exist.
+      -->
+      <header>
+        <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
+          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+        </a>
+        
+      </header>
+
+      <kbd is="e-kbd" data-absolute="" aria-label="Toggle sidebar open or closed. Shortcut: Shift S" aria-keyshortcuts="Shift+S" data-action="
+          const sidebar = document.querySelector('e-sidebar')
+          if (sidebar.getAttribute('data-state') === 'open') {
+            sidebar.close()
+          } else {
+            sidebar.open()
+          }
+        ">
+        ⇧ + S
+      </kbd>
+
+      <nav aria-label="Documentation" id="e-sidebar-nav" style="padding-top: 66px; padding-bottom: 99px;">
+        <!--
+          The sitemap, rendered. Each section of several pages is a collapsible
+          e-details, so the sidebar opens as a short list of every section rather
+          than one long column that hides the later ones below the fold, and so
+          is each group inside a section. Collapsed, the sidebar is e-ui's icon
+          rail and only the section icons show.
+
+          Icons are data-src, not src: an img with src starts loading the moment
+          a clone lands in the document, before EHTML has filled in ${...}.
+        -->
+        <div data-toc="">
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="getting-started" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Getting started" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/getting-started.svg">
+                  <span>Getting started</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/what-it-is" data-selected="false"><span>What MuSemantiQ is</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/full-setup" data-selected="false"><span>Full setup</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/getting-started/where-to-go-next" data-selected="false"><span>Where to go next</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="language" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="MSQ Language" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/language.svg">
+                  <span>MSQ Language</span>
+                </summary>
+                <div>
+                  
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Notes on a Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/first-notes" data-selected="false"><span>Your First Notes</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octaves" data-selected="false"><span>Octaves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/durations" data-selected="false"><span>Durations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dots" data-selected="false"><span>Dots</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/rests" data-selected="false"><span>Rests</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/accidentals" data-selected="false"><span>Accidentals</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/comments" data-selected="false"><span>Comments</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Grouping Notes</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/chords" data-selected="false"><span>Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/beams" data-selected="false"><span>Beams</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/stems" data-selected="false"><span>Stems</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ties" data-selected="false"><span>Ties</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tuplets" data-selected="false"><span>Tuplets</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>The Page</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/measures" data-selected="false"><span>Measures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/clefs" data-selected="false"><span>Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/key-signatures" data-selected="false"><span>Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/time-signatures" data-selected="false"><span>Time Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/staves" data-selected="false"><span>Staves</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/voices" data-selected="false"><span>Voices</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-lines" data-selected="false"><span>Page Lines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/titles-and-page-meta" data-selected="false"><span>Titles and Page Meta</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Marks on Units</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/articulations" data-selected="false"><span>Articulations</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ornaments" data-selected="false"><span>Ornaments</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/dynamics" data-selected="false"><span>Dynamics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/text-labels" data-selected="false"><span>Text Labels</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/grace-units" data-selected="false"><span>Grace Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/ghost-units" data-selected="false"><span>Ghost Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/parentheses" data-selected="false"><span>Parentheses</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/breath-marks" data-selected="false"><span>Breath Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/arpeggiated-chords" data-selected="false"><span>Arpeggiated Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/chord-letters" data-selected="false"><span>Chord Letters</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/lyrics" data-selected="false"><span>Lyrics</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-clefs" data-selected="false"><span>Mid-Measure Clefs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/mid-measure-key-signatures" data-selected="false"><span>Mid-Measure Key Signatures</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/centralized-units" data-selected="false"><span>Centralized Units</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/adjusting-units" data-selected="false"><span>Adjusting Units</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Spans</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/slurs" data-selected="false"><span>Slurs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/crescendo-and-diminuendo" data-selected="false"><span>Crescendo and Diminuendo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/octave-signs" data-selected="false"><span>Octave Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/glissando" data-selected="false"><span>Glissando</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tremolo" data-selected="false"><span>Tremolo</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/pedal-marks" data-selected="false"><span>Pedal Marks</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Measure Furniture</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/barlines" data-selected="false"><span>Barlines</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repeat-signs" data-selected="false"><span>Repeat Signs</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/volta-brackets" data-selected="false"><span>Volta Brackets</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/sign" data-selected="false"><span>Sign (Segno)</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/coda" data-selected="false"><span>Coda</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/repetition-instructions" data-selected="false"><span>Repetition Instructions</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fermata-over-barline" data-selected="false"><span>Fermata Over Barline</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/tempo-and-metronome-marks" data-selected="false"><span>Tempo and Metronome Marks</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/measure-numbers" data-selected="false"><span>Measure Numbers</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/instrument-titles" data-selected="false"><span>Instrument Titles</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-connections" data-selected="false"><span>Cross-Stave Connections</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/cross-stave-chords" data-selected="false"><span>Cross-Stave Chords</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/similes" data-selected="false"><span>Similes</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Layout and Styles</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/unit-spacing" data-selected="false"><span>Unit Spacing</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/colours" data-selected="false"><span>Colours</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/fonts" data-selected="false"><span>Fonts</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/page-format" data-selected="false"><span>Page Format</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/style-reference" data-selected="false"><span>The Full Style Reference</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Operational</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/handling-errors" data-selected="false"><span>Handling Errors</span></a>
+                        
+                          <a href="https://musemantiq.com/docs/language/midi-settings" data-selected="false"><span>MIDI Settings</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                    <details is="e-details" data-group="" data-current="false">
+                      <summary>Reference</summary>
+                      <div>
+                        
+                          <a href="https://musemantiq.com/docs/language/command-index" data-selected="false"><span>Command Index</span></a>
+                        
+                      </div>
+                    </details>
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/api/overview" title="Low-Level API" data-section-link="" data-section="api" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/api.svg">
+                <span>Low-Level API</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/worker/overview" title="Worker" data-section-link="" data-section="worker" data-selected="true">
+                <img alt="" aria-hidden="true" src="/images/sidebar/worker.svg">
+                <span>Worker</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/components/overview" title="Web Components" data-section-link="" data-section="components" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/components.svg">
+                <span>Web Components</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/showdown/overview" title="Showdown Extensions" data-section-link="" data-section="showdown" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/showdown.svg">
+                <span>Showdown Extensions</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+              <a href="https://musemantiq.com/docs/ehtml/overview" title="With EHTML" data-section-link="" data-section="ehtml" data-selected="false">
+                <img alt="" aria-hidden="true" src="/images/sidebar/ehtml.svg">
+                <span>With EHTML</span>
+              </a>
+            
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="examples" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Example apps" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/examples.svg">
+                  <span>Example apps</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/examples/browser-app" data-selected="false"><span>Browser app</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/examples/cli" data-selected="false"><span>CLI</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Tools, natively" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/tools.svg">
+                  <span>Tools, natively</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/tools/smufl-font-generator" data-selected="false"><span>SMuFL to music-js font</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/tools/magenta-soundfont-builder" data-selected="false"><span>Magenta soundfont builder</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="dev-tools" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Dev tools" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/dev-tools.svg">
+                  <span>Dev tools</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/overview" data-selected="false"><span>Overview</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/font-viewer" data-selected="false"><span>Font viewer</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/music-font-generator" data-selected="false"><span>Music font generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/soundfont-generator" data-selected="false"><span>Magenta soundfont generator</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="testing" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Testing" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/testing.svg">
+                  <span>Testing</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/testing/coverage" data-selected="false"><span>Coverage</span></a>
+                  
+                  
+                  
+                </div>
+              </details>
+            
+          
+            <!--
+              A section of one page is that page, so it is a link rather than a
+              details with a single entry to open. It keeps the section's icon
+              and heading, so the sidebar and the rail read the same either way.
+            -->
+            
+            
+              <details is="e-details" data-section="reference" data-current="false">
+                <!--
+                  On the rail a section is only an icon, and toggling it would open
+                  a list nobody can see. So there a click opens the sidebar on that
+                  section instead.
+                -->
+                <summary title="Reference" onclick="
+                    const sidebar = document.querySelector('e-sidebar')
+                    if (sidebar.getAttribute('data-state') !== 'open') {
+                      event.preventDefault()
+                      this.parentElement.open = true
+                      sidebar.open()
+                    }
+                  ">
+                  <img alt="" aria-hidden="true" src="/images/sidebar/reference.svg">
+                  <span>Reference</span>
+                </summary>
+                <div>
+                  
+                    <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
+                  
+                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
+                  
+                  
+                  
+                    <a href="https://github.com/Guseyn/MuSemantiQ" target="_blank" rel="noopener" data-external="">
+                      <img alt="" aria-hidden="true" src="/images/sidebar/github.svg">
+                      <span>GitHub</span>
+                    </a>
+                  
+                </div>
+              </details>
+            
+          
+        </div>
+      </nav>
+
+      <footer>
+        <div is="e-row" data-keep-flex-direction-row-in-mobile="" data-hide-on-sidebar-closed="">
+          <span data-font-size="sm">
+            Created by <a is="e-link" href="https://guseyn.com">Guseyn</a>
+          </span>
+          <div is="e-stack" data-gap="3xs">
+            <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+            </button>
+            <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
+          </div>
+        </div>
+      </footer>
+    </e-sidebar>
+
+    <main is="e-main">
+      <article data-content="">
+        <noscript>
+          <h1>MuSemantiQ documentation</h1>
+          <p>
+            The documentation is assembled in the browser, so JavaScript has to
+            be enabled to read it.
+          </p>
+        </noscript>
+
+        
+
+        <!--
+          The font loader unwraps its content only once the worker has the fonts,
+          so the markdown, and every example in it, waits for them for free and
+          finds them by name.
+
+          e-markdown has no error path: whatever body comes back is rendered. So
+          the /md mount answers a missing page with a markdown file of its own,
+          which says it has not been written yet (see docs/web-app/worker.js).
+
+          Code is highlighted only where the fence names its language: an
+          unlabelled fence is usually MSQ, which highlight.js would guess wrong.
+
+          The section and the group of the page open once the page starts
+          loading; by then the sidebar above has been rendered.
+        -->
+        
+          
+            <h1 is="e-h" id="worker">Worker</h1>
+<nav is="docs-contents" aria-label="Contents"><ol><li><a href="#how-it-works">How It Works</a></li><li><a href="#setup-and-a-full-example">Setup and a Full Example</a></li><li><a href="#messages">Messages</a><ol data-numbered=""><li><a href="#1-fontssetup">1. fonts.setup</a></li><li><a href="#2-svggenerate">2. svg.generate</a></li><li><a href="#3-midigenerate">3. midi.generate</a></li><li><a href="#4-svgmidigenerate">4. svg.midi.generate</a></li><li><a href="#5-svgmiditextgenerate">5. svg.midi.text.generate</a></li><li><a href="#6-pagessvgmiditextgenerate">6. pages.svg.midi.text.generate</a></li><li><a href="#7-glyphtrace">7. glyph.trace</a></li></ol></li></ol></nav>
+<h2 is="e-h" id="how-it-works"><a href="#how-it-works" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>How It Works</h2>
+<ol>
+<li>The worker runs in a separate thread, so the page doesn't freeze while fonts are loading and scores are rendering.</li>
+<li>The page and the worker talk to each other only with messages. Each message is an object with a <code>name</code>, an <code>id</code> and its own fields. The worker replies with the same <code>id</code> and with <code>status: 'ok'</code>, or with an <code>error</code> if something went wrong. If the worker doesn't know the <code>name</code>, it doesn't reply at all.</li>
+<li>You load fonts only once, with the <code>fonts.setup</code> message, and you give them a name. Then you just use this name in other messages.</li>
+<li>Inside, the worker uses the same <a href="https://musemantiq.com/docs/api/overview#how-it-works">Low-Level API</a>, so you don't need to load it on the page.</li>
+</ol>
+<p>Below is a diagram of how the page and the worker communicate:</p>
+<ol>
+<li>The page sends the <strong>font config</strong> with the <code>fonts.setup</code> message, and the worker loads the fonts and keeps them as <strong>supported font sources</strong>, under the name the page picked.</li>
+<li>The page sends the <strong>MSQ text</strong> with one of the messages that generate a score, together with that name.</li>
+<li>The worker runs the <strong>low-level API</strong> on the text with those fonts.</li>
+<li>The worker sends back <strong>SVG</strong>, <strong>MIDI</strong>, or both.</li>
+</ol>
+<docs-diagram data-drawn=""><svg id="docs-diagram-1" width="1010.171875" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="305" viewBox="0 0 1010.171875 305" role="graphics-document document" aria-roledescription="flowchart-v2" style="min-width: 758px;"><style>#docs-diagram-1{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#0f172a;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#docs-diagram-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#docs-diagram-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#docs-diagram-1 .error-icon{fill:hsl(180, 0%, 100%);}#docs-diagram-1 .error-text{fill:rgb(0, 0, 0);stroke:rgb(0, 0, 0);}#docs-diagram-1 .edge-thickness-normal{stroke-width:1px;}#docs-diagram-1 .edge-thickness-thick{stroke-width:3.5px;}#docs-diagram-1 .edge-pattern-solid{stroke-dasharray:0;}#docs-diagram-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#docs-diagram-1 .edge-pattern-dashed{stroke-dasharray:3;}#docs-diagram-1 .edge-pattern-dotted{stroke-dasharray:2;}#docs-diagram-1 .marker{fill:#36454f;stroke:#36454f;}#docs-diagram-1 .marker.cross{stroke:#36454f;}#docs-diagram-1 svg{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;}#docs-diagram-1 p{margin:0;}#docs-diagram-1 .label{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;}#docs-diagram-1 .cluster-label text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span{color:rgb(0, 0, 0);}#docs-diagram-1 .cluster-label span p{background-color:transparent;}#docs-diagram-1 .label text,#docs-diagram-1 span{fill:#0f172a;color:#0f172a;}#docs-diagram-1 .node rect,#docs-diagram-1 .node circle,#docs-diagram-1 .node ellipse,#docs-diagram-1 .node polygon,#docs-diagram-1 .node path{fill:#ffffff;stroke:#c0c0c0;stroke-width:1px;}#docs-diagram-1 .rough-node .label text,#docs-diagram-1 .node .label text,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-anchor:middle;}#docs-diagram-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#docs-diagram-1 .rough-node .label,#docs-diagram-1 .node .label,#docs-diagram-1 .image-shape .label,#docs-diagram-1 .icon-shape .label{text-align:center;}#docs-diagram-1 .node.clickable{cursor:pointer;}#docs-diagram-1 .root .anchor path{fill:#36454f!important;stroke-width:0;stroke:#36454f;}#docs-diagram-1 .arrowheadPath{fill:#0b0b0b;}#docs-diagram-1 .edgePaths .path{stroke:#36454f;stroke-width:1px;}#docs-diagram-1 .flowchart-link{stroke:#36454f;fill:none;}#docs-diagram-1 .edgeLabel{background-color:#ffffff;text-align:center;}#docs-diagram-1 .edgeLabel p{background-color:#ffffff;}#docs-diagram-1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#docs-diagram-1 .cluster rect{fill:hsl(180, 0%, 100%);stroke:hsl(180, 0%, 90%);stroke-width:1px;}#docs-diagram-1 .cluster text{fill:rgb(0, 0, 0);}#docs-diagram-1 .cluster span{color:rgb(0, 0, 0);}#docs-diagram-1 .node .collapsed-indicator{fill:hsl(180, 0%, 90%);stroke:none;opacity:0.6;}#docs-diagram-1 .node .collapsed-separator{stroke:hsl(180, 0%, 90%);stroke-width:0.75px;}#docs-diagram-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:12px;background:hsl(180, 0%, 100%);border:1px solid hsl(180, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#docs-diagram-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0f172a;}#docs-diagram-1 rect.text{fill:none;stroke-width:0;}#docs-diagram-1 .icon-shape,#docs-diagram-1 .image-shape{background-color:#ffffff;text-align:center;}#docs-diagram-1 .icon-shape p,#docs-diagram-1 .image-shape p{background-color:#ffffff;padding:2px;}#docs-diagram-1 .icon-shape .label rect,#docs-diagram-1 .image-shape .label rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#docs-diagram-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#docs-diagram-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#docs-diagram-1 .node .neo-node{stroke:#c0c0c0;}#docs-diagram-1 [data-look="neo"].node rect,#docs-diagram-1 [data-look="neo"].cluster rect,#docs-diagram-1 [data-look="neo"].node polygon{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#docs-diagram-1 [data-look="neo"].node path{stroke:url(#docs-diagram-1-gradient);stroke-width:1px;}#docs-diagram-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node .neo-line path{stroke:#c0c0c0;filter:none;}#docs-diagram-1 [data-look="neo"].node circle{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].node circle .state-start{fill:#000000;}#docs-diagram-1 [data-look="neo"].icon-shape .icon{fill:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#docs-diagram-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#docs-diagram-1 :root{--mermaid-font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}#docs-diagram-1 .default&gt;*{stroke:rgb(238, 82, 83)!important;}#docs-diagram-1 .default span{stroke:rgb(238, 82, 83)!important;}</style><g><marker id="docs-diagram-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="docs-diagram-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster" id="docs-diagram-1-result" data-look="classic"><rect style="stroke:#EE5253 !important" x="915.25" y="21" width="86.921875" height="264"></rect></g><g class="cluster" id="docs-diagram-1-worker" data-look="classic"><rect style="stroke:#EE5253 !important" x="497.59375" y="24.5" width="367.65625" height="272.5"></rect></g><g class="cluster" id="docs-diagram-1-page" data-look="classic"><rect style="stroke:#EE5253 !important" x="8" y="9" width="132.34375" height="288"></rect></g></g><g class="edgePaths"><path d="M91.672,226.159L119.927,226.417C124.01,226.333,132.177,226.167,140.427,226.083C148.677,226,157.01,226,175.948,226C194.885,226,224.427,226,239.198,226L253.969,226" id="docs-diagram-1-e1" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e1" data-points="W3sieCI6MTE1Ljg0Mzc1LCJ5IjoyMjYuNX0seyJ4IjoxNDAuMzQzNzUsInkiOjIyNn0seyJ4IjoxNjUuMzQzNzUsInkiOjIyNn0seyJ4IjoyNTMuOTY4NzUsInkiOjIyNn1d" data-look="classic"></path><path d="M383.969,226L398.74,226C413.51,226,443.052,226,461.99,226C480.927,226,489.26,226,497.011,226.07C504.761,226.141,511.928,226.281,515.511,226.351L584.813,226.087" id="docs-diagram-1-e2" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e2" data-points="W3sieCI6MzgzLjk2ODc1LCJ5IjoyMjZ9LHsieCI6NDcyLjU5Mzc1LCJ5IjoyMjZ9LHsieCI6NDk3LjU5Mzc1LCJ5IjoyMjZ9LHsieCI6NTIzLjA5Mzc1LCJ5IjoyMjYuNX1d" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M90.172,80.162L115.305,80.417C120.313,80.333,130.328,80.167,139.503,80.083C148.677,80,157.01,80,165.344,80C173.677,80,182.01,80,186.177,80L190.344,80" id="docs-diagram-1-e3" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e3" data-points="W3sieCI6MTEwLjI5Njg3NSwieSI6ODAuNX0seyJ4IjoxNDAuMzQzNzUsInkiOjgwfSx7IngiOjE2NS4zNDM3NSwieSI6ODB9LHsieCI6MTkwLjM0Mzc1LCJ5Ijo4MH1d" data-look="classic"></path><path d="M447.594,80L451.76,80C455.927,80,464.26,80,472.594,80C480.927,80,489.26,80,511.797,80C534.333,80,571.073,80,607.813,80C644.552,80,681.292,80,708.54,88.805C735.788,97.611,753.544,115.222,762.422,124.027L770.141,131.681" id="docs-diagram-1-e4" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e4" data-points="W3sieCI6NDQ3LjU5Mzc1LCJ5Ijo4MH0seyJ4Ijo0NzIuNTkzNzUsInkiOjgwfSx7IngiOjQ5Ny41OTM3NSwieSI6ODB9LHsieCI6NjA3LjgxMjUsInkiOjgwfSx7IngiOjcxOC4wMzEyNSwieSI6ODB9LHsieCI6Nzc0LjE0MDYyNSwieSI6MTM1LjY0OTAxMjk0ODQxODZ9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M626.813,226.088L697.615,226.417C701.698,226.333,709.865,226.167,719.77,220.463C729.675,214.759,741.319,203.519,747.14,197.898L770.331,174.5" id="docs-diagram-1-e5" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e5" data-points="W3sieCI6NjkzLjUzMTI1LCJ5IjoyMjYuNX0seyJ4Ijo3MTguMDMxMjUsInkiOjIyNn0seyJ4Ijo3NTUuODQwMTExMzAxMzY5OSwieSI6MTg5LjV9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M809.141,138.98L819.326,130.82C828.51,123.056,846.88,107.528,860.232,99.764C873.583,92,881.917,92,890.25,92C898.583,92,906.917,92,914.744,92.07C922.571,92.141,929.891,92.282,933.551,92.352L937.211,92.301" id="docs-diagram-1-e6" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e6" data-points="W3sieCI6ODEwLjE0MDYyNSwieSI6MTM4LjU4MzQyMTc3ODgxNTUzfSx7IngiOjg2NS4yNSwieSI6OTJ9LHsieCI6ODkwLjI1LCJ5Ijo5Mn0seyJ4Ijo5MTUuMjUsInkiOjkyfSx7IngiOjk0MS4yMTA5Mzc1LCJ5Ijo5Mi41fV0=" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path><path d="M809.141,167.534L830.301,185.109C837.291,190.887,851.27,202.444,862.427,208.222C873.583,214,881.917,214,890.25,214C898.583,214,906.917,214,914.667,214.07C922.417,214.141,929.584,214.281,933.167,214.351L941.823,214.232" id="docs-diagram-1-e7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link edge-animation-fast" style="stroke:#EE5253;;;stroke:#EE5253" data-edge="true" data-et="edge" data-id="e7" data-points="W3sieCI6ODIzLjMxMDg3OTExMDQwMSwieSI6MTc5LjMzMDc1MTg2NzMzMjg4fSx7IngiOjg2NS4yNSwieSI6MjE0fSx7IngiOjg5MC4yNSwieSI6MjE0fSx7IngiOjkxNS4yNSwieSI6MjE0fSx7IngiOjk0MC43NSwieSI6MjE0LjV9XQ==" data-look="classic" marker-end="url(#docs-diagram-1_flowchart-v2-pointEnd__EE5253)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="e1" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e2" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e3" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e4" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e5" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e6" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="e7" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="icon-shape default" id="docs-diagram-1-flowchart-fontConfig-0" data-look="classic" transform="translate(74.171875, 226)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-41.171875,8)"><rect></rect><foreignObject width="82.34375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>font config</p></span></div></foreignObject></g><g><path d="M-41.171875 -36 L41.171875 -36 L41.171875 36 L-41.171875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-pageText-2" data-look="classic" transform="translate(74.171875, 80)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-35.625,8)"><rect></rect><foreignObject width="71.25" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>MSQ text</p></span></div></foreignObject></g><g><path d="M-35.625 -36 L35.625 -36 L35.625 36 L-35.625 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-supportedFontSources-4" data-look="classic" transform="translate(607.8125, 226)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-85.21875,8)"><rect></rect><foreignObject width="170.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>supportedFontSources</p></span></div></foreignObject></g><g><path d="M-85.21875 -36 L85.21875 -36 L85.21875 36 L-85.21875 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M264-240h67l45-124h209l45 124h66L512-720h-65L264-240Zm133-179 82-230h2l82 230H397ZM140-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h680q24 0 42 18t18 42v680q0 24-18 42t-42 18H140Zm1-60h680v-680H141v680Zm0-680v680-680Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-engine-6" data-look="classic" transform="translate(791.640625, 153)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-48.609375,8)"><rect></rect><foreignObject width="97.21875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>low-level API</p></span></div></foreignObject></g><g><path d="M-48.609375 -36 L48.609375 -36 L48.609375 36 L-48.609375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M377-377v-205h205v205H377Zm60-60h85v-85h-85v85Zm-77 317v-80H260q-24 0-42-18t-18-42v-100h-80v-60h80v-124h-80v-60h80v-100q0-24 18-42t42-18h100v-76h60v76h124v-76h60v76h100q24 0 42 18t18 42v100h76v60h-76v124h76v60h-76v100q0 24-18 42t-42 18H604v80h-60v-80H420v80h-60Zm344-140v-444H260v444h444ZM480-480Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-svg-8" data-look="classic" transform="translate(958.7109375, 92)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-17.71875,8)"><rect></rect><foreignObject width="35.4375" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>SVG</p></span></div></foreignObject></g><g><path d="M-18 -36 L18 -36 L18 36 L-18 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm56-97h489L578-473 446-302l-93-127-117 152Zm-56 97v-600 600Z"></path></svg></g></g></g><g class="icon-shape default" id="docs-diagram-1-flowchart-midi-10" data-look="classic" transform="translate(958.7109375, 214)"><g transform="translate(0,18) translate(0,-18)"><path d="M-18 -18 L18 -18 L18 18 L-18 18" stroke="none" stroke-width="0" fill="none"></path></g><g class="label" style="" transform="translate(0,18) translate(-18.4609375,8)"><rect></rect><foreignObject width="36.921875" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center; background-color: var(--docs-block-bg, #ffffff);"><span class="nodeLabel markdown-node-label"><p>MIDI</p></span></div></foreignObject></g><g><path d="M-18.4609375 -36 L18.4609375 -36 L18.4609375 36 L-18.4609375 36" stroke="none" stroke-width="0" fill="transparent"></path></g><g transform="translate(0,18) translate(-18.000000953674316,-36)" style="color: #EE5253;"><g><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 -960 960 960"><path fill="currentColor" d="M393-120q-63 0-106.5-43.5T243-270q0-63 43.5-106.5T393-420q28 0 50.5 8t39.5 22v-450h234v135H543v435q0 63-43.5 106.5T393-120Z"></path></svg></g></g></g><g class="node default" id="docs-diagram-1-flowchart-fontsSetup-18" data-look="classic" transform="translate(318.96875, 226)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-65" y="-24" width="130" height="48"></rect><g class="label" style="" transform="translate(-41, -12)"><rect></rect><foreignObject width="82" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>fonts.setup</p></span></div></foreignObject></g></g><g class="node default" id="docs-diagram-1-flowchart-generate-19" data-look="classic" transform="translate(318.96875, 80)"><rect class="basic label-container" style="stroke:none !important;fill:none !important" x="-128.625" y="-72" width="257.25" height="144"></rect><g class="label" style="" transform="translate(-104.625, -60)"><rect></rect><foreignObject width="209.25" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>svg.generate<br>midi.generate<br>svg.midi.generate<br>svg.midi.text.generate<br>pages.svg.midi.text.generate</p></span></div></foreignObject></g></g></g><g class="cluster-label" transform="translate(940.59375, 21)"><foreignObject width="36.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>page</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(656.78125, 24.5)"><foreignObject width="49.28125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>worker</p></span></div></foreignObject></g><g class="cluster-label" transform="translate(56.0546875, 9)"><foreignObject width="36.234375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; text-shadow: 0 0 2px var(--docs-block-bg, #ffffff), 0 0 3px var(--docs-block-bg, #ffffff), 0 0 4px var(--docs-block-bg, #ffffff), 0 0 6px var(--docs-block-bg, #ffffff);"><span class="nodeLabel"><p>page</p></span></div></foreignObject></g></g><marker id="docs-diagram-1_flowchart-v2-pointEnd__EE5253" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;" stroke="#EE5253" fill="#EE5253"></path></marker></g><defs><filter id="docs-diagram-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="docs-diagram-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="docs-diagram-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c0c0c0" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(-120, 0%, 90%)" stop-opacity="1"></stop></linearGradient></svg></docs-diagram>
+<h2 is="e-h" id="setup-and-a-full-example"><a href="#setup-and-a-full-example" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Setup and a Full Example</h2>
+<details is="e-details">
+<summary>Setup</summary><div>
+<p>First, download MuSemantiQ next to your project:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># download MuSemantiQ as a zip</span>
+curl -L https://github.com/Guseyn/MuSemantiQ/archive/refs/heads/main.zip -o MuSemantiQ.zip
+<span class="hljs-comment"># unpack it</span>
+unzip MuSemantiQ.zip
+<span class="hljs-comment"># name the folder MuSemantiQ</span>
+<span class="hljs-built_in">mv</span> MuSemantiQ-main MuSemantiQ</code></pre>
+<p>Then generate the worker. The script copies the whole <code>src</code> and rewrites every <code>#msq/…</code> import to a relative path, because a module worker gets no import map:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># go to your project</span>
+<span class="hljs-built_in">cd</span> your-project
+<span class="hljs-comment"># make the folder for MSQ in your static js folder</span>
+<span class="hljs-built_in">mkdir</span> -p static/js/msq
+<span class="hljs-comment"># generate the worker: src, with every #msq/… import made relative</span>
+node ../MuSemantiQ/scripts/create-msq-worker.js -o static/js/msq/worker</code></pre>
+<p>The worker carries the fonts too, under <code>drawer/font/</code> — the <code>.otf</code>/<code>.ttf</code> files are copied alongside the glyph tables:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Full Example</summary><div>
+<pre><code class="hljs html language-html"><span class="hljs-comment">&lt;!-- static/index.html --&gt;</span>
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"en"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>A Short Piece<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- where the score goes --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"score"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- the MIDI, as a download --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"midi"</span> <span class="hljs-attr">download</span>=<span class="hljs-string">"score.mid"</span>&gt;</span>Download MIDI<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- what the parser could not use --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"errors"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"module"</span>&gt;</span><span class="language-javascript">
+      <span class="hljs-comment">// start the worker</span>
+      <span class="hljs-keyword">const</span> worker = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Worker</span>(<span class="hljs-string">'/js/msq/worker/worker.js'</span>, { <span class="hljs-attr">type</span>: <span class="hljs-string">'module'</span> })
+
+      <span class="hljs-comment">// send one message, and wait for the reply with the same id</span>
+      <span class="hljs-keyword">function</span> <span class="hljs-title function_">request</span>(<span class="hljs-params">name, payload</span>) {
+        <span class="hljs-keyword">const</span> id = crypto.<span class="hljs-title function_">randomUUID</span>()
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
+          <span class="hljs-keyword">const</span> <span class="hljs-title function_">onMessage</span> = (<span class="hljs-params">event</span>) =&gt; {
+            <span class="hljs-keyword">if</span> (event.<span class="hljs-property">data</span>.<span class="hljs-property">id</span> !== id) {
+              <span class="hljs-keyword">return</span>
+            }
+            worker.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">'message'</span>, onMessage)
+            <span class="hljs-keyword">if</span> (event.<span class="hljs-property">data</span>.<span class="hljs-property">status</span> === <span class="hljs-string">'ok'</span>) {
+              <span class="hljs-title function_">resolve</span>(event.<span class="hljs-property">data</span>)
+            } <span class="hljs-keyword">else</span> {
+              <span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(event.<span class="hljs-property">data</span>.<span class="hljs-property">error</span>))
+            }
+          }
+          worker.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">'message'</span>, onMessage)
+          worker.<span class="hljs-title function_">postMessage</span>({ id, name, ...payload })
+        })
+      }
+
+      <span class="hljs-comment">// load the fonts into the worker, under the name myFonts</span>
+      <span class="hljs-keyword">await</span> <span class="hljs-title function_">request</span>(<span class="hljs-string">'fonts.setup'</span>, {
+        <span class="hljs-attr">fontSourcesReference</span>: <span class="hljs-string">'myFonts'</span>,
+        <span class="hljs-attr">fontConfig</span>: {
+          <span class="hljs-string">'chord-letters'</span>: {
+            <span class="hljs-string">'gentium plus'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/chord-letters/GentiumPlus-Regular.ttf'</span>
+          },
+          <span class="hljs-string">'text'</span>: {
+            <span class="hljs-string">'noto-serif'</span>: {
+              <span class="hljs-string">'regular'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/text/NotoSerif-Regular.ttf'</span>,
+              <span class="hljs-string">'bold'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/text/NotoSerif-Bold.ttf'</span>
+            }
+          },
+          <span class="hljs-string">'music'</span>: {
+            <span class="hljs-string">'bravura'</span>: {
+              <span class="hljs-string">'font'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/music/Bravura.otf'</span>,
+              <span class="hljs-string">'js'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/music-js/bravura.js'</span>
+            }
+          }
+        }
+      })
+
+      <span class="hljs-comment">// engrave and perform one page with those fonts</span>
+      <span class="hljs-keyword">const</span> { svg, midiDataSrc, errors } = <span class="hljs-keyword">await</span> <span class="hljs-title function_">request</span>(<span class="hljs-string">'svg.midi.generate'</span>, {
+        <span class="hljs-attr">fontSourcesReference</span>: <span class="hljs-string">'myFonts'</span>,
+        <span class="hljs-attr">inputText</span>: <span class="hljs-string">`
+          title is "A Short Piece"
+
+          measure
+          treble clef
+          c d e f
+        `</span>
+      })
+
+      <span class="hljs-comment">// show the score, link the MIDI and list the errors</span>
+      <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">'#score'</span>).<span class="hljs-property">innerHTML</span> = svg
+      <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">'#midi'</span>).<span class="hljs-property">href</span> = midiDataSrc
+      <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> error <span class="hljs-keyword">of</span> errors) {
+        <span class="hljs-keyword">const</span> item = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">'li'</span>)
+        item.<span class="hljs-property">textContent</span> = error
+        <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">'#errors'</span>).<span class="hljs-title function_">appendChild</span>(item)
+      }
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre>
+</div></details>
+<p>Serve <code>static/</code> with any static server, and open http://localhost:8080:</p>
+<pre><code class="hljs sh language-sh"><span class="hljs-comment"># serve static/ on port 8080; npx fetches http-server the first time</span>
+npx http-server static -p 8080</code></pre>
+<p>As a result, the page will show the music score, offer the MIDI file as a download, and list the lines the parser could not use, if there are any.</p>
+<h2 is="e-h" id="messages"><a href="#messages" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Messages</h2>
+<h3 is="e-h" id="1-fontssetup"><a href="#1-fontssetup" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>1. fonts.setup</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'fonts.setup'</span>, fontConfig, fontSourcesReference })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Loads the fonts once, inside the worker, and keeps them under a name that every later message refers to. A name can be registered only once, and the fonts stay until the page is closed.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>id</code>: any string that is unique among the messages waiting for a reply.</p>
+<pre><code class="hljs js language-js">crypto.<span class="hljs-title function_">randomUUID</span>()</code></pre>
+<p><code>fontConfig</code>: the fonts by name, as in <a href="https://musemantiq.com/docs/api/overview#1-setupfonts">setupFonts</a>, with every entry a URL and all three categories given.</p>
+<pre><code class="hljs js language-js">{
+  <span class="hljs-string">'chord-letters'</span>: { <span class="hljs-string">'gentium plus'</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/chord-letters/GentiumPlus-Regular.ttf'</span> },
+  <span class="hljs-string">'text'</span>: { <span class="hljs-string">'noto-serif'</span>: { <span class="hljs-attr">regular</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/text/NotoSerif-Regular.ttf'</span>, <span class="hljs-attr">bold</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/text/NotoSerif-Bold.ttf'</span> } },
+  <span class="hljs-string">'music'</span>: { <span class="hljs-string">'bravura'</span>: { <span class="hljs-attr">font</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/music/Bravura.otf'</span>, <span class="hljs-attr">js</span>: <span class="hljs-string">'/js/msq/worker/drawer/font/music-js/bravura.js'</span> } }
+}</code></pre>
+<p><code>fontSourcesReference</code>: the name the fonts are kept under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>id</code>: the id of the message.</li>
+<li><code>status</code>: <strong>ok</strong> once every font has loaded.</li>
+<li><code>error</code>, instead of <code>status</code>: why not, for example <code>Font sources are already registered under reference (myFonts)</code>.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="2-svggenerate"><a href="#2-svggenerate" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>2. svg.generate</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'svg.generate'</span>, fontSourcesReference, inputText })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Parses and engraves one page. Nothing is played, so nothing is heard, which is sometimes exactly what you want.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>fontSourcesReference</code>: the name a <code>fonts.setup</code> message registered the fonts under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+<p><code>inputText</code>: the MSQ text of one page; every line is parsed as it is, indented or not.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'measure\ntreble clef\nc d e f'</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>svg</code>: the score, as SVG markup.</li>
+<li><code>svgDataSrc</code>: the same score as a <code>data:image/svg+xml;base64,…</code> URL, for an <code>&lt;img&gt;</code> or a download link.</li>
+<li><code>errors</code>: one string per line the parser could not use; the score is drawn from the rest.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="3-midigenerate"><a href="#3-midigenerate" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>3. midi.generate</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'midi.generate'</span>, inputText })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Parses and performs one page. It is the only message that needs no fonts, so it takes no reference and can be sent before the <code>fonts.setup</code> message.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>inputText</code>: the MSQ text of one page.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'default tempo is "1/4 = 96"\nmeasure\ntreble clef\nc d e f'</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>midiDataSrc</code>: the MIDI file as a base64 data URL, which a player or a download link can take as it is.</li>
+<li><code>errors</code>: one string per line the parser could not use.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="4-svgmidigenerate"><a href="#4-svgmidigenerate" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>4. svg.midi.generate</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'svg.midi.generate'</span>, fontSourcesReference, inputText })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Engraves and performs one page from a single parse, and links the two, so a score can follow its own playback.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>fontSourcesReference</code>: the name a <code>fonts.setup</code> message registered the fonts under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+<p><code>inputText</code>: the MSQ text of one page.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'measure\ntreble clef\nc d e f'</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>svg</code>: the score, as SVG markup, with a <code>ref-ids</code> attribute on every drawn element.</li>
+<li><code>svgDataSrc</code>: the same score as a base64 data URL.</li>
+<li><code>midiDataSrc</code>: the MIDI file as a base64 data URL.</li>
+<li><code>timeStampsMappedWithRefsOn</code>: for each moment in seconds, the ref ids that start sounding then, and for how long.</li>
+<li><code>refsOnMappedWithTimeStamps</code>: for each ref id, the moment it starts, under page index <strong>0</strong>.</li>
+<li><code>customStyles</code>: the style commands of the page, as written, for example to read its colours.</li>
+<li><code>errors</code>: one string per line the parser could not use.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="5-svgmiditextgenerate"><a href="#5-svgmiditextgenerate" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>5. svg.midi.text.generate</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'svg.midi.text.generate'</span>, fontSourcesReference, inputText })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Everything the <code>svg.midi.generate</code> message does, plus the source text highlighted with the same ref ids, so the text, the score and the playback all point at each other. This is what the editor sends.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>fontSourcesReference</code>: the name a <code>fonts.setup</code> message registered the fonts under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+<p><code>inputText</code>: the MSQ text of one page.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'measure\ntreble clef\nc d e f'</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>svg</code>, <code>svgDataSrc</code>, <code>midiDataSrc</code>, <code>timeStampsMappedWithRefsOn</code>, <code>refsOnMappedWithTimeStamps</code>, <code>customStyles</code>, <code>errors</code>: the same as in the <code>svg.midi.generate</code> message.</li>
+<li><code>highlightsHtmlBuffer</code>: the source as an array of HTML fragments, every token in a <code>&lt;span&gt;</code> with a <code>ref-id</code>; <code>join('')</code> it before use.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="6-pagessvgmiditextgenerate"><a href="#6-pagessvgmiditextgenerate" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>6. pages.svg.midi.text.generate</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'pages.svg.midi.text.generate'</span>, fontSourcesReference, pagesText })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>The same as the <code>svg.midi.text.generate</code> message, but for all pages of a document at once. Each page gets its own score and its own MIDI, and the document also gets one MIDI with all pages, played one after another. An editor with pages sends this.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>fontSourcesReference</code>: the name a <code>fonts.setup</code> message registered the fonts under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+<p><code>pagesText</code>: the MSQ text of each page, in order.</p>
+<pre><code class="hljs js language-js">[ <span class="hljs-string">'measure\ntreble clef\nc d e f'</span>, <span class="hljs-string">'measure\ntreble clef\ng a b c5'</span> ]</code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>pages</code>: one object per page, with the same fields as the reply to the <code>svg.midi.text.generate</code> message.</li>
+<li><code>midiDataSrcForAllPages</code>: one MIDI file with all pages, as a base64 data URL.</li>
+</ul>
+</div></details>
+<h3 is="e-h" id="7-glyphtrace"><a href="#7-glyphtrace" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>7. glyph.trace</h3>
+<pre><code class="hljs js language-js">worker.<span class="hljs-title function_">postMessage</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'glyph.trace'</span>, fontSourcesReference, musicFontName, characters, musicFontSourceSize, intervalBetweenStaveLines })</code></pre>
+<details is="e-details">
+<summary>Purpose</summary><div>
+<p>Traces characters of a loaded music font into path points. The font viewer in the dev tools uses it, and you probably won't, but it's there.</p>
+</div></details>
+<details is="e-details">
+<summary>Fields</summary><div>
+<p><code>fontSourcesReference</code>: the name a <code>fonts.setup</code> message registered the fonts under.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'myFonts'</span></code></pre>
+<p><code>musicFontName</code>: a music font loaded under that name.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">'bravura'</span></code></pre>
+<p><code>characters</code>: the characters to trace, usually SMuFL code points.</p>
+<pre><code class="hljs js language-js"><span class="hljs-string">''</span></code></pre>
+<p><code>musicFontSourceSize</code>: the font size in intervals between stave lines; the engine uses <strong>4</strong>.</p>
+<pre><code class="hljs js language-js"><span class="hljs-number">4</span></code></pre>
+<p><code>intervalBetweenStaveLines</code>: the interval between stave lines, in SVG units.</p>
+<pre><code class="hljs js language-js"><span class="hljs-number">8.5</span></code></pre>
+</div></details>
+<details is="e-details">
+<summary>Reply</summary><div>
+<ul>
+<li><code>points</code>: the outline as a flat list of SVG path commands and their coordinates, moved to the top left corner.</li>
+<li><code>missingCharacters</code>: the characters the font does not have; when there are any, <code>points</code> is empty.</li>
+</ul>
+</div></details>
+
+<p>Read next: <a href="https://musemantiq.com/docs/components/overview">Web Components</a></p>
+          
+        
+      </article>
+    </main>
+  
+
+</body></html>
