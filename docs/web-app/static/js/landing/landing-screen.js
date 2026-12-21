@@ -31,9 +31,24 @@ const ratios = Array.from({ length: 41 }, (_, step) => step / 40)
 
 const handover = new IntersectionObserver((entries) => {
   for (const entry of entries) {
-    entry.target.showShare(entry.intersectionRatio)
+    entry.target.showShare(shareOnScreen(entry))
   }
 }, { threshold: ratios })
+
+/*
+  How much of what could be on screen is: of the whole screen when it fits in
+  the viewport, of the viewport when it doesn't. intersectionRatio alone is a
+  share of the element, so a screen taller than the viewport, as the longer
+  ones are on a phone, would never reach the reveal threshold and stay hidden.
+*/
+function shareOnScreen (entry) {
+  const viewport = entry.rootBounds ? entry.rootBounds.height : window.innerHeight
+  const room = Math.min(entry.boundingClientRect.height, viewport)
+  if (!room) {
+    return entry.intersectionRatio
+  }
+  return Math.min(1, entry.intersectionRect.height / room)
+}
 
 class LandingScreen extends HTMLElement {
   #isCurrent = false
