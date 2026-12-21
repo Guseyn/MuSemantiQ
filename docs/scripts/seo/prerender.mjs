@@ -5,7 +5,8 @@
 // has filled it in, follows the links on it to the site's other pages, and saves:
 //   docs/web-app/seo/prerendered/<page>.html   served to crawlers by seoRoutes.js
 //   docs/web-app/seo/prerendered/<page>.md     Markdown version, linked from llms.txt
-//   docs/web-app/seo/prerendered/manifest.json every page found, for the sitemap
+//   docs/web-app/seo/prerendered/manifest.json every page found, for the sitemap, with the
+//                                              text files each one loads (for SEO → search queries)
 //
 //   node scripts/seo/prerender.mjs https://example.com      (live site, or a local https://127.0.0.1:<port>)
 //
@@ -45,7 +46,9 @@ fs.mkdirSync(OUT_DIR, { recursive: true })
 let previous = {}
 try {
   previous = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'manifest.json'), 'utf8'))
-} catch {}
+} catch {
+  // the first run
+}
 const today = new Date().toISOString().slice(0, 10)
 
 // One spelling per page: no query, no hash, no trailing slash
@@ -148,6 +151,13 @@ while (queue.length) {
   const page = queue.shift()
   const tab = await context.newPage()
   const url = baseUrl + page.url
+  // The text files the page loads (the docs fetch their markdown): where its words come from
+  const sources = new Set()
+  tab.on('request', (request) => {
+    if (!['fetch', 'xhr'].includes(request.resourceType())) return
+    const u = new URL(request.url())
+    if (u.origin === new URL(baseUrl).origin && /\.(md|html|txt)$/i.test(u.pathname)) sources.add(u.pathname)
+  })
   try {
     const response = await open(tab, url)
     if (!response || response.status() >= 400) {
@@ -282,6 +292,7 @@ while (queue.length) {
       hash,
       lastmod: before && before.hash === hash && before.lastmod ? before.lastmod : today,
       renderedAt: new Date().toISOString(),
+      ...(sources.size ? { sources: [...sources] } : {}),
       ...(found ? { found: true, file: servedBy(page.url) } : {})
     }
     console.log(`✓ ${page.url}  ${words} words`)
