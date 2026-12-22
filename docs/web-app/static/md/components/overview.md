@@ -4,14 +4,16 @@
 
 ## How It Works
 
+I wanted music on a web page to be as easy as an image: you write it in HTML, and the browser shows it. These components are how I did it. Here is what you need to know about them:
+
 1. Each web component is a `<template is="msq-*">` with an `is` attribute, and you write music inside of it. The browser doesn't show what is inside of a `<template>`, so nothing appears until the element is rendered.
 2. All elements on the page use one worker. All the heavy work happens there, so the page doesn't freeze, even if it has a lot of scores.
 3. `<template is="msq-font-loader">` loads fonts once, under a name, and only then shows what is inside of it. This way, elements inside of it wait for the fonts, and you don't need to write any code for that.
-4. Each element is rendered only once, when it appears on the page. It replaces itself with `<div data-rendered-by="msq-...">` and puts the result into its shadow root, so the styles of your page don't affect it.
+4. Each element is rendered only once, when it appears on the page. It replaces itself with `<div data-rendered-by="msq-...">` and puts the result into its shadow root, so the styles of your page don't break it.
 5. <docs-feature data-feature="omr">Reading a picture of sheet music, with `<template is="msq-omr">` or the editor's picture button, runs in a second worker, so a page that takes seconds to read doesn't hold back the scores being drawn. `<template is="msq-omr-models-loader">` names the recognition models, and they're loaded the first time a picture is read. Both are described with [sheet music recognition](/docs/omr/components).</docs-feature>
 6. If you make a mistake in the music, you'll see it in a panel inside of the element. If you make a mistake in the setup, for example you forget a font name, the element stays invisible, and you'll see the error in the console.
 
-Below is a diagram of how the elements, the page and the worker work together:
+Here is how the elements, the page and the worker work together:
 
 1. `<template is="msq-font-loader">` sends the **font config** with the `fonts.setup` message, and the worker loads the fonts and keeps them as **supported font sources**, under the name in the `data-font-sources-reference` attribute.
 2. Once the fonts are ready, the loader puts its content on the page, and each element in it sends its **MSQ text** with its own message: `<template is="msq-svg">` with the `svg.generate` message, `<template is="msq-midi">` with the `midi.generate` message, `<template is="msq-svg-midi">` with the `svg.midi.generate` message and `<template is="msq-editor">` with the `svg.midi.text.generate` message.
@@ -101,7 +103,7 @@ Copy `web-components` next to the worker. The components start it from `../../wo
 rsync -a --delete ../MuSemantiQ/web-components/ static/js/msq/web-components
 ```
 
-Copy `language` next to them as well. The editor parses on the page itself, to colour what you type:
+Copy `language` next to them as well. The editor parses on the page itself, because it colours what you type while you type it:
 
 ```sh
 # copy the language, which the editor parses with on the page
@@ -114,7 +116,7 @@ Copy the font files. The glyph tables are already in the worker, under `drawer/f
 # the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)
 ```
 
-Finally, add an import map to your page, because the components import each other and the language through `#msq/…` specifiers:
+Finally, add an import map to your page. The components import each other and the language through `#msq/…` specifiers, and the import map tells the browser where to find them:
 
 ```html
 <!-- the #msq/… specifiers the components import each other through -->
@@ -209,7 +211,7 @@ Serve `static/` with any static server, and open http://localhost:8080:
 npx http-server static -p 8080
 ```
 
-As a result, you will get an editor that opens on its score:
+And you get an editor that opens on its score:
 
 ```msq-editor file-name=a-short-piece
 title is "A Short Piece"
@@ -232,7 +234,7 @@ c d e f g
 <details is="e-details">
 <summary>Purpose</summary>
 
-Loads the fonts into the worker under a name, then puts its own content on the page. It draws nothing itself; its whole job is to make the others wait.
+Loads the fonts into the worker under a name, then puts its own content on the page. It draws nothing itself. Its whole job is to make the others wait.
 
 </details>
 
@@ -277,7 +279,7 @@ data-font-config-src="/js/font-config.json"
 <details is="e-details">
 <summary>Purpose</summary>
 
-Engraves the music as an SVG score, and nothing else. It is the cheapest of the components that engrave, since it loads no player and no sound font.
+Engraves the music as an SVG score, and nothing else. It's the lightest of the components that engrave, because it loads no player and no sound font.
 
 </details>
 
@@ -328,7 +330,7 @@ c d e f
 <details is="e-details">
 <summary>Purpose</summary>
 
-Turns the music into a MIDI file and gives you a player for it. It draws no score, so it is the one component that needs no fonts and no loader.
+Turns the music into a MIDI file and gives you a player for it. It draws no score, so it's the only component that needs no fonts and no loader.
 
 </details>
 
@@ -377,7 +379,7 @@ c d e f
 <details is="e-details">
 <summary>Purpose</summary>
 
-The score with a player under it, each note highlighted while it sounds. Click a note in the score and the player jumps to it.
+The score with a player under it, and each note lights up while it sounds. Click a note in the score, and the player jumps to it.
 
 </details>
 
@@ -453,7 +455,7 @@ c d e f
 <details is="e-details">
 <summary>Purpose</summary>
 
-The score, the player and the source you can edit and render again, in one element. It is the only one that parses on the page itself, to colour what you type between a keystroke and the next paint.
+The score, the player and the source that you can edit and render again, all in one element. It's the only one that parses on the page itself, so it can colour what you type between a keystroke and the next paint.
 
 </details>
 
@@ -562,7 +564,7 @@ template.innerState = 'measure\ntreble clef\nc d e f'
 <details is="e-details">
 <summary>Purpose</summary>
 
-Gives an element its music from script instead of as its content, so nothing in the music is parsed as HTML on the way. Set it before the element is inserted, since an element renders once, when it is connected.
+Gives an element its music from script instead of its content, so nothing in the music is parsed as HTML on the way. Set it before you insert the element, because an element renders only once, when it's connected.
 
 </details>
 
@@ -599,7 +601,7 @@ div[data-rendered-by='template[is="msq-editor"]'] {
 <details is="e-details">
 <summary>Purpose</summary>
 
-Styles a rendered element from your own CSS. The element lives in a shadow root, so your page's styles cannot leak in, and custom properties are the one door left open.
+Styles a rendered element from your own CSS. The element lives in a shadow root, so your page's styles can't leak in, and custom properties are the only door left open.
 
 </details>
 

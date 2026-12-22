@@ -19,11 +19,11 @@
 └── web-components
 ```
 
-The `src` folder contains everything that MSQ needs to function: the SVG drawer, the language parser and the MIDI generator. It also has `api.js` for synchronous usage, and `worker.js` if you don't want to block your main thread (used only in the browser).
+The `src` folder has everything MSQ needs to work: the language parser, the SVG drawer and the MIDI generator. It also has `api.js`, which you call synchronously, and `worker.js`, which you use in the browser when you don't want to block the main thread.
 
-We don't need NPM, and we don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on the environment, you just need to copy folders into the correct locations in your program, and you can start using MSQ as it is. That's the power of a dynamic language such as JavaScript.
+You don't need npm here, and you don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on where you run it, you copy a few folders into the right places in your project, and you can use MSQ as it is. I think this is the real power of a dynamic language like JavaScript, and I don't see any reason to give it up for a bundler.
 
-As a first step, just download the project to your local system, next to your own project:
+So, first, download the project next to your own project:
 
 ```sh
 curl -L https://github.com/Guseyn/MuSemantiQ/archive/refs/heads/main.zip -o MuSemantiQ.zip
@@ -31,7 +31,7 @@ unzip MuSemantiQ.zip
 mv MuSemantiQ-main MuSemantiQ
 ```
 
-And then, depending on how you decide to work with this toolkit, follow the steps described below.
+Then pick the way you want to work with the toolkit and follow its steps below. You can always combine them later.
 
 ## Natively in Node.js
 
@@ -52,15 +52,15 @@ rsync -a --delete ../MuSemantiQ/src/ msq/
   "#msq/api.js": "./msq/api.js"
 }
 ```
-This allows the imports to resolve properly in your project.
+This is how Node resolves the `#msq/...` imports inside the copied code.
 
-**Important note:** `setupFonts()` without a config looks for the fonts in `./src/drawer/font/`, which exists only in `MuSemantiQ` itself. In your project, pass it a font config with the paths in `./msq/drawer/font/` (see [setupFonts](/docs/api/overview#1-setupfonts)).
+**Important note:** without a config, `setupFonts()` looks for the fonts in `./src/drawer/font/`, and that folder exists only in `MuSemantiQ` itself. In your project, pass it a font config with paths in `./msq/drawer/font/` (see [setupFonts](/docs/api/overview#1-setupfonts)).
 
 3. Follow [Low-Level API](/docs/api/overview).
 
 ## In browser, without Worker
 
-**Important note:** this is not the recommended way. Everything runs on the main thread, so the page freezes while the fonts load and while a score is engraved. Use it only when a worker is not an option.
+**Important note:** I don't recommend this way. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. Use it only when a worker is not an option for you.
 
 1. Copy `src` from `MuSemantiQ` into your static `js` folder:
 ```sh
@@ -79,7 +79,7 @@ rsync -a --delete ../MuSemantiQ/src/ static/js/msq/src
   }
 </script>
 ```
-This is what lets the `#msq/…` imports inside `src` resolve in the browser. The fonts are in the copy too, under `/js/msq/src/drawer/font/`.
+The import map does in the browser what `imports` in `package.json` does in Node: it lets the `#msq/…` imports inside `src` resolve. The fonts come with the copy, under `/js/msq/src/drawer/font/`.
 
 3. Follow [Low-Level API](/docs/api/overview#browser), the **Browser** tab.
 
@@ -96,7 +96,7 @@ mkdir -p static/js/msq
 # you're in the root folder of your-project
 node ../MuSemantiQ/scripts/create-msq-worker.js -o static/js/msq/worker
 ```
-It copies the whole `src` from the `MuSemantiQ` folder and adjusts all the imports, so that you can use the worker:
+It copies the whole `src` from the `MuSemantiQ` folder and rewrites the imports for you, so you can start the worker straight away:
 
 ```js
 const worker = new Worker('/js/msq/worker/worker.js', { type: 'module' })
@@ -106,7 +106,7 @@ const worker = new Worker('/js/msq/worker/worker.js', { type: 'module' })
 
 ## Web Components
 
-In order to use the native web components, we still need to set up our worker:
+The web components do their work in the worker, so you set it up first:
 
 1. Create the `msq` folder in your static `js` folder:
 ```sh
@@ -158,7 +158,7 @@ mv EHTML-master EHTML
 # you're in the root folder of your-project
 rsync -a --delete ../EHTML/src/ static/js/ehtml
 ```
-EHTML already carries showdown, in `static/js/ehtml/showdown/`, so you don't need to download it separately.
+EHTML already comes with showdown, in `static/js/ehtml/showdown/`, so you don't need to download it separately.
 
 4. Follow [With EHTML](/docs/ehtml/overview).
 
