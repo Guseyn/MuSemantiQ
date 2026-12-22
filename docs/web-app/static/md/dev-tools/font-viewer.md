@@ -14,7 +14,7 @@ Open https://127.0.0.1:8889/html/font-viewer.html:
 - That's why a score is only paths. It looks the same in every browser and every SVG viewer, and nobody needs the font installed to see it.
 - But a traced path loses the font's baseline: it starts from its own top-left corner. So the drawer needs to know where to put each glyph. For example, how high a note head sits on its line, or how far a clef goes below the stave. These numbers are **yCorrection**, and for articulations **yOffset**.
 - Font files don't have these numbers, and every font draws its glyphs in a slightly different size and position. So they are set by eye, for every music font.
-- The [Font generator](/docs/dev-tools/font-generator) starts every number from the middle between Bravura and Leland. So a new font is close, but accidentals, articulations and clefs are usually a little off until you tune them here.
+- The [Music font generator](/docs/dev-tools/music-font-generator) starts every number from the middle between Bravura and Leland. So a new font is close, but accidentals, articulations and clefs are usually a little off until you tune them here.
 
 ## How to Use It
 
@@ -32,6 +32,6 @@ Open https://127.0.0.1:8889/html/font-viewer.html:
 - A changed glyph changes every score engraved with that font, so the visual tests for that font fail until you adopt the new baselines. More about that you can read in [Baselines](/docs/testing/baselines).
 - The music each glyph is shown in is a file in `dev-tools/glyph-examples/`. You can change it in the editor under **Engraved example** and press **Save this example**.
 - On the **Text** and **Chord letters** tabs you can upload a new `.ttf` face. Its name in the music comes from the file name: `NotoSerif-Regular.ttf` is `noto-serif`, and `GentiumPlus-Regular.ttf` is `gentium plus`.
-- A music font shows up here only when it has a music-js table. A new `.otf` gets one from the [Font generator](/docs/dev-tools/font-generator).
+- A music font shows up here only when it has a music-js table. A new `.otf` gets one from the [Music font generator](/docs/dev-tools/music-font-generator).
 
-Read next: [Font generator](/docs/dev-tools/font-generator)
+Read next: [Music font generator](/docs/dev-tools/music-font-generator)

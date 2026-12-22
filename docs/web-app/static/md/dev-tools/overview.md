@@ -36,7 +36,7 @@ npm run dev-tools:download -- --yes
 ## The Tools
 
 - [Font viewer](/docs/dev-tools/font-viewer): trace a glyph out of a music font, see it in real music, and write it back into the music-js font.
-- [Font generator](/docs/dev-tools/font-generator): turn a SMuFL `.otf` into a music-js font.
+- [Music font generator](/docs/dev-tools/music-font-generator): turn a SMuFL `.otf` into a music-js font.
 - [Magenta soundfont generator](/docs/dev-tools/soundfont-generator): render an `.sf2` soundbank into the samples the MIDI player plays.
 - [Test viewer](/docs/dev-tools/test-viewer): compare what the last test run produced with the committed baselines, and adopt the new ones.
 

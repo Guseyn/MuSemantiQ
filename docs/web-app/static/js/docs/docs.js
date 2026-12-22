@@ -16,6 +16,20 @@ window.sitemap = sitemap
 // null when the URL names no page; the shell says so instead of the page
 window.currentPage = currentPage
 
+/*
+  One tag in the head, made if docs.html doesn't have it. docs.html is every
+  page, so it can't name one of them itself: the page's own address and title
+  are put here, and the prerendered snapshot each crawler gets keeps them.
+*/
+function headTag(selector, html, attribute, value) {
+  let tag = document.head.querySelector(selector)
+  if (!tag) {
+    document.head.insertAdjacentHTML('beforeend', html)
+    tag = document.head.lastElementChild
+  }
+  tag.setAttribute(attribute, value)
+}
+
 if (currentPage) {
   document.title = `${currentPage.title} — MuSemantiQ docs`
   /*
@@ -25,6 +39,10 @@ if (currentPage) {
   if (window.location.pathname !== currentPage.url) {
     window.history.replaceState({}, '', currentPage.url + window.location.search + window.location.hash)
   }
+  const address = window.location.origin + currentPage.url
+  headTag('link[rel="canonical"]', '<link rel="canonical">', 'href', address)
+  headTag('meta[property="og:url"]', '<meta property="og:url">', 'content', address)
+  headTag('meta[property="og:title"]', '<meta property="og:title">', 'content', document.title)
 } else {
   document.title = 'No such page — MuSemantiQ docs'
 }
