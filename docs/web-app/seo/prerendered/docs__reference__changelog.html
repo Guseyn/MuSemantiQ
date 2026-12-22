@@ -2,14 +2,14 @@
 <html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="MuSemantiQ documentation">
+    <meta property="og:title" content="Changelog — MuSemantiQ docs">
     <meta property="og:description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <title>Changelog — MuSemantiQ docs</title>
     <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
     <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
-    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <link rel="stylesheet" href="/css/docs.css?v=27a02b84">
     <!-- The feature flags, from the server's env file: before anything is drawn -->
     
     <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
@@ -25,6 +25,12 @@
     
   <link rel="canonical" href="https://musemantiq.com/docs/reference/changelog"><meta property="og:url" content="https://musemantiq.com/docs/reference/changelog"></head>
 
+  <!--
+    data-loading draws e-ui's loading beam along the top of the window, as in
+    InstruxMusic. It is on from the first paint, because the page waits for the
+    music fonts before it even asks for its markdown; the e-markdown below takes
+    it off once the page is drawn (docs.js does when the address names no page).
+  -->
   <body>
     <!--
       Used on narrow screens while the sidebar is open: it dims the page, and a
@@ -660,7 +666,7 @@
 <li><code>&lt;template is="msq-omr"&gt;</code> shows a picture of several pages (a PDF) in an editor for each page, under <em>Page 1 of 3</em> and so on, each with its own sizes, instead of all the pages in one editor.</li>
 <li>Sheet music recognition reads metronome marks on small pages, where the "=" blurs into one blot and the digits touch: the "=" and the number OCR read stand in (the Rondo's <em>♪ = 168</em>).</li>
 <li>Sheet music recognition keeps a dynamic on the first note of a page; it was left out. Of two dynamics nearest the same note, the second goes on the nearest note without one, instead of being left out.</li>
-<li>The 28m detector is measured: 8 to 9 times slower than 2m, and not better on the whole (Rondo photos 7.0 % against 4.8 %, generated pages 8.8 % against 9.5 %); see <a href="https://musemantiq.com/docs/omr/accuracy">How Well It Reads</a>.</li>
+
 <li>The MSQ that sheet music recognition writes starts with <code>background color is white</code>, so the page is drawn white, like paper (<code>backgroundColor: null</code> leaves it out).</li>
 <li>Sheet music recognition reads measure numbers as measure numbers (<code>measure numbers for first measures</code>, or <code>for all measures</code>, above or below), not as text; a page numbered from another measure than 1 is listed with the places to check. Digits over the notes one by one are fingerings, written <code>with text "3" above</code> on their notes, and a tuplet the reader made of fingered notes is plain notes again. A "Ped." read as a word, where the symbol detector missed the sign, is a pedal.</li>
 <li>The serializer writes the structure whole: every measure opens with <code>measure</code>, the first of a line too, and every voice with <code>voice</code>, the first too. A note of an eighth or shorter that ends a beamed group, or that the page says isn't beamed, says <code>not beamed with next</code> (was <code>not beamed</code>).</li>
@@ -672,7 +678,7 @@
 <li>Sheet music recognition reads a chord printed across the two staves of a piano part, with one stem, as one chord: the notes of the other stave are written <code>on next stave</code> or <code>on previous stave</code>. Before, it was two chords, one on each stave. It is found on the picture, by the stem that crosses the gap between the staves, so the models are the same.</li>
 <li>Sheet music recognition keeps the proportions of the page: the line width, the space between staves and between lines, and the font sizes of the title and the subtitles are measured on the picture, in staff spaces, and written as styles at the top of the MSQ. <code>pageStyles: false</code> leaves them out. A heading of several lines keeps its line breaks, and the composer's years are kept under the name.</li>
 <li>Sheet music recognition writes what the picture leaves out the way an engraver would: every voice, not only the first, is filled with rests where it skips time, so the voices of a stave stay in line (in a tuplet where plain rests can't make the time); with two voices, the rests of the first are drawn high and those of the second low. Beams read on each note are made to agree, never run past the end of a measure, and can go over a rest; the stems of a beamed group point one way; staccatos, accents and tenutos sit by the head, away from the stem.</li>
-<li>The docs of <code>&lt;template is="msq-omr-models-loader"&gt;</code> and <code>&lt;template is="msq-omr"&gt;</code> are in <a href="https://musemantiq.com/docs/omr/components">Sheet Music Recognition</a> now, and its pipeline diagram has the docs' colours.</li>
+<li>The docs of <code>&lt;template is="msq-omr-models-loader"&gt;</code> and <code>&lt;template is="msq-omr"&gt;</code> are in Sheet Music Recognition now, and its pipeline diagram has the docs' colours.</li>
 <li>A note tied into a chord no longer stops the score from being drawn when the note it is tied to isn't the chord's last one ("Cannot read properties of undefined (reading 'leftJunctionPoints')"). Recognition writes such ties often, so a page read from a picture could fail to show.</li>
 <li><code>&lt;template is="msq-omr"&gt;</code> shows its picture, the MSQ, or both side by side, as tabs, each the whole width; while it reads, a card in the middle of the window shows the progress. The editor's picture button shows its progress the same way. In the browser app, each example has a <strong>Preview</strong> and a <strong>Code</strong> tab, and the editor's whole source is in its <strong>Code</strong> tab.</li>
 <li>Two new web components for sheet music recognition: <code>&lt;template is="msq-omr-models-loader"&gt;</code> names the recognition models, and loads them only when a picture is first read; <code>&lt;template is="msq-omr"&gt;</code> reads a photo or a PDF and shows the MSQ in an editor beside the picture, to compare and correct. <code>&lt;template is="msq-editor"&gt;</code> has a new attribute, <code>data-omr-models</code>, which adds a toolbar button that reads a picture into its text. Recognition runs in a worker of its own. The browser app shows both, with a photo of a page of Clementi to read.</li>
@@ -686,11 +692,11 @@
 <li>Serializer fixes: spans that leave their measure, slurs with points of their own, glissandos, similes of beats, voltas, settings made <code>for each line</code>, a key changed in the middle of a line, accidentals in chords, ghost notes, notes on another stave, rests, pedals, parentheses, tempo symbols and comments.</li>
 <li>The serializer is split into one function per file, under <code>src/language/serializer/</code>.</li>
 <li>Serializer fix: a new key at the start of a line, while a key <code>for each line</code> is in force, no longer comes back as an extra empty measure. A <code>with measure rest</code> next to a time or key signature is written where the parser takes it.</li>
-<li>Sheet music recognition docs: <a href="https://musemantiq.com/docs/omr/overview">what it reads and how</a>, and <a href="https://musemantiq.com/docs/omr/accuracy">how well it reads</a>, measured. The advice for photos changes: a phone photo reads better without <code>preprocess</code> (7.6 % of notes to correct against 10.6 %); straighten a crooked scan instead (27.5 % → 12.1 %).</li>
+<li>Sheet music recognition docs: what it reads and how, and how well it reads, measured. The advice for photos changes: a phone photo reads better without <code>preprocess</code> (7.6 % of notes to correct against 10.6 %); straighten a crooked scan instead (27.5 % → 12.1 %).</li>
 <li>Sheet music recognition can run without WebAssembly: <code>setupOmrModels({ runtime: 'purejs' })</code> runs the networks with an ONNX interpreter written in plain JavaScript (<code>src/omr/purejs</code>). It reads the same music, about 20 times slower. <code>npm run omr:compare-inference</code> compares it with ONNX Runtime.</li>
 <li>MIDI fix: when a hairpin starts while another is still open in the same voice (two that overlap, or a simile of a beat that repeats where one starts), the open one ends there. Before, its notes kept no velocity and did not sound, and a hairpin's end with nothing open stopped the MIDI with an error.</li>
 <li>Sheet music recognition is measured: <code>npm run omr:benchmark</code> reads three photos of a printed page and 24 pages MSQ drew (clean, and as a scanner might give them) and reports how many notes a person would have to correct. A note read below octave 1 or above octave 9 is now moved into the range MSQ writes, with a comment, instead of making MSQ that doesn't parse.</li>
-<li>Sheet music recognition in the API, the worker and the CLI: <code>setupOmrModels</code>, <code>translateImageToMsq</code> and <code>translateImagesToMsqPages</code> in <code>#msq/api.js</code>; the worker messages <code>omr.setup</code>, <code>omr.translate</code>, <code>omr.translate.pages</code> and <code>omr.cancel</code>, with progress; <code>msq omr</code> for picture files, a MSQ file a page; PDFs in the browser, with pdf.js. The apps serve the models at <code>/omr-model/</code>. New docs section: <a href="https://musemantiq.com/docs/omr/setup">Sheet Music Recognition</a>.</li>
+<li>Sheet music recognition in the API, the worker and the CLI: <code>setupOmrModels</code>, <code>translateImageToMsq</code> and <code>translateImagesToMsqPages</code> in <code>#msq/api.js</code>; the worker messages <code>omr.setup</code>, <code>omr.translate</code>, <code>omr.translate.pages</code> and <code>omr.cancel</code>, with progress; <code>msq omr</code> for picture files, a MSQ file a page; PDFs in the browser, with pdf.js. The apps serve the models at <code>/omr-model/</code>. New docs section: Sheet Music Recognition.</li>
 <li>Sheet music recognition reads a whole page: the evidence model and the decoder (meter, rhythm, accidentals, voices, ties and slurs) are ported too, so an image of printed music becomes MSQ from start to end. Checked on three pages against MusicOCR, byte for byte; the decoder alone is checked without the models.</li>
 <li>Sheet music recognition, what is on a page: the symbol detector and the front end that finds staves, systems and bars, ported from MusicOCR one function a file, and checked against MusicOCR's own output on three pages, byte for byte. <code>npm run omr:fetch-models</code> now also downloads ONNX Runtime Web, which runs the models in Node.js and the browser alike.</li>
 <li>Sheet music recognition, the pictures it reads: PNG and JPEG decoded in plain JavaScript, the same in Node.js and the browser, turned upright by their EXIF orientation; PDF pages drawn with pdf.js; a crooked or sideways page straightened, and uneven light evened out.</li>
