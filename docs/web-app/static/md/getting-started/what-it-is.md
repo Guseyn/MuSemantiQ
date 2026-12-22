@@ -1,6 +1,5 @@
 # What MuSemantiQ is
 
-
 <span is="e-primary">M</span>u<span is="e-primary">S</span>emanti<span is="e-primary">Q</span> (<span is="e-primary">M</span>usic <span is="e-primary">S</span>emantic <span is="e-primary">Q</span>uery) is a music engine and a toolkit that turns words into music. You write music as plain text in a language I call **MSQ**, and MuSemantiQ engraves it as sheet music and plays it back.
 
 Here is a very basic example:

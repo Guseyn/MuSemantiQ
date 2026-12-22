@@ -404,14 +404,4 @@ A showdown extension:
 
 </details>
 
-<docs-feature data-feature="omr">
-
-Read next: [Sheet Music Recognition](/docs/omr/overview)
-
-</docs-feature>
-
-<docs-feature data-without-feature="omr">
-
 Read next: [Browser app](/docs/examples/browser-app)
-
-</docs-feature>

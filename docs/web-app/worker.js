@@ -30,18 +30,8 @@ function docsShellPath() {
 }
 
 /*
-  The sheet music reader, on a page of its own so it can take the whole window.
-  Anchored, so it doesn't also take /recognition-anything, or /omr-model.
-*/
-const recognitionPage = path.join(baseFolder, 'html', 'recognition.html')
-
-function recognitionPagePath() {
-  return recognitionPage
-}
-
-/*
-  Feature flags, from `features` in env/<ENV>.json: { "omr": false } hides sheet
-  music recognition, which isn't good enough yet to put in front of readers.
+  Feature flags, from `features` in env/<ENV>.json, for example { "name": false },
+  hide a part of the site that isn't ready to put in front of readers yet.
 
   The pages learn them from /js/features.js, a classic script each page loads in
   its head, before anything is drawn. It sets the flags as window.docsFeatures,
@@ -60,16 +50,6 @@ const featuresScript = [
   )})`,
   ''
 ].join('\n')
-
-// Where a page behind a flag that is off would be: the site's own 404 page
-function serveNotFound({ stream }) {
-  stream.respond({
-    ':status': 404,
-    'content-type': 'text/html; charset=utf-8',
-    'cache-control': 'no-cache'
-  })
-  stream.end(fs.readFileSync(notFound))
-}
 
 function serveFeatures({ stream }) {
   stream.respond({
@@ -99,9 +79,6 @@ server(
     api: [
       ...seoEndpoints({ indexFile: './docs/web-app/static/html/index.html' }),
       endpoint(/^\/js\/features\.js(\?.*)?$/, 'GET', serveFeatures),
-      ...(featureIsOn('omr') ? [] : [
-        endpoint(/^\/recognition\/?(\?.*)?$/, 'GET', serveNotFound)
-      ]),
       ...eDevApi
     ],
     static: [
@@ -120,13 +97,6 @@ server(
         of its own rather than the 404 page: e-markdown renders whatever body
         comes back, whatever the status, so that body has to read as a page.
       */
-      // Behind the omr flag: with it off, /recognition is the 404 page (serveNotFound)
-      ...(featureIsOn('omr') ? [ src(/^\/recognition\/?(\?.*)?$/, {
-        mapper: recognitionPagePath,
-        useGzip: true,
-        cacheControl: 'no-cache',
-        fileNotFound: notFound
-      }) ] : []),
       src(/^\/md/, {
         baseFolder,
         useGzip: true,
@@ -135,7 +105,7 @@ server(
         cacheControl: assetsCacheControl,
         fileNotFound: path.join(baseFolder, 'md', 'not-written-yet.md')
       }),
-      src(/^\/(css|js|images|font|magenta-sound-font|omr-model)/, {
+      src(/^\/(css|js|images|font|magenta-sound-font)/, {
         baseFolder,
         useGzip: true,
         cacheControl: assetsCacheControl,

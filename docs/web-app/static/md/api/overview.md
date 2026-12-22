@@ -8,7 +8,7 @@ Before we look at the functions, I want to explain a few decisions behind them, 
 
 1. **Plain ES modules.** Every file in `src` is a standard module with `import` and `export`, so Node.js and browsers load it as it is.
 2. **Import maps.** Inside `src`, modules import each other as `#msq/…`. In Node.js the `imports` are configured in `package.json`, and in the browser `<script type="importmap">` does that.
-3. **No build.** No bundler, no transpiler, no `npm install`. You copy `src` and use it. I really don't see why a library that draws music should need a build pipeline.
+3. **No build.** No bundler, no transpiler, no `npm install`. You copy `src` and use it.
 4. **The same API for the browser and Node.js.** The same functions, the same arguments, the same results. Only the font config differs: file paths in Node.js, URLs in the browser.
 
 Here is how the engine works, step by step:
@@ -1048,11 +1048,5 @@ const PAGE_DELIMITER = '====next page===='
 ```
 
 The line that separates pages in an MSQ document. The parser doesn't split pages itself, so you split the text at this line before calling `generateIntermediateStructuresForMultiplePages`, and `serializeMultiplePages` joins the pages with it. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.
-
-<docs-feature data-feature="omr">
-
-The same API reads pictures of printed music as MSQ, with `setupOmrModels`, `translateImageToMsq` and `translateImagesToMsqPages`. More about that you can read in [Sheet Music Recognition](/docs/omr/api).
-
-</docs-feature>
 
 Read next: [Worker](/docs/worker/overview)

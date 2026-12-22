@@ -44,10 +44,7 @@
       "file": "docs/web-app/static/html/docs.html"
     }
   ],
-  "exclude": [
-    "/html/recognition.html",
-    "/recognition"
-  ],
+  "exclude": [],
   "disallow": [
     "/api/"
   ]
