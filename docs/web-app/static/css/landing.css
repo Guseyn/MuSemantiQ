@@ -778,60 +778,6 @@ their own inside, smaller, as pills of code.
   white-space: nowrap;
 }
 
-/*
-The reader has a page of its own, /recognition, where it can take the whole
-window. Here is only its picture, the top of the page, as the way in.
-*/
-[data-omr-preview] {
-  position: relative;
-  display: block;
-  margin: 1.75rem 0;
-  height: clamp(12rem, 40svh, 24rem);
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background-color: var(--surface);
-}
-
-[data-omr-preview] img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.6s var(--ease);
-}
-
-[data-omr-preview]:hover img,
-[data-omr-preview]:focus-visible img {
-  transform: scale(1.02);
-}
-
-[data-omr-preview-label] {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background-color: var(--surface);
-  color: var(--ink);
-  font-size: 0.875rem;
-}
-
-[data-omr-preview-label] [data-icon] {
-  font-size: 1.1rem;
-  color: var(--accent);
-}
-
-[data-omr-preview]:hover [data-omr-preview-label],
-[data-omr-preview]:focus-visible [data-omr-preview-label] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 [data-tools-start] {
   margin: 0;
   font-size: 0.875rem;

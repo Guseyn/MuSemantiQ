@@ -364,21 +364,6 @@
                     <img src="/images/landing/showdown.webp" alt="A markdown file with an msq-svg-midi fence, and the page it renders into, with a playing score in the middle of the text" width="1920" height="1200" loading="lazy" decoding="async">
                   </div>
                 </figure>
-                <figure data-tab-panel="omr" data-slide data-feature="omr">
-                  <figcaption data-slide-head>
-                    <span data-icon aria-hidden="true">document_scanner</span>
-                    <div data-slide-text>
-                      <span data-slide-count>06 / 08</span>
-                      <h3>Sheet music recognition</h3>
-                      <p>A picture or a PDF of printed music in, MSQ out: a draft to correct instead of a page to type, read on your own machine.</p>
-                      <p data-slide-more><a data-link href="/recognition">Open the reader&nbsp;→</a></p>
-                    </div>
-                  </figcaption>
-                  <div data-frame>
-                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png → rondo.msq</span></div>
-                    <img src="/images/landing/omr.webp" alt="A phone photo of Clementi's Rondo, Op. 36 No. 2, beside the same page engraved from what recognition read" width="1920" height="1200" loading="lazy" decoding="async">
-                  </div>
-                </figure>
                 <figure data-tab-panel="cli" data-slide>
                   <figcaption data-slide-head>
                     <span data-icon aria-hidden="true">terminal</span>
@@ -418,7 +403,6 @@
                 <button type="button" data-tab="svg" aria-label="SVG renderer" title="SVG renderer"></button>
                 <button type="button" data-tab="components" aria-label="Web components" title="Web components"></button>
                 <button type="button" data-tab="showdown" aria-label="Showdown extensions" title="Showdown extensions"></button>
-                <button type="button" data-tab="omr" data-feature="omr" aria-label="Sheet music recognition" title="Sheet music recognition"></button>
                 <button type="button" data-tab="cli" aria-label="CLI app" title="CLI app"></button>
                 <button type="button" data-tab="dev-tools" aria-label="Dev tools" title="Dev tools"></button>
               </div>
@@ -501,123 +485,15 @@
         </section>
 
         <!-- ── 05 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="omr" data-number="05" data-label="Read a page" data-feature="omr">
-          <div data-inner data-widest>
-            <h2 data-reveal>Already on paper? Read it in.</h2>
-            <p data-reveal style="--d: 60ms">
-              Sheet music recognition reads a picture of printed music and writes it as MSQ, so a score you already have doesn't have to be typed again. You get a draft that sounds and looks like the page, with the places to check listed at the top, and you correct it instead of typing it.
-            </p>
-
-            <a data-omr-preview href="/recognition" data-reveal style="--d: 120ms">
-              <img
-                src="/images/omr/clementi-rondo-op36.png"
-                alt="A phone photo of the first page of Clementi's Rondo, Op. 36 No. 2, with pencil marks on it"
-                loading="lazy"
-              >
-              <span data-omr-preview-label>
-                <span data-icon aria-hidden="true">document_scanner</span>
-                Read this page, or one of yours
-              </span>
-            </a>
-
-            <p data-actions data-reveal style="--d: 180ms">
-              <a data-button href="/recognition">Open the reader</a>
-              <a data-link href="/docs/omr/overview">How it reads</a>
-            </p>
-          </div>
-        </section>
 
         <!-- ── 06 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="omr-reads" data-number="06" data-label="What it reads" data-feature="omr">
-          <div data-inner data-full>
-            <h2 data-reveal>What it reads, and how well</h2>
-
-            <div is="landing-tabs" data-tabs data-slides data-slides-side data-slides-short data-swipe data-reveal style="--d: 120ms">
-              <div data-slides-stage>
-                <button type="button" data-tab-prev aria-label="Previous"><span data-icon aria-hidden="true">arrow_back</span></button>
-                <figure data-tab-panel="music" data-slide>
-                  <figcaption data-slide-head>
-                    <span data-icon aria-hidden="true">music_note</span>
-                    <div data-slide-text>
-                      <span data-slide-count>01 / 04</span>
-                      <h3>The music</h3>
-                      <p>Notes, rests and chords, clefs, keys and meters, ties, slurs, hairpins, pedals, dynamics, grace notes, voices, and chords and beams across two staves.</p>
-                      <p data-slide-more><a data-link href="/docs/omr/overview">What it reads&nbsp;→</a></p>
-                    </div>
-                  </figcaption>
-                  <div data-frame>
-                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png · rondo.msq</span></div>
-                    <img src="/images/landing/omr-music.webp" alt="The first three lines of Clementi's Rondo: the phone photo with pencil marks on it, and the same measures engraved from what recognition read" width="1920" height="960" loading="lazy" decoding="async">
-                  </div>
-                </figure>
-                <figure data-tab-panel="words" data-slide>
-                  <figcaption data-slide-head>
-                    <span data-icon aria-hidden="true">text_fields</span>
-                    <div data-slide-text>
-                      <span data-slide-count>02 / 04</span>
-                      <h3>The words</h3>
-                      <p>Titles and composers, instrument titles, tempo and metronome marks, lyrics with every verse, measure numbers and fingerings, read by an OCR.</p>
-                      <p data-slide-more><a data-link href="/docs/omr/overview">What it reads&nbsp;→</a></p>
-                    </div>
-                  </figcaption>
-                  <div data-frame>
-                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>rondo.png · rondo.msq</span></div>
-                    <img src="/images/landing/omr-words.webp" alt="The top of the photo, with the title RONDO, the opus, the composer and the metronome mark, beside the MSQ lines recognition wrote for them" width="1920" height="960" loading="lazy" decoding="async">
-                  </div>
-                </figure>
-                <figure data-tab-panel="checks" data-slide>
-                  <figcaption data-slide-head>
-                    <span data-icon aria-hidden="true">fact_check</span>
-                    <div data-slide-text>
-                      <span data-slide-count>03 / 04</span>
-                      <h3>The places to check</h3>
-                      <p>What it wasn't sure of, and what it repaired, listed by line, measure, stave, voice and unit at the top of the page. The MSQ always parses, however badly a page reads.</p>
-                      <p data-slide-more><a data-link href="/docs/omr/accuracy">How well it reads&nbsp;→</a></p>
-                    </div>
-                  </figcaption>
-                  <div data-frame>
-                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>msq-editor · rondo.msq</span></div>
-                    <img src="/images/landing/checks.webp" alt="The MSQ that recognition wrote, open in the editor: a comment at the top lists every place to check, each with its line, measure, stave, voice and unit" width="1920" height="960" loading="lazy" decoding="async">
-                  </div>
-                </figure>
-                <figure data-tab-panel="local" data-slide>
-                  <figcaption data-slide-head>
-                    <span data-icon aria-hidden="true">lock</span>
-                    <div data-slide-text>
-                      <span data-slide-count>04 / 04</span>
-                      <h3>On your machine</h3>
-                      <p>In Node.js or in a browser worker, about ten seconds a page. The models are downloaded once, and no page is sent anywhere.</p>
-                      <p data-slide-more><a data-link href="/docs/omr/setup">Setup&nbsp;→</a></p>
-                    </div>
-                  </figcaption>
-                  <div data-frame data-frame-dark>
-                    <div data-frame-bar aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
-                    <img src="/images/landing/omr-cli.webp" alt="A terminal reading one photo with the CLI in about ten seconds, and the first lines of the MSQ it wrote: the places to check" width="1920" height="960" loading="lazy" decoding="async">
-                  </div>
-                </figure>
-                <button type="button" data-tab-next aria-label="Next"><span data-icon aria-hidden="true">arrow_forward</span></button>
-              </div>
-
-              <div data-tab-list data-slides-dots aria-label="What it reads">
-                <button type="button" data-tab="music" aria-label="The music" title="The music"></button>
-                <button type="button" data-tab="words" aria-label="The words" title="The words"></button>
-                <button type="button" data-tab="checks" aria-label="The places to check" title="The places to check"></button>
-                <button type="button" data-tab="local" aria-label="On your machine" title="On your machine"></button>
-              </div>
-            </div>
-
-            <p data-tools-start data-slides-note data-reveal style="--d: 200ms">
-              On real piano pages, about one note in twenty needs correcting (<strong>4.7&nbsp;%</strong> on the Rondo photos). It doesn't read handwriting: its models were trained on printed music only. The models are <a data-link href="https://github.com/kobimusic/copisteria">copisteria</a>'s, by KobiMusic, through <a data-link href="https://github.com/pauldubois98/OpticalMusicRecognition">MusicOCR</a>, and the words are read by <a data-link href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>.
-            </p>
-          </div>
-        </section>
 
         <!-- ── 07 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="toolkit" data-number="07" data-label="Powerful toolkit">
+        <section is="landing-screen" data-screen id="toolkit" data-number="05" data-label="Powerful toolkit">
           <div data-inner data-widest>
             <h2 data-reveal>Powerful toolkit</h2>
             <p data-reveal style="--d: 60ms">
-              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line.<span data-feature="omr"> Recognition too.</span>
+              The same engine, wherever you need it: in Node, in a browser worker, as elements in a page, in markdown, and on the command line.
             </p>
 
             <div is="landing-tabs" data-tabs data-reveal style="--d: 120ms">
@@ -626,7 +502,6 @@
                 <button type="button" data-tab="worker">API with worker</button>
                 <button type="button" data-tab="components">Web components</button>
                 <button type="button" data-tab="showdown">Showdown extensions</button>
-                <button type="button" data-tab="omr" data-feature="omr">Recognition</button>
                 <button type="button" data-tab="cli">CLI</button>
                 <button type="button" data-tab="dev-tools">Dev tools</button>
               </div>
@@ -679,7 +554,6 @@
                         <tr><td><code>midi.generate</code></td><td><code>midiDataSrc</code> and <code>errors</code></td></tr>
                         <tr><td><code>svg.midi.generate</code></td><td>both, with the maps that tie notes to moments</td></tr>
                         <tr><td><code>svg.midi.text.generate</code></td><td>both, and the highlighted text</td></tr>
-                        <tr data-feature="omr"><td><code>omr.translate</code></td><td><code>msqText</code> and <code>diagnostics</code>, read from a picture</td></tr>
                       </tbody>
                     </table>
                     <p>It is what every element on this page talks to.</p>
@@ -843,43 +717,6 @@
                 </p>
               </div>
 
-              <div data-tab-panel="omr" data-feature="omr">
-                <p>
-                  Three functions read pictures of music into MSQ, exported from <code>#msq/api.js</code> with the rest of the API. They load recognition only when you call them first, so drawing scores doesn't get slower.
-                </p>
-                <div data-split>
-                  <div data-code>
-                    <e-markdown
-                      data-src="/md/landing/toolkit/omr.md"
-                      data-internal-state="${{ extensions: [ showdownHighlight({ auto_detection: false }) ] }}"
-                    ></e-markdown>
-                  </div>
-                  <div data-live>
-                    <table data-messages>
-                      <thead>
-                        <tr><th>Where</th><th>What reads a picture</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr><td><code>translateImageToMsq</code></td><td>One page: PNG, JPEG, a phone photo, or a <code>Blob</code>, <code>File</code> or <code>ImageBitmap</code> in the browser</td></tr>
-                        <tr><td><code>translateImagesToMsqPages</code></td><td>Several pages, or a PDF in the browser, into one text with a page each</td></tr>
-                        <tr><td><code>translateFilesToMsqPageFiles</code></td><td>Picture files in, a MSQ file per page out, in Node.js</td></tr>
-                        <tr><td><code>omr.translate.pages</code></td><td>The same in the worker, with progress and cancel</td></tr>
-                        <tr><td><code>msq-omr</code></td><td>The picture and an editor with what was read, side by side</td></tr>
-                        <tr><td><code>msq omr</code></td><td>From the terminal, a folder of pages at a time</td></tr>
-                      </tbody>
-                    </table>
-                    <p>The models are downloaded once, with <code>npm run omr:fetch-models</code>.</p>
-                  </div>
-                </div>
-                <p data-more>
-                  <span data-icon aria-hidden="true">menu_book</span>
-                  <a data-link href="/docs/omr/api">Recognition API&nbsp;→</a>
-                  <a data-link href="/docs/omr/worker">In a worker&nbsp;→</a>
-                  <a data-link href="/docs/omr/components">As an element&nbsp;→</a>
-                  <a data-link href="/docs/omr/setup">Setup&nbsp;→</a>
-                </p>
-              </div>
-
               <div data-tab-panel="dev-tools">
                 <p>
                   A second app for the work around the music: the fonts, the sound and the tests. It runs on your machine, against your working tree.
@@ -956,7 +793,7 @@
 
               <div data-tab-panel="cli">
                 <p>
-                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out.<span data-feature="omr"> And <code>msq omr</code> reads pictures of printed music into a MSQ file per page.</span>
+                  The whole pipeline from a terminal: a file, a folder, some text or a pipe in; SVG, MIDI, page schemas and highlighted HTML out.
                 </p>
                 <div data-split>
                   <div data-code>
@@ -991,7 +828,7 @@
         </section>
 
         <!-- ── 08 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="who" data-number="08" data-label="Who it is for">
+        <section is="landing-screen" data-screen id="who" data-number="06" data-label="Who it is for">
           <div data-inner data-wide>
             <h2 data-reveal>Who it is for</h2>
             <ul data-icon-list>
@@ -999,7 +836,7 @@
                 <span data-icon aria-hidden="true">piano</span>
                 <div data-icon-text>
                   <h3>Musicians</h3>
-                  <p>Easy access to their sheet music on any device: a score is a few lines of text that every browser can draw and play<span data-feature="omr">, and a score they have on paper is a photo away</span>.</p>
+                  <p>Easy access to their sheet music on any device: a score is a few lines of text that every browser can draw and play.</p>
                 </div>
               </li>
               <li data-reveal style="--d: 180ms">
@@ -1028,7 +865,7 @@
         </section>
 
         <!-- ── 09 ───────────────────────────────────────────────────────── -->
-        <section is="landing-screen" data-screen id="status" data-number="09" data-label="Status">
+        <section is="landing-screen" data-screen id="status" data-number="07" data-label="Status">
           <div data-inner>
             <h2 data-reveal>Links</h2>
 

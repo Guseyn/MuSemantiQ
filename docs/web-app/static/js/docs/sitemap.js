@@ -28,7 +28,7 @@
 
   Each section's sidebar icon is /images/sidebar/<section.slug>.svg.
 
-  A section may belong to a feature flag: `feature: 'omr'`. While the server has
+  A section may belong to a feature flag: `feature: '<name>'`. While the server has
   that flag off (window.docsFeatures, from /js/features.js) the section is left
   out of the sitemap, so the sidebar doesn't list it and the router finds no page
   at its URLs. Outside a browser there are no flags, and every section is in.
@@ -194,19 +194,6 @@ const everySection = [
     ]
   },
   {
-    slug: 'omr',
-    title: 'Sheet Music Recognition',
-    feature: 'omr',
-    pages: [
-      { slug: 'overview', title: 'Sheet Music Recognition' },
-      { slug: 'setup', title: 'Setup' },
-      { slug: 'api', title: 'API' },
-      { slug: 'worker', title: 'In a Worker' },
-      { slug: 'components', title: 'Web Components' },
-      { slug: 'accuracy', title: 'How Well It Reads' }
-    ]
-  },
-  {
     slug: 'examples',
     title: 'Example apps',
     pages: [
@@ -237,7 +224,7 @@ const everySection = [
     slug: 'testing',
     title: 'Testing',
     pages: [
-      { slug: 'the-suites', title: 'The four suites' },
+      { slug: 'the-suites', title: 'The test suites' },
       { slug: 'baselines', title: 'Baselines' },
       { slug: 'coverage', title: 'Coverage' }
     ]

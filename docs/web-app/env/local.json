@@ -5,9 +5,7 @@
   "key": "./browser-app/web-app/ssl/key.tmp.pem",
   "cert": "./browser-app/web-app/ssl/cert.tmp.pem",
   "webroot": "web-app",
-  "features": {
-    "omr": false
-  },
+  "features": {},
   "proxy": {
     "port": 80
   },
@@ -16,6 +14,6 @@
     "staticFolder": "docs/web-app/static",
     "indexPage": "html/index.html",
     "notFoundPage": "html/404.html",
-    "pageUrls": { "/docs": "html/docs.html", "/recognition": "html/recognition.html" }
+    "pageUrls": { "/docs": "html/docs.html" }
   }
 }

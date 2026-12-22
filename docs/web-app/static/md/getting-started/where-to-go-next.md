@@ -42,12 +42,4 @@ If something doesn't work, or you have a question or an idea, open an issue on [
 
 Before asking, please check [FAQ and limitations](/docs/reference/faq). I list there the things MuSemantiQ doesn't do at the moment.
 
-<docs-feature data-feature="omr">
-
-## 9. Read printed music
-
-If you have a score on paper, read [Sheet Music Recognition](/docs/omr/overview). It reads a picture or a PDF of printed music and writes it as MSQ, with the places to check listed at the top, so you correct it instead of typing it.
-
-</docs-feature>
-
 Read next: [Your first notes](/docs/language/first-notes)
