@@ -45,4 +45,6 @@ if (currentPage) {
   headTag('meta[property="og:title"]', '<meta property="og:title">', 'content', document.title)
 } else {
   document.title = 'No such page — MuSemantiQ docs'
+  // nothing to load, so no loading beam (docs.html starts with one)
+  document.body.removeAttribute('data-loading')
 }

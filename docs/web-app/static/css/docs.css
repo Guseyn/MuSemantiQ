@@ -706,3 +706,16 @@ goes with it.
 p + p {
   margin-top: var(--e-spacing-sm);
 }
+
+/*
+The loading beam along the top while a page loads (body[data-loading], see
+docs.html). e-ui cycles it through four neon hues; here it keeps the site's own
+red and only breathes (e-ui's beamPulse), with a softer glow on the warm page.
+*/
+body[data-loading]::before {
+  background: var(--e-primary);
+  box-shadow:
+    0 1px 6px color-mix(in srgb, var(--e-primary) 60%, transparent),
+    0 3px 16px color-mix(in srgb, var(--e-primary) 30%, transparent);
+  animation: beamPulse 1s infinite ease-in-out;
+}
