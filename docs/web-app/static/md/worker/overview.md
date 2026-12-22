@@ -4,12 +4,14 @@
 
 ## How It Works
 
+If you use MuSemantiQ in the browser, this is the way I recommend. Here is why, and how it works:
+
 1. The worker runs in a separate thread, so the page doesn't freeze while fonts are loading and scores are rendering.
 2. The page and the worker talk to each other only with messages. Each message is an object with a `name`, an `id` and its own fields. The worker replies with the same `id` and with `status: 'ok'`, or with an `error` if something went wrong. If the worker doesn't know the `name`, it doesn't reply at all.
 3. You load fonts only once, with the `fonts.setup` message, and you give them a name. Then you just use this name in other messages.
-4. Inside, the worker uses the same [Low-Level API](/docs/api/overview#how-it-works), so you don't need to load it on the page.
+4. Inside, the worker uses the same [Low-Level API](/docs/api/overview#how-it-works), so you don't need to load the engine on the page at all.
 
-Below is a diagram of how the page and the worker communicate:
+Here is how the page and the worker talk to each other:
 
 1. The page sends the **font config** with the `fonts.setup` message, and the worker loads the fonts and keeps them as **supported font sources**, under the name the page picked.
 2. The page sends the **MSQ text** with one of the messages that generate a score, together with that name.
@@ -82,7 +84,7 @@ unzip MuSemantiQ.zip
 mv MuSemantiQ-main MuSemantiQ
 ```
 
-Then generate the worker. The script copies the whole `src` and rewrites every `#msq/…` import to a relative path, because a module worker gets no import map:
+Then generate the worker. A module worker doesn't get an import map, so the script copies the whole `src` and rewrites every `#msq/…` import to a relative path for you:
 
 ```sh
 # go to your project
@@ -93,7 +95,7 @@ mkdir -p static/js/msq
 node ../MuSemantiQ/scripts/create-msq-worker.js -o static/js/msq/worker
 ```
 
-The worker carries the fonts too, under `drawer/font/` — the `.otf`/`.ttf` files are copied alongside the glyph tables:
+The worker carries the fonts too, under `drawer/font/`. The `.otf` and `.ttf` files are copied next to the glyph tables:
 
 ```sh
 # the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)
@@ -200,7 +202,7 @@ Serve `static/` with any static server, and open http://localhost:8080:
 npx http-server static -p 8080
 ```
 
-As a result, the page will show the music score, offer the MIDI file as a download, and list the lines the parser could not use, if there are any.
+And the page shows the score, offers the MIDI file as a download, and lists the lines the parser couldn't use, if there are any.
 
 ## Messages
 
@@ -262,7 +264,7 @@ worker.postMessage({ id, name: 'svg.generate', fontSourcesReference, inputText }
 <details is="e-details">
 <summary>Purpose</summary>
 
-Parses and engraves one page. Nothing is played, so nothing is heard, which is sometimes exactly what you want.
+Parses and engraves one page. Nothing is played, and sometimes this is exactly what you want.
 
 </details>
 
@@ -301,7 +303,7 @@ worker.postMessage({ id, name: 'midi.generate', inputText })
 <details is="e-details">
 <summary>Purpose</summary>
 
-Parses and performs one page. It is the only message that needs no fonts, so it takes no reference and can be sent before the `fonts.setup` message.
+Parses and plays one page. It's the only message that needs no fonts, so it takes no reference, and you can send it even before the `fonts.setup` message.
 
 </details>
 
@@ -333,7 +335,7 @@ worker.postMessage({ id, name: 'svg.midi.generate', fontSourcesReference, inputT
 <details is="e-details">
 <summary>Purpose</summary>
 
-Engraves and performs one page from a single parse, and links the two, so a score can follow its own playback.
+Engraves and plays one page from a single parse, and links the two, so the score can follow its own playback.
 
 </details>
 
@@ -452,7 +454,7 @@ worker.postMessage({ id, name: 'glyph.trace', fontSourcesReference, musicFontNam
 <details is="e-details">
 <summary>Purpose</summary>
 
-Traces characters of a loaded music font into path points. The font viewer in the dev tools uses it, and you probably won't, but it's there.
+Traces characters of a loaded music font into path points. The font viewer in the dev tools uses it. You probably won't need it, but it's there.
 
 </details>
 
