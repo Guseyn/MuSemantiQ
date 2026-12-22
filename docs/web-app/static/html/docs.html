@@ -98,7 +98,13 @@
     </script>
   </head>
 
-  <body>
+  <!--
+    data-loading draws e-ui's loading beam along the top of the window, as in
+    InstruxMusic. It is on from the first paint, because the page waits for the
+    music fonts before it even asks for its markdown; the e-markdown below takes
+    it off once the page is drawn (docs.js does when the address names no page).
+  -->
+  <body data-loading>
     <!--
       Used on narrow screens while the sidebar is open: it dims the page, and a
       click on it closes the sidebar (e-sidebar finds it by data-mobile-body-overlay).
@@ -327,6 +333,9 @@
                 document
                   .querySelectorAll('e-sidebar nav details[data-current=true]')
                   .forEach((details) => { details.open = true })
+              "
+              data-actions-on-progress-end="
+                document.body.removeAttribute('data-loading')
               "
             ></e-markdown>
           </template>
