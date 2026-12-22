@@ -2,7 +2,7 @@
 
 <nav is="docs-contents"></nav>
 
-`tools/smufl/generate-smufl-js-font.js` takes a SMuFL `.otf` font and writes a music-js font: the file with every glyph as SVG path points that the drawer uses. The [Font generator](/docs/dev-tools/font-generator) page in the dev tools runs the same script.
+`tools/smufl/generate-smufl-js-font.js` takes a SMuFL `.otf` font and writes a music-js font: the file with every glyph as SVG path points that the drawer uses. The [Music font generator](/docs/dev-tools/music-font-generator) page in the dev tools runs the same script.
 
 ## How to Run It
 
