@@ -2,14 +2,14 @@
 <html lang="en" data-features=""><head><meta name="generator" content="deployer prerender">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="MuSemantiQ documentation">
+    <meta property="og:title" content="Page Format — MuSemantiQ docs">
     <meta property="og:description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <title>Page Format — MuSemantiQ docs</title>
     <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
     <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
-    <link rel="stylesheet" href="/css/docs.css?v=ba15121e">
+    <link rel="stylesheet" href="/css/docs.css?v=27a02b84">
     <!-- The feature flags, from the server's env file: before anything is drawn -->
     
     <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
@@ -25,6 +25,12 @@
     
   <link rel="canonical" href="https://musemantiq.com/docs/language/page-format"><meta property="og:url" content="https://musemantiq.com/docs/language/page-format"></head>
 
+  <!--
+    data-loading draws e-ui's loading beam along the top of the window, as in
+    InstruxMusic. It is on from the first paint, because the page waits for the
+    music fonts before it even asks for its markdown; the e-markdown below takes
+    it off once the page is drawn (docs.js does when the address names no page).
+  -->
   <body>
     <!--
       Used on narrow screens while the sidebar is open: it dims the page, and a

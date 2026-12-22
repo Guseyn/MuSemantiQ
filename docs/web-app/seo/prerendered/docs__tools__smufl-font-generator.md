@@ -4,7 +4,7 @@
 
 # SMuFL to music-js font
 
-`tools/smufl/generate-smufl-js-font.js` takes a SMuFL `.otf` font and writes a music-js font: the file with every glyph as SVG path points that the drawer uses. The [Font generator](https://musemantiq.com/docs/dev-tools/font-generator) page in the dev tools runs the same script.
+`tools/smufl/generate-smufl-js-font.js` takes a SMuFL `.otf` font and writes a music-js font: the file with every glyph as SVG path points that the drawer uses. The [Music font generator](https://musemantiq.com/docs/dev-tools/music-font-generator) page in the dev tools runs the same script.
 
 ## [](https://musemantiq.com/docs/tools/smufl-font-generator#how-to-run-it)How to Run It
 

@@ -7,7 +7,7 @@
     "summary": "One command a line, structured and readable. Every mistake is underlined where you made it and listed below, and the rest of the page is still drawn.",
     "hash": "933da5a10a40f456",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:26.638Z",
+    "renderedAt": "2026-12-22T14:13:13.707Z",
     "sources": [
       "/md/landing/toolkit/api.md",
       "/md/landing/toolkit/worker.md",
@@ -35,7 +35,7 @@
     "summary": "A note is written as its letter name. You don't need anything before it: no header, no measure, no clef. Just a list of letters is already a valid page.",
     "hash": "94dc2018c27e25d0",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:32.555Z",
+    "renderedAt": "2026-12-22T14:13:19.614Z",
     "sources": [
       "/md/language/first-notes.md"
     ],
@@ -50,7 +50,7 @@
     "summary": "Then copy `src` from `MuSemantiQ` into your project, as the `msq` folder:",
     "hash": "42278a76fd7b5e70",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:36.967Z",
+    "renderedAt": "2026-12-22T14:13:24.124Z",
     "sources": [
       "/md/api/overview.md"
     ],
@@ -65,7 +65,7 @@
     "summary": "The `src` folder contains everything that MSQ needs to function: the SVG drawer, the language parser and the MIDI generator. It also has `api.js` for synchronous usage, and `worker.js` if you don't wa",
     "hash": "ec8b090a95355662",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:40.534Z",
+    "renderedAt": "2026-12-22T14:13:27.960Z",
     "sources": [
       "/md/getting-started/full-setup.md"
     ],
@@ -80,7 +80,7 @@
     "summary": "MuSemantiQ is under the **Credited Source License (CSL) v1.0**. In short: you can build whatever you want, just don't erase where it came from.",
     "hash": "4b416e2d825fa510",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:44.039Z",
+    "renderedAt": "2026-12-22T14:13:31.409Z",
     "sources": [
       "/md/reference/license.md"
     ],
@@ -95,7 +95,7 @@
     "summary": "MuSemantiQ (Music Semantic Query) is a semantic music engine and powerful toolkit that translates words to music. You write music as words, in a text language called **MSQ**, and MuSemantiQ engraves i",
     "hash": "56de0e48f498eebd",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:45.842Z",
+    "renderedAt": "2026-12-22T14:13:33.287Z",
     "sources": [
       "/md/getting-started/what-it-is.md"
     ],
@@ -110,7 +110,7 @@
     "summary": "MuSemantiQ can be used in several ways, and all of them are always available: you can pick one, or combine them. How to set up each of them is described in [Full setup](https://musemantiq.com/docs/get",
     "hash": "ebd141598d009061",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:47.758Z",
+    "renderedAt": "2026-12-22T14:13:35.187Z",
     "sources": [
       "/md/getting-started/where-to-go-next.md"
     ],
@@ -125,7 +125,7 @@
     "summary": "To set the octave of a note, put its number right after the note name, without a space:",
     "hash": "e11d5eaadd0161fc",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:50.256Z",
+    "renderedAt": "2026-12-22T14:13:37.981Z",
     "sources": [
       "/md/language/octaves.md"
     ],
@@ -140,7 +140,7 @@
     "summary": "By default, a note is a quarter. But you can easily change that by putting the duration before the note, with a space:",
     "hash": "3a27697797f60ac8",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:52.267Z",
+    "renderedAt": "2026-12-22T14:13:39.957Z",
     "sources": [
       "/md/language/durations.md"
     ],
@@ -155,7 +155,7 @@
     "summary": "A dot makes a note longer by half of its duration. A dotted quarter is a quarter plus an eighth. A dotted half is a half plus a quarter. To add a dot, write `dotted` after the note:",
     "hash": "9df699c4011d849f",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:56.487Z",
+    "renderedAt": "2026-12-22T14:13:41.978Z",
     "sources": [
       "/md/language/dots.md"
     ],
@@ -170,7 +170,7 @@
     "summary": "Notes, and chords that you will see soon, are called sound units, or just units. A rest is a unit too. It takes its place in the music like a note, but it's silent.",
     "hash": "970dc00013b6da60",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:56:59.082Z",
+    "renderedAt": "2026-12-22T14:13:44.699Z",
     "sources": [
       "/md/language/rests.md"
     ],
@@ -185,7 +185,7 @@
     "summary": "A note can have an accidental. In MSQ it's called a key. The simplest way to add one is to write its name right after the note:",
     "hash": "4b510e8acf206cfc",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:01.606Z",
+    "renderedAt": "2026-12-22T14:13:47.430Z",
     "sources": [
       "/md/language/accidentals.md"
     ],
@@ -200,7 +200,7 @@
     "summary": "You can add comments to the music. They are not drawn. They are just notes for you or for whoever reads the text after you.",
     "hash": "774bc50cb5b60c68",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:03.580Z",
+    "renderedAt": "2026-12-22T14:13:49.380Z",
     "sources": [
       "/md/language/comments.md"
     ],
@@ -215,7 +215,7 @@
     "summary": "A chord is a unit of several notes that sound together. To write a chord, type `chord`, and list its notes on the next line:",
     "hash": "623db2cb63fdd951",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:05.895Z",
+    "renderedAt": "2026-12-22T14:13:51.512Z",
     "sources": [
       "/md/language/chords.md"
     ],
@@ -230,7 +230,7 @@
     "summary": "Beams work only for units with flags: notes and chords of `1/8`, `1/16` and shorter. In MSQ, a beamed unit is beamed with the *next* unit, not with the previous one:",
     "hash": "2284a99d06b5a14d",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:08.342Z",
+    "renderedAt": "2026-12-22T14:13:53.545Z",
     "sources": [
       "/md/language/beams.md"
     ],
@@ -245,7 +245,7 @@
     "summary": "By default, stems go up in the first voice and down in other voices. It doesn't depend on how high or low the notes are, so on a page with one voice every stem goes up:",
     "hash": "12fc0848d2d35443",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:10.484Z",
+    "renderedAt": "2026-12-22T14:13:55.548Z",
     "sources": [
       "/md/language/stems.md"
     ],
@@ -260,7 +260,7 @@
     "summary": "A tie joins two notes of the same pitch into one sound. The second note is not played again, it just makes the first one longer. You connect notes with ties like this:",
     "hash": "8ef2acd23f3eb77b",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:12.463Z",
+    "renderedAt": "2026-12-22T14:13:57.536Z",
     "sources": [
       "/md/language/ties.md"
     ],
@@ -275,7 +275,7 @@
     "summary": "A tuplet puts some number of units into the time of a different number of units, like three eighths in the time of two. In MSQ, a tuplet is written after its notes, not before, because it points at th",
     "hash": "7fbe1c6cc7cdbee6",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:14.706Z",
+    "renderedAt": "2026-12-22T14:13:59.612Z",
     "sources": [
       "/md/language/tuplets.md"
     ],
@@ -290,7 +290,7 @@
     "summary": "A page is made of measures, and every unit you write belongs to one of them. You open a measure with the key word `measure`.",
     "hash": "3df4c52f6ef9baa4",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:16.756Z",
+    "renderedAt": "2026-12-22T14:14:01.717Z",
     "sources": [
       "/md/language/measures.md"
     ],
@@ -305,7 +305,7 @@
     "summary": "A clef says which note each line of the stave is. You write it on its own line: the name of the clef and then the word `clef`.",
     "hash": "f74f2140bfb1006b",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:19.594Z",
+    "renderedAt": "2026-12-22T14:14:04.543Z",
     "sources": [
       "/md/language/clefs.md"
     ],
@@ -320,7 +320,7 @@
     "summary": "A key signature is the sharps or flats drawn after the clef. In MSQ it belongs to a measure. You declare it with `key signature is` and the name of the key.",
     "hash": "a1ea2ce665445ff5",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:21.869Z",
+    "renderedAt": "2026-12-22T14:14:06.585Z",
     "sources": [
       "/md/language/key-signatures.md"
     ],
@@ -335,7 +335,7 @@
     "summary": "A time signature says how many beats are in a measure. Like a key signature, it belongs to a measure. You declare it with `time signature is` and its value.",
     "hash": "7cc6ad6f6c4158de",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:23.916Z",
+    "renderedAt": "2026-12-22T14:14:08.677Z",
     "sources": [
       "/md/language/time-signatures.md"
     ],
@@ -350,7 +350,7 @@
     "summary": "Each measure consists of staves. Until now every example had one stave, and MSQ created it for you. If you need more, you declare them with `stave`.",
     "hash": "7f38c7b6bc2911b5",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:26.709Z",
+    "renderedAt": "2026-12-22T14:14:11.060Z",
     "sources": [
       "/md/language/staves.md"
     ],
@@ -365,7 +365,7 @@
     "summary": "Each stave consists of voices. A voice is a separate line of music. Two voices on one stave play at the same time, each with its own rhythm.",
     "hash": "10b55cf072c7b26f",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:29.397Z",
+    "renderedAt": "2026-12-22T14:14:13.043Z",
     "sources": [
       "/md/language/voices.md"
     ],
@@ -380,7 +380,7 @@
     "summary": "Each page consists of lines, and each page line consists of measures. MSQ doesn't break lines for you. A page line ends where you write `new line`.",
     "hash": "e06da90721c5194c",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:31.859Z",
+    "renderedAt": "2026-12-22T14:14:15.302Z",
     "sources": [
       "/md/language/page-lines.md"
     ],
@@ -395,7 +395,7 @@
     "summary": "Every page can have a title, subtitles and a page number. MSQ calls them page meta, because they belong to the page, not to a measure.",
     "hash": "643796397b9f6d45",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:33.858Z",
+    "renderedAt": "2026-12-22T14:14:17.339Z",
     "sources": [
       "/md/language/titles-and-page-meta.md"
     ],
@@ -410,7 +410,7 @@
     "summary": "You write an articulation after a unit, with the key word `with`.",
     "hash": "3b8ca5420dee711b",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:36.452Z",
+    "renderedAt": "2026-12-22T14:14:20.162Z",
     "sources": [
       "/md/language/articulations.md"
     ],
@@ -425,7 +425,7 @@
     "summary": "Ornaments are attributes of a unit, just like [articulations](https://musemantiq.com/docs/language/articulations). There are three of them: trill, mordent and turn. A mordent and a turn can be inverte",
     "hash": "05ce72b48c6090f2",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:38.656Z",
+    "renderedAt": "2026-12-22T14:14:22.631Z",
     "sources": [
       "/md/language/ornaments.md"
     ],
@@ -440,7 +440,7 @@
     "summary": "You add a dynamic mark to a unit with `with dynamic`. The letters go in quotes.",
     "hash": "ec4bdbdd7469ea0f",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:40.969Z",
+    "renderedAt": "2026-12-22T14:14:26.045Z",
     "sources": [
       "/md/language/dynamics.md"
     ],
@@ -455,7 +455,7 @@
     "summary": "A text label is a short text on a unit: a fingering, a string number, a word. It's useful for fingerpicking, or for anything else you want next to a note.",
     "hash": "710aea5bfddb0162",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:42.923Z",
+    "renderedAt": "2026-12-22T14:14:28.255Z",
     "sources": [
       "/md/language/text-labels.md"
     ],
@@ -470,7 +470,7 @@
     "summary": "A grace unit is a small note or chord played quickly before the next unit. It doesn't take any time in the measure.",
     "hash": "c3388e0a8670877c",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:44.920Z",
+    "renderedAt": "2026-12-22T14:14:30.706Z",
     "sources": [
       "/md/language/grace-units.md"
     ],
@@ -485,7 +485,7 @@
     "summary": "A ghost unit is a note or chord played for its rhythm, not its pitch: a muted, percussive note. It is drawn with a cross instead of a regular note head.",
     "hash": "a2de936dab1de136",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:47.385Z",
+    "renderedAt": "2026-12-22T14:14:35.005Z",
     "sources": [
       "/md/language/ghost-units.md"
     ],
@@ -500,7 +500,7 @@
     "summary": "Notes and chords can have parentheses. Usually they mean that a note is optional, or that it's there only as a reminder. It's up to you what exactly they mean.",
     "hash": "ad083336fa0c65da",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:49.421Z",
+    "renderedAt": "2026-12-22T14:14:39.284Z",
     "sources": [
       "/md/language/parentheses.md"
     ],
@@ -515,7 +515,7 @@
     "summary": "A breath mark shows a singer or a wind player where to take a breath. You add it before a unit:",
     "hash": "c098fe0d99a370a4",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:51.405Z",
+    "renderedAt": "2026-12-22T14:14:42.517Z",
     "sources": [
       "/md/language/breath-marks.md"
     ],
@@ -530,7 +530,7 @@
     "summary": "An arpeggiated (rolled) chord is played one note after another, not all at once. It's drawn with a wavy line in front of it. Any chord can be arpeggiated:",
     "hash": "325a143802e122af",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:53.388Z",
+    "renderedAt": "2026-12-22T14:14:45.659Z",
     "sources": [
       "/md/language/arpeggiated-chords.md"
     ],
@@ -545,7 +545,7 @@
     "summary": "Chord letters (chord symbols) show the harmony above the music, like in lead sheets and guitar parts. You add a chord letter to a unit with `with chord` and the symbol in quotes:",
     "hash": "93ab50cbf4e33d2d",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:55.475Z",
+    "renderedAt": "2026-12-22T14:14:48.421Z",
     "sources": [
       "/md/language/chord-letters.md"
     ],
@@ -560,7 +560,7 @@
     "summary": "So you add each syllable to its unit, and MSQ puts all the syllables in one line, with dashes and underscores where needed.",
     "hash": "e8c0a06cac2733dc",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:57.553Z",
+    "renderedAt": "2026-12-22T14:14:50.902Z",
     "sources": [
       "/md/language/lyrics.md"
     ],
@@ -575,7 +575,7 @@
     "summary": "A mid-measure clef is a clef before a unit. It's drawn smaller than the clef at the start of a stave, right in front of its unit.",
     "hash": "3ea24c2e1934ab8d",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:57:59.752Z",
+    "renderedAt": "2026-12-22T14:14:52.930Z",
     "sources": [
       "/md/language/mid-measure-clefs.md"
     ],
@@ -590,7 +590,7 @@
     "summary": "A mid-measure key signature is a key signature before a unit. With it, you can change the key in the middle of a measure, right in front of the unit where the new key starts.",
     "hash": "8656f635a8c3463c",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:01.915Z",
+    "renderedAt": "2026-12-22T14:14:55.720Z",
     "sources": [
       "/md/language/mid-measure-key-signatures.md"
     ],
@@ -605,7 +605,7 @@
     "summary": "By default, all units are aligned to the left side of the measure. If you want a unit in the center, you just need to mark it.",
     "hash": "f74f4ec2cf804126",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:03.874Z",
+    "renderedAt": "2026-12-22T14:14:57.684Z",
     "sources": [
       "/md/language/centralized-units.md"
     ],
@@ -620,7 +620,7 @@
     "summary": "Sometimes it's useful to move a unit to the left or to the right.",
     "hash": "2ba81a5cd070f30a",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:06.187Z",
+    "renderedAt": "2026-12-22T14:14:59.747Z",
     "sources": [
       "/md/language/adjusting-units.md"
     ],
@@ -635,7 +635,7 @@
     "summary": "A slur can connect units from different measures and even from different staves, so it doesn't belong to a measure. It's a separate command, and you write it **after** the music. It names the units by",
     "hash": "8904214bbcd1fb28",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:09.012Z",
+    "renderedAt": "2026-12-22T14:15:01.971Z",
     "sources": [
       "/md/language/slurs.md"
     ],
@@ -650,7 +650,7 @@
     "summary": "A crescendo or a diminuendo (a hairpin) works like a [slur](https://musemantiq.com/docs/language/slurs): it's a separate command, you write it after the music, and it names the units where it starts a",
     "hash": "7621720d2511b7de",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:11.707Z",
+    "renderedAt": "2026-12-22T14:15:04.284Z",
     "sources": [
       "/md/language/crescendo-and-diminuendo.md"
     ],
@@ -665,7 +665,7 @@
     "summary": "An octave sign says that the music under it sounds one or two octaves higher or lower than written. You can put it on one unit, or on a group of units with a bracket.",
     "hash": "fe689e1301d382d9",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:13.977Z",
+    "renderedAt": "2026-12-22T14:15:07.113Z",
     "sources": [
       "/md/language/octave-signs.md"
     ],
@@ -680,7 +680,7 @@
     "summary": "A glissando is a slide from one sound to another. You can write it in two ways: as an attribute of a unit, or as a separate command that connects two units.",
     "hash": "8334117de45c74fa",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:16.983Z",
+    "renderedAt": "2026-12-22T14:15:10.014Z",
     "sources": [
       "/md/language/glissando.md"
     ],
@@ -695,7 +695,7 @@
     "summary": "Both are attributes of units, so you write them right on the unit, not as a separate command after the music.",
     "hash": "9cb561914cc46222",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:18.950Z",
+    "renderedAt": "2026-12-22T14:15:12.477Z",
     "sources": [
       "/md/language/tremolo.md"
     ],
@@ -710,7 +710,7 @@
     "summary": "Pedal marks can be on units in different voices, and sometimes in different voices on different staves. To make it simpler, pedal marks are attributes of units. From how you write them, MSQ decides wh",
     "hash": "a3ee5d80da4328c6",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:21.040Z",
+    "renderedAt": "2026-12-22T14:15:14.862Z",
     "sources": [
       "/md/language/pedal-marks.md"
     ],
@@ -725,7 +725,7 @@
     "summary": "A barline belongs to a measure. A measure can open with a barline and close with one. By default, the first measure on each page line opens with a barline, and every measure closes with a plain barlin",
     "hash": "77b26846cf2d1013",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:23.097Z",
+    "renderedAt": "2026-12-22T14:15:17.346Z",
     "sources": [
       "/md/language/barlines.md"
     ],
@@ -740,7 +740,7 @@
     "summary": "A repeat sign belongs to a measure, like a barline. You can add it at the start of a measure, at the end, or both:",
     "hash": "2d65d4db8274f11a",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:25.060Z",
+    "renderedAt": "2026-12-22T14:15:19.730Z",
     "sources": [
       "/md/language/repeat-signs.md"
     ],
@@ -755,7 +755,7 @@
     "summary": "A volta bracket marks the measures that are played on one pass of a repeat, like the first ending. It covers **measures**, not units. Like every span, it's written after the music it covers. You can w",
     "hash": "8e143eac38579dfb",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:27.097Z",
+    "renderedAt": "2026-12-22T14:15:22.116Z",
     "sources": [
       "/md/language/volta-brackets.md"
     ],
@@ -770,7 +770,7 @@
     "summary": "Each measure can have a sign (segno). You add it with `sign` inside the measure:",
     "hash": "e2b601328196e340",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:29.075Z",
+    "renderedAt": "2026-12-22T14:15:24.561Z",
     "sources": [
       "/md/language/sign.md"
     ],
@@ -785,7 +785,7 @@
     "summary": "Each measure can have a coda symbol. Like a [sign](https://musemantiq.com/docs/language/sign), you add it with `coda` inside the measure:",
     "hash": "6e8066e602644fde",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:31.090Z",
+    "renderedAt": "2026-12-22T14:15:27.352Z",
     "sources": [
       "/md/language/coda.md"
     ],
@@ -800,7 +800,7 @@
     "summary": "Repetition instructions are the words that tell a performer where to go next: \"D.C. al Fine\", \"D.S. al Coda\", \"Fine\" and others. Each measure can have one. You add it with `repetition note`:",
     "hash": "3622e63f679dca82",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:33.042Z",
+    "renderedAt": "2026-12-22T14:15:30.129Z",
     "sources": [
       "/md/language/repetition-instructions.md"
     ],
@@ -815,7 +815,7 @@
     "summary": "A fermata over a barline belongs to the measure, not to a unit. It's drawn over the closing barline of the measure, and it means the music pauses there. You add it right after `measure`:",
     "hash": "0ddaa3737b49a596",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:35.066Z",
+    "renderedAt": "2026-12-22T14:15:32.948Z",
     "sources": [
       "/md/language/fermata-over-barline.md"
     ],
@@ -830,7 +830,7 @@
     "summary": "Each measure can have a tempo or metronome mark. You write it as a text: a word, a metronome mark, or both. Durations in the text are drawn as note symbols.",
     "hash": "88505c720afa4df5",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:37.094Z",
+    "renderedAt": "2026-12-22T14:15:35.788Z",
     "sources": [
       "/md/language/tempo-and-metronome-marks.md"
     ],
@@ -845,7 +845,7 @@
     "summary": "Measure numbers are set for the whole page. You turn them on with `measure numbers`, and say which measures get a number:",
     "hash": "885adc406b5ea4e6",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:39.109Z",
+    "renderedAt": "2026-12-22T14:15:39.047Z",
     "sources": [
       "/md/language/measure-numbers.md"
     ],
@@ -860,7 +860,7 @@
     "summary": "An instrument title is the name written at the left of a stave. Like a clef or a barline, you set it in a measure:",
     "hash": "7afa6b9fd7f2ae70",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:41.616Z",
+    "renderedAt": "2026-12-22T14:15:43.001Z",
     "sources": [
       "/md/language/instrument-titles.md"
     ],
@@ -875,7 +875,7 @@
     "summary": "A cross-stave connection is a brace or a bracket at the left of several staves. Usually:",
     "hash": "e3a788cbd1a52cda",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:43.740Z",
+    "renderedAt": "2026-12-22T14:15:45.092Z",
     "sources": [
       "/md/language/cross-stave-connections.md"
     ],
@@ -890,7 +890,7 @@
     "summary": "A note or a chord can be drawn on the stave below or above the one where you write it. Piano music often does this: a hand's notes move to the other stave but stay in the same voice:",
     "hash": "7699f1e10e7d1494",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:45.797Z",
+    "renderedAt": "2026-12-22T14:15:47.145Z",
     "sources": [
       "/md/language/cross-stave-chords.md"
     ],
@@ -905,7 +905,7 @@
     "summary": "A simile is a mark that says \"repeat what came before\", so you don't write the same music again. A simile can repeat:",
     "hash": "6548bfe27dfdf5a6",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:48.031Z",
+    "renderedAt": "2026-12-22T14:15:49.287Z",
     "sources": [
       "/md/language/similes.md"
     ],
@@ -920,7 +920,7 @@
     "summary": "The space between two units depends on the shortest unit on their page line. Let's take a look at the following score:",
     "hash": "a2b3d19be2f2df98",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:50.061Z",
+    "renderedAt": "2026-12-22T14:15:51.261Z",
     "sources": [
       "/md/language/unit-spacing.md"
     ],
@@ -935,7 +935,7 @@
     "summary": "You can set four colours on a page: the background, the font, the stave lines and the page border. You write each one as its name, `is`, and a value.",
     "hash": "8d566d34d508eb84",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:51.996Z",
+    "renderedAt": "2026-12-22T14:15:53.226Z",
     "sources": [
       "/md/language/colours.md"
     ],
@@ -950,7 +950,7 @@
     "summary": "A page uses three fonts: a music font, a text font and a font for chord letters. You choose each one the same way you choose a colour.",
     "hash": "5503b783e8020327",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:53.983Z",
+    "renderedAt": "2026-12-22T14:15:55.203Z",
     "sources": [
       "/md/language/fonts.md"
     ],
@@ -965,7 +965,7 @@
     "summary": "The size of a page and the spaces on it are styles. You already know some styles from [Colours](https://musemantiq.com/docs/language/colours) and [Fonts](https://musemantiq.com/docs/language/fonts). T",
     "hash": "34c9e193aecbc140",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:56.008Z",
+    "renderedAt": "2026-12-22T14:15:57.196Z",
     "sources": [
       "/md/language/page-format.md"
     ],
@@ -980,7 +980,7 @@
     "summary": "This page lists every style in one place, so you can quickly find a name or a default. Each style is explained, with examples, on its own page.",
     "hash": "24619ccf1a4e7ad1",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:57.949Z",
+    "renderedAt": "2026-12-22T14:15:59.122Z",
     "sources": [
       "/md/language/style-reference.md"
     ],
@@ -995,7 +995,7 @@
     "summary": "Sooner or later you'll type something that MuSemantiQ doesn't understand. It doesn't stop because of that. The parser doesn't throw: it collects every error, and draws everything it understood.",
     "hash": "93e2fe6d0103f406",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:58:59.880Z",
+    "renderedAt": "2026-12-22T14:16:01.229Z",
     "sources": [
       "/md/language/handling-errors.md"
     ],
@@ -1010,7 +1010,7 @@
     "summary": "A page is not only drawn, it's also played. MIDI settings change how it sounds. There are three of them: the instrument, the tempo, and how long a fermata holds. You write them like styles: the name, ",
     "hash": "47320f9090cccaa0",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:02.563Z",
+    "renderedAt": "2026-12-22T14:16:04.811Z",
     "sources": [
       "/md/language/midi-settings.md"
     ],
@@ -1025,7 +1025,7 @@
     "summary": "This page lists every command of the language in alphabetical order, with its other spellings and a link to the page that explains it. The other pages are in learning order, so use this one when you j",
     "hash": "28df806afb59495c",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:04.468Z",
+    "renderedAt": "2026-12-22T14:16:06.695Z",
     "sources": [
       "/md/language/command-index.md"
     ],
@@ -1040,7 +1040,7 @@
     "summary": "Below is a diagram of how the page and the worker communicate:",
     "hash": "8d5456383fb7132d",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:07.997Z",
+    "renderedAt": "2026-12-22T14:16:11.350Z",
     "sources": [
       "/md/worker/overview.md"
     ],
@@ -1055,7 +1055,7 @@
     "summary": "Below is a diagram of how the elements, the page and the worker work together:",
     "hash": "e34b9cd3e84d238f",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:11.644Z",
+    "renderedAt": "2026-12-22T14:16:14.976Z",
     "sources": [
       "/md/components/overview.md"
     ],
@@ -1070,7 +1070,7 @@
     "summary": "Below is a diagram of how a markdown file becomes an HTML file:",
     "hash": "7306d77bc0b41524",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:15.206Z",
+    "renderedAt": "2026-12-22T14:16:18.488Z",
     "sources": [
       "/md/showdown/overview.md"
     ],
@@ -1085,7 +1085,7 @@
     "summary": "Below is a diagram of how a markdown file becomes a page with scores:",
     "hash": "c5a4baf2343965c1",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:18.767Z",
+    "renderedAt": "2026-12-22T14:16:22.021Z",
     "sources": [
       "/md/ehtml/overview.md"
     ],
@@ -1100,7 +1100,7 @@
     "summary": "The browser app is one page with all the web components on it, each with two tabs, **Preview** and **Code**: the element, and the HTML that makes it. They are a score, a player, a score with a player,",
     "hash": "d29c32ad24b2af19",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:22.315Z",
+    "renderedAt": "2026-12-22T14:16:25.452Z",
     "sources": [
       "/md/examples/browser-app.md"
     ],
@@ -1115,7 +1115,7 @@
     "summary": "The CLI turns MSQ text into files: SVG scores, a MIDI file, the page schema and the highlighted source. It needs Node **22** or newer, and nothing else.",
     "hash": "eeaec7e3b4429bd9",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:24.270Z",
+    "renderedAt": "2026-12-22T14:16:27.327Z",
     "sources": [
       "/md/examples/cli.md"
     ],
@@ -1124,13 +1124,13 @@
   },
   "/docs/tools/smufl-font-generator": {
     "snapshot": "docs__tools__smufl-font-generator.html",
-    "words": 293,
+    "words": 294,
     "title": "SMuFL to music-js font — MuSemantiQ docs",
     "description": "Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.",
     "summary": "From the root of the repository, give it the font and the file to write:",
-    "hash": "39e4120343c5b5a7",
-    "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:27.793Z",
+    "hash": "d72bde4d0bfe8502",
+    "lastmod": "2026-12-22",
+    "renderedAt": "2026-12-22T14:16:30.774Z",
     "sources": [
       "/md/tools/smufl-font-generator.md"
     ],
@@ -1145,7 +1145,7 @@
     "summary": "For example, a grand piano (**0**), a violin (**40**) and a flute (**73**):",
     "hash": "dd8162b147c0ac67",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:29.711Z",
+    "renderedAt": "2026-12-22T14:16:32.661Z",
     "sources": [
       "/md/tools/magenta-soundfont-builder.md"
     ],
@@ -1154,13 +1154,13 @@
   },
   "/docs/dev-tools/overview": {
     "snapshot": "docs__dev-tools__overview.html",
-    "words": 326,
+    "words": 327,
     "title": "Overview — MuSemantiQ docs",
     "description": "Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.",
     "summary": "The dev tools are a small web app for working on MuSemantiQ itself: its fonts, its sound fonts and its tests.",
-    "hash": "3965fe4ddc400945",
-    "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:33.587Z",
+    "hash": "2764b411b89794e3",
+    "lastmod": "2026-12-22",
+    "renderedAt": "2026-12-22T14:16:36.448Z",
     "sources": [
       "/md/dev-tools/overview.md"
     ],
@@ -1169,13 +1169,13 @@
   },
   "/docs/dev-tools/font-viewer": {
     "snapshot": "docs__dev-tools__font-viewer.html",
-    "words": 518,
+    "words": 521,
     "title": "Font viewer — MuSemantiQ docs",
     "description": "Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.",
     "summary": "The font viewer is where the music fonts are tuned. You trace one glyph out of a font file, see it in real music, and write it back into the font's music-js table.",
-    "hash": "19c04e92d16b3184",
-    "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:35.849Z",
+    "hash": "64f83e75fa2428fb",
+    "lastmod": "2026-12-22",
+    "renderedAt": "2026-12-22T14:16:38.737Z",
     "sources": [
       "/md/dev-tools/font-viewer.md"
     ],
@@ -1190,7 +1190,7 @@
     "summary": "The font generator turns a SMuFL `.otf` into a music-js font, the table the drawer reads. It does the same as the command in [SMuFL to music-js font](https://musemantiq.com/docs/tools/smufl-font-gener",
     "hash": "4aa9d62d8facfaeb",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:38.141Z",
+    "renderedAt": "2026-12-22T14:16:40.998Z",
     "sources": [
       "/md/dev-tools/music-font-generator.md"
     ],
@@ -1205,7 +1205,7 @@
     "summary": "This page turns a General MIDI soundbank, an `.sf2` file, into the samples the MIDI player plays. By default the player loads Magenta's own samples from `storage.googleapis.com`. With this page, you s",
     "hash": "833b9cb694224966",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:40.399Z",
+    "renderedAt": "2026-12-22T14:16:43.250Z",
     "sources": [
       "/md/dev-tools/soundfont-generator.md"
     ],
@@ -1220,7 +1220,7 @@
     "summary": "The test viewer shows what the last test run produced next to the committed baseline, and lets you adopt the new output when it is what you meant. Every failing test run prints a link to it. How the t",
     "hash": "b451eb78b419e3b1",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:42.523Z",
+    "renderedAt": "2026-12-22T14:16:45.285Z",
     "sources": [
       "/md/dev-tools/test-viewer.md"
     ],
@@ -1235,7 +1235,7 @@
     "summary": "MuSemantiQ is tested with golden files. Every test is a piece of MSQ. A run makes everything the engine makes of it and compares each output, byte for byte, with a committed copy.",
     "hash": "de3a4c9c8d293282",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:46.081Z",
+    "renderedAt": "2026-12-22T14:16:49.085Z",
     "sources": [
       "/md/testing/the-suites.md"
     ],
@@ -1250,7 +1250,7 @@
     "summary": "A test passes when every `actual` file is the same as its `expected` file, byte for byte. That's why the same MSQ must give the same bytes on any machine, and why `setupFonts` loads fonts in a fixed o",
     "hash": "f2ea25fc1dbd849d",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:48.224Z",
+    "renderedAt": "2026-12-22T14:16:50.952Z",
     "sources": [
       "/md/testing/baselines.md"
     ],
@@ -1265,7 +1265,7 @@
     "summary": "Coverage is measured with **c8**, the only dev dependency in `package.json`. It runs the four suites and shows which lines of `src/` they reached.",
     "hash": "1d71c30a186e8ee1",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:50.086Z",
+    "renderedAt": "2026-12-22T14:16:52.971Z",
     "sources": [
       "/md/testing/coverage.md"
     ],
@@ -1280,7 +1280,7 @@
     "summary": "**Command.** One instruction in MSQ text, like `measure`, `treble clef` or `time signature is 4:4`. If the parser doesn't recognise a command, you get an error on its line. See the [Command index](htt",
     "hash": "b888ab825c0f83af",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:51.939Z",
+    "renderedAt": "2026-12-22T14:16:54.849Z",
     "sources": [
       "/md/reference/glossary.md"
     ],
@@ -1295,7 +1295,7 @@
     "summary": "The first command copies the engine, the web components and the fonts into the app. Run it again after you change `src/` or `web-components/`. The second one only starts the server, at [https://127.0.",
     "hash": "ad1a601e702b3b08",
     "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:53.837Z",
+    "renderedAt": "2026-12-22T14:16:56.718Z",
     "sources": [
       "/md/reference/faq.md"
     ],
@@ -1304,13 +1304,13 @@
   },
   "/docs/reference/changelog": {
     "snapshot": "docs__reference__changelog.html",
-    "words": 2769,
+    "words": 2732,
     "title": "Changelog — MuSemantiQ docs",
     "description": "Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.",
     "summary": "What changed, newest first. There are no releases yet: the version in `package.json` has been **1.0.0** since the file was added, there are no git tags, and `msq --version` prints that same **1.0.0**.",
-    "hash": "128d675aa0212718",
-    "lastmod": "2026-12-21",
-    "renderedAt": "2026-12-22T08:59:55.765Z",
+    "hash": "7045b907358ec370",
+    "lastmod": "2026-12-22",
+    "renderedAt": "2026-12-22T14:16:58.611Z",
     "sources": [
       "/md/reference/changelog.md"
     ],
