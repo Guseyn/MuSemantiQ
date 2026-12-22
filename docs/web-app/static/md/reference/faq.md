@@ -51,15 +51,4 @@ Not at the moment. MSQ can't import scores from other formats, so you write them
 
 No, pull requests are not accepted. You can fork the project under the [license](/docs/reference/license). Issues, suggestions and discussions on [GitHub](https://github.com/Guseyn/MuSemantiQ/issues) are welcome.
 
-## Limitations
-
-1. **No PDF or PNG.** The engine draws SVG only. To get a PDF, print the SVG from a browser.
-2. **Safari works through a polyfill.** The components load it themselves, so you don't need to do anything. It's checked in WebKit, but not yet in Safari itself.
-3. **Measures are not checked.** A time signature is drawn, not enforced, so you can put as many units into a measure as you want. See [Time signatures](/docs/language/time-signatures).
-4. **No automatic line breaks.** Measures stay on the page line you wrote them on. See [Page lines](/docs/language/page-lines).
-5. **Two music fonts.** Only Bravura and Leland have music-js tables.
-
-> **TO WRITE**
-> - which of the limitations above are planned and which are deliberately out of scope (PDF and PNG output, automatic line breaks)
-
 Read next: [License](/docs/reference/license)
