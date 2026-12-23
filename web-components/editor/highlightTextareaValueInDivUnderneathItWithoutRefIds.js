@@ -3,9 +3,7 @@ import parsedHighlights from '#msq/web-components/editor/parsedHighlights.js'
 import refreshDivUnderneathTextareaWithNewHtml from '#msq/web-components/editor/refreshDivUnderneathTextareaWithNewHtml.js'
 
 const NEW_LINE = '\n'
-const EMPTY_STRING = ''
 const COMMAND_IS_NOT_RECOGNIZABLE = 'command is not recognizable'
-const SPAN = 'span'
 
 const extendedLastLineIndexToParse = (inititalLastLineIndexToParse, numberOfCharsInEachLineInTextarea, currentMapValuesOfCharIndexesWithProgressionOfCommandsFromScenarios) => {
   const linesBelowInitialLastLineToParse = numberOfCharsInEachLineInTextarea.slice(inititalLastLineIndexToParse + 1)
@@ -68,70 +66,56 @@ const extendedLastLineIndexToParse = (inititalLastLineIndexToParse, numberOfChar
   return lastLineIndexToParseAsResult
 }
 
-const spanRootOfSpanNode = (spanNode) => {
-  while (spanNode.parentNode) {
-    if (
-      (spanNode.nodeName.toLowerCase() === SPAN) &&
-      (spanNode.parentNode.nodeName.toLowerCase() !== SPAN)
-    ) {
-      return spanNode
+// The first newline in a node that still has text after it, or null.
+const newlineInsideNode = (node) => {
+  const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+  let numberOfCharsLeft = node.textContent.length
+  for (let text = node.nodeType === Node.TEXT_NODE ? node : texts.nextNode(); text; text = texts.nextNode()) {
+    const charIndex = text.nodeValue.indexOf(NEW_LINE)
+    if (charIndex !== -1 && charIndex + 1 < numberOfCharsLeft) {
+      return { text, charIndex }
     }
-    spanNode = spanNode.parentNode
+    numberOfCharsLeft -= text.nodeValue.length
   }
-  return spanNode
+  return null
 }
 
-const nodesSplittedInLines = (node, result = [ [] ]) => {
-  if (node.nodeType === Node.TEXT_NODE && !node.isAlreadyPushedToItsLine) {
-    if (node.parentNode.nodeName.toLowerCase() === SPAN) {
-      const spanRootOfSpanNodeParent = spanRootOfSpanNode(node.parentNode)
-      if (!spanRootOfSpanNodeParent.isAlreadyPushedToItsLine) {
-        result[result.length - 1].push(spanRootOfSpanNodeParent)
-        spanRootOfSpanNodeParent.isAlreadyPushedToItsLine = true
-      }
-    } else {
-      if (node.nodeValue === EMPTY_STRING) {
-        result[result.length - 1].push(node)
-      } else {
-        let nextNodeOnNewLine
-        for (let charIndex = 0; charIndex < node.nodeValue.length; charIndex++) {
-          if (node.nodeValue[charIndex] === NEW_LINE) {
-            if (charIndex !== (node.nodeValue.length - 1)) {
-              nextNodeOnNewLine = node.splitText(charIndex + 1)
-            }
-            result[result.length - 1].push(node)
-            node.isAlreadyPushedToItsLine = true
-            result.push([])
-            break
-          } else if (charIndex === (node.nodeValue.length - 1)) {
-            result[result.length - 1].push(node)
-            node.isAlreadyPushedToItsLine = true
-          }
-        }
-        if (nextNodeOnNewLine !== undefined) {
-          nodesSplittedInLines(nextNodeOnNewLine, result)
-        }
-      }
+/*
+  Which nodes of the layer sit on which line: one list per line, always, so a
+  line's index in the text is its index here. A node that runs over several
+  lines — a command left unfinished takes in the lines below it — is cut after
+  each newline, a span into spans of the same kind, so that a line can be
+  replaced without touching its neighbours.
+*/
+const nodesSplittedInLines = (container) => {
+  const result = [ [] ]
+  for (let node = container.firstChild; node; node = node.nextSibling) {
+    const newline = newlineInsideNode(node)
+    if (newline) {
+      const restOfNode = document.createRange()
+      restOfNode.setStart(newline.text, newline.charIndex + 1)
+      restOfNode.setEndAfter(node)
+      node.after(restOfNode.extractContents())
     }
-  } else {
-    for (let childIndex = 0; childIndex < node.childNodes.length; childIndex++) {
-      nodesSplittedInLines(node.childNodes[childIndex], result)
+    result[result.length - 1].push(node)
+    if (node.textContent.endsWith(NEW_LINE)) {
+      result.push([])
     }
   }
   return result
 }
 
-const parentOfNodeClosestToDivUnderneathTextareaTextContainerOrDivUnderneathTextareaTextContainerItSelf = (divUnderneathTextareaTextContainer, node) => {
-  while (node.parentNode) {
-    if (node.parentNode.isSameNode(divUnderneathTextareaTextContainer)) {
-      return node.parentNode
-    }
-    node = node.parentNode
-  }
-  return divUnderneathTextareaTextContainer
-}
-
-const updateHtmlHighlightsOnCertainLines = (textarea, divUnderneathTextarea, linesOfNodes, firstLineIndex, secondLineIndex, parsedLinesWithHighlights) => {
+/*
+  Writes the lines from firstLineIndex to lastLineIndex anew. The indices are
+  those of the text as it is now, totalNumberOfLines long; the layer still holds
+  the text from before, and how many lines it has says which ones these replace.
+*/
+const updateHtmlHighlightsOnCertainLines = (textarea, divUnderneathTextarea, firstLineIndex, lastLineIndex, totalNumberOfLines, parsedLinesWithHighlights) => {
+  // Kept on the layer between keystrokes; a walk over all the nodes is the first
+  // one's to pay for.
+  const linesOfNodes = divUnderneathTextarea.nodesSplitInLines ||
+    (divUnderneathTextarea.nodesSplitInLines = nodesSplittedInLines(divUnderneathTextarea.textContainer))
+  const lastLineIndexInLayer = lastLineIndex - (totalNumberOfLines - linesOfNodes.length)
   const wrapperTemplateReplacement = document.createElement('template')
   wrapperTemplateReplacement.innerHTML = parsedLinesWithHighlights
   /*
@@ -150,52 +134,25 @@ const updateHtmlHighlightsOnCertainLines = (textarea, divUnderneathTextarea, lin
     Which nodes sit on which line is kept from keystroke to keystroke — walking
     the whole layer to find that out is what this replaces. The lines just
     rewritten are the only ones whose nodes changed, so they alone are put back
-    in the lists, and the nodes that take their place are lined up before the
-    fragment holding them is emptied into the document.
+    in the lists, lined up before the fragment is emptied into the document.
   */
   const linesOfNewNodes = nodesSplittedInLines(wrapperTemplateReplacementContentNode)
-  for (const lineOfNodes of linesOfNewNodes) {
-    for (const node of lineOfNodes) {
-      node.isAlreadyPushedToItsLine = false
-    }
+  // Lines from the middle of the text end with a newline, and what comes after it
+  // is the next line, which is in the layer already.
+  if (lastLineIndex < totalNumberOfLines - 1) {
+    linesOfNewNodes.pop()
   }
-  let firstNodeOnFirstLine = linesOfNodes[firstLineIndex] ? linesOfNodes[firstLineIndex][0] : null
-  if (firstNodeOnFirstLine) {
-    parentOfNodeClosestToDivUnderneathTextareaTextContainerOrDivUnderneathTextareaTextContainerItSelf(
-      divUnderneathTextarea.textContainer,
-      firstNodeOnFirstLine
-    ).insertBefore(
-      wrapperTemplateReplacementContentNode,
-      firstNodeOnFirstLine
-    )
-  } else {
-    divUnderneathTextarea.textContainer.appendChild(wrapperTemplateReplacementContentNode)
-  }
-  for (let lineIndex = firstLineIndex; lineIndex <= secondLineIndex; lineIndex++) {
-    for (let nodeIndex = 0; nodeIndex < linesOfNodes[lineIndex].length; nodeIndex++) {
-      const node = linesOfNodes[lineIndex][nodeIndex]
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.remove()
-      } else {
-        node.parentNode.removeChild(node)
-      }
-    }
-  }
-  for (let lineIndex = 0; lineIndex < firstLineIndex; lineIndex++) {
-    for (let nodeIndex = 0; nodeIndex < linesOfNodes[lineIndex].length; nodeIndex++) {
-      const node = linesOfNodes[lineIndex][nodeIndex]
-      node.isAlreadyPushedToItsLine = false
-    }
-  }
-  for (let lineIndex = secondLineIndex + 1; lineIndex < linesOfNodes.length; lineIndex++) {
-    for (let nodeIndex = 0; nodeIndex < linesOfNodes[lineIndex].length; nodeIndex++) {
-      const node = linesOfNodes[lineIndex][nodeIndex]
-      node.isAlreadyPushedToItsLine = false
-    }
-  }
-  // Now that the old nodes are out and the kept ones are unmarked: the lists
-  // take the lines just written in place of the ones they held.
-  linesOfNodes.splice(firstLineIndex, secondLineIndex - firstLineIndex + 1, ...linesOfNewNodes)
+  const replacedLines = linesOfNodes.splice(
+    firstLineIndex,
+    lastLineIndexInLayer - firstLineIndex + 1,
+    ...linesOfNewNodes
+  )
+  const firstNodeBelow = linesOfNodes.slice(firstLineIndex + linesOfNewNodes.length).flat()[0]
+  replacedLines.flat().forEach((node) => node.remove())
+  divUnderneathTextarea.textContainer.insertBefore(
+    wrapperTemplateReplacementContentNode,
+    firstNodeBelow || null
+  )
   divUnderneathTextarea.scrollTop = textarea.scrollTop
 }
 
@@ -220,7 +177,6 @@ const applyTheColours = (divUnderneathTextarea, textarea, parseWholeTextInTextar
     return line
   })
   const totalNumberOfLines = textareaValueSplittedInLines.length
-  const numberOfLinesInTextareaAddedOrRemoved = totalNumberOfLines - textarea.numberOfLinesInTextarea
   const numberOfCharsInEachLineInTextarea = textareaValueSplittedInLines.map(line => line.length)
   const selectionStartInTextarea = textarea.selectionStart
   const linesBeforeSelectionStart = textarea.value.substr(0, selectionStartInTextarea).split(NEW_LINE).slice(0, -1)
@@ -237,7 +193,11 @@ const applyTheColours = (divUnderneathTextarea, textarea, parseWholeTextInTextar
   */
   const firstLineIndexToParse = Math.max(0, lineIndexWhereCaretIsOn - 1)
   const firstCharIndexInParsedLines = numberOfCharsInEachLineInTextarea.slice(0, firstLineIndexToParse).reduce((numberOfCharsInLines, numberOfCharsInCurrentLine) => numberOfCharsInLines + numberOfCharsInCurrentLine, 0) - 1
-  const lastLineIndexToParse = extendedLastLineIndexToParse(lineIndexWhereCaretIsOn, numberOfCharsInEachLineInTextarea, currentMapValuesOfCharIndexesWithProgressionOfCommandsFromScenarios)
+  // A text that ends with a newline has one more line in the layer than in the
+  // textarea. A change that makes or breaks that ending goes down to the end.
+  const lastLineIndexToParse = totalNumberOfLines === textarea.numberOfLinesInTextarea
+    ? extendedLastLineIndexToParse(lineIndexWhereCaretIsOn, numberOfCharsInEachLineInTextarea, currentMapValuesOfCharIndexesWithProgressionOfCommandsFromScenarios)
+    : totalNumberOfLines - 1
 
   let currentMapValuesOfCharIndexesWithProgressionOfCommandsFromScenariosAfterLastCharIndexInParsedLines = []
   if (textareaValueSplittedInLines[lastLineIndexToParse + 1] !== undefined) {
@@ -271,16 +231,12 @@ const applyTheColours = (divUnderneathTextarea, textarea, parseWholeTextInTextar
   )
   const parsedLinesWithHighlights = parsedLines.html
 
-  // Which nodes sit on which line is kept on the layer between keystrokes; a
-  // walk over all of them is the first one's to pay for.
-  const linesOfNodes = divUnderneathTextarea.nodesSplitInLines ||
-    (divUnderneathTextarea.nodesSplitInLines = nodesSplittedInLines(divUnderneathTextarea.textContainer))
   updateHtmlHighlightsOnCertainLines(
     textarea,
     divUnderneathTextarea,
-    linesOfNodes,
     firstLineIndexToParse,
-    lastLineIndexToParse - numberOfLinesInTextareaAddedOrRemoved,
+    lastLineIndexToParse,
+    totalNumberOfLines,
     parsedLinesWithHighlights
   )
 
@@ -301,25 +257,29 @@ const escapeForTheLayer = (text) => text
   same lines on the next frame. The keystroke never waits for the parse.
 */
 const showTheChangedTextWithoutColours = (divUnderneathTextarea, textarea, parseWholeTextInTextarea) => {
+  const textareaValue = adjustTextareaValueToKeepScrollingAlignedWhenItsValueEndsWithNewline(
+    textarea.value
+  )
   if (parseWholeTextInTextarea) {
-    refreshDivUnderneathTextareaWithNewHtml(divUnderneathTextarea, escapeForTheLayer(textarea.value))
-    divUnderneathTextarea.nodesSplitInLines = null
+    refreshDivUnderneathTextareaWithNewHtml(divUnderneathTextarea, escapeForTheLayer(textareaValue))
     return
   }
-  const linesOfNodes = divUnderneathTextarea.nodesSplitInLines ||
-    (divUnderneathTextarea.nodesSplitInLines = nodesSplittedInLines(divUnderneathTextarea.textContainer))
-  const lines = textarea.value.split(NEW_LINE)
+  const lines = textareaValue.split(NEW_LINE)
   const caretLine = textarea.value.slice(0, textarea.selectionStart).split(NEW_LINE).length - 1
-  const addedLines = lines.length - (textarea.numberOfLinesInTextarea || lines.length)
   const firstLine = Math.max(0, caretLine - 1)
-  const lastLine = Math.min(lines.length - 1, caretLine + Math.max(0, addedLines))
+  const lastLine = lines.length === textarea.numberOfLinesInTextarea
+    ? caretLine
+    : lines.length - 1
+  const changedText = lines.slice(firstLine, lastLine + 1).join(NEW_LINE)
   updateHtmlHighlightsOnCertainLines(
     textarea,
     divUnderneathTextarea,
-    linesOfNodes,
     firstLine,
     lastLine,
-    escapeForTheLayer(lines.slice(firstLine, lastLine + 1).join(NEW_LINE))
+    lines.length,
+    // the newline that ends the last of these lines goes with it, or the line
+    // below is drawn on the same line until the colours come
+    escapeForTheLayer(lastLine < lines.length - 1 ? `${changedText}${NEW_LINE}` : changedText)
   )
 }
 
