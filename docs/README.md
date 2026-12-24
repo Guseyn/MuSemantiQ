@@ -56,6 +56,12 @@ The phrase is inlined rather than given to an `<img>` because the animation
 works on the parts the engine named — `stavePiece`, each `singleUnit`,
 `beams` — and an image has no parts.
 
+The favicons are the M of the logo:
+
+    npm run docs:favicons
+
+writes them into `static/images/favicon/`, and they are committed too.
+
 "How it works" walks one small page through the pipeline, and everything it
 shows is the engine's own output:
 

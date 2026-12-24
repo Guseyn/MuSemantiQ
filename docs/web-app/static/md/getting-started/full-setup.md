@@ -21,7 +21,7 @@
 
 The `src` folder has everything MSQ needs to work: the language parser, the SVG drawer and the MIDI generator. It also has `api.js`, which you call synchronously, and `worker.js`, which you use in the browser when you don't want to block the main thread.
 
-You don't need npm here, and you don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on where you run it, you copy a few folders into the right places in your project, and you can use MSQ as it is. I think this is the real power of a dynamic language like JavaScript, and I don't see any reason to give it up for a bundler.
+You don't need npm here, and you don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on where you run it, you copy a few folders into the right places in your project, and you can use MSQ as it is. This is the real power of a dynamic language like JavaScript, and there is no reason to give it up for a bundler.
 
 So, first, download the project next to your own project:
 
@@ -60,7 +60,7 @@ This is how Node resolves the `#msq/...` imports inside the copied code.
 
 ## In browser, without Worker
 
-**Important note:** I don't recommend this way. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. Use it only when a worker is not an option for you.
+**Important note:** this way is not recommended. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. Use it only when a worker is not an option for you.
 
 1. Copy `src` from `MuSemantiQ` into your static `js` folder:
 ```sh

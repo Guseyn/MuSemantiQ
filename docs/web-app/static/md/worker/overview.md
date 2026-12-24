@@ -4,7 +4,7 @@
 
 ## How It Works
 
-If you use MuSemantiQ in the browser, this is the way I recommend. Here is why, and how it works:
+If you use MuSemantiQ in the browser, this is the recommended way. Here is why, and how it works:
 
 1. The worker runs in a separate thread, so the page doesn't freeze while fonts are loading and scores are rendering.
 2. The page and the worker talk to each other only with messages. Each message is an object with a `name`, an `id` and its own fields. The worker replies with the same `id` and with `status: 'ok'`, or with an `error` if something went wrong. If the worker doesn't know the `name`, it doesn't reply at all.

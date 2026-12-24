@@ -45,8 +45,10 @@ Use them, don't overuse them — two or three per page, not one per paragraph.
 ## Rules of the voice
 
 - **You** for the reader, **we** / **let's** when doing something together.
-  In the technical and architecture pages, **I** is fine where a decision is
-  Guseyn's own ("I am using EHTML because…"), the way the Unison blog does it.
+  Never **I** or **my**, not even where a decision is Guseyn's own: state it as a
+  fact about the project ("Pull requests are not accepted", "It's still shown
+  here, because…"). The opinions stay, as flat as on guseyn.com; only the person
+  behind them goes.
 - **Plain words.** No marketing, no "powerful", "seamless", "robust",
   "effortless". No exclamation marks.
 - **Reasons are short and concrete**, often a comma list: "It's free, it's easy

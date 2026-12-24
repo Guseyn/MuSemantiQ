@@ -82,6 +82,12 @@ server(
       ...eDevApi
     ],
     static: [
+      // Browsers and crawlers ask for it here, whatever the page links to
+      src(/^\/favicon\.ico(\?.*)?$/, {
+        mapper: () => path.join(baseFolder, 'images', 'favicon', 'favicon.ico'),
+        cacheControl: 'no-cache',
+        fileNotFound: notFound
+      }),
       src(/^\/docs/, {
         mapper: docsShellPath,
         useGzip: true,

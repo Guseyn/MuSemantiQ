@@ -1,6 +1,6 @@
 # Where to go next
 
-There are several ways to use MuSemantiQ. You can pick one, or combine as many as you like. How to set up each of them is in [Full setup](/docs/getting-started/full-setup). Here I just want to tell you where to read next, depending on what you want to do.
+There are several ways to use MuSemantiQ. You can pick one, or combine as many as you like. How to set up each of them is in [Full setup](/docs/getting-started/full-setup). This page just tells you where to read next, depending on what you want to do.
 
 ## 1. Learn the language
 
@@ -36,10 +36,10 @@ If you learn better from complete working code, there are a few places to look:
 
 ## 8. Questions and issues
 
-If something doesn't work, or you have a question or an idea, open an issue on [GitHub](https://github.com/Guseyn/MuSemantiQ/issues). I'm always glad to see issues, suggestions and discussions.
+If something doesn't work, or you have a question or an idea, open an issue on [GitHub](https://github.com/Guseyn/MuSemantiQ/issues). Issues, suggestions and discussions are always welcome.
 
-**Important note:** I don't accept pull requests. The [license](/docs/reference/license) says so, and it allows forks and your own modifications instead.
+**Important note:** pull requests are not accepted. The [license](/docs/reference/license) says so, and it allows forks and your own modifications instead.
 
-Before asking, please check [FAQ and limitations](/docs/reference/faq). I list there the things MuSemantiQ doesn't do at the moment.
+Before asking, please check [FAQ and limitations](/docs/reference/faq). It lists the things MuSemantiQ doesn't do at the moment.
 
 Read next: [Your first notes](/docs/language/first-notes)

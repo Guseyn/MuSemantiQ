@@ -15,7 +15,7 @@ MuSemantiQ is under the **Credited Source License (CSL) v1.0**. In short: you ca
 1. Any copy or changed version must say **Based on MuSemantiQ** and link to https://github.com/Guseyn/MuSemantiQ.
 2. A commercial product must show a **Powered by MuSemantiQ** credit on its website or a similar public place, or link to the repository.
 3. Forks of your fork, and anything built from its code, language design or API, must credit MuSemantiQ too.
-4. You can't use my name to promote your work without my written permission.
+4. You can't use the author's name to promote your work without written permission.
 5. AI models, bots and datasets may use the project only with a visible credit and a link to the repository. An AI product that uses it must credit it in its output or documentation.
 
 It comes **as is**, without any warranty.
@@ -53,7 +53,7 @@ Based on MuSemantiQ — https://github.com/Guseyn/MuSemantiQ
 | `docs/web-app/static/js/docs/lib/mermaid` | Mermaid, for the diagrams in these docs | MIT |
 | `docs/web-app/static/js/docs/diagram-icons.js` | Material Symbols, the icons in these docs | Apache-2.0 |
 
-The dev tools and these docs also use my libraries [nodes](https://github.com/Guseyn/nodes.js), [EHTML](https://github.com/Guseyn/EHTML) and [e-ui](https://github.com/Guseyn/e-ui), under the MIT license. Only the browser example's copy of nodes and its `e-ui.css` are committed to this repository.
+The dev tools and these docs also use [nodes](https://github.com/Guseyn/nodes.js), [EHTML](https://github.com/Guseyn/EHTML) and [e-ui](https://github.com/Guseyn/e-ui), libraries by the same author, under the MIT license. Only the browser example's copy of nodes and its `e-ui.css` are committed to this repository.
 
 ## 5. The Full Text
 
