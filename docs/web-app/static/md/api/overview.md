@@ -4,7 +4,7 @@
 
 ## How It Works
 
-Before we look at the functions, I want to explain a few decisions behind them, because they define how you work with the whole toolkit.
+Before we look at the functions, let's go through a few decisions behind them, because they define how you work with the whole toolkit.
 
 1. **Plain ES modules.** Every file in `src` is a standard module with `import` and `export`, so Node.js and browsers load it as it is.
 2. **Import maps.** Inside `src`, modules import each other as `#msq/…`. In Node.js the `imports` are configured in `package.json`, and in the browser `<script type="importmap">` does that.
@@ -235,9 +235,9 @@ And you get the score, [`score.svg`](/images/api/score.svg), and the MIDI file, 
 
 <e-tab data-title="Browser">
 
-**Important note:** I don't recommend this way. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. 
+**Important note:** this way is not recommended. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. 
 
-I still show it here, because it demonstrates that the engine and the API work natively in the browser, exactly like in Node.js. If you can, use the [Worker](/docs/worker/overview) instead.
+It's still shown here, because it demonstrates that the engine and the API work natively in the browser, exactly like in Node.js. If you can, use the [Worker](/docs/worker/overview) instead.
 
 <details is="e-details">
 <summary>Setup</summary>

@@ -1,6 +1,6 @@
 # What MuSemantiQ is
 
-<span is="e-primary">M</span>u<span is="e-primary">S</span>emanti<span is="e-primary">Q</span> (<span is="e-primary">M</span>usic <span is="e-primary">S</span>emantic <span is="e-primary">Q</span>uery) is a music engine and a toolkit that turns words into music. You write music as plain text in a language I call **MSQ**, and MuSemantiQ engraves it as sheet music and plays it back.
+<span is="e-primary">M</span>u<span is="e-primary">S</span>emanti<span is="e-primary">Q</span> (<span is="e-primary">M</span>usic <span is="e-primary">S</span>emantic <span is="e-primary">Q</span>uery) is a music engine and a toolkit that turns words into music. You write music as plain text in a language called **MSQ**, and MuSemantiQ engraves it as sheet music and plays it back. With the toolkit you can generate **SVG** and **MIDI** from your own code, in Node.js and in the browser, or right from the command line. You can put scores, players and editors into your web pages and markdown, and you can build your own programs on top of the language. It also comes with [dev tools](/docs/dev-tools/overview) for the work around the music: you can view and edit the glyphs of a music font, turn any SMuFL font into one MuSemantiQ can draw with, make a sound font for the player, and check what the tests draw and play against what they should.
 
 Here is a very basic example:
 
@@ -15,7 +15,7 @@ That's it. Two lines, and you have a staff with five notes that you can see and 
 
 - It is not a score editor where you drag notes around with a mouse. There are no panels and no palettes. The text is the score, and the drawing always follows the text.
 
-- It is also not an LLM that guesses what you meant. The parser reads the text by fixed rules, so the same text always gives the same page, byte for byte. Whatever it cannot read, it reports as an error on the line where it happened, instead of making something up. I think it's very important to let a user see their mistakes, so the engine never throws them away and never fixes them silently.
+- It is also not an LLM that guesses what you meant. The parser reads the text by fixed rules, so the same text always gives the same page, byte for byte. Whatever it cannot read, it reports as an error on the line where it happened, instead of making something up. It's very important to let a user see their mistakes, so the engine never throws them away and never fixes them silently.
 
 ## 2. What comes out
 
@@ -46,6 +46,6 @@ From one piece of MSQ you can get:
   - You can plug in any SoundFont
   - You can add and check tests
 
-It runs on Node 22 or newer and in modern browsers. There is no build step and there are no runtime npm dependencies. I did it on purpose, and the next page explains why.
+It runs on Node 22 or newer and in modern browsers. There is no build step and there are no runtime npm dependencies. That's on purpose, and the next page explains why.
 
 Read next: [Full setup](/docs/getting-started/full-setup)

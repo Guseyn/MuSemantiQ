@@ -4,7 +4,7 @@
 
 ## How It Works
 
-I wanted music on a web page to be as easy as an image: you write it in HTML, and the browser shows it. These components are how I did it. Here is what you need to know about them:
+Music on a web page should be as easy as an image: you write it in HTML, and the browser shows it. That's what these components are for. Here is what you need to know about them:
 
 1. Each web component is a `<template is="msq-*">` with an `is` attribute, and you write music inside of it. The browser doesn't show what is inside of a `<template>`, so nothing appears until the element is rendered.
 2. All elements on the page use one worker. All the heavy work happens there, so the page doesn't freeze, even if it has a lot of scores.
