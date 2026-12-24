@@ -1,6 +1,13 @@
 # What MuSemantiQ is
 
-<span is="e-primary">M</span>u<span is="e-primary">S</span>emanti<span is="e-primary">Q</span> (<span is="e-primary">M</span>usic <span is="e-primary">S</span>emantic <span is="e-primary">Q</span>uery) is a music engine and a toolkit that turns words into music. You write music as plain text in a language called **MSQ**, and MuSemantiQ engraves it as sheet music and plays it back. With the toolkit you can generate **SVG** and **MIDI** from your own code, in Node.js and in the browser, or right from the command line. You can put scores, players and editors into your web pages and markdown, and you can build your own programs on top of the language. It also comes with [dev tools](/docs/dev-tools/overview) for the work around the music: you can view and edit the glyphs of a music font, turn any SMuFL font into one MuSemantiQ can draw with, make a sound font for the player, and check what the tests draw and play against what they should.
+<span is="e-primary">M</span>u<span is="e-primary">S</span>emanti<span is="e-primary">Q</span> (<span is="e-primary">M</span>usic <span is="e-primary">S</span>emantic <span is="e-primary">Q</span>uery) is a music engine and a toolkit that turns words into music. You write music as plain text in a language called **MSQ**, and MuSemantiQ engraves it as sheet music and plays it back.
+
+With the toolkit you can:
+
+- generate **SVG** and **MIDI** in Node.js, in the browser or from the command line
+- put scores, players and editors into your web pages and markdown
+- build your own programs on top of the language
+- use the [dev tools](/docs/dev-tools/overview) to edit music fonts, make sound fonts and check the tests
 
 Here is a very basic example:
 
