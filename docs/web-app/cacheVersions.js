@@ -38,8 +38,24 @@ function mdVersions(folder = mdFolder, versions = {}) {
   return versions
 }
 
+/*
+  A link in the static folder whose target a deploy deleted: git doesn't track
+  these links, so its reset leaves them behind, and the walk below can't read
+  one. Only links are removed, and only ones that point at nothing.
+*/
+function removeBrokenLinks() {
+  for (const entry of fs.readdirSync(staticFolder, { withFileTypes: true })) {
+    const link = path.join(staticFolder, entry.name)
+    if (entry.isSymbolicLink() && !fs.existsSync(link)) {
+      fs.rmSync(link, { force: true })
+      runtime.log(`✓ Removed a link to a folder that is gone: ${link}`)
+    }
+  }
+}
+
 /** Versions the static files' URLs (see above); runtime.log must be set up */
 export default async function updateDocsCacheVersions() {
+  removeBrokenLinks()
   await updateCacheVersionsInUrls(staticFolder)
   const versions = mdVersions()
   fs.writeFileSync(mdVersionsFile, `// Written by cacheVersions.js (caching on)\nexport default ${JSON.stringify(versions, null, 2)}\n`)
