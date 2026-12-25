@@ -8,7 +8,7 @@ If you want to write music, start [MSQ language](/docs/language/first-notes) fro
 
 ## 2. Use the low-level API
 
-If you want to engrave or play music from your own code in Node.js, read [Low-Level API](/docs/api/overview). This is the pipeline itself: `setupFonts`, then parsing, styles, and SVG and MIDI for one page or many.
+If you want to engrave or play music from your own code in Node.js, read [Low-Level API](/docs/api/overview). This is the pipeline itself: setting up fonts, then parsing, styles, and SVG and MIDI for one page or many.
 
 ## 3. Use the worker in the browser
 
