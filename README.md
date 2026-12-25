@@ -27,8 +27,6 @@ To write your own, start with [Your First Notes](https://musemantiq.com/docs/lan
 
 ## What MSQ gives you
 
-Each name links to its documentation.
-
 ### Toolkit
 
 - **[Low-Level API](https://musemantiq.com/docs/api/overview)** (`src/api.js`): functions that
