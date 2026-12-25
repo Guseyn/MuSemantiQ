@@ -15,12 +15,7 @@
     "test:visual:all": "node scripts/visual-tests.js",
     "test:audio:all": "node scripts/audio-tests.js",
     "test:serializer:all": "node scripts/serializer-tests.js",
-    "test:omr:all": "node scripts/omr-tests.js",
-    "omr:fetch-models": "node scripts/omr-fetch-models.js",
-    "omr:benchmark": "node scripts/omr-benchmark.js",
-    "omr:benchmark:draw-visual": "node tools/omr/render-benchmark-pages.mjs --set=visual",
-    "omr:compare-inference": "node scripts/omr-compare-inference.js",
-    "test:all": "npm run test:visual:all && npm run test:audio:all && npm run test:serializer:all && npm run test:omr:all",
+    "test:all": "npm run test:visual:all && npm run test:audio:all && npm run test:serializer:all",
     "lint": "eslint src",
     "coverage": "c8 npm run test:all",
     "coverage:report": "c8 report --reporter=html",
@@ -65,7 +60,6 @@
     "#msq/drawer/*": "./src/drawer/*",
     "#msq/language/*": "./src/language/*",
     "#msq/midi/*": "./src/midi/*",
-    "#msq/omr/*": "./src/omr/*",
     "#msq/api.js": "./src/api.js",
     "#tools/*": "./tools/*",
     "#nodes/*": "./browser-app/nodes/*",
@@ -107,9 +101,7 @@
     "./docs/web-app/static/js/landing/landing-phrase.js",
     "./docs/web-app/static/js/landing/landing-scroll-hint.js",
     "./docs/web-app/static/js/landing/landing-tabs.js",
-    "./docs/web-app/static/js/landing/landing-diagram.js",
-    "./docs/web-app/static/js/msq/web-components/msq-omr-models-loader-template.js",
-    "./docs/web-app/static/js/msq/web-components/msq-omr-template.js"
+    "./docs/web-app/static/js/landing/landing-diagram.js"
   ],
   "worker.importmap": {
     "#msq": "/js/msq/worker"

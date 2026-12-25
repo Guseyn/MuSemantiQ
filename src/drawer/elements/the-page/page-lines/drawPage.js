@@ -321,7 +321,7 @@ export default function (pageParamsOnInput) {
       }
     )
     // not drawn: how wide the widest page line came out, for a page line width
-    // that fits it (see src/omr/fitPageLineWidth.js)
+    // that fits it
     groupedPage.widestPageLine = (measures && measures.widestPageLine) || 0
     return groupedPage
   }

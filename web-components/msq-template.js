@@ -59,34 +59,22 @@ export default class MSQTemplateElement extends HTMLTemplateElement {
   /**
    * One worker is shared by every element on the page, so replies must be
    * matched on id — including failures, which used to be broadcast to everyone.
-   *
-   * Recognition asks more of it, so the second argument can say: `via`, another
-   * worker (msq-omr's own); `id`, when the element sends more than one message
-   * at a time; `transfer`, buffers to move rather than copy; `onProgress`, for
-   * the { status: 'progress' } messages a long job sends before its reply. A
-   * job that was cancelled resolves with { status: 'cancelled' }.
    */
-  requestFromWorker({ name, ...payload }, { via = worker, id = this.id, transfer = [], onProgress = null } = {}) {
+  requestFromWorker({ name, ...payload }) {
     return new Promise((resolve, reject) => {
       const messageHandler = (event) => {
-        if (event.data.id !== id) {
+        if (event.data.id !== this.id) {
           return
         }
-        if (event.data.status === 'progress') {
-          if (onProgress) {
-            onProgress(event.data)
-          }
-          return
-        }
-        via.removeEventListener('message', messageHandler)
-        if (event.data.status === 'ok' || event.data.status === 'cancelled') {
+        worker.removeEventListener('message', messageHandler)
+        if (event.data.status === 'ok') {
           resolve(event.data)
           return
         }
         reject(new Error(event.data.error || `worker failed to handle "${name}"`))
       }
-      via.addEventListener('message', messageHandler)
-      via.postMessage({ id, name, ...payload }, transfer)
+      worker.addEventListener('message', messageHandler)
+      worker.postMessage({ id: this.id, name, ...payload })
     })
   }
 

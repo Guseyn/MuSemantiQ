@@ -140,13 +140,6 @@ function rewriteImports(code, map) {
   return rewritten
 }
 
-/*
-  src/omr/model holds the recognition models and the libraries that run them
-  (npm run omr:fetch-models). The apps serve it as it is, through the
-  static/omr-model link setup-symlinks.js makes, so it is not copied.
-*/
-const omrModelDir = path.join(srcDir, 'omr', 'model')
-
 /**
  * Process all files recursively
  */
@@ -156,9 +149,6 @@ function processDirectory(dir, outBaseDir) {
   for (const entry of entries) {
     const srcPath = path.join(dir, entry.name)
     const outPath = path.join(outBaseDir, entry.name)
-    if (srcPath === omrModelDir) {
-      continue
-    }
 
     if (entry.isDirectory()) {
       // Create directory in output

@@ -1,8 +1,7 @@
 /**
  * The question flow.
  *
- * Five questions (or, to read pictures of sheet music, those of
- * omr-interactive.js), each with one answer, each read as a plain `await`.
+ * Five questions, each with one answer, each read as a plain `await`.
  * Cancelling throws, so the flow never has to check for a sentinel between
  * steps.
  */
@@ -33,15 +32,10 @@ export async function askForPlan() {
     choices: [
       { label: 'SVG', value: { svg: true, midi: false }, hint: 'an engraved score' },
       { label: 'MIDI', value: { svg: false, midi: true }, hint: 'a performance to listen to' },
-      { label: 'SVG and MIDI', value: { svg: true, midi: true }, hint: 'both' },
-      { label: 'MSQ, from pictures of sheet music', value: 'omr', hint: 'reads printed music, as msq omr does' }
+      { label: 'SVG and MIDI', value: { svg: true, midi: true }, hint: 'both' }
     ],
     initialIndex: 2
   })
-  // reading pictures asks its own questions (omr-interactive.js)
-  if (formats === 'omr') {
-    return { omr: true }
-  }
 
   const inputKind = await select({
     message: 'Where is the input text?',
