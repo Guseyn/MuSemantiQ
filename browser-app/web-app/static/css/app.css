@@ -120,13 +120,3 @@ width of the column, so a score has room to be seen.
   min-width: 0;
   overflow-x: auto;
 }
-
-/* Recognition's card follows the page while it reads, which it can only do if
-   nothing around it scrolls on its own */
-[data-live][data-wide] {
-  overflow: visible;
-}
-
-[data-credit] {
-  font-size: 0.875rem;
-}

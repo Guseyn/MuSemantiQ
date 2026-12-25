@@ -113,7 +113,7 @@ server(
         rendered set. The test bench plays through it, so the sample files have to
         be served from here as well as from the example app.
       */
-      src(/^\/((html\/static-templates\/)|css|js|images|font|magenta-sound-font|omr-model)/, {
+      src(/^\/((html\/static-templates\/)|css|js|images|font|magenta-sound-font)/, {
         baseFolder,
         useGzip: true,
         cacheControl: 'no-cache',
