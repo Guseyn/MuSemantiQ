@@ -217,7 +217,8 @@ const everySection = [
       { slug: 'font-viewer', title: 'Font viewer' },
       { slug: 'music-font-generator', title: 'Music font generator' },
       { slug: 'soundfont-generator', title: 'Magenta soundfont generator' },
-      { slug: 'test-viewer', title: 'Test viewer' }
+      { slug: 'test-viewer', title: 'Test viewer' },
+      { slug: 'adding-a-feature', title: 'Adding a feature' }
     ]
   },
   {

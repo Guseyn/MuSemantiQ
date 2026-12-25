@@ -40,6 +40,8 @@ npm run dev-tools:download -- --yes
 - [Magenta soundfont generator](/docs/dev-tools/soundfont-generator): render an `.sf2` soundbank into the samples the MIDI player plays.
 - [Test viewer](/docs/dev-tools/test-viewer): compare what the last test run produced with the committed baselines, and adopt the new ones.
 
+To change the engine itself, read [Adding a Feature](/docs/dev-tools/adding-a-feature). It follows one command from the language to the drawer.
+
 ## Good to Know
 
 - The tools read and write files in your working tree, so every change they make shows up in `git status`.
