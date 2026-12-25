@@ -28,4 +28,4 @@ You can also write tests here:
 - Adopting in **Bravura** doesn't change **Leland**. Each font has its own baselines.
 - Before you adopt, check that only the tests you expected have changed, and only in the artifacts you expected. A drawing change that also changed `page-schema` or `errors` has reached the parser.
 
-Read next: [The Test Suites](/docs/testing/the-suites)
+Read next: [Adding a Feature](/docs/dev-tools/adding-a-feature)
