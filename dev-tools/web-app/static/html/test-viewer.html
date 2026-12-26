@@ -50,12 +50,12 @@
       /*
       A score is drawn at the size it was engraved rather than squeezed into half
       a pane, so the detail being compared is actually readable, and the box it
-      sits in scrolls both ways. The minimum height is what stops a short example
-      giving you a letterbox to peer through.
+      sits in scrolls both ways. It takes the height the window has left, so the
+      page itself does not scroll.
       */
       [data-scrolls] {
-        min-height: 60vh;
-        max-height: 78vh;
+        height: calc(100vh - 21rem);
+        min-height: 16rem;
         margin-top: var(--e-spacing-sm);
       }
       [data-score] { background: #fff; border-radius: var(--e-radius-md); }
@@ -76,53 +76,38 @@
       data-where-to-place="main > div > hr"
       data-how-to-place="after">
 
-      <h1 is="e-h">Test viewer</h1>
-      <p is="e-p">
-        <span is="e-muted">
-          Pick a test, compare what the last run produced against the committed baseline,
-          and adopt the new one when it is the output you meant.
-        </span>
-      </p>
+      <div data-heading>
+        <h1 is="e-h">Test viewer</h1>
+        <p is="e-p"><span is="e-muted" data-font-size="sm">Compare the last test run with the baselines, and adopt what is right.</span></p>
+      </div>
 
 
       <!--
-      What is being looked at, narrowest first: which kind of test, then which
-      suite of that kind, then which test. A tab holds no content of its own —
-      it chooses the suite underneath it, and everything below is redrawn.
+      Which kind of test, then which suite of that kind. A tab holds no content
+      of its own: it chooses the suites beside it, one button each, read off the
+      test folders.
       -->
-      <e-tabs id="suites" data-apply-hash-navigation data-margin-top="md">
-        <e-tab data-title="Visual"></e-tab>
-        <e-tab data-title="Audio"></e-tab>
-      </e-tabs>
-
-      <!-- One button per suite of the chosen kind, read off the test folders:
-           the visual tests run the same corpus once per font. -->
-      <div id="suite-picker"></div>
-
-      <div is="e-card" data-width="full" data-padding="md" data-margin-top="md" data-fields>
-        <label>
-          Test
-          <select id="test" is="searchable-select" data-placeholder="Search tests…"></select>
-        </label>
-        <!--
-        The corpus is walked as often as it is searched: a whole prefix at a
-        time, looking for the one that came out wrong. Editing sits at the end of
-        that row, because it and the deletion act on whichever test the walk has
-        arrived at.
-        -->
-        <div is="e-row" data-gap="sm" data-margin-top="sm">
-          <button id="previous-test" data-primary data-fill="outlined" type="button">← Previous</button>
-          <button id="next-test" data-primary data-fill="outlined" type="button">Next →</button>
-          <span is="e-muted" data-font-size="sm" id="test-place"></span>
-          <div is="e-spacer"></div>
-          <button id="edit-test" data-primary data-fill="outlined" type="button">Edit test</button>
-          <button id="delete-test" data-primary data-fill="danger" type="button">Delete test</button>
-        </div>
+      <div data-toolbar>
+        <e-tabs id="suites" data-apply-hash-navigation>
+          <e-tab data-title="Visual"></e-tab>
+          <e-tab data-title="Audio"></e-tab>
+        </e-tabs>
+        <div id="suite-picker"></div>
+        <div is="e-spacer"></div>
+        <button id="add-test" data-primary type="button">Add test</button>
       </div>
 
-      <!-- After the panel, because it makes a test rather than acting on the
-           one the panel has chosen. -->
-      <button id="add-test" data-primary type="button" data-margin-top="md">Add test</button>
+      <!-- Edit and delete act on whichever test is chosen here. -->
+      <div data-toolbar data-margin-top="xs">
+        <div data-grows>
+          <select id="test" is="searchable-select" data-placeholder="Search tests…" aria-label="Test"></select>
+        </div>
+        <button id="previous-test" data-primary data-fill="outlined" type="button">← Previous</button>
+        <button id="next-test" data-primary data-fill="outlined" type="button">Next →</button>
+        <span is="e-muted" data-font-size="sm" id="test-place"></span>
+        <button id="edit-test" data-primary data-fill="outlined" type="button">Edit test</button>
+        <button id="delete-test" data-primary data-fill="danger" type="button">Delete test</button>
+      </div>
 
       <!--
       Adding a test writes one file per suite of that kind — the same music in
@@ -134,11 +119,8 @@
         <h2 is="e-h" id="new-test-title">A new test</h2>
         <p is="e-p">
           <span is="e-muted" data-font-size="sm">
-            The music is written into every suite of this kind, and the suite is
-            then run over this one test — so what it produces is up to date the
-            moment you save. Only the <code is="e-code">actual</code> side is
-            written; the baseline is what you adopt here, once you have looked at
-            it.
+            It is saved to every suite of this kind and run once. Its baseline is
+            written only when you adopt it.
           </span>
         </p>
         <form is="e-form" data-width="full" data-no-style>
@@ -162,11 +144,7 @@
             into the field below on the way out.
             -->
             <div>
-              <span is="e-muted" data-font-size="sm">
-                MSQ — press the pencil in the editor to write, and the eye to see
-                what it draws.
-              </span>
-              <div id="new-test-editor" data-margin-top="sm"></div>
+              <div id="new-test-editor"></div>
             </div>
             <input
               type="hidden"
@@ -205,7 +183,7 @@
                   }
                   showError(added.body.error || `The server answered ${added.statusCode}.`)
                 ">
-                Write it
+                Save and run
               </button>
               <div is="e-spacer"></div>
               <span is="e-muted" data-font-size="sm" id="new-test-says"></span>
@@ -214,7 +192,7 @@
         </form>
       </dialog>
 
-      <div id="viewer" data-margin-top="lg"></div>
+      <div id="viewer" data-margin-top="sm"></div>
 
     </template>
 

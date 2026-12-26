@@ -199,11 +199,11 @@ async function openTheDialog({ editing }) {
   at('new-test-kind').value = kind
   at('new-test-title').textContent = editing ? `Edit ${state.test}` : 'A new test'
   at('new-test-says').textContent =
-    `It will be written into ${suites.map((one) => one.name).join(' and ')}.`
+    `Saved to ${suites.map((one) => one.name).join(' and ')}.`
 
   const button = at('write-test')
   button.setAttribute('data-request-url', editing ? '/dev/tests/source' : '/dev/tests/new')
-  button.textContent = editing ? 'Save and run it' : 'Write it'
+  button.textContent = 'Save and run'
 
   const name = at('new-test-name')
   name.readOnly = editing
@@ -280,7 +280,7 @@ function drawSuitePicker() {
     return picker.replaceChildren()
   }
   picker.innerHTML = `
-    <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
+    <div data-toolbar>
       ${group.map((suite) => `
         <button type="button" data-primary
           ${suite.name === state.suite ? '' : 'data-fill="outlined"'}
@@ -315,7 +315,7 @@ function render() {
     <div id="detail">
       ${state.test
         ? '<p is="e-p"><span is="e-muted">Loading…</span></p>'
-        : '<p is="e-p"><span is="e-muted">Pick a test to compare it.</span></p>'}
+        : '<p is="e-p"><span is="e-muted">Choose a test.</span></p>'}
     </div>`
 
   if (state.test) {
@@ -478,11 +478,21 @@ async function renderDetail() {
   const differing = status.artifacts.filter((one) => !one.equal).length
 
   detail.innerHTML = `
-    <div is="e-row" data-justify-content="space-between" data-keep-flex-direction-row-in-mobile>
-      <h2 is="e-h">${escaped(state.test)}</h2>
+    <div data-toolbar>
+      <h2 is="e-h" data-margin-bottom="0">${escaped(state.test)}</h2>
       <span is="${differing ? 'e-tag' : 'e-muted'}" data-font-size="sm">
         ${differing ? `${differing} of ${status.artifacts.length} artifacts differ` : 'everything matches'}
       </span>
+      <a is="e-link" data-underlined data-font-size="sm" href="${status.msq}" target="_blank">source</a>
+      <div is="e-spacer"></div>
+      <button type="button" data-primary data-fill="outlined" id="adopt-all"
+        ${differing ? '' : 'disabled'}>
+        Adopt all ${differing || ''}
+      </button>
+      <button type="button" data-primary id="adopt-one"
+        ${artifact.equal || !artifact.hasActual ? 'disabled' : ''}>
+        Adopt ${escaped(artifact.name)}
+      </button>
     </div>
 
     <div data-artifact-list data-margin-top="sm">
@@ -494,28 +504,15 @@ async function renderDetail() {
         </button>`).join('')}
     </div>
 
-    <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-      <button type="button" data-primary id="adopt-one"
-        ${artifact.equal || !artifact.hasActual ? 'disabled' : ''}>
-        Adopt ${escaped(artifact.name)}
-      </button>
-      <button type="button" data-primary data-fill="outlined" id="adopt-all"
-        ${differing ? '' : 'disabled'}>
-        Adopt all ${differing || ''}
-      </button>
-      <div is="e-spacer"></div>
-      <a is="e-link" data-underlined href="${status.msq}" target="_blank">source</a>
-    </div>
-
-    <div is="e-row" data-gap="md" data-sides data-margin-top="md">
-      <div data-side is="e-card" data-width="full" data-padding="md">
+    <div is="e-row" data-gap="md" data-sides data-margin-top="sm">
+      <div data-side is="e-card" data-width="full" data-padding="sm">
         <div is="e-row" data-justify-content="space-between" data-keep-flex-direction-row-in-mobile>
           <b is="e-b">expected</b>
           <span is="e-muted" data-font-size="sm">${window.readableBytes(artifact.bytes.expected)}</span>
         </div>
         ${sideMarkup(artifact, 'expected', artifact.hasExpected)}
       </div>
-      <div data-side is="e-card" data-width="full" data-padding="md">
+      <div data-side is="e-card" data-width="full" data-padding="sm">
         <div is="e-row" data-justify-content="space-between" data-keep-flex-direction-row-in-mobile>
           <b is="e-b">actual</b>
           <span is="e-muted" data-font-size="sm">${window.readableBytes(artifact.bytes.actual)}</span>

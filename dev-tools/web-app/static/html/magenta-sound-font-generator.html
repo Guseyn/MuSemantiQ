@@ -50,7 +50,7 @@
       white-space: pre-wrap; font-size: 11px; line-height: 1.45;
     }
     progress[data-wide] { width: 100%; margin-top: var(--e-spacing-sm); }
-    #sound-font-editor { min-height: 360px; }
+    #sound-font-editor { min-height: 300px; }
     /*
     A button that is mostly its icon: e-ui sizes buttons for words, and a row in
     a table has no room for that.
@@ -82,8 +82,13 @@
     */
     #instruments-view {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
-      gap: var(--e-spacing-md);
+      grid-template-columns: repeat(auto-fill, minmax(14em, 1fr));
+      gap: var(--e-spacing-sm) var(--e-spacing-md);
+      line-height: 1.35;
+      /* It scrolls on its own, so opening it does not make the page long. */
+      max-height: calc(100vh - 22rem);
+      min-height: 12rem;
+      overflow: auto;
     }
     [data-family] > b { display: block; margin-bottom: var(--e-spacing-xs); }
     [data-program] {
@@ -95,6 +100,8 @@
     /* The folder name sits under the instrument, in the column it names. */
     [data-program] > [is="e-muted"] { grid-column: 2; }
     [data-program] > code { text-align: right; }
+    table[is="e-table"] > thead > tr > th,
+    table[is="e-table"] > tbody > tr > td { padding: var(--e-spacing-xs) var(--e-spacing-sm); }
   </style>
 </head>
 <body>
@@ -104,44 +111,23 @@
     data-where-to-place="main > div > hr"
     data-how-to-place="after">
 
-    <h1 is="e-h">Magenta sound font generator</h1>
-    <p is="e-p">
-      <span is="e-muted">
-        Render an <code is="e-code">.sf2</code> soundbank into the sample set the
-        player reads: a folder per instrument, an mp3 per note and velocity. The
-        bank is kept in <code is="e-code">src/midi/sound-banks</code>, and what
-        comes out goes to <code is="e-code">src/midi/magenta-sound-font</code> —
-        which both apps reach through a symlink, made for you when the render
-        finishes.
-      </span>
-    </p>
-
-    <div is="e-info" data-padding="md" data-margin-top="md">
-      <b is="e-b">It takes hours, and it needs two programs</b>
-      <p is="e-p" data-margin-top="sm">
-        <span is="e-muted" data-font-size="sm">
-          FluidSynth renders each note and Lame encodes it, so both have to be on
-          the server's PATH — <code is="e-code">brew install fluidsynth lame</code>
-          on macOS. A full 128-instrument set is about 5,100 files and 184 MB, one
-          note at a time. Start with a few programs, like
-          <code is="e-code">0,40,73</code>, before committing to the lot. The
-          render outlives this page: you can close it and come back.
-        </span>
-      </p>
+    <div data-heading>
+      <h1 is="e-h">Magenta sound font generator</h1>
+      <p is="e-p"><span is="e-muted" data-font-size="sm">Turns an <code is="e-code">.sf2</code> soundbank into samples for the player.</span></p>
     </div>
 
-    <e-tabs id="steps" data-apply-hash-navigation data-margin-top="md">
+    <e-tabs id="steps" data-apply-hash-navigation>
 
       <e-tab data-title="Upload soundbank">
 
       <form is="e-form" data-no-style data-width="full" data-margin-top="sm">
-        <div is="e-card" data-width="full" data-padding="lg" data-fields>
+        <div is="e-card" data-width="full" data-padding="md">
+          <div data-toolbar>
           <template
             is="e-file-upload"
             data-name="bank"
             data-label-text="General MIDI soundbank"
             data-action-text="Choose an .sf2, or drop one here"
-            data-details-text="Sent as it is. A full bank is often 300 MB and more."
             data-icon-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%2336454F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M8 15 V9'/%3E%3Cpath d='M12 18 V6'/%3E%3Cpath d='M16 13 V11'/%3E%3C/svg%3E"
             data-ignore></template>
 
@@ -159,7 +145,6 @@
           means the reading events never fire, and those are what the uploader shows
           the chosen name from — so the name is put back on the label here.
           -->
-          <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
             <button
               id="upload"
               data-primary
@@ -167,7 +152,6 @@
               onclick="uploadTheBank(this)">
               Upload it
             </button>
-            <div is="e-spacer"></div>
             <span is="e-muted" data-font-size="sm" id="upload-says"></span>
           </div>
           <progress id="upload-progress" data-wide value="0" max="100" hidden></progress>
@@ -222,18 +206,16 @@
         data-insert-into="#state-view"
         data-object-name="stand">
 
-        <div is="e-card" data-width="full" data-padding="lg">
-          <b is="e-b">Uploaded soundbanks</b>
-          <ul is="e-list" data-type="bullet" data-margin-top="sm">
-            <template is="e-for-each" data-list-to-iterate="${stand.banks}" data-item-name="bank">
-              <li is="e-list-item">
-                <code is="e-code" data-text="${bank.file}"></code>
-                <span is="e-muted" data-font-size="sm" data-text="— ${readableBytes(bank.bytes)}"></span>
-              </li>
-            </template>
-          </ul>
+        <div is="e-card" data-width="full" data-padding="md" data-toolbar>
+          <b is="e-b" data-font-size="sm">Uploaded</b>
+          <template is="e-for-each" data-list-to-iterate="${stand.banks}" data-item-name="bank">
+            <span data-listed>
+              <code is="e-code" data-text="${bank.file}"></code>
+              <span is="e-muted" data-font-size="sm" data-text="${readableBytes(bank.bytes)}"></span>
+            </span>
+          </template>
           <span is="e-muted" data-font-size="sm"
-            data-text="${stand.banks.length ? '' : 'none yet — upload one above'}"></span>
+            data-text="${stand.banks.length ? '' : 'none yet'}"></span>
 
         </div>
 
@@ -244,7 +226,8 @@
       <e-tab data-title="Render Magenta SF">
 
       <form is="e-form" data-no-style data-width="full" data-margin-top="sm">
-        <div is="e-card" data-width="full" data-padding="lg" data-fields>
+        <div is="e-card" data-width="full" data-padding="md" data-fields>
+          <div is="e-row" data-gap="md" data-fields data-align-items="end">
           <label>
             Soundbank
             <select id="bank" name="file" required
@@ -262,33 +245,6 @@
               data-validation-error-message="Numbers and ranges only, like 0-10,15,20-40"
               spellcheck="false">
           </label>
-
-          <!--
-          What the numbers mean, closed until it is wanted: 128 names is a lot
-          to have sitting open above a field you usually type three numbers
-          into. The list comes from the renderer's own table through
-          /dev/magenta/instruments, so it cannot say one thing while the render
-          does another.
-          -->
-          <details is="e-details">
-            <summary>which program is which instrument</summary>
-            <e-json
-              id="instruments"
-              data-reusable
-              data-src="/dev/magenta/instruments"
-              data-response-name="known"
-              data-actions-on-response="
-                if (known.statusCode !== 200) {
-                  showError(known.body.error || 'Could not read the instrument list.')
-                  return
-                }
-                mapToTemplate('#instruments-template', known.body)
-              "></e-json>
-            <!-- Outside the e-json, which e-ui hides. -->
-            <div id="instruments-view"></div>
-          </details>
-
-          <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
             <button
               data-primary
               type="button"
@@ -306,14 +262,42 @@
                 }
                 showError(started.body.error || `The server answered ${started.statusCode}.`)
               ">
-              Render it
+              Render
             </button>
-            <div is="e-spacer"></div>
-            <span is="e-muted" data-font-size="sm">
-              The numbers are General MIDI programs: 0 a grand piano, 40 a violin,
-              73 a flute.
-            </span>
           </div>
+          <p is="e-p">
+            <span is="e-muted" data-font-size="sm">
+              Needs FluidSynth and Lame: <code is="e-code">brew install fluidsynth lame</code>.
+              One instrument is about 105 MB, and all 128 take hours. You can close
+              this page while it runs.
+            </span>
+          </p>
+
+          <!--
+          What the numbers mean, closed until it is wanted: 128 names is a lot
+          to have sitting open above a field you usually type three numbers
+          into. The list comes from the renderer's own table through
+          /dev/magenta/instruments, so it cannot say one thing while the render
+          does another.
+          -->
+          <details is="e-details">
+            <summary>Instrument numbers</summary>
+            <e-json
+              id="instruments"
+              data-reusable
+              data-src="/dev/magenta/instruments"
+              data-response-name="known"
+              data-actions-on-response="
+                if (known.statusCode !== 200) {
+                  showError(known.body.error || 'Could not read the instrument list.')
+                  return
+                }
+                mapToTemplate('#instruments-template', known.body)
+              "></e-json>
+            <!-- Outside the e-json, which e-ui hides. -->
+            <div id="instruments-view"></div>
+          </details>
+
         </div>
       </form>
 
@@ -358,7 +342,7 @@
         data-insert-into="#job-view"
         data-object-name="run">
         <template is="e-if" data-condition-to-display="${!!run.job}">
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md">
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="md">
             <div is="e-row" data-justify-content="space-between" data-keep-flex-direction-row-in-mobile>
               <b is="e-b" data-text="${run.job.set} · programs ${run.job.instruments}"></b>
               <span is="e-muted" data-font-size="sm"
@@ -424,15 +408,15 @@
                   </button>
                 </form>
                 <span is="e-muted" data-font-size="sm">
-                  What it has finished is kept — whole instruments only.
+                  Finished instruments are kept.
                 </span>
               </template>
               <span is="e-muted" data-font-size="sm"
-                data-text="${run.job.running ? '' : (run.job.linked ? 'Linked into both apps — it is ready to play.' : 'Its log is at ' + run.job.log)}"></span>
+                data-text="${run.job.running ? '' : (run.job.linked ? 'Ready to play in both apps.' : 'Log: ' + run.job.log)}"></span>
             </div>
 
-            <details is="e-details" data-margin-top="md" open>
-              <summary>the last of the log</summary>
+            <details is="e-details" data-margin-top="sm">
+              <summary>Log</summary>
               <pre is="e-pre" data-log data-text="${(run.job.lines || []).join('\n')}"></pre>
             </details>
           </div>
@@ -442,15 +426,6 @@
       </e-tab>
 
       <e-tab data-title="Rendered sets">
-      <p is="e-p">
-        <span is="e-muted" data-font-size="sm">
-          What is on disk under <code is="e-code">src/midi/magenta-sound-font</code>,
-          which is what both apps play from. A full set is hours of rendering and
-          about 184 MB — deleting one is not undoable, and the links in both apps
-          go with it.
-        </span>
-      </p>
-
       <!--
       Its own request rather than a corner of the progress one: this list changes
       when something is deleted, which has nothing to do with a render, and asking
@@ -478,7 +453,7 @@
         data-insert-into="#sets-view"
         data-object-name="rendered">
 
-        <div is="e-card" data-width="full" data-padding="lg">
+        <div is="e-card" data-width="full" data-padding="md">
           <e-scrollable data-show-scrollbar>
             <table is="e-table">
               <thead>
@@ -544,7 +519,7 @@
                             showError(removed.body.error || `The server answered ${removed.statusCode}.`)
                           ">
                           <span data-icon aria-hidden="true">delete</span>
-                          <span>Delete the set</span>
+                          <span>Delete set</span>
                         </button>
                       </form>
                     </td>
@@ -609,33 +584,12 @@
 
       <e-tab data-title="Test soundfonts">
 
-        <p is="e-p" data-margin-top="md">
-          <span is="e-muted">
-            A rendered set is only as good as it sounds. Write a passage, pick a
-            set, and play it — the score is engraved and the sound comes from the
-            samples in that folder, at the same path either app would load it
-            from.
-          </span>
-        </p>
-
-        <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md" data-fields>
-          <label>
-            Sound font
-            <select id="test-sound-font"></select>
-          </label>
-          <span is="e-muted" data-font-size="sm" id="test-sound-font-says"></span>
-        </div>
-
-        <div is="e-panel" data-padding="lg" data-margin-top="md">
-          <h2 is="e-h">The passage</h2>
-          <p is="e-p">
-            <span is="e-muted" data-font-size="sm">
-              Edit it and press the read button in the editor to hear the change.
-              A stave sounds as the instrument its title names, so a note is
-              silent if the set does not hold that instrument.
-            </span>
-          </p>
-          <div id="sound-font-editor" data-margin-top="sm"></div>
+        <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
+          <div data-toolbar data-margin-bottom="sm">
+            <select id="test-sound-font" aria-label="Sound font"></select>
+            <span is="e-muted" data-font-size="sm" id="test-sound-font-says"></span>
+          </div>
+          <div id="sound-font-editor"></div>
         </div>
 
       </e-tab>

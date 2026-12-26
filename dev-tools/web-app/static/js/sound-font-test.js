@@ -96,8 +96,8 @@ async function fillSets() {
     picker.value = `/magenta-sound-font/${sets[0].name}`
   }
   says.textContent = sets.length
-    ? 'A note only sounds if the set holds the instrument it asks for.'
-    : 'Nothing has been rendered yet — only Magenta’s own soundfont is available.'
+    ? 'Only instruments in this set make a sound.'
+    : 'Nothing rendered yet.'
   return sets
 }
 
@@ -117,12 +117,11 @@ function engrave(soundFont) {
 
   const says = at('test-sound-font-says')
   if (!chosen) {
-    says.textContent = "Magenta's own soundfont, which holds every instrument."
+    says.textContent = "Has every instrument."
   } else {
     says.textContent = chosen.instruments.length
-      ? `Written for ${chosen.instruments.map((one) => instrumentTitle(one.name)).slice(0, 2).join(' and ')},` +
-        ` which is what ${chosen.name} holds.`
-      : `${chosen.name} holds no instruments yet, so nothing will sound.`
+      ? 'A stave sounds only if the set has the instrument in its title.'
+      : 'This set is empty, so nothing will sound.'
   }
 }
 

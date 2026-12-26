@@ -61,14 +61,16 @@
       div[is="e-card"][data-score] {
         width: var(--e-main-max-width);
         max-width: 100%;
+        /* What the window has left, so the page itself does not scroll. */
+        max-height: calc(100vh - 7.25rem);
         overflow: auto;
       }
       div[is="e-card"][data-floating] {
         position: fixed;
-        top: 7rem;
+        top: 6.5rem;
         right: var(--e-spacing-lg);
         width: 23rem;
-        height: 62vh;
+        height: 70vh;
         z-index: 5;
         display: flex;
         flex-direction: column;
@@ -88,7 +90,7 @@
         background-color: #efefef;
         border: 1px solid var(--e-border);
         border-radius: var(--e-radius-md);
-        padding: var(--e-spacing-sm) var(--e-spacing-md);
+        padding: var(--e-spacing-xs) var(--e-spacing-sm);
       }
       [data-structure] {
         flex: 1;
@@ -116,7 +118,7 @@
         color: inherit;
         font-family: var(--e-font-mono);
         font-size: var(--e-font-size-sm);
-        padding: 0.2rem var(--e-spacing-sm) 0.2rem 0;
+        padding: 0.1rem var(--e-spacing-sm) 0.1rem 0;
         cursor: pointer;
       }
       [data-structure] button:hover,
@@ -137,8 +139,14 @@
       [data-says] {
         color: var(--e-muted);
         font-family: var(--e-font-mono);
-        font-size: var(--e-font-size-sm);
-        min-height: 1.4em;
+        font-size: var(--e-font-size-xs);
+        /* A fixed height, so the rows do not move as you hover over them. */
+        flex: none;
+        height: 5.8em;
+        overflow: auto;
+        line-height: 1.4;
+        margin-top: var(--e-spacing-xs);
+        overflow-wrap: anywhere;
       }
       [data-says] b { color: inherit; font-weight: 600; }
     </style>
@@ -150,45 +158,24 @@
       data-where-to-place="main > div > hr"
       data-how-to-place="after">
 
-      <h1 is="e-h">Drawer inspector</h1>
-      <p is="e-p">
-        <span is="e-muted">
-          What the drawer makes of a page, side by side with the page itself.
-          Write any MSQ, render it, and the structure on the left is what came
-          out: every element, where it nests, and what it is named. Hover a row
-          to light that kind up in the score, click the score to pick the kind
-          under the cursor, and press Escape to clear.
-        </span>
-      </p>
+      <div data-heading>
+        <h1 is="e-h">Drawer inspector</h1>
+        <p is="e-p"><span is="e-muted" data-font-size="sm">Hover a row to light it up in the score, click the score to find its row, press Escape to clear.</span></p>
+      </div>
 
-      <div data-inspector data-margin-top="lg">
+      <div data-inspector>
 
-        <div is="e-card" data-padding="lg" data-floating>
+        <div is="e-card" data-padding="sm" data-floating>
           <div data-inspector-head>
-            <h2 is="e-h">The structure</h2>
-            <p is="e-p">
-              <span is="e-muted" data-font-size="sm">
-                Read out of the rendered SVG: <code is="e-code">data-name</code> is
-                the kind, <code is="e-code">ref-ids</code> the word that asked for
-                it. The number is how many of that kind this page holds. Drag this
-                head to move it, its corner to resize.
-              </span>
-            </p>
+            <b is="e-b">Structure</b>
+            <span is="e-muted" data-font-size="sm">drag to move, pull the corner to resize</span>
           </div>
+          <div id="says" data-says></div>
           <div id="structure" data-structure></div>
         </div>
 
-        <div is="e-card" data-padding="lg" data-score data-default-main-width data-block-center>
-          <h2 is="e-h">The score</h2>
-          <p is="e-p">
-            <span is="e-muted" data-font-size="sm">
-              It opens on the first page of <b>Allegro Burlesco</b>. Change the
-              source with <b>Edit the MuSemantiQ source</b> and render it again —
-              the structure follows whatever is engraved here.
-            </span>
-          </p>
-          <div id="editor" data-editor data-margin-top="sm"></div>
-          <div id="says" data-says data-margin-top="md"></div>
+        <div is="e-card" data-padding="sm" data-score data-default-main-width data-block-center>
+          <div id="editor" data-editor></div>
         </div>
 
       </div>

@@ -19,7 +19,7 @@ brew install fluidsynth lame
 ## How to Use It
 
 1. On **Upload soundbank**, choose an `.sf2` and press **Upload it**. It is saved to `src/midi/sound-banks/`.
-2. On **Render Magenta SF**, choose the soundbank and the General MIDI programs to render, for example `0,40,73`, `0-10` or `0-127`. **which program is which instrument** shows the list.
+2. On **Render Magenta SF**, choose the soundbank and the General MIDI programs to render, for example `0,40,73`, `0-10` or `0-127`. **Instrument numbers** shows the list.
 3. Wait. A render takes hours. You can close the page and come back, and the page shows the progress.
 4. When it ends, the set is linked into every browser app, under `/magenta-sound-font/<set>`.
 5. On **Test soundfonts**, play a short passage with your set, and compare it with Magenta's own.
