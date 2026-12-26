@@ -59,4 +59,4 @@ The dev tools and these docs also use [nodes](https://github.com/Guseyn/nodes.js
 
 The full text is in the [LICENSE](https://github.com/Guseyn/MuSemantiQ/blob/main/LICENSE) file. If anything here differs from it, the file is what counts.
 
-Read next: [Changelog](/docs/reference/changelog)
+Read next: [What MuSemantiQ is](/docs/getting-started/what-it-is)

@@ -235,9 +235,8 @@ const everySection = [
     title: 'Reference',
     pages: [
       { slug: 'glossary', title: 'Glossary' },
-      { slug: 'faq', title: 'FAQ and limitations' },
-      { slug: 'license', title: 'License' },
-      { slug: 'changelog', title: 'Changelog' }
+      { slug: 'support', title: 'Support' },
+      { slug: 'license', title: 'License' }
     ],
     links: [
       { title: 'GitHub', href: 'https://github.com/Guseyn/MuSemantiQ', icon: '/images/sidebar/github.svg' }

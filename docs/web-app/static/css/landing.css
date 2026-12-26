@@ -1323,6 +1323,35 @@ a sounding note. A terminal gets the same frame, dark.
   background-color: #16181d;
 }
 
+/* ── The Unison app: a few words beside its window ───────────────────── */
+
+[data-app] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+[data-app] p + p {
+  margin-top: 1rem;
+}
+
+[data-app] [data-app-link] {
+  margin-top: 1.75rem;
+}
+
+[data-app] [data-frame] {
+  display: block;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  [data-app] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ── The dev tools gallery ───────────────────────────────────────────── */
 
 /*

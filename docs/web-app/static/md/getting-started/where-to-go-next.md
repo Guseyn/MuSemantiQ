@@ -40,6 +40,6 @@ If something doesn't work, or you have a question or an idea, open an issue on [
 
 **Important note:** pull requests are not accepted. The [license](/docs/reference/license) says so, and it allows forks and your own modifications instead.
 
-Before asking, please check [FAQ and limitations](/docs/reference/faq). It lists the things MuSemantiQ doesn't do at the moment.
+Other ways to reach the author are on the [Support](/docs/reference/support) page.
 
 Read next: [Your first notes](/docs/language/first-notes)
