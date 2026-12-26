@@ -41,11 +41,8 @@
     </script>
     <script src="/js/app.js"></script>
     <style>
-      #points { width: 100%; min-height: 220px; font-family: var(--e-font-mono); font-size: 12px; }
-      [data-metrics] { display: flex; flex-wrap: wrap; gap: var(--e-spacing-md); }
-      /* The upload sits beside the pickers rather than under them: it is a way
-         of adding to the list, not a step of its own. */
-      [data-intake] form { width: 100%; }
+      #points { width: 100%; height: 220px; font-family: var(--e-font-mono); font-size: 12px; }
+      [data-metrics] { display: flex; flex-wrap: wrap; gap: var(--e-spacing-xs); }
     </style>
   </head>
   <body>
@@ -55,16 +52,10 @@
       data-where-to-place="main > div > hr"
       data-how-to-place="after">
 
-      <h1 is="e-h">Font viewer</h1>
-      <p is="e-p">
-        <span is="e-muted">
-          Three families are engraved from, and each is tested where it is
-          actually used: a music glyph on a stave, a text face in a title and a
-          line of lyrics, a chord face over a progression. Every list here is
-          read off <code is="e-code">src/drawer/font</code>, so a face you add
-          shows up in it.
-        </span>
-      </p>
+      <div data-heading>
+        <h1 is="e-h">Font viewer</h1>
+        <p is="e-p"><span is="e-muted" data-font-size="sm">Change a font and see it in real music. Fonts are read from <code is="e-code">src/drawer/font</code>.</span></p>
+      </div>
 
       <e-json
         id="fonts"
@@ -167,12 +158,12 @@
         </template>
       </template>
 
-      <e-tabs id="families" data-apply-hash-navigation data-margin-top="md">
+      <e-tabs id="families" data-apply-hash-navigation>
 
         <!-- ── Music ─────────────────────────────────────────────────────── -->
         <e-tab data-title="Music">
 
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md">
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
             <div is="e-row" data-gap="md" data-fields data-align-items="end">
               <label>
                 Music font
@@ -183,16 +174,16 @@
                 <select id="entry" is="searchable-select" data-placeholder="Search glyph entries…"></select>
               </label>
               <label>
-                Character or U+XXXX
-                <input id="codepoint" value="U+E050" spellcheck="false">
+                Character
+                <input id="codepoint" value="U+E050" spellcheck="false" title="A character, or U+XXXX">
               </label>
               <label>
-                Font size (× interval)
-                <input id="size" type="number" value="4.0" step="0.005" min="0.1">
+                Font size
+                <input id="size" type="number" value="4.0" step="0.005" min="0.1" title="In intervals between stave lines">
               </label>
               <label>
-                Interval between stave lines
-                <input id="interval" type="number" value="8.5" step="0.5" min="1">
+                Stave interval
+                <input id="interval" type="number" value="8.5" step="0.5" min="1" title="The interval between stave lines">
               </label>
               <label>
                 yCorrection
@@ -200,69 +191,42 @@
               </label>
             </div>
 
-            <!--
-            Two hundred entries is a list you walk rather than search: most of
-            the tuning is done by going along it one glyph at a time and seeing
-            which ones sit wrong.
-            -->
-            <div is="e-row" data-gap="sm" data-margin-top="md">
-              <button id="previous-glyph" data-primary data-fill="outlined" type="button">
-                ← Previous
-              </button>
-              <button id="next-glyph" data-primary data-fill="outlined" type="button">
-                Next →
-              </button>
-              <span
-                is="e-muted"
-                data-font-size="sm"
-                id="glyph-place"
-                data-width="full">
-              </span>
+            <!-- Walking the glyphs, and what to do with the one you are on. -->
+            <div data-toolbar data-margin-top="sm">
+              <button id="previous-glyph" data-primary data-fill="outlined" type="button">← Previous</button>
+              <button id="next-glyph" data-primary data-fill="outlined" type="button">Next →</button>
+              <span is="e-muted" data-font-size="sm" id="glyph-place"></span>
+              <div is="e-spacer"></div>
+              <div data-metrics id="metrics"></div>
+              <button id="copy" data-primary data-fill="outlined" type="button">Copy points</button>
+              <button id="apply" data-primary type="button"
+                title="Write the points and the yCorrection into src/drawer/font/music-js/&lt;font&gt;.js">Apply</button>
             </div>
           </div>
 
-          <div is="e-panel" data-padding="lg" data-margin-top="lg">
-            <h2 is="e-h">Engraved example</h2>
-            <div id="editor" data-editor></div>
-            <p is="e-p" data-margin-top="md"><span is="e-muted" data-font-size="sm" id="status"></span></p>
-
-            <!--
-            The example is a file, and this is where it is edited: open the
-            source in the editor above, change the music, then keep it. What is
-            saved is what the next person sees this glyph in.
-            -->
-            <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-              <button id="save-example" data-primary data-fill="outlined" type="button">
-                Save this example
-              </button>
+          <!-- The example is a file: edit it in the editor, then save it. -->
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
+            <div data-toolbar data-margin-bottom="sm">
+              <h2 is="e-h" data-margin-bottom="0">Engraved example</h2>
+              <span is="e-muted" data-font-size="sm" id="status"></span>
               <div is="e-spacer"></div>
               <span is="e-muted" data-font-size="sm" id="example-says"></span>
+              <button id="save-example" data-primary data-fill="outlined" type="button">Save this example</button>
             </div>
+            <div id="editor" data-editor></div>
           </div>
 
-          <div is="e-panel" data-padding="lg" data-margin-top="lg">
-            <h2 is="e-h">Points</h2>
-            <div data-metrics id="metrics" data-margin-bottom="md"></div>
+          <details is="e-details" data-margin-top="sm">
+            <summary>Points</summary>
             <textarea id="points" spellcheck="false" readonly></textarea>
-            <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-              <button id="apply" data-primary type="button">Apply</button>
-              <button id="copy" data-primary data-fill="outlined" type="button">Copy points</button>
-            </div>
-            <p is="e-p" data-margin-top="md">
-              <span is="e-muted" data-font-size="sm">
-                Apply writes the points and the yCorrection above into
-                <code is="e-code">src/drawer/font/music-js/&lt;font&gt;.js</code> for the selected
-                entry. Nothing on disk changes until you press it.
-              </span>
-            </p>
-          </div>
+          </details>
 
         </e-tab>
 
         <!-- ── Text ──────────────────────────────────────────────────────── -->
         <e-tab data-title="Text">
 
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md">
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
             <div is="e-row" data-gap="md" data-fields data-align-items="end">
               <label>
                 Text font
@@ -273,74 +237,54 @@
                 <select id="text-music-font" is="searchable-select" data-placeholder="Search fonts…"></select>
               </label>
             </div>
-            <p is="e-p" data-margin-top="sm">
-              <span is="e-muted" data-font-size="sm" id="text-says"></span>
-            </p>
-          </div>
-
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md" data-intake>
-            <form is="e-form" data-no-style>
-              <div is="e-stack" data-gap="md" data-fields>
+            <form is="e-form" data-no-style data-width="full" data-margin-top="sm">
+              <div data-toolbar>
                 <template
                   is="e-file-upload"
                   data-name="face"
-                  data-label-text="Test another text face"
+                  data-label-text="Add a text font"
                   data-action-text="Choose .ttf files, or drop them here"
-                  data-details-text="Named <Family>-Regular.ttf and <Family>-Bold.ttf — both at once is fine."
+                  data-details-text="Family-Regular.ttf and Family-Bold.ttf"
                   data-icon-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%2336454F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.5 V4.5 h14 v2'/%3E%3Cpath d='M12 4.5 V19.5'/%3E%3Cpath d='M9 19.5 h6'/%3E%3C/svg%3E"
                   data-validation-absence-error-message="Choose a .ttf first"
                   data-required
                   data-show-errors-in-toast
                   multiple></template>
-                <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-                  <button
-                    data-primary
-                    data-fill="outlined"
-                    type="button"
-                    data-request-url="/dev/fonts/upload"
-                    data-request-method="POST"
-                    data-button-ajax-text="adding…"
-                    data-response-name="added"
-                    onclick="this.form.submit(this)"
-                    data-actions-on-response="
-                      if (added.statusCode === 200) {
-                        showToast(`${added.body.name} added.`)
-                        fontsChanged(added.body.name)
-                        return
-                      }
-                      showError(added.body.error || `The server answered ${added.statusCode}.`)
-                    ">
-                    Add it
-                  </button>
-                  <div is="e-spacer"></div>
-                  <span is="e-muted" data-font-size="sm">
-                    Goes into <code is="e-code">src/drawer/font/text</code> and is
-                    usable straight away — nothing is generated from it.
-                  </span>
-                </div>
+                <button
+                  data-primary
+                  data-fill="outlined"
+                  type="button"
+                  title="Saved to src/drawer/font/text"
+                  data-request-url="/dev/fonts/upload"
+                  data-request-method="POST"
+                  data-button-ajax-text="adding…"
+                  data-response-name="added"
+                  onclick="this.form.submit(this)"
+                  data-actions-on-response="
+                    if (added.statusCode === 200) {
+                      showToast(`${added.body.name} added.`)
+                      fontsChanged(added.body.name)
+                      return
+                    }
+                    showError(added.body.error || `The server answered ${added.statusCode}.`)
+                  ">
+                  Add it
+                </button>
                 <input type="hidden" name="family" value="text">
               </div>
             </form>
           </div>
 
-          <div is="e-panel" data-padding="lg" data-margin-top="lg">
-            <h2 is="e-h">Engraved example</h2>
-            <p is="e-p">
-              <span is="e-muted" data-font-size="sm">
-                Everything a text face sets: the title and composer, a subtitle,
-                an instrument name, a tempo mark, a text label and a line of
-                lyrics with a held syllable.
-              </span>
-            </p>
-            <div id="text-editor" data-editor data-margin-top="sm"></div>
-            <!-- The example is a file; this is where it is written. -->
-            <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-              <button id="save-text-example" data-primary data-fill="outlined" type="button">
-                Save this example
-              </button>
+          <!-- The example is a file: edit it in the editor, then save it. -->
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
+            <div data-toolbar data-margin-bottom="sm">
+              <h2 is="e-h" data-margin-bottom="0">Engraved example</h2>
+              <span is="e-muted" data-font-size="sm" id="text-says"></span>
               <div is="e-spacer"></div>
               <span is="e-muted" data-font-size="sm" id="text-example-says"></span>
+              <button id="save-text-example" data-primary data-fill="outlined" type="button">Save this example</button>
             </div>
+            <div id="text-editor" data-editor></div>
           </div>
 
         </e-tab>
@@ -348,7 +292,7 @@
         <!-- ── Chord letters ─────────────────────────────────────────────── -->
         <e-tab data-title="Chord letters">
 
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md">
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
             <div is="e-row" data-gap="md" data-fields data-align-items="end">
               <label>
                 Chord letters font
@@ -359,73 +303,53 @@
                 <select id="chord-music-font" is="searchable-select" data-placeholder="Search fonts…"></select>
               </label>
             </div>
-            <p is="e-p" data-margin-top="sm">
-              <span is="e-muted" data-font-size="sm" id="chord-says"></span>
-            </p>
-          </div>
-
-          <div is="e-card" data-width="full" data-padding="lg" data-margin-top="md" data-intake>
-            <form is="e-form" data-no-style>
-              <div is="e-stack" data-gap="md" data-fields>
+            <form is="e-form" data-no-style data-width="full" data-margin-top="sm">
+              <div data-toolbar>
                 <template
                   is="e-file-upload"
                   data-name="face"
-                  data-label-text="Test another chord face"
+                  data-label-text="Add a chord font"
                   data-action-text="Choose a .ttf, or drop one here"
-                  data-details-text="Its name becomes the one you write after `chord letters font is`."
+                  data-details-text="The file name becomes the font name"
                   data-icon-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%2336454F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.5 V4.5 h14 v2'/%3E%3Cpath d='M12 4.5 V19.5'/%3E%3Cpath d='M9 19.5 h6'/%3E%3C/svg%3E"
                   data-validation-absence-error-message="Choose a .ttf first"
                   data-required
                   data-show-errors-in-toast></template>
-                <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-                  <button
-                    data-primary
-                    data-fill="outlined"
-                    type="button"
-                    data-request-url="/dev/fonts/upload"
-                    data-request-method="POST"
-                    data-button-ajax-text="adding…"
-                    data-response-name="added"
-                    onclick="this.form.submit(this)"
-                    data-actions-on-response="
-                      if (added.statusCode === 200) {
-                        showToast(`${added.body.name} added.`)
-                        fontsChanged(added.body.name)
-                        return
-                      }
-                      showError(added.body.error || `The server answered ${added.statusCode}.`)
-                    ">
-                    Add it
-                  </button>
-                  <div is="e-spacer"></div>
-                  <span is="e-muted" data-font-size="sm">
-                    Goes into <code is="e-code">src/drawer/font/chord-letters</code>
-                    and is usable straight away.
-                  </span>
-                </div>
+                <button
+                  data-primary
+                  data-fill="outlined"
+                  type="button"
+                  title="Saved to src/drawer/font/chord-letters"
+                  data-request-url="/dev/fonts/upload"
+                  data-request-method="POST"
+                  data-button-ajax-text="adding…"
+                  data-response-name="added"
+                  onclick="this.form.submit(this)"
+                  data-actions-on-response="
+                    if (added.statusCode === 200) {
+                      showToast(`${added.body.name} added.`)
+                      fontsChanged(added.body.name)
+                      return
+                    }
+                    showError(added.body.error || `The server answered ${added.statusCode}.`)
+                  ">
+                  Add it
+                </button>
                 <input type="hidden" name="family" value="chord-letters">
               </div>
             </form>
           </div>
 
-          <div is="e-panel" data-padding="lg" data-margin-top="lg">
-            <h2 is="e-h">Engraved example</h2>
-            <p is="e-p">
-              <span is="e-muted" data-font-size="sm">
-                A progression with the figures the notation asks a chord face to
-                set: raised and lowered accidentals, a slash bass, and the
-                superscript numerals.
-              </span>
-            </p>
-            <div id="chord-editor" data-editor data-margin-top="sm"></div>
-            <!-- The example is a file; this is where it is written. -->
-            <div is="e-row" data-gap="sm" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-              <button id="save-chord-example" data-primary data-fill="outlined" type="button">
-                Save this example
-              </button>
+          <!-- The example is a file: edit it in the editor, then save it. -->
+          <div is="e-card" data-width="full" data-padding="md" data-margin-top="sm">
+            <div data-toolbar data-margin-bottom="sm">
+              <h2 is="e-h" data-margin-bottom="0">Engraved example</h2>
+              <span is="e-muted" data-font-size="sm" id="chord-says"></span>
               <div is="e-spacer"></div>
               <span is="e-muted" data-font-size="sm" id="chord-example-says"></span>
+              <button id="save-chord-example" data-primary data-fill="outlined" type="button">Save this example</button>
             </div>
+            <div id="chord-editor" data-editor></div>
           </div>
 
         </e-tab>

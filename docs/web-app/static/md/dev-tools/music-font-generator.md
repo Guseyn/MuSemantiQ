@@ -16,7 +16,7 @@ Open https://127.0.0.1:8889/html/font-generator.html:
 
 The `.otf` is saved to `src/drawer/font/music/`, and the table is written to `src/drawer/font/music-js/<name>.js`. The name is the file name in lower case, with anything that is not a letter or a digit turned into a dash: `Petaluma.otf` becomes `petaluma`, and you write `music font is petaluma` in the music.
 
-**What is there now** lists every music font on disk, and whether it has a table yet.
+**Music fonts** lists every music font on disk, and whether it has a table yet.
 
 ## Good to Know
 

@@ -1,53 +1,19 @@
-<!-- <header is="e-header">
-  <span is="e-bold">MuSemantiQ dev tools</span>
-</header> -->
-
 <main is="e-main" data-centralized>
-  <div is="e-box" data-block-center data-default-main-width data-padding="xl">
-    <!--
-    The wordmark, above the row of tools rather than in it: it says what the
-    whole page belongs to, and a logo standing in a list of links reads as one
-    more link. It goes back to the index, which is the one thing every page
-    here wants a way back to.
-    -->
-    <a href="/html/index.html" data-logo aria-label="MuSemantiQ dev tools"></a>
-
-    <div is="e-row" data-justify-content="space-between" data-align-items="end" data-gap="md" data-margin-top="md" data-keep-flex-direction-row-in-mobile>
-      <div is="e-row" data-gap="md" data-align-items="end" data-keep-flex-direction-row-in-mobile>
-        <!--
-        The index is where the tools are listed and said what they are for, so
-        it belongs in the row that names them rather than only in the header,
-        which e-ui hides above 980px.
-        -->
-        <a is="e-link" data-underlined href="/html/index.html"
-           style="font-weight: ${window.location.pathname === '/' || window.location.pathname.endsWith('index.html') ? '700' : '400'}">
-          All tools
-        </a>
-        <a is="e-link" data-underlined href="/html/font-viewer.html"
-           style="font-weight: ${window.location.pathname.endsWith('font-viewer.html') ? '700' : '400'}">
-          Font viewer
-        </a>
-        <a is="e-link" data-underlined href="/html/test-viewer.html"
-           style="font-weight: ${window.location.pathname.endsWith('test-viewer.html') ? '700' : '400'}">
-          Test viewer
-        </a>
-        <a is="e-link" data-underlined href="/html/drawer-inspector.html"
-           style="font-weight: ${window.location.pathname.endsWith('drawer-inspector.html') ? '700' : '400'}">
-          Drawer inspector
-        </a>
-        <a is="e-link" data-underlined href="/html/font-generator.html"
-           style="font-weight: ${window.location.pathname.endsWith('/font-generator.html') ? '700' : '400'}">
-          Music font generator
-        </a>
-        <a is="e-link" data-underlined href="/html/magenta-sound-font-generator.html"
-           style="font-weight: ${window.location.pathname.endsWith('magenta-sound-font-generator.html') ? '700' : '400'}">
-          Sound font generator
-        </a>
-      </div>
-      <span is="e-muted" data-font-size="sm">
-        working tree · <span data-text="${window.location.host}"></span>
-      </span>
-    </div>
+  <div data-page>
+    <!-- One row: the logo goes back to the index, the links go to the tools. -->
+    <nav data-tools aria-label="Tools">
+      <a href="/html/index.html" data-logo aria-label="All dev tools"></a>
+      <a is="e-link" href="/html/font-viewer.html"
+         style="font-weight: ${window.location.pathname.endsWith('/font-viewer.html') ? '700' : '400'}">Font viewer</a>
+      <a is="e-link" href="/html/test-viewer.html"
+         style="font-weight: ${window.location.pathname.endsWith('test-viewer.html') ? '700' : '400'}">Test viewer</a>
+      <a is="e-link" href="/html/drawer-inspector.html"
+         style="font-weight: ${window.location.pathname.endsWith('drawer-inspector.html') ? '700' : '400'}">Drawer inspector</a>
+      <a is="e-link" href="/html/font-generator.html"
+         style="font-weight: ${window.location.pathname.endsWith('/font-generator.html') ? '700' : '400'}">Music font generator</a>
+      <a is="e-link" href="/html/magenta-sound-font-generator.html"
+         style="font-weight: ${window.location.pathname.endsWith('magenta-sound-font-generator.html') ? '700' : '400'}">Sound font generator</a>
+    </nav>
 
     <!--
     Each page places its own content after this rule. It must be `after` and not
@@ -57,12 +23,6 @@
     <hr is="e-divider">
   </div>
 </main>
-
-<footer is="e-footer" data-justify-content="center">
-  <span is="e-muted" data-font-size="sm">
-    These tools read and write files in the repository. Nothing here is served to anyone else.
-  </span>
-</footer>
 
 <e-toast data-type="success" data-position="top-right" data-hide-after-n-seconds="4"></e-toast>
 <e-toast data-type="error" data-position="top-right" data-hide-after-n-seconds="8"></e-toast>

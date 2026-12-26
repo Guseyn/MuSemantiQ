@@ -1,9 +1,7 @@
 /*
-What the dev tools add on top of e-ui.
-
-Only two things: the interface face everywhere, and the dropdown that
-`searchable-select` builds — a `<select>` you can type into, which e-ui knows
-nothing about because it is a MuSemantiQ component.
+What the dev tools add on top of e-ui: a compact scale, so a tool fits in the
+window without scrolling, and the dropdown that `searchable-select` builds,
+which e-ui knows nothing about because it is a MuSemantiQ component.
 */
 
 :root {
@@ -12,6 +10,124 @@ nothing about because it is a MuSemantiQ component.
   --e-bg: #fbfaf7;
   --e-surface-bg: var(--e-bg);
   --e-primary: var(--e-fg);
+
+  --e-font-h1: 1.375rem;
+  --e-font-h2: 1.0625rem;
+}
+
+/* On a small screen e-ui's own sizes stay, because fields have to be tappable. */
+@media (min-width: 981px) {
+  :root {
+    --e-font-size-ref: 17px;
+    --e-main-max-width: 72rem;
+  }
+}
+
+[data-page] {
+  padding: var(--e-spacing-md) 0 var(--e-spacing-lg);
+}
+
+[data-tools] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-spacing-xs) var(--e-spacing-lg);
+}
+
+/* A page's title with what it does beside it, on one line when there is room. */
+[data-heading] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e-spacing-md);
+  margin-bottom: var(--e-spacing-sm);
+}
+
+[data-heading] > [is="e-h"] {
+  margin: 0;
+}
+
+[data-page] p[is="e-p"] {
+  margin-bottom: 0;
+  line-height: 1.45;
+}
+
+[data-page] dialog p[is="e-p"] {
+  margin-bottom: var(--e-spacing-sm);
+}
+
+/* Controls in a row that wraps rather than a column that grows. */
+[data-toolbar] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-spacing-sm);
+}
+
+/* On a narrow window e-ui stacks fields and stretches buttons; these stay in rows. */
+@media (max-width: 980px) {
+  [data-page] div[is="e-row"][data-fields] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  [data-page] [data-toolbar] button[data-primary] {
+    width: auto;
+  }
+}
+
+/* The tabs take only their own width in there, so controls fit beside them. */
+[data-toolbar] > e-tabs {
+  width: auto;
+}
+
+[data-toolbar] > [data-grows] {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+e-tabs > nav {
+  gap: var(--e-spacing-sm);
+  padding-block: var(--e-spacing-xs);
+}
+
+e-tabs > nav > button {
+  padding: var(--e-spacing-xs) var(--e-spacing-md);
+  box-shadow: none;
+}
+
+[data-page] button[data-primary],
+[data-page] a[is="e-link-button"] {
+  padding: 0.4rem var(--e-spacing-md);
+  font-size: var(--e-font-size-sm);
+}
+
+/* A file and what there is to say about it, kept together when the row wraps. */
+[data-listed] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-spacing-xs);
+  margin-right: var(--e-spacing-md);
+}
+
+/* The uploader as a strip beside its button: e-ui draws it as a tall box. */
+[data-page] form[is="e-form"] label:has(input[type="file"]) {
+  flex: 1 1 20rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  width: auto;
+  gap: var(--e-spacing-xs) var(--e-spacing-sm);
+  padding: var(--e-spacing-sm) var(--e-spacing-md);
+  border-width: 1px;
+  text-align: left;
+}
+
+[data-page] form[is="e-form"] label:has(input[type="file"]) > img {
+  order: -1;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 0;
 }
 
 /*
@@ -177,13 +293,11 @@ The wordmark at the top of every page.
 Taken as a mask rather than as a picture, the way the close icon is: the logo is
 drawn in one flat colour, and cutting its shape out of a block of --e-fg keeps it
 exactly the colour of the interface it sits above, whatever that colour becomes.
-The file is 836.57 x 120, and the ratio is what gives it its height: it takes
-the width it is allowed, up to the cap below, and is as tall as that makes it.
+The file is 836.57 x 120, and the ratio is what gives it its height.
 */
 [data-logo] {
   display: block;
-  width: 100%;
-  max-width: 190px;
+  width: 130px;
   aspect-ratio: 836.57 / 120;
   background-color: var(--e-fg);
   -webkit-mask-image: url("/images/logo.svg");
