@@ -1,0 +1,7 @@
+# Support
+
+- **GitHub:** [open a ticket](https://github.com/Guseyn/MuSemantiQ/issues/new) or [see all tickets](https://github.com/Guseyn/MuSemantiQ/issues)
+- **Telegram:** [@guseyn](https://t.me/guseyn)
+- **Email:** [guseyn@guseyn.com](mailto:guseyn@guseyn.com)
+
+Read next: [License](/docs/reference/license)

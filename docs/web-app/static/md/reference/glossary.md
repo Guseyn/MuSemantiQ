@@ -48,4 +48,4 @@ The words these docs use, and what they mean in MSQ.
 
 **Scenario.** One named thing the parser recognises, like `note`, `clef` or `slur`. There are 578 of them. The parser reports which scenarios a text used, and that's how these docs check that no example uses something before its page explains it.
 
-Read next: [FAQ and limitations](/docs/reference/faq)
+Read next: [Support](/docs/reference/support)
