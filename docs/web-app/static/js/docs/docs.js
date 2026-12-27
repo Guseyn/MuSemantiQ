@@ -8,6 +8,7 @@
   same shell (see docs/web-app/worker.js).
 */
 
+import descriptions from '#docs/descriptions.js'
 import { sitemap, pageByPath } from '#docs/sitemap.js'
 
 const currentPage = pageByPath(window.location.pathname)
@@ -18,8 +19,9 @@ window.currentPage = currentPage
 
 /*
   One tag in the head, made if docs.html doesn't have it. docs.html is every
-  page, so it can't name one of them itself: the page's own address and title
-  are put here, and the prerendered snapshot each crawler gets keeps them.
+  page, so it can't name one of them itself: the page's own address, title
+  and description are put here, and the prerendered snapshot each crawler gets
+  keeps them.
 */
 function headTag(selector, html, attribute, value) {
   let tag = document.head.querySelector(selector)
@@ -43,6 +45,12 @@ if (currentPage) {
   headTag('link[rel="canonical"]', '<link rel="canonical">', 'href', address)
   headTag('meta[property="og:url"]', '<meta property="og:url">', 'content', address)
   headTag('meta[property="og:title"]', '<meta property="og:title">', 'content', document.title)
+  const description = descriptions[currentPage.ref]
+  // without one, the general description of docs.html stays
+  if (description) {
+    headTag('meta[name="description"]', '<meta name="description">', 'content', description)
+    headTag('meta[property="og:description"]', '<meta property="og:description">', 'content', description)
+  }
 } else {
   document.title = 'No such page — MuSemantiQ docs'
   // nothing to load, so no loading beam (docs.html starts with one)

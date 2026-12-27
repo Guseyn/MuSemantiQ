@@ -1,6 +1,6 @@
 # Arpeggiated Chords — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Draw rolled chords with a wavy line in MSQ, with or without arrows, in several voices and across staves.
 
 # Arpeggiated Chords
 

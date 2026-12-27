@@ -1,6 +1,6 @@
 # Magenta soundfont builder — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Turn an SF2 soundbank into a sound font for the MuSemantiQ player, using one command.
 
 # Magenta soundfont builder
 

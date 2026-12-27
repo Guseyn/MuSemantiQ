@@ -1,6 +1,6 @@
 # Octave Signs — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write octave signs in MSQ, for one note or for a group of notes with a bracket.
 
 # Octave Signs
 

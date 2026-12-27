@@ -1,6 +1,6 @@
 # Page Format — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Set the size of a page and the spaces on it in MSQ: line width, font size, space between staves, paddings, and paper formats like A4.
 
 # Page Format
 

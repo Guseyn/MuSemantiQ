@@ -1,6 +1,6 @@
 # Repetition Instructions — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write D.C. al Fine, D.S. al Coda, Fine and other instructions in MSQ, and see what the MIDI player does with them.
 
 # Repetition Instructions
 

@@ -1,6 +1,6 @@
 # Dots — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Make a note longer by half with a dot in MSQ: dotted quarters and halves, notes with more than one dot, and which note a dot belongs to.
 
 # Dots
 

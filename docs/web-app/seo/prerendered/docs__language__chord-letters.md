@@ -1,6 +1,6 @@
 # Chord Letters — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write chord symbols above the music in MSQ, like in lead sheets and guitar parts, with superscripts and special symbols.
 
 # Chord Letters
 

@@ -1,6 +1,6 @@
 # Mid-Measure Key Signatures — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Change the key in the middle of a measure in MSQ, right before the note where the new key starts.
 
 # Mid-Measure Key Signatures
 

@@ -1,6 +1,6 @@
 # Ties — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Join two notes of the same pitch with a tie in MSQ, choose its direction and roundness, and tie whole chords.
 
 # Ties
 

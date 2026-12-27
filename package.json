@@ -64,7 +64,8 @@
     "#tools/*": "./tools/*",
     "#nodes/*": "./browser-app/nodes/*",
     "#dev-nodes/*": "./dev-tools/nodes/*",
-    "#docs-nodes/*": "./docs/nodes/*"
+    "#docs-nodes/*": "./docs/nodes/*",
+    "#docs-web-app/*": "./docs/web-app/*"
   },
   "browser.importmap": {
     "#ehtml/": "/js/ehtml/",

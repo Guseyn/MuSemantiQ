@@ -1,6 +1,6 @@
 # MIDI Settings — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Choose the instrument, the default tempo and the length of a fermata for the playback of a page in MSQ.
 
 # MIDI Settings
 

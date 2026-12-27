@@ -1,6 +1,6 @@
 # Chords — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write chords in MSQ: list the notes, set the duration, add dots, and use an empty line to end a chord.
 
 # Chords
 

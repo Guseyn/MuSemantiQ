@@ -1,6 +1,6 @@
 # Mid-Measure Clefs — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Change the clef in the middle of a measure in MSQ, right before a note or a chord, on its own or together with the key.
 
 # Mid-Measure Clefs
 

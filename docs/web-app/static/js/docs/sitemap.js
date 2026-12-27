@@ -285,8 +285,10 @@ export function pageByPath(pathname) {
   if (parts[0] !== 'docs') {
     return null
   }
+  // /docs, and a section on its own, open the first page
   if (parts.length < 3) {
-    return allPages()[0]
+    const isKnown = parts.length === 1 || sitemap.some((section) => section.slug === parts[1])
+    return isKnown ? allPages()[0] : null
   }
   return allPages().find(
     (page) => page.section === parts[1] && page.slug === parts[2]

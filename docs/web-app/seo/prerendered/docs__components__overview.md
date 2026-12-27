@@ -1,18 +1,20 @@
 # Web Components — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put a score, a player or a sheet music editor on a web page, with the music written right in the HTML. Setup, a full example and every element.
 
 # Web Components
 
 ## [](https://musemantiq.com/docs/components/overview#how-it-works)How It Works
 
+Music on a web page should be as easy as an image: you write it in HTML, and the browser shows it. That's what these components are for. Here is what you need to know about them:
+
 1. Each web component is a `<template is="msq-*">` with an `is` attribute, and you write music inside of it. The browser doesn't show what is inside of a `<template>`, so nothing appears until the element is rendered.
 2. All elements on the page use one worker. All the heavy work happens there, so the page doesn't freeze, even if it has a lot of scores.
 3. `<template is="msq-font-loader">` loads fonts once, under a name, and only then shows what is inside of it. This way, elements inside of it wait for the fonts, and you don't need to write any code for that.
-4. Each element is rendered only once, when it appears on the page. It replaces itself with `<div data-rendered-by="msq-...">` and puts the result into its shadow root, so the styles of your page don't affect it.
+4. Each element is rendered only once, when it appears on the page. It replaces itself with `<div data-rendered-by="msq-...">` and puts the result into its shadow root, so the styles of your page don't break it.
 5. If you make a mistake in the music, you'll see it in a panel inside of the element. If you make a mistake in the setup, for example you forget a font name, the element stays invisible, and you'll see the error in the console.
 
-Below is a diagram of how the elements, the page and the worker work together:
+Here is how the elements, the page and the worker work together:
 
 1. `<template is="msq-font-loader">` sends the **font config** with the `fonts.setup` message, and the worker loads the fonts and keeps them as **supported font sources**, under the name in the `data-font-sources-reference` attribute.
 2. Once the fonts are ready, the loader puts its content on the page, and each element in it sends its **MSQ text** with its own message: `<template is="msq-svg">` with the `svg.generate` message, `<template is="msq-midi">` with the `midi.generate` message, `<template is="msq-svg-midi">` with the `svg.midi.generate` message and `<template is="msq-editor">` with the `svg.midi.text.generate` message.
@@ -52,20 +54,16 @@ Copy `web-components` next to the worker. The components start it from `../../wo
 rsync -a --delete ../MuSemantiQ/web-components/ static/js/msq/web-components
 ```
 
-Copy `language` next to them as well. The editor parses on the page itself, to colour what you type:
+Copy `language` next to them as well. The editor parses on the page itself, because it colours what you type while you type it:
 
 ```
 # copy the language, which the editor parses with on the page
 rsync -a --delete ../MuSemantiQ/src/language/ static/js/msq/language
 ```
 
-Copy the font files. The glyph tables are already in the worker, under `drawer/font/music-js/`:
+The fonts are already in the worker, under `drawer/font/`, so there is nothing else to copy.
 
-```
-# the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)
-```
-
-Finally, add an import map to your page, because the components import each other and the language through `#msq/…` specifiers:
+Finally, add an import map to your page. The components import each other and the language through `#msq/…` specifiers, and the import map tells the browser where to find them:
 
 ```
 <!-- the #msq/… specifiers the components import each other through -->
@@ -101,9 +99,6 @@ Full Example
     <script type="module">
       import '#msq/web-components/msq-font-loader-template.js'
       import '#msq/web-components/msq-editor-template.js'
-      // only for reading pictures of sheet music:
-      // import '#msq/web-components/msq-omr-models-loader-template.js'
-      // import '#msq/web-components/msq-omr-template.js'
     </script>
   </head>
   <body>
@@ -155,7 +150,7 @@ Serve `static/` with any static server, and open http://localhost:8080:
 npx http-server static -p 8080
 ```
 
-As a result, you will get an editor that opens on its score:
+And you get an editor that opens on its score:
 
 ## [](https://musemantiq.com/docs/components/overview#elements)Elements
 
@@ -169,7 +164,7 @@ As a result, you will get an editor that opens on its score:
 
 Purpose
 
-Loads the fonts into the worker under a name, then puts its own content on the page. It draws nothing itself; its whole job is to make the others wait.
+Loads the fonts into the worker under a name, then puts its own content on the page. It draws nothing itself. Its whole job is to make the others wait.
 
 Attributes
 
@@ -205,7 +200,7 @@ Renders
 
 Purpose
 
-Engraves the music as an SVG score, and nothing else. It is the cheapest of the components that engrave, since it loads no player and no sound font.
+Engraves the music as an SVG score, and nothing else. It's the lightest of the components that engrave, because it loads no player and no sound font.
 
 Attributes
 
@@ -239,7 +234,7 @@ For example:
 
 Purpose
 
-Turns the music into a MIDI file and gives you a player for it. It draws no score, so it is the one component that needs no fonts and no loader.
+Turns the music into a MIDI file and gives you a player for it. It draws no score, so it's the only component that needs no fonts and no loader.
 
 Attributes
 
@@ -273,7 +268,7 @@ For example:
 
 Purpose
 
-The score with a player under it, each note highlighted while it sounds. Click a note in the score and the player jumps to it.
+The score with a player under it, and each note lights up while it sounds. Click a note in the score, and the player jumps to it.
 
 Attributes
 
@@ -324,7 +319,6 @@ For example:
   data-editor-font-size
   data-editor-font-src
   data-navigation-highlight-color
-  data-omr-models
 >
   …MSQ…
 </template>
@@ -332,7 +326,7 @@ For example:
 
 Purpose
 
-The score, the player and the source you can edit and render again, in one element. It is the only one that parses on the page itself, to colour what you type between a keystroke and the next paint.
+The score, the player and the source that you can edit and render again, all in one element. It's the only one that parses on the page itself, so it can colour what you type between a keystroke and the next paint.
 
 Attributes
 
@@ -413,7 +407,7 @@ template.innerState = 'measure\ntreble clef\nc d e f'
 
 Purpose
 
-Gives an element its music from script instead of as its content, so nothing in the music is parsed as HTML on the way. Set it before the element is inserted, since an element renders once, when it is connected.
+Gives an element its music from script instead of its content, so nothing in the music is parsed as HTML on the way. Set it before you insert the element, because an element renders only once, when it's connected.
 
 Value
 
@@ -441,7 +435,7 @@ div[data-rendered-by='template[is="msq-editor"]'] {
 
 Purpose
 
-Styles a rendered element from your own CSS. The element lives in a shadow root, so your page's styles cannot leak in, and custom properties are the one door left open.
+Styles a rendered element from your own CSS. The element lives in a shadow root, so your page's styles can't leak in, and custom properties are the only door left open.
 
 Properties
 

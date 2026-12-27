@@ -1,6 +1,6 @@
 # Measures — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Open a measure in MSQ with one word, and see when a measure is created for you and how to write a rest for a whole measure.
 
 # Measures
 

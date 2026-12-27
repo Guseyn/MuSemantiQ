@@ -1,6 +1,6 @@
 # Text Labels — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put a short text on a note in MSQ: a fingering, a string number or a word, above, below or beside it.
 
 # Text Labels
 

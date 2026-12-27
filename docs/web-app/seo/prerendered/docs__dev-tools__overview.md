@@ -1,6 +1,6 @@
 # Overview — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> The MuSemantiQ dev tools: a small web app for working on its music fonts, its sound fonts and its tests, and how to run it.
 
 # Overview
 
@@ -41,6 +41,8 @@ npm run dev-tools:download -- --yes
 - [Music font generator](https://musemantiq.com/docs/dev-tools/music-font-generator): turn a SMuFL `.otf` into a music-js font.
 - [Magenta soundfont generator](https://musemantiq.com/docs/dev-tools/soundfont-generator): render an `.sf2` soundbank into the samples the MIDI player plays.
 - [Test viewer](https://musemantiq.com/docs/dev-tools/test-viewer): compare what the last test run produced with the committed baselines, and adopt the new ones.
+
+To change the engine itself, read [Adding a Feature](https://musemantiq.com/docs/dev-tools/adding-a-feature). It follows one command from the language to the drawer.
 
 ## [](https://musemantiq.com/docs/dev-tools/overview#good-to-know)Good to Know
 

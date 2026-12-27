@@ -1,6 +1,6 @@
 # Font viewer — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Tune the glyphs of a music font and see each one in real music, in the font viewer of the MuSemantiQ dev tools.
 
 # Font Viewer
 

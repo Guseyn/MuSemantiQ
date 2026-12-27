@@ -1,10 +1,10 @@
 # Test viewer — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Compare the scores and the sound of the last test run with the expected ones, side by side, in the MuSemantiQ test viewer.
 
 # Test Viewer
 
-The test viewer shows what the last test run produced next to the committed baseline, and lets you adopt the new output when it is what you meant. Every failing test run prints a link to it. How the tests work you can read in [The Four Suites](https://musemantiq.com/docs/testing/the-suites).
+The test viewer shows what the last test run produced next to the committed baseline, and lets you adopt the new output when it is what you meant. Every failing test run prints a link to it. How the tests work you can read in [The Test Suites](https://musemantiq.com/docs/testing/the-suites).
 
 Open [https://127.0.0.1:8889/html/test-viewer.html:](https://127.0.0.1:8889/html/test-viewer.html:)
 
@@ -30,4 +30,4 @@ You can also write tests here:
 - Adopting in **Bravura** doesn't change **Leland**. Each font has its own baselines.
 - Before you adopt, check that only the tests you expected have changed, and only in the artifacts you expected. A drawing change that also changed `page-schema` or `errors` has reached the parser.
 
-Read next: [The Four Suites](https://musemantiq.com/docs/testing/the-suites)
+Read next: [Adding a Feature](https://musemantiq.com/docs/dev-tools/adding-a-feature)

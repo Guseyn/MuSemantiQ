@@ -1,6 +1,6 @@
 # Titles and Page Meta — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add a title, subtitles, a composer and a page number to a page of sheet music in MSQ.
 
 # Titles and Page Meta
 

@@ -1,6 +1,6 @@
 # Staves — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write music on several staves in MSQ, like a piano part with a treble and a bass clef, with as many staves as you need.
 
 # Staves
 

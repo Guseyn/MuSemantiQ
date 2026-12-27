@@ -1,6 +1,6 @@
 # Showdown Extensions — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write sheet music in Markdown: showdown extensions that turn a code block into a score, a player or an editor.
 
 # Showdown Extensions
 

@@ -3,16 +3,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:title" content="Full setup — MuSemantiQ docs">
-    <meta property="og:description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <meta property="og:description" content="Set up MuSemantiQ in Node.js, in the browser, in a Web Worker, as web components, with showdown or with EHTML. No dependencies and no build step.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <title>Full setup — MuSemantiQ docs</title>
-    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
-    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
-    <link rel="stylesheet" href="/css/docs.css?v=27a02b84">
+    <meta name="description" content="Set up MuSemantiQ in Node.js, in the browser, in a Web Worker, as web components, with showdown or with EHTML. No dependencies and no build step.">
+    <link rel="icon" href="/images/favicon/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/images/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/images/favicon/manifest.json">
+    <link rel="stylesheet" href="/css/e-ui.css">
+    <link rel="stylesheet" href="/css/docs.css">
     <!-- The feature flags, from the server's env file: before anything is drawn -->
     
-    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+    <link rel="stylesheet" href="/css/features.css">
 
     
 
@@ -45,14 +49,14 @@
     -->
     
 
-    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
       <!--
         All three of header, nav and footer have to be here: e-sidebar observes
         the first and the last without checking they exist.
       -->
       <header>
         <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
-          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+          <img src="/images/logo.svg" alt="MuSemantiQ">
         </a>
         
       </header>
@@ -511,6 +515,8 @@
                   
                     <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
                   
+                    <a href="https://musemantiq.com/docs/dev-tools/adding-a-feature" data-selected="false"><span>Adding a feature</span></a>
+                  
                   
                   
                 </div>
@@ -543,7 +549,7 @@
                 </summary>
                 <div>
                   
-                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The test suites</span></a>
                   
                     <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
                   
@@ -583,11 +589,9 @@
                   
                     <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
                   
-                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                    <a href="https://musemantiq.com/docs/reference/support" data-selected="false"><span>Support</span></a>
                   
                     <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
-                  
-                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
                   
                   
                   
@@ -610,7 +614,7 @@
           </span>
           <div is="e-stack" data-gap="3xs">
             <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
-              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg">
             </button>
             <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
           </div>
@@ -662,13 +666,13 @@
 ├── test
 ├── tools
 └── web-components</code></pre>
-<p>The <code>src</code> folder contains everything that MSQ needs to function: the SVG drawer, the language parser and the MIDI generator. It also has <code>api.js</code> for synchronous usage, and <code>worker.js</code> if you don't want to block your main thread (used only in the browser).</p>
-<p>We don't need NPM, and we don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on the environment, you just need to copy folders into the correct locations in your program, and you can start using MSQ as it is. That's the power of a dynamic language such as JavaScript.</p>
-<p>As a first step, just download the project to your local system, next to your own project:</p>
+<p>The <code>src</code> folder has everything MSQ needs to work: the language parser, the SVG drawer and the MIDI generator. It also has <code>api.js</code>, which you call synchronously, and <code>worker.js</code>, which you use in the browser when you don't want to block the main thread.</p>
+<p>You don't need npm here, and you don't need build scripts or pipelines. Everything is based on good old copy-paste. Depending on where you run it, you copy a few folders into the right places in your project, and you can use MSQ as it is. This is the real power of a dynamic language like JavaScript, and there is no reason to give it up for a bundler.</p>
+<p>So, first, download the project next to your own project:</p>
 <pre><code class="hljs sh language-sh">curl -L https://github.com/Guseyn/MuSemantiQ/archive/refs/heads/main.zip -o MuSemantiQ.zip
 unzip MuSemantiQ.zip
 <span class="hljs-built_in">mv</span> MuSemantiQ-main MuSemantiQ</code></pre>
-<p>And then, depending on how you decide to work with this toolkit, follow the steps described below.</p>
+<p>Then pick the way you want to work with the toolkit and follow its steps below. You can always combine them later.</p>
 <h2 is="e-h" id="natively-in-nodejs"><a href="#natively-in-nodejs" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Natively in Node.js</h2>
 <ol>
 <li>Copy <code>src</code> from <code>MuSemantiQ</code> as the <code>msq</code> folder in your project:</li>
@@ -686,13 +690,13 @@ rsync -a --delete ../MuSemantiQ/src/ msq/</code></pre>
   <span class="hljs-attr">"#msq/midi/*"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/midi/*"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"#msq/api.js"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"./msq/api.js"</span>
 <span class="hljs-punctuation">}</span></code></pre>
-<p>This allows the imports to resolve properly in your project.</p>
-<p><strong>Important note:</strong> <code>setupFonts()</code> without a config looks for the fonts in <code>./src/drawer/font/</code>, which exists only in <code>MuSemantiQ</code> itself. In your project, pass it a font config with the paths in <code>./msq/drawer/font/</code> (see <a href="https://musemantiq.com/docs/api/overview#1-setupfonts">setupFonts</a>).</p>
+<p>This is how Node resolves the <code>#msq/...</code> imports inside the copied code.</p>
+<p><strong>Important note:</strong> without a config, <code>setupFonts()</code> looks for the fonts in <code>./src/drawer/font/</code>, and that folder exists only in <code>MuSemantiQ</code> itself. In your project, pass it a font config with paths in <code>./msq/drawer/font/</code> (see <a href="https://musemantiq.com/docs/api/overview#1-setupfonts">setupFonts</a>).</p>
 <ol start="3">
 <li>Follow <a href="https://musemantiq.com/docs/api/overview">Low-Level API</a>.</li>
 </ol>
 <h2 is="e-h" id="in-browser-without-worker"><a href="#in-browser-without-worker" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>In browser, without Worker</h2>
-<p><strong>Important note:</strong> this is not the recommended way. Everything runs on the main thread, so the page freezes while the fonts load and while a score is engraved. Use it only when a worker is not an option.</p>
+<p><strong>Important note:</strong> this way is not recommended. Everything runs on the main thread, so the page freezes while the fonts load and while a score is being engraved. Use it only when a worker is not an option for you.</p>
 <ol>
 <li>Copy <code>src</code> from <code>MuSemantiQ</code> into your static <code>js</code> folder:</li>
 </ol>
@@ -709,7 +713,7 @@ rsync -a --delete ../MuSemantiQ/src/ static/js/msq/src</code></pre>
     }
   }
 </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre>
-<p>This is what lets the <code>#msq/…</code> imports inside <code>src</code> resolve in the browser. The fonts are in the copy too, under <code>/js/msq/src/drawer/font/</code>.</p>
+<p>The import map does in the browser what <code>imports</code> in <code>package.json</code> does in Node: it lets the <code>#msq/…</code> imports inside <code>src</code> resolve. The fonts come with the copy, under <code>/js/msq/src/drawer/font/</code>.</p>
 <ol start="3">
 <li>Follow <a href="https://musemantiq.com/docs/api/overview#browser">Low-Level API</a>, the <strong>Browser</strong> tab.</li>
 </ol>
@@ -724,13 +728,13 @@ rsync -a --delete ../MuSemantiQ/src/ static/js/msq/src</code></pre>
 </ol>
 <pre><code class="hljs sh language-sh"><span class="hljs-comment"># you're in the root folder of your-project</span>
 node ../MuSemantiQ/scripts/create-msq-worker.js -o static/js/msq/worker</code></pre>
-<p>It copies the whole <code>src</code> from the <code>MuSemantiQ</code> folder and adjusts all the imports, so that you can use the worker:</p>
+<p>It copies the whole <code>src</code> from the <code>MuSemantiQ</code> folder and rewrites the imports for you, so you can start the worker straight away:</p>
 <pre><code class="hljs js language-js"><span class="hljs-keyword">const</span> worker = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Worker</span>(<span class="hljs-string">'/js/msq/worker/worker.js'</span>, { <span class="hljs-attr">type</span>: <span class="hljs-string">'module'</span> })</code></pre>
 <ol start="3">
 <li>Follow <a href="https://musemantiq.com/docs/worker/overview">Worker API</a>.</li>
 </ol>
 <h2 is="e-h" id="web-components"><a href="#web-components" data-share="" title="Copy a link to this section" aria-label="Copy a link to this section"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33.25T80-480q0-47.5 33.25-80.75T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM686-194ZM194-480Zm492-286Z"></path></svg></a>Web Components</h2>
-<p>In order to use the native web components, we still need to set up our worker:</p>
+<p>The web components do their work in the worker, so you set it up first:</p>
 <ol>
 <li>Create the <code>msq</code> folder in your static <code>js</code> folder:</li>
 </ol>
@@ -777,7 +781,7 @@ unzip EHTML.zip
 </ol>
 <pre><code class="hljs sh language-sh"><span class="hljs-comment"># you're in the root folder of your-project</span>
 rsync -a --delete ../EHTML/src/ static/js/ehtml</code></pre>
-<p>EHTML already carries showdown, in <code>static/js/ehtml/showdown/</code>, so you don't need to download it separately.</p>
+<p>EHTML already comes with showdown, in <code>static/js/ehtml/showdown/</code>, so you don't need to download it separately.</p>
 <ol start="4">
 <li>Follow <a href="https://musemantiq.com/docs/ehtml/overview">With EHTML</a>.</li>
 </ol>

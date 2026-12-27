@@ -1,6 +1,6 @@
 # Command Index — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Every command of the MSQ music language in alphabetical order, with its other spellings and a link to its page.
 
 # Command Index
 

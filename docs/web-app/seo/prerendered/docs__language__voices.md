@@ -1,6 +1,6 @@
 # Voices — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write two or more voices on one stave in MSQ, each with its own rhythm and stem direction, like a melody over an accompaniment.
 
 # Voices
 

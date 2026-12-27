@@ -1,6 +1,6 @@
 # Centralized Units — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put a note, a chord or a rest in the center of a measure in MSQ, instead of at its left side.
 
 # Centralized Units
 

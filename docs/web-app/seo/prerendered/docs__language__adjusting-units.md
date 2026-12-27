@@ -1,6 +1,6 @@
 # Adjusting Units — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Move a note, a chord or a rest to the left or to the right in MSQ, when the default position is not what you need.
 
 # Adjusting Units
 

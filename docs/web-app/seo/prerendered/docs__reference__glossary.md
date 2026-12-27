@@ -1,6 +1,6 @@
 # Glossary — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> The words the MuSemantiQ docs use, and what they mean: units, staves, voices, schemas and other terms.
 
 # Glossary
 
@@ -50,4 +50,4 @@ The words these docs use, and what they mean in MSQ.
 
 **Scenario.** One named thing the parser recognises, like `note`, `clef` or `slur`. There are 578 of them. The parser reports which scenarios a text used, and that's how these docs check that no example uses something before its page explains it.
 
-Read next: [FAQ and limitations](https://musemantiq.com/docs/reference/faq)
+Read next: [Support](https://musemantiq.com/docs/reference/support)

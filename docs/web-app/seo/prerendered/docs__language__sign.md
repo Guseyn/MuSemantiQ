@@ -1,6 +1,6 @@
 # Sign (Segno) — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add a segno, the sign a performer goes back to, to a measure in MSQ.
 
 # Sign (Segno)
 

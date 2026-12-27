@@ -1,6 +1,6 @@
 # Grace Units — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write grace notes and grace chords in MSQ, with or without the crush line, and set their duration.
 
 # Grace Units
 

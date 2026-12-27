@@ -1,6 +1,6 @@
 # Tremolo — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write a tremolo in MSQ: strokes on one note or chord, or a fast repetition between two of them.
 
 # Tremolo
 

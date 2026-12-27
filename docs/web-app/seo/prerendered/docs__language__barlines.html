@@ -3,16 +3,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:title" content="Barlines — MuSemantiQ docs">
-    <meta property="og:description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
+    <meta property="og:description" content="Choose the barlines of each measure in MSQ, at its start and at its end, or leave the opening one out.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <title>Barlines — MuSemantiQ docs</title>
-    <meta name="description" content="Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.">
-    <link rel="stylesheet" href="/css/e-ui.css?v=0aa60199">
-    <link rel="stylesheet" href="/css/docs.css?v=27a02b84">
+    <meta name="description" content="Choose the barlines of each measure in MSQ, at its start and at its end, or leave the opening one out.">
+    <link rel="icon" href="/images/favicon/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/images/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/images/favicon/manifest.json">
+    <link rel="stylesheet" href="/css/e-ui.css">
+    <link rel="stylesheet" href="/css/docs.css">
     <!-- The feature flags, from the server's env file: before anything is drawn -->
     
-    <link rel="stylesheet" href="/css/features.css?v=63b18ad6">
+    <link rel="stylesheet" href="/css/features.css">
 
     
 
@@ -45,14 +49,14 @@
     -->
     
 
-    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg?v=e634bd35" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
+    <e-sidebar data-side="left" data-mobile-header="header[is=&quot;e-header&quot;]" data-mobile-menu-icon="/images/menu.svg" data-mobile-body-overlay="div[is='overlay']" data-show-scrollbar="" data-state="open">
       <!--
         All three of header, nav and footer have to be here: e-sidebar observes
         the first and the last without checking they exist.
       -->
       <header>
         <a href="https://musemantiq.com/" data-logo="" data-hide-on-sidebar-closed="">
-          <img src="/images/logo.svg?v=b534427c" alt="MuSemantiQ">
+          <img src="/images/logo.svg" alt="MuSemantiQ">
         </a>
         
       </header>
@@ -511,6 +515,8 @@
                   
                     <a href="https://musemantiq.com/docs/dev-tools/test-viewer" data-selected="false"><span>Test viewer</span></a>
                   
+                    <a href="https://musemantiq.com/docs/dev-tools/adding-a-feature" data-selected="false"><span>Adding a feature</span></a>
+                  
                   
                   
                 </div>
@@ -543,7 +549,7 @@
                 </summary>
                 <div>
                   
-                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The four suites</span></a>
+                    <a href="https://musemantiq.com/docs/testing/the-suites" data-selected="false"><span>The test suites</span></a>
                   
                     <a href="https://musemantiq.com/docs/testing/baselines" data-selected="false"><span>Baselines</span></a>
                   
@@ -583,11 +589,9 @@
                   
                     <a href="https://musemantiq.com/docs/reference/glossary" data-selected="false"><span>Glossary</span></a>
                   
-                    <a href="https://musemantiq.com/docs/reference/faq" data-selected="false"><span>FAQ and limitations</span></a>
+                    <a href="https://musemantiq.com/docs/reference/support" data-selected="false"><span>Support</span></a>
                   
                     <a href="https://musemantiq.com/docs/reference/license" data-selected="false"><span>License</span></a>
-                  
-                    <a href="https://musemantiq.com/docs/reference/changelog" data-selected="false"><span>Changelog</span></a>
                   
                   
                   
@@ -610,7 +614,7 @@
           </span>
           <div is="e-stack" data-gap="3xs">
             <button is="e-with-icon" type="button" aria-label="Collapse sidebar" data-height="md" onclick="document.querySelector('e-sidebar').close()">
-              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg?v=35057288">
+              <img alt="" aria-hidden="true" src="/images/sidebar/collapse.svg">
             </button>
             <kbd is="e-kbd" aria-hidden="true">⇧ + S</kbd>
           </div>

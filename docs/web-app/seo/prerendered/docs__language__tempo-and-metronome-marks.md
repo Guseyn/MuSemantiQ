@@ -1,6 +1,6 @@
 # Tempo and Metronome Marks — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write tempo and metronome marks in MSQ, like Andante or a note with a number, and hear the score at that tempo.
 
 # Tempo and Metronome Marks
 

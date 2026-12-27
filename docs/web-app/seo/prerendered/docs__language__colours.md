@@ -1,6 +1,6 @@
 # Colours — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Set the colours of a page in MSQ: the background, the font, the stave lines and the page border.
 
 # Colours
 

@@ -1,6 +1,6 @@
 # Crescendo and Diminuendo — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Draw crescendo and diminuendo hairpins in MSQ, from one note to another, above or below the stave.
 
 # Crescendo and Diminuendo
 

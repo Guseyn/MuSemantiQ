@@ -1,6 +1,6 @@
 # Glissando — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write a glissando in MSQ, as a mark on one note or as a line that connects two notes.
 
 # Glissando
 

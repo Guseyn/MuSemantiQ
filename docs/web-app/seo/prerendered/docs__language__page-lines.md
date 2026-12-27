@@ -1,6 +1,6 @@
 # Page Lines — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Break a score into lines with new line in MSQ, and see what a new line keeps from the one before it.
 
 # Page Lines
 

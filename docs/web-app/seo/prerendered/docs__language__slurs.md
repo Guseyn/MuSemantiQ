@@ -1,6 +1,6 @@
 # Slurs — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Draw slurs in MSQ across measures, lines and staves, name the notes where they start and finish, and change their shape.
 
 # Slurs
 

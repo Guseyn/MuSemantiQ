@@ -1,6 +1,6 @@
 # Time Signatures — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write time signatures in MSQ, change them from one measure to the next, and repeat them at the start of each line.
 
 # Time Signatures
 

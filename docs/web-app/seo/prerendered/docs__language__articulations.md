@@ -1,6 +1,6 @@
 # Articulations — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add staccato, accents and other articulations to notes in MSQ, put several on one note, and choose where they are drawn.
 
 # Articulations
 

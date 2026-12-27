@@ -1,6 +1,6 @@
 # Parentheses — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put parentheses around a note, a chord, one note of a chord or an accidental in MSQ.
 
 # Parentheses
 

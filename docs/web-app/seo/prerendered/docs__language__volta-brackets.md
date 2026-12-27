@@ -1,6 +1,6 @@
 # Volta Brackets — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write first and second endings in MSQ with volta brackets over the measures of a repeat.
 
 # Volta Brackets
 

@@ -1,6 +1,6 @@
 # Breath Marks — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Show a singer or a wind player where to breathe: breath marks in MSQ, with their shapes and position, on one or several staves.
 
 # Breath Marks
 

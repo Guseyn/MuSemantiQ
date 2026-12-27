@@ -1,6 +1,6 @@
 # Stems — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Set stems up or down in MSQ, for single notes and for chords, and see which direction each voice gets by default.
 
 # Stems
 

@@ -1,6 +1,6 @@
 # Barlines — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Choose the barlines of each measure in MSQ, at its start and at its end, or leave the opening one out.
 
 # Barlines
 

@@ -1,6 +1,6 @@
 # SMuFL to music-js font — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Turn a SMuFL music font into a font that MuSemantiQ can draw with, using one command.
 
 # SMuFL to music-js font
 

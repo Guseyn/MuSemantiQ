@@ -1,6 +1,6 @@
 # Your First Notes — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write your first notes in MSQ. A list of letters is already a valid page of sheet music: no header, no measure and no clef needed.
 
 # Your First Notes
 

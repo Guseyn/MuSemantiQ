@@ -1,6 +1,6 @@
 # The Full Style Reference — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Every style of MSQ in one place, with its default value: colours, fonts, sizes and page format.
 
 # The Full Style Reference
 

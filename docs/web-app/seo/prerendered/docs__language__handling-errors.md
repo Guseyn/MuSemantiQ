@@ -1,6 +1,6 @@
 # Handling Errors — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> What happens when MSQ finds a mistake in the text: you get an error with the line number, and everything else is still drawn.
 
 # Handling Errors
 

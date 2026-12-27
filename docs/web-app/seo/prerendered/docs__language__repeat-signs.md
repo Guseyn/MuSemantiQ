@@ -1,6 +1,6 @@
 # Repeat Signs — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add repeat signs at the start or at the end of a measure in MSQ, and combine them with the barline you want.
 
 # Repeat Signs
 

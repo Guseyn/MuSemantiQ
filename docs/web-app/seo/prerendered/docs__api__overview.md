@@ -1,24 +1,28 @@
 # Low-Level API — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Generate SVG scores and MIDI from text in plain JavaScript, in Node.js or in the browser: every function of the MuSemantiQ API, with examples.
 
 # Low-Level API
 
 ## [](https://musemantiq.com/docs/api/overview#how-it-works)How It Works
+
+Before we look at the functions, let's go through a few decisions behind them, because they define how you work with the whole toolkit.
 
 1. **Plain ES modules.** Every file in `src` is a standard module with `import` and `export`, so Node.js and browsers load it as it is.
 2. **Import maps.** Inside `src`, modules import each other as `#msq/…`. In Node.js the `imports` are configured in `package.json`, and in the browser `<script type="importmap">` does that.
 3. **No build.** No bundler, no transpiler, no `npm install`. You copy `src` and use it.
 4. **The same API for the browser and Node.js.** The same functions, the same arguments, the same results. Only the font config differs: file paths in Node.js, URLs in the browser.
 
-Below is a diagram of how the MSQ engine works:
+Here is how the engine works, step by step:
 
-1. We load the fonts declared in the **font configuration**, which gives us the glyph shapes for each font.
-2. From the loaded fonts, we take their names, the **supported font names**: the only fonts our MSQ text may choose.
-3. From the **MSQ text**, we parse the page structure, or **page schema**, and extract any **custom styles** and **MIDI settings** we have specified. A font chosen in the text must be one of the **supported font names**.
+1. First, we load the fonts declared in the **font configuration**. This gives us the glyph shapes of each font.
+2. From the loaded fonts, we take their names, the **supported font names**. These are the only fonts our MSQ text is allowed to choose.
+3. Then we parse the **MSQ text** into the page structure, the **page schema**, and pull out any **custom styles** and **MIDI settings** written in it. A font chosen in the text must be one of the **supported font names**.
 4. The glyph shapes, combined with our **custom styles**, give us the **page styles**.
-5. We use the **page schema** and the **page styles** to generate **SVG**.
-6. We use the **page schema** and the extracted **MIDI settings** to generate **MIDI**.
+5. The **page schema** and the **page styles** give us **SVG**.
+6. The **page schema** and the **MIDI settings** give us **MIDI**.
+
+That's the whole pipeline. Every function below is one of these steps.
 
 ## [](https://musemantiq.com/docs/api/overview#setup-and-a-full-example)Setup and a Full Example
 
@@ -145,7 +149,7 @@ fs.writeFileSync('score.svg', svg)
 fs.writeFileSync('score.mid', midi.data)
 ```
 
-Let's say, this is the first page, `pages/1.txt`:
+Let's say this is the first page, `pages/1.txt`:
 
 ```
 default tempo is "1/4 = 76"
@@ -171,7 +175,7 @@ Run the script:
 node render.js
 ```
 
-As a result, you will get music score [`score.svg`](https://musemantiq.com/images/api/score.svg) and MIDI file [`score.mid`](https://musemantiq.com/images/api/score.mid).
+And you get the score, [`score.svg`](https://musemantiq.com/images/api/score.svg), and the MIDI file, [`score.mid`](https://musemantiq.com/images/api/score.mid).
 
 ## [](https://musemantiq.com/docs/api/overview#functions)Functions
 
@@ -183,7 +187,7 @@ async function setupFonts(fontConfig)
 
 Purpose
 
-Loads every font the engine draws with. It is the only async function here, because it is the only one that reads files, so call it once and keep what it returns.
+Loads every font the engine draws with. It's the only async function here, because it's the only one that reads files. So call it once and keep what it returns.
 
 Arguments
 
@@ -246,7 +250,7 @@ function generateIntermediateStructuresForSinglePage({
 
 Purpose
 
-Parses the MSQ text of one page into everything the rest of the pipeline needs, in one pass. It tries to parse as much as possible, and never throws user errors, instead it returns them in `errors` property.
+Parses the MSQ text of one page into everything the rest of the pipeline needs, in one pass. It tries to parse as much as it can, and it never throws on mistakes in the text. Instead, it returns them in the `errors` property, so you decide what to do with them.
 
 Arguments
 
@@ -342,7 +346,7 @@ function generateStylesForSinglePage({
 
 Purpose
 
-Merges a page's custom styles with the defaults and picks its fonts out of the loaded ones. The page schema says what to draw; this says how it looks.
+Merges a page's custom styles with the defaults and picks its fonts out of the loaded ones. The page schema says what to draw, and this says how it looks.
 
 Arguments
 
@@ -410,7 +414,7 @@ function generateSvgForSinglePage({
 
 Purpose
 
-Draws one page. You get a string, so where it goes, a file or the DOM, is up to you.
+Draws one page. You get a string, so it's up to you where it goes: a file, the DOM or anywhere else.
 
 Arguments
 
@@ -497,7 +501,7 @@ function generateMidiForSinglePage({
 
 Purpose
 
-Performs one page. It needs no styles and no fonts, because nobody has ever heard a font.
+Plays one page. It needs no styles and no fonts, because nobody has ever heard a font.
 
 Arguments
 
@@ -532,7 +536,7 @@ function generateMidiForMultiplePages({
 
 Purpose
 
-Performs every page as one continuous piece, because music does not stop at a page boundary. So a repeat on the second page can go back to the first, and no silence is added between pages.
+Plays every page as one continuous piece, because music doesn't stop at the end of a page. So a repeat on the second page can go back to the first one, and there is no silence between pages.
 
 Arguments
 
@@ -586,7 +590,7 @@ function areAllPageSchemasValid(pageSchemas)
 
 Purpose
 
-Checks every page at once, with the same rules as `isPageSchemaValid`. Handy in tests, where one answer for the whole document is all you want.
+Checks every page at once, with the same rules as `isPageSchemaValid`. It's handy in tests, where one answer for the whole document is all you need.
 
 Arguments
 
@@ -618,9 +622,9 @@ Purpose
 
 The reverse of [generateIntermediateStructuresForSinglePage](https://musemantiq.com/docs/api/overview#3-generateintermediatestructuresforsinglepage): a parsed page written back as MSQ text. Parsing that text gives the same page schema, custom styles, MIDI settings and comments.
 
-The text is normalised, not a copy of what you typed: one spelling for each command, stem directions always stated, one unit per line. So it will rarely give you back your original characters, and it is not meant to.
+The text is normalised, it's not a copy of what you typed: one spelling for each command, stem directions always stated, one unit per line. So it will rarely give you back your original characters, and it's not meant to.
 
-It's also how you get MSQ from a page schema that did not come from the parser, for example one built by an importer. It's important to mention that such a schema has to pass [isPageSchemaValid](https://musemantiq.com/docs/api/overview#11-ispageschemavalid) first. What is written for things the parser never makes, like a missing stem direction or a slur that crosses a line break, is listed in the header of `src/language/serializer/serialize.js`.
+It's also how you get MSQ from a page schema that didn't come from the parser, for example one built by an importer. Such a schema has to pass [isPageSchemaValid](https://musemantiq.com/docs/api/overview#11-ispageschemavalid) first. What is written for things the parser never makes, like a missing stem direction or a slur that crosses a line break, is listed in the header of `src/language/serializer/serialize.js`.
 
 Arguments
 
@@ -673,6 +677,6 @@ A string: the MSQ text of every page, separated by `PAGE_DELIMITER`. Every page 
 const PAGE_DELIMITER = '====next page===='
 ```
 
-The line that separates pages in an MSQ document. The parser does not split pages itself, so this is what you split the text at before calling `generateIntermediateStructuresForMultiplePages`, and what `serializeMultiplePages` joins the pages with. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.
+The line that separates pages in an MSQ document. The parser doesn't split pages itself, so you split the text at this line before calling `generateIntermediateStructuresForMultiplePages`, and `serializeMultiplePages` joins the pages with it. The CLI, the test suites and the apps use it too, so all of them agree on what a page break is.
 
 Read next: [Worker](https://musemantiq.com/docs/worker/overview)

@@ -1,6 +1,6 @@
 # Lyrics — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put lyrics under the notes in MSQ, syllable by syllable, with dashes, underscores and several lines of text.
 
 # Lyrics
 

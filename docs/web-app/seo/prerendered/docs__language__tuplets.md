@@ -1,6 +1,6 @@
 # Tuplets — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write triplets and other tuplets in MSQ: name the range of notes, choose the value and the bracket, and nest one tuplet in another.
 
 # Tuplets
 

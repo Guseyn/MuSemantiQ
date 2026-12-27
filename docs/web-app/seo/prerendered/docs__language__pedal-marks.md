@@ -1,6 +1,6 @@
 # Pedal Marks — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write piano pedal marks in MSQ, simple ones or with brackets, peaks and releases, on several staves and voices.
 
 # Pedal Marks
 

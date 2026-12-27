@@ -1,6 +1,6 @@
 # Ghost Units — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write ghost notes in MSQ: muted, percussive notes drawn with a cross instead of a regular note head.
 
 # Ghost Units
 

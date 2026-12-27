@@ -1,6 +1,6 @@
 # Unit Spacing — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Make the space between notes tighter or wider in MSQ, for the whole page or for one line.
 
 # Unit Spacing
 

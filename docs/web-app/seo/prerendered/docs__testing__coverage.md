@@ -1,10 +1,10 @@
 # Coverage — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Measure how much of the MuSemantiQ engine its tests reach: how to run the coverage, the thresholds, and what is not counted.
 
 # Coverage
 
-Coverage is measured with **c8**, the only dev dependency in `package.json`. It runs the four suites and shows which lines of `src/` they reached.
+Coverage is measured with **c8**, the only dev dependency in `package.json`. It runs the test suites and shows which lines of `src/` they reached.
 
 ## [](https://musemantiq.com/docs/testing/coverage#1-running-it)1. Running It
 

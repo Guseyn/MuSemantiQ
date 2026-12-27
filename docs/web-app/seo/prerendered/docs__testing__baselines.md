@@ -1,6 +1,6 @@
 # Baselines — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> What the baselines of the MuSemantiQ tests are, and how to check and accept a new one.
 
 # Baselines
 

@@ -1,6 +1,6 @@
 # Clefs — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> All the clefs of MSQ, from treble and bass to octave clefs, how to declare them, and what happens when a page has no clef.
 
 # Clefs
 

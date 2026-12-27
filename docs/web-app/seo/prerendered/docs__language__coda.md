@@ -1,6 +1,6 @@
 # Coda — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add a coda symbol to a measure in MSQ, and choose where in the measure it is drawn.
 
 # Coda
 

@@ -1,6 +1,6 @@
 # Key Signatures — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Declare a key signature in MSQ by the name of its key, major or minor, change or cancel it, and repeat it on each line.
 
 # Key Signatures
 

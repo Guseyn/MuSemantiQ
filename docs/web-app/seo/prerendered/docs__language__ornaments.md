@@ -1,6 +1,6 @@
 # Ornaments — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write trills, mordents and turns in MSQ, inverted ones too, and add accidentals to a trill.
 
 # Ornaments
 

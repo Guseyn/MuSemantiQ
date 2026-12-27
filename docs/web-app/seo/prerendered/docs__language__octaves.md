@@ -1,6 +1,6 @@
 # Octaves — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Choose the octave of a note in MSQ by putting its number after the name: c4 is the middle C, and c5 is one octave higher.
 
 # Octaves
 

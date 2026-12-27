@@ -1,6 +1,6 @@
 # Music font generator — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Turn a SMuFL font into a MuSemantiQ music font in the browser, with the font generator of the dev tools.
 
 # Music Font Generator
 
@@ -18,7 +18,7 @@ Open [https://127.0.0.1:8889/html/font-generator.html:](https://127.0.0.1:8889/h
 
 The `.otf` is saved to `src/drawer/font/music/`, and the table is written to `src/drawer/font/music-js/<name>.js`. The name is the file name in lower case, with anything that is not a letter or a digit turned into a dash: `Petaluma.otf` becomes `petaluma`, and you write `music font is petaluma` in the music.
 
-**What is there now** lists every music font on disk, and whether it has a table yet.
+**Music fonts** lists every music font on disk, and whether it has a table yet.
 
 ## [](https://musemantiq.com/docs/dev-tools/music-font-generator#good-to-know)Good to Know
 

@@ -1,6 +1,6 @@
 # Accidentals — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Sharps, flats, naturals, double and quarter-tone accidentals in MSQ, with cautionary ones and how long an accidental lasts.
 
 # Accidentals
 

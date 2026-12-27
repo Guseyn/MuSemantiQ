@@ -152,4 +152,14 @@ menu_book [Low-level API →](https://musemantiq.com/docs/api/overview) [Full se
 - menu_book  Publishers and authors The flexibility to create books for both print and the web, from the same source.
 - code  Programmers A music domain to build programs and tools on, with every structure of the engine open to read and use.
 
+## Unison, the desktop app
+
+A desktop editor for sheet music, built on MuSemantiQ. You write the music in plain words, page by page, and Unison engraves it and plays it.
+
+For macOS, Windows and Linux.
+
+[Get Unison](https://unisonofficial.com/)
+
+Unison
+
 ## Links

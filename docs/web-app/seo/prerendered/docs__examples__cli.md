@@ -1,6 +1,6 @@
 # CLI — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Turn text into sheet music from the terminal: the MuSemantiQ command line app writes SVG scores, MIDI files and more.
 
 # CLI
 
@@ -23,7 +23,7 @@ node cli-app/msq.js --input score.txt --out build --svg --midi
 
 With no flags, in a terminal, it asks you a few questions instead:
 
-1. What to generate: **SVG**, **MIDI**, or **SVG and MIDI**; or **MSQ, from pictures of sheet music**, which goes on to the questions in section 7, Reading Pictures of Music.
+1. What to generate: **SVG**, **MIDI**, or **SVG and MIDI**.
 2. Where the text is: in a file or a folder, or pasted.
 3. The path, or the text itself. Pasted text ends with **Ctrl + D** on a new line.
 4. The font config, only when it engraves. **Enter** uses the built-in fonts.

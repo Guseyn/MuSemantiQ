@@ -1,6 +1,6 @@
 # Comments — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Leave notes for yourself in MSQ text. Comments are never drawn in the score, and they can take one line or several.
 
 # Comments
 

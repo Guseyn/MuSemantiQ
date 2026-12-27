@@ -1,6 +1,6 @@
 # With EHTML — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Show Markdown files with sheet music on a web page: one EHTML tag loads the file and turns its code blocks into scores and players.
 
 # With EHTML
 
@@ -174,8 +174,8 @@ As a result, you will get:
 ```
 <script type="module">
   import '#ehtml/main'
-  import '#msq/web-components/msq-font-loader-template.js?v=8eedf835'
-  import '#msq/web-components/msq-svg-midi-template.js?v=0aea567c'
+  import '#msq/web-components/msq-font-loader-template.js'
+  import '#msq/web-components/msq-svg-midi-template.js'
   import msqExtensions from '/js/msq/showdown-extensions/msqExtensions.js'
   window.msqExtensions = msqExtensions
 </script>

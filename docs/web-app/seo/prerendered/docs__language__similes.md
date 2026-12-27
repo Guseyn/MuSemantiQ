@@ -1,6 +1,6 @@
 # Similes — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write simile marks in MSQ, to repeat a note, a group of notes, or the previous one or two measures.
 
 # Similes
 

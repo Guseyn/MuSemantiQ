@@ -6,7 +6,7 @@ import app from '#docs-nodes/app.js'
 import src from '#docs-nodes/src.js'
 import runtime from '#docs-nodes/runtime.js'
 import endpoint from '#docs-nodes/endpoint.js'
-import seoEndpoints from './seo/seoRoutes.js'
+import seoEndpoints from '#docs-web-app/seo/seoRoutes.js'
 
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
@@ -25,8 +25,30 @@ const assetsCacheControl = (runtime.config.useCache && runtime.config.cacheContr
 */
 const docsShell = path.join(baseFolder, 'html', 'docs.html')
 
-function docsShellPath() {
-  return docsShell
+/*
+  An address that names no page still gets the shell, which says so to the
+  reader, but with the status 404: with 200, search engines would keep pages that
+  were removed or never existed. A page exists when its markdown does, and a
+  section when its folder does (md/landing is the landing page's, not a section).
+  For one that doesn't, the mapper returns the markdown's path, which is missing,
+  and the mount answers with its fileNotFound, the same shell.
+
+  /docs and /docs/<section> open the first page (pageByPath in sitemap.js).
+*/
+const mdFolder = path.join(baseFolder, 'md')
+const noSuchPage = path.join(mdFolder, 'no-such-page')
+
+function docsShellPath(requestUrl) {
+  const [root, section, page] = requestUrl.split('?')[0].split('/').filter((part) => part !== '')
+  if (root !== 'docs' || section === 'landing') {
+    return noSuchPage
+  }
+  const names = [section, page].filter((part) => part !== undefined)
+  if (!names.every((name) => /^[a-z0-9-]+$/.test(name))) {
+    return noSuchPage
+  }
+  const source = path.join(mdFolder, ...names) + (page === undefined ? '' : '.md')
+  return fs.existsSync(source) ? docsShell : noSuchPage
 }
 
 /*
@@ -92,7 +114,7 @@ server(
         mapper: docsShellPath,
         useGzip: true,
         cacheControl: 'no-cache',
-        fileNotFound: notFound
+        fileNotFound: docsShell
       }),
       /*
         `md` is the documentation itself, fetched by the shell's e-markdown one

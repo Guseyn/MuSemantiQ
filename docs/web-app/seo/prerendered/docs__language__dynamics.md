@@ -1,6 +1,6 @@
 # Dynamics — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add dynamic marks to a score in MSQ, from pianissimo to fortissimo, put them above or below, and hear them in playback.
 
 # Dynamics
 

@@ -1,6 +1,6 @@
 # Beams — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Join eighths, sixteenths and shorter notes with beams in MSQ, mix durations in one group, and beam chords.
 
 # Beams
 

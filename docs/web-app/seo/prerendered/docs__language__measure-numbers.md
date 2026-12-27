@@ -1,6 +1,6 @@
 # Measure Numbers — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Turn on measure numbers for a page in MSQ, and choose which measures get one.
 
 # Measure Numbers
 

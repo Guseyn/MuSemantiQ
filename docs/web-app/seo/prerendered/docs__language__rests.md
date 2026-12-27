@@ -1,6 +1,6 @@
 # Rests — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Add rests to a score in MSQ: how to set their duration, move them up or down, and write a rest for a whole measure.
 
 # Rests
 

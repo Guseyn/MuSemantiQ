@@ -1,6 +1,6 @@
 # Durations — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write whole notes, halves, quarters, eighths and shorter notes in MSQ, and see how a duration stays until you change it.
 
 # Durations
 

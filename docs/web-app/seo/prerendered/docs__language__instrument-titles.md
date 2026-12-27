@@ -1,6 +1,6 @@
 # Instrument Titles — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Write the name of an instrument at the left of a stave in MSQ.
 
 # Instrument Titles
 

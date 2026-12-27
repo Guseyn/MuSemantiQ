@@ -1,6 +1,6 @@
 # Cross-Stave Connections — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Join staves with braces and brackets in MSQ, like the two staves of a piano or the parts of a string section.
 
 # Cross-Stave Connections
 

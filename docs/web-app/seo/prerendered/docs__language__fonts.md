@@ -1,6 +1,6 @@
 # Fonts — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Choose the music font, the text font and the chord letters font of a page in MSQ, and change their sizes.
 
 # Fonts
 

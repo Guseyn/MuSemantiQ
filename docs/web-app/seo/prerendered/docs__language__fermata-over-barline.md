@@ -1,6 +1,6 @@
 # Fermata Over Barline — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Put a fermata over the closing barline of a measure in MSQ, to show that the music pauses there.
 
 # Fermata Over Barline
 

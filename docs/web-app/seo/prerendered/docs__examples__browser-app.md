@@ -1,6 +1,6 @@
 # Browser app — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> A small example app with all the MuSemantiQ web components on one page, each with a preview and the HTML that makes it.
 
 # Browser App
 
@@ -51,8 +51,6 @@ browser-app/
       html/index.html     the page
       css/app.css         the styles of the page
       font/               links to the fonts in src/drawer/font/
-      images/omr/         the photo the recognition example reads
-      omr-model/          a link to src/omr/model/, the recognition models
       js/tabs.js          the Preview and Code tabs of each example
       js/msq/             worker/, language/ and web-components/, made by the setup
       magenta-sound-font/ links to the sound fonts

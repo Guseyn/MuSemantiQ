@@ -1,6 +1,6 @@
 # Cross-Stave Chords — MuSemantiQ docs
 
-> Documentation for MuSemantiQ: the MSQ language, the JavaScript API, the web components and the tools.
+> Draw a note or a chord on the neighbouring stave in MSQ, while it stays in its own voice, as piano music often does.
 
 # Cross-Stave Chords
 
