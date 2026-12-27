@@ -109,11 +109,7 @@ Copy `language` next to them as well. The editor parses on the page itself, beca
 rsync -a --delete ../MuSemantiQ/src/language/ static/js/msq/language
 ```
 
-Copy the font files. The glyph tables are already in the worker, under `drawer/font/music-js/`:
-
-```sh
-# the fonts come with the worker, under drawer/font/ (the .otf/.ttf files are copied too)
-```
+The fonts are already in the worker, under `drawer/font/`, so there is nothing else to copy.
 
 Finally, add an import map to your page. The components import each other and the language through `#msq/…` specifiers, and the import map tells the browser where to find them:
 

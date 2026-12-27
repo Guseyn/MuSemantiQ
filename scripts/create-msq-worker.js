@@ -24,10 +24,11 @@
  * out is the main thread's half: the separate language copy for the page, and
  * the web components.
  *
- * Only .js files are written. The fonts are not in it: the font config posted
- * with 'fonts.setup' names their URLs, wherever the page serves them from. Its
- * music "js" entries name the glyph tables, which are in the copy, at
- * <that folder's URL>/drawer/font/music-js/<font>.js.
+ * The fonts are part of it too, under drawer/font/, with the license files that
+ * come with them. The worker doesn't look for them there by itself: the font
+ * config posted with 'fonts.setup' names their URLs, for example
+ * <that folder's URL>/drawer/font/music/Bravura.otf, and the glyph tables in its
+ * music "js" entries, <that folder's URL>/drawer/font/music-js/bravura.js.
  */
 
 import fs from 'fs'
@@ -106,6 +107,10 @@ function rewrittenImports(code, fromFile) {
   return rewritten
 }
 
+// The font files, and the licenses that have to travel with them.
+const FONT_FILE = /\.(otf|ttf|txt)$/i
+const fontDir = path.join(srcDir, 'drawer', 'font')
+
 function copyDirectory(dir, outBaseDir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const srcPath = path.join(dir, entry.name)
@@ -115,6 +120,8 @@ function copyDirectory(dir, outBaseDir) {
       copyDirectory(srcPath, outPath)
     } else if (entry.isFile() && entry.name.endsWith('.js')) {
       fs.writeFileSync(outPath, rewrittenImports(fs.readFileSync(srcPath, 'utf-8'), srcPath), 'utf-8')
+    } else if (entry.isFile() && srcPath.startsWith(fontDir + path.sep) && FONT_FILE.test(entry.name)) {
+      fs.copyFileSync(srcPath, outPath)
     }
   }
 }
