@@ -1,0 +1,236 @@
+/* The analytics dashboard, on top of e-ui.css */
+:root {
+  --e-font-typography: var(--e-font-interface);
+  --views: var(--e-primary);
+  --visitors: var(--e-success);
+}
+
+body {
+  background: var(--e-bg);
+  color: var(--e-fg);
+  font-family: var(--e-font-interface);
+}
+
+[hidden] { display: none !important; }
+
+/* Before the first answer nothing is shown, then the form or the dashboard */
+body:not([data-state="signed-out"]) #sign-in-form,
+body:not([data-state="signed-in"]) :is(e-sidebar, header[is="e-header"], main) { display: none; }
+
+#sign-in-form { margin: 15vh auto 0; }
+
+main h1 { font-size: var(--e-font-size-2xl); }
+
+/* ──────────────── The periods ──────────────── */
+[data-periods] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-spacing-xs);
+}
+
+[data-periods] button {
+  padding: var(--e-spacing-sm) var(--e-spacing-md);
+  border: 1px solid var(--e-divider);
+  border-radius: var(--e-radius-md);
+  background: var(--e-surface-bg);
+  color: var(--e-fg);
+  font: inherit;
+  font-size: var(--e-font-size-sm);
+  cursor: pointer;
+}
+
+[data-periods] button:hover { border-color: var(--e-primary); }
+
+[data-periods] button[aria-pressed="true"] {
+  border-color: var(--e-primary);
+  background: var(--e-primary);
+  color: var(--e-primary-fg);
+}
+
+/* ──────────────── The report ──────────────── */
+#report { transition: opacity 0.2s; }
+#report[data-loading] { opacity: 0.5; }
+
+[data-report] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-spacing-lg);
+}
+
+[data-card] {
+  min-width: 0;
+  padding: var(--e-spacing-lg);
+  border: 1px solid var(--e-divider);
+  border-radius: var(--e-radius-lg);
+  background: var(--e-surface-bg);
+}
+
+[data-card] h2 {
+  font-size: var(--e-font-size-lg);
+  line-height: 1.4;
+}
+
+[data-card-head] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-spacing-md);
+  margin-bottom: var(--e-spacing-md);
+}
+
+[data-card-head] a { font-size: var(--e-font-size-sm); }
+
+[data-wide] { grid-column: 1 / -1; }
+
+[data-totals] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-spacing-lg);
+}
+
+[data-totals] b {
+  display: block;
+  font-size: var(--e-font-size-3xl);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[data-totals] span,
+[data-note] {
+  color: var(--e-muted);
+  font-size: var(--e-font-size-sm);
+  line-height: 1.4;
+}
+
+/* One section at a time. The overview has all of them, with their first five rows. */
+body:not([data-section="overview"]):not([data-section="views"]) :is([data-totals], [data-graph]),
+body:not([data-section="views"]) [data-points],
+body[data-section="views"] [data-table],
+body:not([data-section="overview"]) [data-card-head] a,
+body[data-section="overview"] [data-table] tbody tr:nth-child(n + 6) { display: none; }
+
+body[data-section="pages"] [data-table]:not([data-table="pages"]),
+body[data-section="sources"] [data-table]:not([data-table="sources"]),
+body[data-section="referrers"] [data-table]:not([data-table="referrers"]),
+body[data-section="countries"] [data-table]:not([data-table="countries"]),
+body[data-section="browsers"] [data-table]:not([data-table="browsers"]) { display: none; }
+
+body:not([data-section="overview"]) [data-table] { grid-column: 1 / -1; }
+
+/* the last of an odd number of tables */
+[data-table]:last-child { grid-column: 1 / -1; }
+
+e-sidebar footer button[is="e-with-icon"] img {
+  width: 24px;
+  height: 24px;
+}
+
+/* ──────────────── The tables ──────────────── */
+[data-report] table[is="e-table"] { table-layout: fixed; }
+
+[data-report] table[is="e-table"] :is(th, td) {
+  padding: var(--e-spacing-sm);
+  line-height: 1.4;
+  white-space: normal;
+}
+
+[data-report] table[is="e-table"] :is(th, td):not(:first-child) {
+  width: 5.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-bar-cell] { position: relative; }
+
+[data-bar-cell] > span:last-child {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+/* how much of the largest row it is */
+[data-bar] {
+  position: absolute;
+  inset: 3px auto 3px 0;
+  border-radius: 0 var(--e-radius-sm) var(--e-radius-sm) 0;
+  background: color-mix(in srgb, var(--views), transparent 86%);
+}
+
+/* ──────────────── The graph ──────────────── */
+[data-legend] {
+  display: flex;
+  gap: var(--e-spacing-lg);
+  font-size: var(--e-font-size-sm);
+}
+
+[data-legend] span::before,
+visits-graph [data-elm="readout"] [data-series]::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: var(--e-spacing-sm);
+  vertical-align: middle;
+  background: var(--color);
+}
+
+[data-series="views"] { --color: var(--views); }
+[data-series="visitors"] { --color: var(--visitors); }
+
+visits-graph {
+  display: block;
+  position: relative;
+  height: 260px;
+  border-radius: var(--e-radius-md);
+  touch-action: pan-y;
+}
+
+visits-graph:focus-visible { outline: 2px solid var(--e-primary); }
+
+visits-graph svg { display: block; overflow: visible; }
+
+visits-graph text {
+  fill: var(--e-muted);
+  font-family: var(--e-font-interface);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+visits-graph line { stroke: var(--e-divider); stroke-width: 1; }
+visits-graph [data-elm="cursor"] { stroke: var(--e-muted); }
+visits-graph [data-elm="area"] { fill: var(--views); opacity: 0.1; }
+
+visits-graph polyline {
+  fill: none;
+  stroke: var(--color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+visits-graph circle {
+  fill: var(--color);
+  stroke: var(--e-surface-bg);
+  stroke-width: 2;
+}
+
+visits-graph [data-elm="readout"] {
+  display: grid;
+  gap: var(--e-spacing-xs);
+  position: absolute;
+  top: 0;
+  padding: var(--e-spacing-sm) var(--e-spacing-md);
+  border: 1px solid var(--e-divider);
+  border-radius: var(--e-radius-md);
+  background: var(--e-surface-bg);
+  box-shadow: var(--e-shadow-md);
+  font-size: var(--e-font-size-sm);
+  line-height: 1.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  [data-report] { grid-template-columns: minmax(0, 1fr); }
+  [data-card] { padding: var(--e-spacing-md); }
+  [data-graph] [data-card-head] { flex-direction: column; gap: var(--e-spacing-xs); }
+}

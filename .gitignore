@@ -216,3 +216,6 @@ docs/web-app/static/images/logo.svg
 docs/web-app/static/js/showdown-extensions
 
 .DS_Store
+
+# The visits and the password of the analytics
+docs/web-app/data/analytics*

@@ -7,6 +7,7 @@ import src from '#docs-nodes/src.js'
 import runtime from '#docs-nodes/runtime.js'
 import endpoint from '#docs-nodes/endpoint.js'
 import seoEndpoints from '#docs-web-app/seo/seoRoutes.js'
+import analyticsEndpoints from '#docs-web-app/api/analytics/routes.js'
 
 const baseFolder = path.join('docs', 'web-app', 'static')
 const notFound = './docs/web-app/static/html/404.html'
@@ -99,6 +100,7 @@ server(
   app({
     // indexFile is served by seoEndpoints below (deployer SEO), so "/" gets a prerendered snapshot for crawlers
     api: [
+      ...analyticsEndpoints(),
       ...seoEndpoints({ indexFile: './docs/web-app/static/html/index.html' }),
       endpoint(/^\/js\/features\.js(\?.*)?$/, 'GET', serveFeatures),
       ...eDevApi

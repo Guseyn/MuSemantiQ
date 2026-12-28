@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Analytics</title>
+  <link rel="icon" href="/images/analytics/monitoring.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/e-ui.css">
+  <link rel="stylesheet" href="/css/analytics.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "#ehtml/": "/js/ehtml/",
+        "#ehtml/main": "/js/ehtml/main.js",
+        "#e-ui/": "/js/e-ui/"
+      }
+    }
+  </script>
+  <script src="/js/analytics/dashboard.js"></script>
+  <script type="module" src="/js/analytics/visits-graph.js"></script>
+  <script type="module">
+    import '#ehtml/main'
+    import '#e-ui/e-sidebar.js'
+    import '#e-ui/e-toast.js'
+  </script>
+</head>
+<body data-state="loading" data-section="overview">
+  <form is="e-form" id="sign-in-form" data-width="xs" data-background="surface">
+    <h4 is="e-h">Analytics</h4>
+    <div is="e-stack" data-gap="md" data-margin-top="md">
+      <label is="e-label">
+        Password
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button
+        data-primary
+        data-request-url="/analytics/session"
+        data-request-method="POST"
+        data-response-name="sessionResponse"
+        data-button-ajax-text="Signing in…"
+        onclick="this.form.submit(this)"
+        data-actions-on-response="
+          if (sessionResponse.statusCode === 200) {
+            loadReport()
+            return
+          }
+          showErrorToast(sessionResponse.body.error)
+        ">
+        Sign in
+      </button>
+    </div>
+  </form>
+
+  <div is="overlay"></div>
+  <header is="e-header">
+    <span is="e-bold">Analytics</span>
+  </header>
+  <e-sidebar
+    data-side="left"
+    data-mobile-header='header[is="e-header"]'
+    data-mobile-menu-icon="/images/analytics/menu.svg"
+    data-mobile-body-overlay="div[is='overlay']">
+    <header>
+      <span is="e-bold" data-hide-on-sidebar-closed>Analytics</span>
+    </header>
+    <nav>
+      <a href="#overview" data-section-link="overview">
+        <img alt="" aria-hidden="true" src="/images/analytics/dashboard.svg">
+        <span>Overview</span>
+      </a>
+      <a href="#views" data-section-link="views">
+        <img alt="" aria-hidden="true" src="/images/analytics/monitoring.svg">
+        <span>Views</span>
+      </a>
+      <a href="#pages" data-section-link="pages">
+        <img alt="" aria-hidden="true" src="/images/analytics/article.svg">
+        <span>Pages</span>
+      </a>
+      <a href="#sources" data-section-link="sources">
+        <img alt="" aria-hidden="true" src="/images/analytics/share.svg">
+        <span>Sources</span>
+      </a>
+      <a href="#referrers" data-section-link="referrers">
+        <img alt="" aria-hidden="true" src="/images/analytics/link.svg">
+        <span>Referrers</span>
+      </a>
+      <a href="#countries" data-section-link="countries">
+        <img alt="" aria-hidden="true" src="/images/analytics/public.svg">
+        <span>Countries</span>
+      </a>
+      <a href="#browsers" data-section-link="browsers">
+        <img alt="" aria-hidden="true" src="/images/analytics/web.svg">
+        <span>Browsers</span>
+      </a>
+    </nav>
+    <footer>
+      <button is="e-with-icon" type="button" aria-label="Sign out" title="Sign out" onclick="signOut()">
+        <img alt="" aria-hidden="true" src="/images/analytics/logout.svg">
+      </button>
+    </footer>
+  </e-sidebar>
+
+  <main is="e-main">
+    <div is="e-box" data-block-center data-default-main-width data-padding="xl">
+      <div is="e-stack" data-gap="lg">
+        <h1 is="e-h" data-text="${window.location.hostname}"></h1>
+        <div data-periods role="group" aria-label="Period">
+          <template is="e-for-each" data-list-to-iterate="${PERIODS}" data-item-name="option">
+            <button type="button" data-period="${option.name}" aria-pressed="${option.name === period().name}" onclick="choosePeriod(this.getAttribute('data-period'))" data-text="${option.title}"></button>
+          </template>
+        </div>
+        <div id="report"></div>
+      </div>
+    </div>
+  </main>
+
+  <e-json
+    id="report-json"
+    data-reusable
+    data-src="${reportUrl()}"
+    data-response-name="reportResponse"
+    data-actions-on-response="showReport(reportResponse)">
+  </e-json>
+
+  <template is="e-reusable" id="report-template" data-object-name="report" data-insert-into="#report">
+    <div data-report>
+      <div data-card data-wide data-totals>
+        <div><b data-text="${formatNumber(report.totals.views)}"></b><span>Page views</span></div>
+        <div><b data-text="${formatNumber(report.totals.visitors)}"></b><span>Visitors</span></div>
+        <div><b data-text="${formatNumber(report.totals.visits)}"></b><span>Visits from outside</span></div>
+      </div>
+
+      <div data-card data-wide data-graph>
+        <div data-card-head>
+          <h2 is="e-h" data-text="${'Views and visitors, ' + PERIODS.find(p => p.name === report.period).description}"></h2>
+          <div data-legend><span data-series="views">Views</span><span data-series="visitors">Visitors</span></div>
+        </div>
+        <visits-graph data-internal-state="${report}"></visits-graph>
+        <p data-note>A visitor is counted once a day: someone who comes back tomorrow is counted again.</p>
+      </div>
+
+      <div data-card data-wide data-points>
+        <table is="e-table">
+          <thead><tr><th>Time</th><th>Views</th><th>Visitors</th></tr></thead>
+          <tbody>
+            <template is="e-for-each" data-list-to-iterate="${report.points.toReversed()}" data-item-name="point">
+              <tr>
+                <td data-bar-cell>
+                  <span data-bar style="width: ${shareOf(point.views, report.points, 'views')}%"></span>
+                  <span data-text="${pointName(point, report.step)}"></span>
+                </td>
+                <td data-text="${formatNumber(point.views)}"></td>
+                <td data-text="${formatNumber(point.visitors)}"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+
+      <template is="e-for-each" data-list-to-iterate="${tablesOf(report)}" data-item-name="table">
+        <div data-card data-table="${table.section}">
+          <div data-card-head>
+            <h2 is="e-h" data-text="${table.title}"></h2>
+            <a is="e-link" href="#${table.section}?period=${report.period}">See all</a>
+          </div>
+          <template is="e-if" data-condition-to-display="${table.rows.length === 0}">
+            <p data-note>Nothing in this period yet.</p>
+          </template>
+          <template is="e-if" data-condition-to-display="${table.rows.length > 0}">
+            <table is="e-table">
+              <thead><tr><th data-text="${table.column}"></th><th data-text="${table.count}"></th><th>Visitors</th></tr></thead>
+              <tbody>
+                <template is="e-for-each" data-list-to-iterate="${table.rows}" data-item-name="row">
+                  <tr>
+                    <td data-bar-cell>
+                      <span data-bar style="width: ${shareOf(row.count, table.rows)}%"></span>
+                      <span data-text="${table.nameOf(row.name)}"></span>
+                    </td>
+                    <td data-text="${formatNumber(row.count)}"></td>
+                    <td data-text="${formatNumber(row.visitors)}"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </template>
+        </div>
+      </template>
+    </div>
+  </template>
+
+  <e-toast data-type="error" data-position="top-right" data-hide-after-n-seconds="6"></e-toast>
+</body>
+</html>
