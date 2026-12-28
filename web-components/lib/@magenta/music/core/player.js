@@ -594,6 +594,8 @@ export class Player extends BasePlayer {
  * start after all necessary samples have been loaded.
  */
 export class SoundFontPlayer extends BasePlayer {
+  #startRequest = 0
+
   constructor(
     soundFontURL,
     output = undefined,
@@ -652,7 +654,20 @@ export class SoundFontPlayer extends BasePlayer {
 
   start(seq, qpm = undefined, offset = 0) {
     this.resumeContext()
-    return this.loadSamples(seq).then(() => super.start(seq, qpm, offset))
+    this.#startRequest += 1
+    const request = this.#startRequest
+    return this.loadSamples(seq).then(() => {
+      // stop() was called while the samples were loading.
+      if (request !== this.#startRequest) {
+        return undefined
+      }
+      return super.start(seq, qpm, offset)
+    })
+  }
+
+  stop() {
+    this.#startRequest += 1
+    super.stop()
   }
 
   playNote(time, note) {

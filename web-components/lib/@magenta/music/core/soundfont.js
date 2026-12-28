@@ -20,7 +20,7 @@
  * handle that by cancelling its own scheduled events.
  */
 
-import { getAudioContext } from '#msq/web-components/lib/@magenta/music/core/audio.js'
+import { decodeSample, getAudioContext } from '#msq/web-components/lib/@magenta/music/core/audio.js'
 
 import * as constants from '#msq/web-components/lib/@magenta/music/core/constants.js'
 import * as logging from '#msq/web-components/lib/@magenta/music/core/logging.js'
@@ -146,7 +146,7 @@ class SampleBuffers {
         }
         return response.arrayBuffer()
       })
-      .then((data) => getAudioContext().decodeAudioData(data))
+      .then((data) => decodeSample(data))
       .then((buffer) => {
         this.#buffers.set(name, buffer)
       })

@@ -30,21 +30,59 @@ export const LOOKAHEAD_SECONDS = 0.1
 /** How often the scheduler wakes up, in milliseconds. */
 export const TICK_MS = 25
 
+/** How long the `AudioContext` stays open with nothing playing, in milliseconds. */
+export const IDLE_MS = 30000
+
+/** How long the audio clock may stand still during playback, in milliseconds. */
+const STALL_MS = 1000
+
 let sharedContext = null
+let decodingContext = null
+let idleTimer = null
 
 /**
  * The shared `AudioContext`, created on first use.
  *
- * Creating it before a user gesture is fine — it simply starts out `suspended`,
- * and `decodeAudioData` works regardless. `resumeContext()` on the player (which
- * runs inside the play-button click handler) is what actually starts it.
+ * It is not kept for good: an open context holds the speakers, and it can lose
+ * them for reasons the page never hears about (sleep, another output device).
+ * So it is closed after `IDLE_MS` without playback, and the next play opens a
+ * new one. Decoded samples are not tied to a context, so they stay usable.
+ *
+ * `resumeContext()` on the player, which runs inside the play-button click
+ * handler, is what starts it where the browser wants a user gesture.
  */
 export function getAudioContext() {
-  if (sharedContext === null) {
+  if (sharedContext === null || sharedContext.state === 'closed') {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext
     sharedContext = new AudioContextClass()
   }
   return sharedContext
+}
+
+/** Closes the shared context. The next `getAudioContext()` opens a new one. */
+function closeAudioContext() {
+  const context = sharedContext
+  sharedContext = null
+  if (context !== null && context.state !== 'closed') {
+    context.close().catch(() => {})
+  }
+}
+
+function closeAudioContextWhenIdle() {
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(closeAudioContext, IDLE_MS)
+}
+
+/**
+ * Decodes a sample without opening the speakers: scores load their samples on
+ * every render, and most renders are never played.
+ */
+export function decodeSample(data) {
+  if (decodingContext === null) {
+    const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext
+    decodingContext = new OfflineAudioContextClass(1, 1, 44100)
+  }
+  return decodingContext.decodeAudioData(data)
 }
 
 /**
@@ -123,6 +161,9 @@ class Transport {
   #tickTimer = null
   #drawQueue = []
   #drawFrame = null
+  #lastClock = 0
+  #lastClockMovedAt = 0
+  #reopened = false
 
   /** `'stopped'`, `'started'` or `'paused'`. */
   get state() {
@@ -194,7 +235,11 @@ class Transport {
     if (this.#state === 'started') {
       return
     }
+    clearTimeout(idleTimer)
     this.#startContextTime = getAudioContext().currentTime
+    this.#lastClock = this.#startContextTime
+    this.#lastClockMovedAt = performance.now()
+    this.#reopened = false
     this.#state = 'started'
     if (this.#tickTimer === null) {
       this.#tickTimer = setInterval(() => this.#tick(), TICK_MS)
@@ -233,6 +278,31 @@ class Transport {
       part.handlers.cancel()
       part.finish()
     }
+    closeAudioContextWhenIdle()
+  }
+
+  /**
+   * Goes on from the same position in a new context when the clock of the current
+   * one has stopped. Once per start: if the new one doesn't run either, the
+   * browser is holding audio back, and opening more of them won't help.
+   */
+  #reopenIfStalled() {
+    const context = getAudioContext()
+    const now = performance.now()
+    if (context.currentTime !== this.#lastClock || context.state === 'interrupted') {
+      this.#lastClock = context.currentTime
+      this.#lastClockMovedAt = now
+      return
+    }
+    if (this.#reopened || now - this.#lastClockMovedAt < STALL_MS) {
+      return
+    }
+    this.#reopened = true
+    const position = this.seconds
+    this.#part.handlers.cancel()
+    closeAudioContext()
+    getAudioContext().resume().catch(() => {})
+    this.seconds = position
   }
 
   #stopTicking() {
@@ -251,6 +321,7 @@ class Transport {
     if (!part || this.#state !== 'started') {
       return
     }
+    this.#reopenIfStalled()
 
     const context = getAudioContext()
     const position = this.seconds

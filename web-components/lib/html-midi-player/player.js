@@ -66,6 +66,7 @@ export class PlayerElement extends HTMLElement {
   #domInitialized = false
   #initTimeout = null
   #needInitNs = false
+  #run = 0
 
   static get observedAttributes() { return ['data-sound-font', 'data-src'] }
 
@@ -95,7 +96,7 @@ export class PlayerElement extends HTMLElement {
     this.#domInitialized = true
 
     this.playButton.addEventListener('click', () => {
-      if (this.player.isPlaying()) {
+      if (this.playing) {
         this.stop()
       } else {
         this.start()
@@ -235,6 +236,8 @@ export class PlayerElement extends HTMLElement {
             playingPlayer.stop()
           }
           playingPlayer = this
+          this.#run += 1
+          const run = this.#run
           this._playing = true
 
           let offset = this.currentTime
@@ -255,9 +258,14 @@ export class PlayerElement extends HTMLElement {
               this.dispatchEvent(new CustomEvent('loop'))
             }
             await promise
-            this.handleStop(!this.manuallyStopped)
+            // Stopped and started again meanwhile: the new run has the panel now.
+            if (run === this.#run) {
+              this.handleStop(!this.manuallyStopped)
+            }
           } catch (error) {
-            this.handleStop()
+            if (run === this.#run) {
+              this.handleStop()
+            }
             throw error
           }
         } else if (this.player.getPlayState() === 'paused') {
@@ -270,7 +278,7 @@ export class PlayerElement extends HTMLElement {
 
   stop() {
     this.manuallyStopped = true
-    if (this.player && this.player.isPlaying()) {
+    if (this.player) {
       this.player.stop()
     }
     this.handleStop(false)
