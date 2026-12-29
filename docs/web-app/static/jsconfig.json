@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "checkJs": false,
+    "paths": {
+      "#docs/*": ["./js/docs/*"],
+      "#ehtml/*": ["./js/ehtml/*"],
+      "#e-ui/*": ["./js/e-ui/*"],
+      "#e-dev/*": ["./js/e-dev/*"],
+      "#msq/language/*": ["./js/msq/language/*"],
+      "#msq/web-components/*": ["./js/msq/web-components/*"],
+      "#mermaid": ["./js/docs/lib/mermaid/mermaid.esm.mjs"]
+    }
+  },
+  "include": ["js"]
+}

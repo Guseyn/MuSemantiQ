@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "checkJs": false,
+    "paths": {
+      "#ehtml/*": ["./js/ehtml/*"],
+      "#e-ui/*": ["./js/e-ui/*"],
+      "#msq/language/*": ["./js/msq/language/*"],
+      "#msq/web-components/*": ["./js/msq/web-components/*"]
+    }
+  },
+  "include": ["js"]
+}
