@@ -82,7 +82,7 @@ export default function initializeEditor({
     are its while its list is open, and the handlers behind it leave what it has
     handled alone.
   */
-  showAutocompleteListViewOnTypingIfNeeded(autocompleteListView, textarea, divUnderneathTextarea)
+  showAutocompleteListViewOnTypingIfNeeded(autocompleteListView, textarea)
   scrollToStartOfLineInTextareaWhenEnterIsPressed(textarea)
   scrollToBottomOfTextareaWhenEnterIsPressedAtTheBottomOfTextarea(textarea)
   makeScrollToFollowCaretInTextareaIfItIsDisappearedFromView(textarea)

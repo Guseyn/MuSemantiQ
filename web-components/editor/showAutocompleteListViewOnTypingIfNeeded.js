@@ -7,7 +7,6 @@ import {
   closeAutocompleteListView,
   selectOptionInAutocompleteListView
 } from '#msq/web-components/editor/createdAutocompleteListView.js'
-import highlightTextareaValueInDivUnderneathItWithoutRefIds from '#msq/web-components/editor/highlightTextareaValueInDivUnderneathItWithoutRefIds.js'
 import listsOfPossibleOptionsToCompleteWordByProgressionOfCommandsFromScenariosFor from '#msq/web-components/editor/listsOfPossibleOptionsToCompleteWordByProgressionOfCommandsFromScenarios.js'
 import isPrintableKeycode from '#msq/web-components/editor/isPrintableKeycode.js'
 import theCommandKeyIsHeld from '#msq/web-components/editor/theCommandKeyIsHeld.js'
@@ -170,7 +169,7 @@ function positionAutocompleteListViewAtCaret(autocompleteListView, textarea, lin
   autocompleteListView.style.left = `${Math.max(0, Math.min(left, window.innerWidth - width - 4))}px`
 }
 
-const completeWord = (textarea, divUnderneathTextarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn) => {
+const completeWord = (textarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn) => {
   if (isAutocompleteListViewOpened(autocompleteListView)) {
     const selectedOptionElement = autocompleteListView.childNodes[autocompleteListView.optionIndex]
     if (
@@ -180,24 +179,30 @@ const completeWord = (textarea, divUnderneathTextarea, autocompleteListView, col
     ) {
       const lastCharInWordThatIsAboutToBeReplacedByAutocompletionIsDelimeter = delimeters.indexOf(textarea.value[numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn + lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord - 1]) !== -1
       const charIndexOfTextvalueThatWeRestoreAfterAutocompletion = numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn + lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord - (lastCharInWordThatIsAboutToBeReplacedByAutocompletionIsDelimeter ? 1 : 0)
-      textarea.value = textarea.value.substr(0, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn + columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn) + selectedOptionElement.textValue + textarea.value.substr(charIndexOfTextvalueThatWeRestoreAfterAutocompletion)
-      textarea.textareaTextLengthBeforeNextChange = textarea.value.length
-      textarea.isRenderedWithLatestInputText = false
-      textarea.isModified = true
+      const charIndexWhereWordStarts = numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn + columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn
+      const completedWord = selectedOptionElement.textValue
       const scrollTopOfTextareaBefore = textarea.scrollTop
       const scrollLeftOfTextareaBefore = textarea.scrollLeft
+      closeAutocompleteListView(autocompleteListView, textarea)
       textarea.focus()
       textarea.scrollTop = scrollTopOfTextareaBefore
       textarea.scrollLeft = scrollLeftOfTextareaBefore
-      const caretPositionAfterWordCompletion = numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn + columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn + selectedOptionElement.textValue.length
-      textarea.setSelectionRange(caretPositionAfterWordCompletion, caretPositionAfterWordCompletion)
-      closeAutocompleteListView(autocompleteListView, textarea)
-      highlightTextareaValueInDivUnderneathItWithoutRefIds(divUnderneathTextarea, textarea, false)
+      // A completed word is a change of its own, not more of the typing before
+      // it, so one undo takes back the completion and leaves what was typed.
+      textarea.weAreTypingInTextarea = false
+      textarea.setSelectionRange(charIndexWhereWordStarts, charIndexOfTextvalueThatWeRestoreAfterAutocompletion)
+      // A real insert fires a real input event, which is what the highlight
+      // layer, the line numbers and the undo history all listen to.
+      const inserted = document.execCommand('insertText', false, completedWord)
+      if (!inserted) {
+        textarea.setRangeText(completedWord, charIndexWhereWordStarts, charIndexOfTextvalueThatWeRestoreAfterAutocompletion, 'end')
+        textarea.dispatchEvent(new Event('input', { bubbles: true }))
+      }
     }
   }
 }
 
-export default (autocompleteListView, textarea, divUnderneathTextarea) => {
+export default (autocompleteListView, textarea) => {
   // Built once per editor: the font names are fixed for the life of the
   // textarea, and every other list here is static.
   const listsOfPossibleOptionsToCompleteWordByProgressionOfCommandsFromScenarios =
@@ -334,13 +339,13 @@ export default (autocompleteListView, textarea, divUnderneathTextarea) => {
         // A modifier held leaves the key alone, so turning a suggestion down
         // and starting the next command is still one keystroke.
         event.preventDefault()
-        completeWord(textarea, divUnderneathTextarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
+        completeWord(textarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
       } else if (itIsEnterPressed) {
         closeAutocompleteListView(autocompleteListView, textarea)
       } else if (itIsTabPressed) {
         if (enterOrTabIsUp) {
           event.preventDefault()
-          completeWord(textarea, divUnderneathTextarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
+          completeWord(textarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
           enterOrTabIsUp = false
         }
       } else if (itIsArrowUpPressed || itIsArrowDownPressed) {
@@ -367,7 +372,7 @@ export default (autocompleteListView, textarea, divUnderneathTextarea) => {
   })
   autocompleteListView.addEventListener('click', (event) => {
     selectOptionInAutocompleteListView(autocompleteListView, textarea, event.target.index)
-    completeWord(textarea, divUnderneathTextarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
+    completeWord(textarea, autocompleteListView, columnNumberOfCharWhichIsFirstNonSpaceCharBeforeTheColumnNumberWhereCaretIsOn, lastColumnNumberOnTheLineWhereCaretIsOnForCurrentUncompletedWord, numberOfCharsIncludingNewLineCharsBeforeFirstCharInTheLineWhereCaretIsOn)
   })
   textarea.addEventListener('select', () => {
     if (isAutocompleteListViewOpened(autocompleteListView)) {
