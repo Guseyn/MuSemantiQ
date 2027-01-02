@@ -116,21 +116,28 @@
         </p>
       </div>
 
-      <a is="landing-scroll-hint" data-scroll-hint href="#see" aria-label="Scroll to the demo video">
+      <a is="landing-scroll-hint" data-scroll-hint href="#video" aria-label="Scroll to the demo video">
         <span></span>
       </a>
     </section>
 
     <section is="landing-screen" data-screen id="video" data-number="01" data-label="Demo Video">
-      <div data-inner data-hero>
+      <div data-inner data-wide data-hero>
 
         <h1 data-reveal style="--d: 80ms">
           Watch Demo Video
         </h1>
 
-        <p data-to-write data-reveal style="--d: 80ms">
-          PUT VIDEO HERE
-        </p>
+        <div data-frame data-video data-reveal style="--d: 160ms">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/P6U2wcGhmIU?rel=0"
+            title="Write Sheet Music with Plain Words | MuSemantiQ Demo"
+            loading="lazy"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
 
       <a is="landing-scroll-hint" data-scroll-hint href="#see" aria-label="Scroll to the example">

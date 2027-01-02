@@ -1323,6 +1323,21 @@ a sounding note. A terminal gets the same frame, dark.
   background-color: #16181d;
 }
 
+/* ── The demo video ──────────────────────────────────────────────────── */
+
+/* As wide as the text allows, but never so tall that it leaves the screen */
+[data-video] {
+  width: min(100%, max(18rem, calc((100svh - 20rem) * 16 / 9)));
+  margin: 2rem auto 0;
+}
+
+[data-video] iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 /* ── The Unison app: a few words beside its window ───────────────────── */
 
 [data-app] {
