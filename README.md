@@ -23,6 +23,10 @@ is rendered as:
 
 <img src="readme-score-1.svg" height="200"></img>
 
+Watch the demo video:
+
+<a href="https://www.youtube.com/watch?v=P6U2wcGhmIU"><img src="https://i.ytimg.com/vi/P6U2wcGhmIU/maxresdefault.jpg" width="560" alt="Demo video: Write Sheet Music with Plain Words"></a>
+
 To write your own, start with [Your First Notes](https://musemantiq.com/docs/language/first-notes).
 
 ## What MSQ gives you
